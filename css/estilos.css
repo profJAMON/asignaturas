@@ -352,6 +352,23 @@
   --bios-negro: #050505;
   --bios-gris: #3a3f4b;
   --bios-led: #3ddc5a;
+  /* Simulaciones de instalación (U5 S4-S5, 29/11/2026): iguales en los dos temas */
+  --isim-win-1: #0b3a75;
+  --isim-win-2: #1c6dd0;
+  --isim-dlg: #f3f3f3;
+  --isim-tinta: #1b1b1b;
+  --isim-tenue: #5c5c5c;
+  --isim-borde: #c8c8c8;
+  --isim-azul: #0067c0;
+  --isim-azul-claro: #cce4f7;
+  --isim-ok: #107c10;
+  --isim-mal: #c42b1c;
+  --isim-mint: #2f3a2f;
+  --isim-mint-verde: #87b158;
+  --isim-grub: #000000;
+  --isim-grub-texto: #cfcfcf;
+  --isim-efi: #7a7a7a;
+  --isim-libre: #3a3a3a;
   --term-fondo: #0c0c0c;
   --term-texto: #cccccc;
   --term-prompt: #f2f2f2;
@@ -6990,7 +7007,7 @@ html { overflow-y: auto; }
    mira»…) y en los pasos de las actividades (ahí la negrita marca el
    botón o el menú que hay que pulsar, no algo que estudiar), como
    antes: el color de su acento y sin raya. */
-.leccion :is(.papel, .actividad, .lab, .probador, .pasos, .aviso-examen, .ejemplo-web, .subseccion--tarea, .h3--tarea, .salida) strong {
+.leccion :is(.papel, .actividad, .lab, .probador, .pasos, .aviso-examen, .ejemplo-web, .subseccion--tarea, .h3--tarea, .salida, .instr, .instr-ojo) strong {
   color: var(--accent);
   text-decoration: none;
 }
@@ -9024,4 +9041,164 @@ button.w11-drive__item:hover { background: var(--w11-acento-claro); }
 @media (max-width: 520px) {
   .leccion .palabras dl { grid-template-columns: 1fr; gap: 0.1rem; }
   .leccion .palabras dd { margin-bottom: 0.4rem; }
+}
+
+
+/* ============================================================
+   Pasos de las actividades (29/11/2026, elegido por Carles: «A, tarjetas»)
+   <ol class="instr" start="N"> con un <li data-tipo="toca|teclea|mira|apunta">
+   por paso: <p class="instr__que">acción corta</p><p>detalle</p>.
+   Las teclas, en <kbd>. Encima, opcional, <div class="instr-ojo"> (pista).
+   Azul = actividad; rosa = apuntar en el cuaderno (pregunta a mano).
+   ============================================================ */
+.leccion kbd {
+  display: inline-block; min-width: 1.7em; padding: 0.05em 0.45em; margin: 0 0.1em;
+  border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 6px;
+  background: var(--surface-2); color: var(--text);
+  font-family: var(--font-mono); font-size: 0.9em; font-weight: 700;
+  text-align: center; line-height: 1.4; white-space: nowrap;
+}
+.leccion ol.instr {
+  list-style: none; padding: 0; margin: 1rem 0;
+  display: grid; gap: 0.6rem;
+  counter-reset: paso calc(var(--start, 1) - 1);
+}
+.leccion ol.instr > li {
+  counter-increment: paso; position: relative;
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.2rem 0.8rem;
+  padding: 0.8rem 1rem; margin: 0;
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 14px; background: var(--tarea-fondo);
+}
+.leccion ol.instr > li::before {
+  content: counter(paso); grid-row: 1 / span 2;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: var(--accent); color: var(--bg);
+  font: 800 1.35rem/2.6rem var(--font-titulo); text-align: center;
+}
+.leccion ol.instr > li > p { grid-column: 2; margin: 0; }
+.leccion ol.instr .instr__que { font-weight: 700; font-size: 1.12rem; color: var(--text); }
+.leccion ol.instr > li > p:not(.instr__que) { color: var(--text-dim); margin-top: 0.2rem; }
+.leccion ol.instr .instr__que::after {
+  float: right; margin-left: 0.5rem;
+  font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.55rem;
+  border-radius: 999px; background: var(--surface-2); color: var(--text-dim);
+}
+.leccion ol.instr > li[data-tipo="toca"] .instr__que::after { content: "🖱️ Toca"; }
+.leccion ol.instr > li[data-tipo="teclea"] .instr__que::after { content: "⌨️ Teclado"; }
+.leccion ol.instr > li[data-tipo="mira"] .instr__que::after { content: "👀 Comprueba"; }
+.leccion ol.instr > li[data-tipo="apunta"] .instr__que::after { content: "✍️ Cuaderno"; }
+.leccion ol.instr > li[data-tipo="apunta"] {
+  border-color: var(--accent-warm);
+  background: color-mix(in srgb, var(--accent-warm) 9%, transparent);
+}
+.leccion ol.instr > li[data-tipo="apunta"]::before { background: var(--accent-warm); }
+.leccion .instr-ojo {
+  margin: 1rem 0 0.4rem; padding: 0.6rem 1rem;
+  border-left: 4px solid var(--accent-lima); border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-lima) 9%, transparent);
+}
+.leccion .instr-ojo__titulo { margin: 0 0 0.3rem; font-weight: 700; color: var(--accent-lima); }
+.leccion .instr-ojo ul { margin: 0; padding-left: 1.2rem; }
+@media (max-width: 640px) {
+  .leccion ol.instr > li { grid-template-columns: 2.4rem minmax(0, 1fr); padding: 0.7rem 0.75rem; gap: 0.2rem 0.6rem; }
+  .leccion ol.instr > li::before { width: 2.2rem; height: 2.2rem; font-size: 1.15rem; line-height: 2.2rem; }
+  .leccion ol.instr .instr__que::after { float: none; display: table; margin: 0.25rem 0 0; }
+}
+@media print {
+  .leccion ol.instr > li { break-inside: avoid; background: none; }
+}
+
+
+/* ============================================================
+   Simulaciones de instalación (U5 S4 «instala-windows» y S5
+   «arranque-dual», js/sim-instalar.js, 29/11/2026). Pantallas de
+   mentira con los colores de Windows, Linux Mint y GRUB, iguales en
+   los dos temas (variables --isim-*).
+   ============================================================ */
+.isim { min-height: 22rem; padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; }
+.isim--win, .isim--oobe { background: linear-gradient(135deg, var(--isim-win-1), var(--isim-win-2)); }
+.isim--uefi { background: var(--bios-fondo); }
+.isim--escritorio { background: linear-gradient(160deg, var(--isim-win-2), var(--isim-win-1)); }
+.isim--mint { background: var(--isim-mint); }
+.isim--grub { background: var(--isim-grub); align-items: stretch; }
+.leccion .isim p { margin: 0.3rem 0; }
+.leccion .isim strong { color: inherit; text-decoration: none; }
+.isim__dlg, .isim__oobe, .isim__ventana, .isim__mint { width: 100%; max-width: 34rem; border-radius: 8px; background: var(--isim-dlg); color: var(--isim-tinta); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.isim__mint { background: var(--isim-dlg); padding: 1rem 1.2rem; border-top: 6px solid var(--isim-mint-verde); }
+.isim__oobe { padding: 1.2rem 1.4rem; }
+.isim__dlg-barra, .isim__ventana-barra { margin: 0; padding: 0.4rem 0.8rem; font-size: 0.85rem; border-bottom: 1px solid var(--isim-borde); color: var(--isim-tenue); }
+.isim__dlg-cuerpo, .isim__ventana-cuerpo { padding: 0.9rem 1.1rem 1rem; }
+.leccion .isim .isim__h { font-size: 1.2rem; font-weight: 600; color: var(--isim-tinta); margin: 0 0 0.6rem; }
+.leccion .isim .isim__h--mal { color: var(--isim-mal); }
+.isim__campo { display: flex; flex-direction: column; gap: 0.2rem; margin: 0.5rem 0; font-size: 0.92rem; }
+.isim__etiqueta { color: var(--isim-tenue); }
+.isim__entrada { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--isim-borde); border-bottom: 2px solid var(--isim-azul); border-radius: 4px; background: #fff; color: var(--isim-tinta); max-width: 100%; }
+.isim__pie { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 0.9rem; }
+.isim__btn { font: inherit; padding: 0.4rem 1rem; border-radius: 4px; border: 1px solid var(--isim-borde); background: #fff; color: var(--isim-tinta); cursor: pointer; }
+.isim__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.isim__btn--azul { background: var(--isim-azul); border-color: var(--isim-azul); color: #fff; }
+.isim__btn--verde { background: var(--isim-mint-verde); border-color: var(--isim-mint-verde); color: #10210a; font-weight: 700; }
+.isim__btn--grande { font-size: 1.15rem; padding: 0.7rem 1.6rem; display: block; margin: 1rem auto 0.4rem; }
+.isim__btn:focus-visible, .isim__fila:focus-visible, .isim__opcion:focus-visible, .isim__enlace:focus-visible, .isim__part tr:focus-visible, .isim__trozo:focus-visible { outline: 2px solid var(--isim-azul); outline-offset: 2px; }
+.isim__enlace { font: inherit; background: none; border: 0; padding: 0.2rem 0; color: var(--isim-azul); text-decoration: underline; cursor: pointer; display: inline-block; margin: 0.3rem 0.8rem 0.3rem 0; }
+.isim__tabla { display: flex; flex-direction: column; border: 1px solid var(--isim-borde); background: #fff; }
+.isim__fila { font: inherit; text-align: left; padding: 0.45rem 0.7rem; border: 0; border-bottom: 1px solid var(--isim-borde); background: #fff; color: var(--isim-tinta); cursor: pointer; width: 100%; }
+.isim__fila--sel, .isim__fila[aria-pressed="true"] { background: var(--isim-azul-claro); }
+.isim__licencia { font-size: 0.8rem; max-height: 5rem; overflow: auto; padding: 0.5rem; border: 1px solid var(--isim-borde); background: #fff; }
+.isim__check { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+.isim__req, .isim__part { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; color: var(--isim-tinta); }
+.leccion .isim__req, .leccion .isim__part { display: table; }
+.isim__req th, .isim__req td, .isim__part th, .isim__part td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--isim-borde); text-align: left; }
+.isim__part tr { cursor: pointer; }
+.isim__part--sel td { background: var(--isim-azul-claro); }
+.isim__ok { color: var(--isim-ok); font-weight: 700; }
+.isim__mal { color: var(--isim-mal); font-weight: 700; }
+.isim__herr { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.isim__confirma { margin-top: 0.8rem; padding: 0.7rem; border: 2px solid var(--isim-mal); border-radius: 6px; background: #fff; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.isim__confirma p { flex-basis: 100%; }
+.isim__opcion { font: inherit; display: flex; flex-direction: column; gap: 0.2rem; width: 100%; text-align: left; padding: 0.7rem 0.9rem; margin: 0.4rem 0; border: 1px solid var(--isim-borde); border-radius: 6px; background: #fff; color: var(--isim-tinta); cursor: pointer; }
+.isim__opcion span { font-size: 0.85rem; color: var(--isim-tenue); }
+.isim__opcion--peligro strong { color: var(--isim-mal); }
+.isim__menu { display: flex; flex-direction: column; border: 1px solid var(--isim-borde); margin: 0.4rem 0; }
+.isim__sw { display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid var(--isim-borde); font-size: 0.92rem; }
+.isim__sw input { width: 1.2rem; height: 1.2rem; }
+.isim__sw-estado { font-weight: 700; min-width: 1.6rem; }
+.isim__progreso { margin-top: 0.6rem; }
+.isim__pasos { list-style: none; padding: 0; margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--isim-tenue); }
+.isim__pasos li::before { content: "○ "; }
+.isim__pasos .isim__paso--hecho { color: var(--isim-ok); }
+.isim__pasos .isim__paso--hecho::before { content: "✓ "; }
+.isim__barra { height: 8px; border-radius: 4px; background: var(--isim-borde); overflow: hidden; }
+.isim__barra-in { height: 100%; width: 0; background: var(--isim-azul); transition: width .4s; }
+.isim__uefi { width: 100%; max-width: 34rem; padding: 0.8rem; background: var(--bios-fondo); color: var(--bios-texto); font-family: var(--font-mono); font-size: 0.9rem; border: 2px solid var(--bios-tenue); }
+.leccion .isim__uefi .isim__uefi-titulo { margin: 0 0 0.6rem; padding: 0.3rem; background: var(--bios-panel); color: var(--bios-fondo); font-weight: 700; }
+.isim__uefi-fila { display: block; width: 100%; text-align: left; font: inherit; padding: 0.35rem 0.5rem; margin: 0.2rem 0; background: transparent; color: var(--bios-texto); border: 1px solid transparent; cursor: pointer; }
+.isim__uefi-fila:hover, .isim__uefi-fila:focus-visible { background: var(--bios-sel-fondo); color: var(--bios-sel); outline: none; }
+.isim__uefi-fila--guardar { margin-top: 0.6rem; color: var(--bios-amarillo); }
+.leccion .isim .isim__ayuda { font-size: 0.85rem; color: inherit; opacity: 0.9; }
+.isim--uefi .isim__ayuda, .isim--grub .isim__ayuda { color: #ddd; }
+.isim__disco { display: flex; width: 100%; gap: 3px; margin: 0.6rem 0; }
+.isim__trozo { font: inherit; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; padding: 0.4rem; border: 2px solid transparent; border-radius: 4px; color: #fff; font-size: 0.78rem; text-align: left; overflow: hidden; }
+.isim__trozo strong { font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.isim__trozo { cursor: pointer; }
+.isim__trozo--efi { background: var(--isim-efi); }
+.isim__trozo--win { background: var(--isim-azul); }
+.isim__trozo--libre { background: var(--isim-libre); background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.12) 6px 12px); }
+.isim__trozo--linux { background: var(--isim-mint-verde); color: #10210a; }
+.isim__trozo--sel { border-color: var(--bios-amarillo); }
+.isim__grub { flex: 1; padding: 1rem; background: var(--isim-grub); color: var(--isim-grub-texto); font-family: var(--font-mono); font-size: 0.9rem; outline: none; }
+.isim__grub:focus-visible { outline: 2px solid var(--isim-grub-texto); }
+.leccion .isim__grub .isim__grub-titulo { text-align: center; margin: 0 0 0.8rem; }
+.isim__grub-op { padding: 0.2rem 0.6rem; border: 1px solid transparent; cursor: pointer; }
+.isim__grub-op--sel { background: var(--isim-grub-texto); color: var(--isim-grub); }
+.leccion .isim__grub .isim__grub-pie { margin-top: 1rem; font-size: 0.8rem; }
+.isim__teclas { display: flex; gap: 0.4rem; justify-content: center; }
+.isim__tecla { font: 700 1rem var(--font-mono); min-width: 2.8rem; padding: 0.4rem 0.6rem; border-radius: 6px; border: 1px solid #888; border-bottom-width: 3px; background: #eee; color: #111; cursor: pointer; }
+.isim__tecla--ancha { min-width: 5rem; }
+.isim__archivo { margin: 0.2rem 0; }
+@media (max-width: 640px) {
+  .isim { padding: 0.5rem; }
+  .isim__dlg-cuerpo, .isim__ventana-cuerpo { padding: 0.7rem; }
+  .isim__trozo span { display: none; }
 }

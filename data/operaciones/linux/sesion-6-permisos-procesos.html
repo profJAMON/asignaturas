@@ -98,11 +98,17 @@
 
 <h3>Actividad 1 — El servidor de BloqueCraft</h3>
 <p>Tienes en tu carpeta los archivos de un servidor de Minecraft, con los permisos mal puestos. En el Linux de mentira, la Terminal ya está abierta:</p>
-<ol>
-<li>Lee la misión (el pósit amarillo).</li>
-<li>Apunta los permisos que tienen al principio, antes de cambiarlos: los necesitas para la pregunta.</li>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
 <li>Puedes usar <code translate="no">chmod</code> o las Propiedades del Gestor de archivos.</li>
-<li>Cuando salga «¡Misión cumplida!», apunta en tu cuaderno lo que te pide (pregunta 10).</li>
+</ul></div>
+<ol class="instr" start="1">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="toca"><p class="instr__que">Entra en la carpeta servidor y mira los permisos de sus archivos con ls -l</p></li>
+<li data-tipo="toca"><p class="instr__que">Arranca el servidor con ./arrancar.sh</p><p>Si da «Permiso denegado», dale permiso de ejecución.</p></li>
+<li data-tipo="toca"><p class="instr__que">Haz que claves.txt solo lo puedas leer y cambiar tú, nadie más</p></li>
+<li data-tipo="toca"><p class="instr__que">Haz que lista-blanca.txt la puedan leer todos, pero solo tú la puedas cambiar</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno</p><p>Los permisos que tienen al principio, antes de cambiarlos: los necesitas para la pregunta.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 10)</p><p>Cuando salga «¡Misión cumplida!»: lo que te pide.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="l-permisos" aria-label="El servidor de BloqueCraft"></div>
 <p><strong>Comprobación observable:</strong> <code translate="no">./arrancar.sh</code> escribe «Servidor listo» y <code translate="no">ls -l</code> enseña <code translate="no">-rw-------</code> en <code translate="no">claves.txt</code> y <code translate="no">-rw-r--r--</code> en <code translate="no">lista-blanca.txt</code>.</p>
@@ -151,11 +157,17 @@
 
 <h3>Actividad 2 — El juego colgado</h3>
 <p>En el Linux de mentira, el lanzador del juego se ha quedado colgado:</p>
-<ol start="5">
-<li>Lee la misión (el pósit amarillo).</li>
-<li>Los atajos (Ctrl + Shift + Esc, Ctrl + Alt + T), en el teclado de abajo.</li>
-<li>Para la Terminal, el <code translate="no">|</code> está en la tecla del 1 con AltGr de tu teclado (AltGr + 1).</li>
-<li>Cuando salga «¡Misión cumplida!», apunta en tu cuaderno lo que te pide (pregunta 15).</li>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
+<li>Los atajos (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>, <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>), en el teclado de abajo.</li>
+<li>Para la Terminal, el <code translate="no">|</code> está en la tecla del 1 con AltGr de tu teclado (<kbd>AltGr</kbd> + <kbd>1</kbd>).</li>
+</ul></div>
+<ol class="instr" start="8">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="mira"><p class="instr__que">Prueba a cerrar el juego con la ✕</p><p>Como no responde, abre el Gestor de tareas con su atajo.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Ordena los procesos por CPU para ver cuál la está gastando</p></li>
+<li data-tipo="toca"><p class="instr__que">Cierra el juego</p><p>Prueba primero Terminar y, si no hace caso, Matar.</p></li>
+<li data-tipo="toca"><p class="instr__que">En la Terminal, busca el PID de bloquecraft-chat con ps aux | grep bloque y ciérralo con kill</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 15)</p><p>Cuando salga «¡Misión cumplida!»: lo que te pide.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="l-procesos" aria-label="El juego colgado"></div>
 <p><strong>Comprobación observable:</strong> la ventana del juego ya no está y ni <code translate="no">minecraft-launcher</code> ni <code translate="no">bloquecraft-chat</code> salen en el Gestor de tareas.</p>
@@ -198,7 +210,7 @@
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 6 · Sube nota — no entran en el examen</p>
 <p>Solo cuentan si tienes hechas las 15 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 16.</p>
-<ol start="16">
+<ol start="21">
 <li>Busca qué hace la orden <span translate="no">chown</span>.</li>
 <li>Busca qué es la <span translate="no">t</span> de los permisos de <span translate="no">/tmp</span> (<span translate="no">drwxrwxrwt</span>).</li>
 <li>Busca qué es <span translate="no">htop</span> y en qué se parece a <span translate="no">top</span>.</li>

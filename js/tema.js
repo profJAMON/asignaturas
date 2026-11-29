@@ -178,6 +178,8 @@ function pintarLeccion(contenidoHtml) {
   pintarPreguntas(contenedor);
   /* Actividades, retos y ejercicios resaltados + enlace desde la pregunta. */
   marcarTareas(contenedor);
+  /* Pasos de las actividades (ol.instr): el contador empieza en su start. */
+  contenedor.querySelectorAll('ol.instr').forEach((ol) => ol.style.setProperty('--start', ol.start || 1));
   /* «📋 Cómo trabajar esta sesión» en pasos con dibujo. */
   pintarComoTrabajar(contenedor);
   /* Carruseles de diapositivas paso a paso. Ver js/diapos.js. */

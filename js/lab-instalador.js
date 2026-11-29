@@ -17,7 +17,7 @@
                consecuencias (poca RAM: se para; sin ISO: no arranca;
                ISO puesta al reiniciar: vuelve el instalador; disco
                pequeño: no cabe). A la derecha, «Lo que has hecho»: la
-               lista de pasos que sirve para el manual de instalación.
+               lista de pasos que ha dado.
                No instala nada ni ocupa espacio en el ordenador.
    averias-instalacion  «¿Qué ha fallado?»: un síntoma y cuatro
                causas; al acertar, la explicación.
@@ -113,7 +113,7 @@
     registro.setAttribute('role', 'region');
     registro.setAttribute('aria-label', 'Lo que has hecho');
     registro.appendChild(el('p', 'inst__registro-titulo', 'Lo que has hecho'));
-    registro.appendChild(el('p', 'inst__ayuda', 'Te servirá para el manual de instalación.'));
+    registro.appendChild(el('p', 'inst__ayuda', 'Así repasas lo que has hecho en cada pantalla.'));
     const hechos = el('ol', 'inst__lista');
     hechos.setAttribute('aria-live', 'polite');
     registro.appendChild(hechos);
@@ -711,7 +711,7 @@
         pantalla.appendChild(fin);
         function final() {
           fin.innerHTML = '';
-          fin.appendChild(aviso('¡Instalación terminada! Ahora haz tu manual de instalación mirando «Lo que has hecho».', 'ok'));
+          fin.appendChild(aviso('¡Instalación terminada! Repasa en «Lo que has hecho» los pasos que has dado.', 'ok'));
           const notas = [];
           if (s.ram > RAM_PC / 2) notas.push(`Le diste ${s.ram} MB de memoria: más de la mitad. Mientras la máquina funcionaba, el Windows de fuera iba lento.`);
           if (s.cpu > CPU_PC / 2) notas.push(`Le diste ${s.cpu} núcleos de ${CPU_PC}: más de la mitad. El PC iba justo.`);

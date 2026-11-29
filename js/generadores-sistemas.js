@@ -9,6 +9,8 @@
    libre-propietario  ¿libre o propietario? (sesión 1)
    ram-maquina-virtual  la RAM de una máquina virtual: GB a MB (×1024),
                     MB a GB y la regla de «como mucho la mitad» (sesión 2)
+   requisitos-w11     ¿se puede instalar Windows 11 en este ordenador? (sesión 4)
+   reducir-volumen    cuántos MB se escriben al reducir C: para Linux (sesión 5)
 
    Los enunciados son frases en castellano: llevan "traducible: true".
    ============================================================ */
@@ -127,6 +129,39 @@
       formato: 'numero',
       traducible: true,
       pista: `Como mucho, la mitad: Windows necesita la otra mitad. ${x} ÷ 2 = ${x / 2} GB.`
+    };
+  };
+  /* ---------- ¿Se puede instalar Windows 11? (S4, 29/11/2026) ---------- */
+  const SI = ['si', 'sí', 's', 'se puede', 'si se puede', 'sí se puede'];
+  const NO = ['no', 'n', 'no se puede'];
+  GENERADORES['requisitos-w11'] = () => {
+    const ram = elige([2, 4, 8, 8, 16]);
+    const disco = elige([32, 128, 256, 512, 512]);
+    const tpm = elige(['activado', 'activado', 'desactivado', 'no tiene (es de 2014)']);
+    const fallos = [];
+    if (ram < 4) fallos.push(`la RAM: tiene ${ram} GB y pide 4 GB`);
+    if (disco < 64) fallos.push(`el disco: tiene ${disco} GB y pide 64 GB`);
+    if (tpm !== 'activado') fallos.push(tpm === 'desactivado' ? 'el TPM 2.0 está desactivado (se activa en la UEFI y entonces sí se puede)' : 'no tiene TPM 2.0: es demasiado antiguo');
+    const ok = !fallos.length;
+    return {
+      enunciado: `Un PC con ${ram} GB de RAM, disco de ${disco} GB y TPM 2.0 ${tpm}. ¿Se puede instalar Windows 11 tal como está? (sí / no)`,
+      respuesta: ok ? 'sí' : 'no',
+      respuestas: ok ? SI : NO,
+      formato: 'texto',
+      traducible: true,
+      pista: ok ? 'Cumple todo: 4 GB de RAM o más, 64 GB de disco o más y TPM 2.0 activado.' : 'Falla ' + fallos.join('; y ') + '.'
+    };
+  };
+
+  /* ---------- ¿Cuántos MB reduces C:? (S5, 29/11/2026) ---------- */
+  GENERADORES['reducir-volumen'] = () => {
+    const g = elige([60, 64, 70, 80, 90, 100, 120, 128, 150, 200]);
+    return {
+      enunciado: `Quieres ${g} GB para Linux. ¿Cuántos MB escribes en «Reducir volumen»?`,
+      respuesta: String(g * 1024),
+      formato: 'numero',
+      traducible: true,
+      pista: `De GB a MB se multiplica por 1024: ${g} × 1024 = ${(g * 1024).toLocaleString('es-ES')} MB.`
     };
   };
 })();

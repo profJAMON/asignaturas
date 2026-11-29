@@ -60,11 +60,13 @@
     {
       "id": "sistemas-operativos",
       "titulo": "Unidad 5. Sistemas operativos: virtualización e instalación",
-      "descripcion": "Qué es el software y qué hace el sistema operativo, los sistemas operativos de hoy, software libre y licencias; qué es una máquina virtual, y cómo se instala Linux en una de ellas paso a paso.",
+      "descripcion": "Qué es el software y qué hace el sistema operativo, los sistemas operativos de hoy, software libre y licencias; qué es una máquina virtual; cómo se instala Linux y Windows paso a paso, y cómo tener los dos en el mismo ordenador.",
       "sesiones": [
         "sesion-1-software-sistemas-operativos",
         "sesion-2-maquinas-virtuales",
         "sesion-3-instalar-linux",
+        "sesion-4-instalar-windows",
+        "sesion-5-arranque-dual",
         "resumen-sistemas-operativos",
         "glosario-sistemas-operativos"
       ]

@@ -96,6 +96,21 @@
    jue 11/02, lun 15/02, jue 18/02; resumen lun 22/02; examen jue
    25/02 a las 19:10. Sin cambios en las demás unidades.
 
+   Cambio del 29/11/2026 (decidido por Carles)
+   -------------------------------------------
+   El resumen (y el manual de la U5) desaparece: no lo hacían. La sesión
+   «resumen-*» de cada unidad pasa a ser «Repaso de la unidad» (ronda
+   rápida en la pantalla grande + dossier de repaso en papel, que se
+   corrige en clase el día siguiente). Ya no hay -1 en el examen.
+   La U5 se alarga: S4 Instalar Windows 11 (lun 14/12), S5 Windows y Linux
+   en el mismo ordenador (jue 17/12), lun 21/12 de margen; dossier jue 07/01,
+   corrección lun 11/01 y EXAMEN DE LA U5 EL JUEVES 14/01, 19:10. La
+   junta de la 1ª evaluación es el mié 16/12: la U5 cuenta en la 2ª.
+   U6: lun 18/01 … repaso jue 04/02, corrección lun 08/02, examen jue
+   11/02. U7: lun 15/02 … repaso jue 11/03, corrección lun 15/03,
+   examen jue 18/03. La U8 (Redes) se queda sin hueco: si se da, habría
+   que recortar en otra unidad.
+
    Cómo actualizar
    ---------------
    Si el ritmo real se desvía: edita las fechas de la unidad afectada
@@ -112,8 +127,7 @@
    la barra lateral y en el calendario. "horaExamen" es la hora que
    sale en el aviso.
    ============================================================ */
-const CALENDARIO_OPERACIONES = 
-{
+const CALENDARIO_OPERACIONES = {
   "actualizado": "2026-11-16",
   "avisoExamen": true,
   "horaExamen": "19:10",
@@ -200,18 +214,20 @@ const CALENDARIO_OPERACIONES =
     {
       "id": "sistemas-operativos",
       "titulo": "Unidad 5. Sistemas operativos: virtualización e instalación",
-      "horas": 13,
+      "horas": 21,
       "sesiones": [
         "sesion-1-software-sistemas-operativos",
         "sesion-2-maquinas-virtuales",
         "sesion-3-instalar-linux",
+        "sesion-4-instalar-windows",
+        "sesion-5-arranque-dual",
         "resumen-sistemas-operativos"
       ],
       "fechas": {
         "inicio": "2026-11-30",
-        "fin": "2026-12-17"
+        "fin": "2027-01-14"
       },
-      "examen": "2026-12-17"
+      "examen": "2027-01-14"
     },
     {
       "id": "windows",
@@ -226,10 +242,10 @@ const CALENDARIO_OPERACIONES =
         "resumen-windows"
       ],
       "fechas": {
-        "inicio": "2027-01-07",
-        "fin": "2027-01-28"
+        "inicio": "2027-01-18",
+        "fin": "2027-02-11"
       },
-      "examen": "2027-01-28"
+      "examen": "2027-02-11"
     },
     {
       "id": "linux",
@@ -245,10 +261,10 @@ const CALENDARIO_OPERACIONES =
         "resumen-linux"
       ],
       "fechas": {
-        "inicio": "2027-02-01",
-        "fin": "2027-02-25"
+        "inicio": "2027-02-15",
+        "fin": "2027-03-18"
       },
-      "examen": "2027-02-25"
+      "examen": "2027-03-18"
     },
     {
       "id": "redes-recursos-compartidos",
@@ -256,10 +272,9 @@ const CALENDARIO_OPERACIONES =
       "horas": 13,
       "sesiones": [],
       "fechas": {
-        "inicio": "2027-03-04",
-        "fin": "2027-03-18"
-      },
-      "examen": "2027-03-18"
+        "inicio": "2027-03-22",
+        "fin": "2027-03-22"
+      }
     },
     {
       "id": "html-css-practico",
@@ -325,7 +340,7 @@ const CALENDARIO_OPERACIONES =
       "fecha": "2026-10-19"
     },
     "resumen-fundamentos-internet": {
-      "titulo": "Sesión 6. Tu resumen de la unidad",
+      "titulo": "Sesión 6. Repaso de la unidad",
       "unidad": "fundamentos-internet",
       "fecha": "2026-10-22"
     },
@@ -345,7 +360,7 @@ const CALENDARIO_OPERACIONES =
       "fecha": "2026-11-05"
     },
     "resumen-publicacion-web": {
-      "titulo": "Sesión 4. Tu resumen de la unidad",
+      "titulo": "Sesión 4. Repaso de la unidad",
       "unidad": "publicacion-web",
       "fecha": "2026-11-09"
     },
@@ -365,7 +380,7 @@ const CALENDARIO_OPERACIONES =
       "fecha": "2026-11-19"
     },
     "resumen-navegador-servicios-internet": {
-      "titulo": "Sesión 4. Tu resumen de la unidad",
+      "titulo": "Sesión 4. Repaso de la unidad",
       "unidad": "navegador-servicios-internet",
       "fecha": "2026-11-23"
     },
@@ -384,75 +399,85 @@ const CALENDARIO_OPERACIONES =
       "unidad": "sistemas-operativos",
       "fecha": "2026-12-10"
     },
-    "resumen-sistemas-operativos": {
-      "titulo": "Sesión 4. Tu manual de instalación",
+    "sesion-4-instalar-windows": {
+      "titulo": "Sesión 4. Instalar Windows 11",
       "unidad": "sistemas-operativos",
       "fecha": "2026-12-14"
+    },
+    "sesion-5-arranque-dual": {
+      "titulo": "Sesión 5. Windows y Linux en el mismo ordenador",
+      "unidad": "sistemas-operativos",
+      "fecha": "2026-12-17"
+    },
+    "resumen-sistemas-operativos": {
+      "titulo": "Sesión 6. Repaso de la unidad",
+      "unidad": "sistemas-operativos",
+      "fecha": "2027-01-07"
     },
     "sesion-1-escritorio-ventanas": {
       "titulo": "Sesión 1. El escritorio, el menú Inicio y las ventanas",
       "unidad": "windows",
-      "fecha": "2027-01-07"
+      "fecha": "2027-01-18"
     },
     "sesion-2-archivos-a-fondo": {
       "titulo": "Sesión 2. Archivos a fondo: Papelera, accesos directos y atributos",
       "unidad": "windows",
-      "fecha": "2027-01-11"
+      "fecha": "2027-01-21"
     },
     "sesion-3-unidades-usb": {
       "titulo": "Sesión 3. Unidades: formatear un USB y ganar espacio",
       "unidad": "windows",
-      "fecha": "2027-01-14"
+      "fecha": "2027-01-25"
     },
     "sesion-4-usuarios-aplicaciones": {
       "titulo": "Sesión 4. Cuentas de usuario, aplicaciones e impresoras",
       "unidad": "windows",
-      "fecha": "2027-01-18"
+      "fecha": "2027-01-28"
     },
     "sesion-5-tareas-permisos": {
       "titulo": "Sesión 5. Administrador de tareas, permisos y restaurar el sistema",
       "unidad": "windows",
-      "fecha": "2027-01-21"
+      "fecha": "2027-02-01"
     },
     "resumen-windows": {
-      "titulo": "Sesión 6. Tu resumen de la unidad",
+      "titulo": "Sesión 6. Repaso de la unidad",
       "unidad": "windows",
-      "fecha": "2027-01-25"
+      "fecha": "2027-02-04"
     },
     "sesion-1-linux-escritorio": {
       "titulo": "Sesión 1. Linux y su escritorio",
       "unidad": "linux",
-      "fecha": "2027-02-01"
+      "fecha": "2027-02-15"
     },
     "sesion-2-archivos-linux": {
       "titulo": "Sesión 2. Archivos en Linux: todo cuelga de /",
       "unidad": "linux",
-      "fecha": "2027-02-04"
+      "fecha": "2027-02-18"
     },
     "sesion-3-terminal": {
       "titulo": "Sesión 3. La terminal",
       "unidad": "linux",
-      "fecha": "2027-02-08"
+      "fecha": "2027-02-22"
     },
     "sesion-4-usb-linux": {
       "titulo": "Sesión 4. Unidades y USB en Linux",
       "unidad": "linux",
-      "fecha": "2027-02-11"
+      "fecha": "2027-02-25"
     },
     "sesion-5-usuarios-programas": {
       "titulo": "Sesión 5. Usuarios, sudo e instalar programas",
       "unidad": "linux",
-      "fecha": "2027-02-15"
+      "fecha": "2027-03-04"
     },
     "sesion-6-permisos-procesos": {
       "titulo": "Sesión 6. Permisos y procesos",
       "unidad": "linux",
-      "fecha": "2027-02-18"
+      "fecha": "2027-03-08"
     },
     "resumen-linux": {
-      "titulo": "Sesión 7. Tu resumen de la unidad",
+      "titulo": "Sesión 7. Repaso de la unidad",
       "unidad": "linux",
-      "fecha": "2027-02-22"
+      "fecha": "2027-03-11"
     }
   }
 }

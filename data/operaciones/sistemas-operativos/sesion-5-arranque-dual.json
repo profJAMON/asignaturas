@@ -1,0 +1,16 @@
+{
+  "id": "sesion-5-arranque-dual",
+  "titulo": "Sesión 5. Windows y Linux en el mismo ordenador",
+  "fecha": "",
+  "descripcion": "El arranque dual frente a la máquina virtual; la copia de seguridad antes de tocar el disco; reducir C: en Administración de discos; instalar Linux Mint junto a Windows y el menú de arranque GRUB. Con un PC de casa en simulación.",
+  "materiales": [],
+  "actividades": [
+    {
+      "id": "u5s5-reducir",
+      "tipo": "generador",
+      "titulo": "¿Cuántos MB reduces?",
+      "generador": "reducir-volumen",
+      "n": 5
+    }
+  ]
+}

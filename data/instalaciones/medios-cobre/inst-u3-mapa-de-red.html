@@ -142,11 +142,11 @@
 
 <h3>Actividad 1 — Dibuja los dos mapas</h3>
 <p>Vas a dibujar los dos mapas de una academia inventada: primero el físico, siguiendo el parte del instalador, y después el lógico. A cada uno le sale un parte distinto.</p>
-<ol>
-<li>En la pestaña «Mapa físico», toca un aparato, después su roseta y después su puerto del switch, como dice el parte. Se dibuja el cable.</li>
-<li>Haz lo mismo con los seis aparatos que van con cable. El portátil va sin cable: mira en el parte cómo se une.</li>
-<li>Pasa a la pestaña «Mapa lógico» y elige una IP para cada aparato, también para el portátil. Cuidado: hay IP que no valen.</li>
-<li>Cuando salga «¡Misión cumplida!», apunta en tu cuaderno la roseta, el puerto y la IP de PC-AULA-2, en qué mapa has mirado cada dato y cómo sale el portátil en cada mapa (pregunta 2).</li>
+<ol class="instr" start="1">
+<li data-tipo="toca"><p class="instr__que">En la pestaña «Mapa físico», toca un aparato, después su roseta y después su puerto del switch, como dice el parte</p><p>Se dibuja el cable.</p></li>
+<li data-tipo="toca"><p class="instr__que">Haz lo mismo con los seis aparatos que van con cable</p><p>El portátil va sin cable: mira en el parte cómo se une.</p></li>
+<li data-tipo="toca"><p class="instr__que">Pasa a la pestaña «Mapa lógico» y elige una IP para cada aparato, también para el portátil</p><p>Cuidado: hay IP que no valen.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 2)</p><p>Cuando salga «¡Misión cumplida!»: la roseta, el puerto y la IP de PC-AULA-2, en qué mapa has mirado cada dato y cómo sale el portátil en cada mapa.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="mapa-dibuja" aria-label="Dibuja los dos mapas"></div>
 <p><strong>Comprobación observable:</strong> en el mapa físico, todos los aparatos tienen su línea (el portátil, discontinua), y en el lógico ninguna IP sale en rojo ni con «¿?».</p>
@@ -183,10 +183,15 @@
 
 <h3>Actividad 2 — Cambios y avería</h3>
 <p>Es la misma academia, con los mapas ya hechos. Van a pasar cambios en la oficina y después tendrás una avería.</p>
-<ol start="5">
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
 <li>Lee cada cambio y elige qué mapa hay que poner al día: solo el físico, solo el lógico o los dos. El dibujo cambia y lo nuevo sale en otro color.</li>
 <li>Después de los tres cambios llega la avería. Elige cómo buscar el cable: cada opción cuesta minutos.</li>
-<li>Cuando salga «¡Misión cumplida!», apunta en tu cuaderno cuántos minutos has perdido, a qué puerto llegaba el cable y por qué tener el puerto apuntado en el mapa te ahorra tiempo (pregunta 6).</li>
+</ul></div>
+<ol class="instr" start="5">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="toca"><p class="instr__que">Pon al día los mapas con los tres cambios de la oficina</p></li>
+<li data-tipo="toca"><p class="instr__que">Encuentra a qué puerto llega el cable de la impresora, perdiendo el menor tiempo posible</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 6)</p><p>Cuando salga «¡Misión cumplida!»: cuántos minutos has perdido, a qué puerto llegaba el cable y por qué tener el puerto apuntado en el mapa te ahorra tiempo.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="mapa-cambios" aria-label="Cambios y avería"></div>
 <p><strong>Comprobación observable:</strong> las dos casillas de la misión, marcadas, y el mensaje con el puerto y los minutos perdidos.</p>
@@ -231,7 +236,7 @@
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 4 · Sube nota — no entran en el examen</p>
 <p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 11.</p>
-<ol start="11">
+<ol start="12">
 <li>Dibuja con draw.io el mapa físico de la red de tu casa: router, aparatos por cable y por wifi, con un nombre único para cada uno.</li>
 <li>En draw.io, busca la biblioteca de símbolos de red de Cisco. Dibuja dos símbolos que no salgan en la sesión y di qué aparato es cada uno.</li>
 </ol>

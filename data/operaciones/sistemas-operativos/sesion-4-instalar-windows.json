@@ -1,0 +1,22 @@
+{
+  "id": "sesion-4-instalar-windows",
+  "titulo": "Sesión 4. Instalar Windows 11",
+  "fecha": "",
+  "descripcion": "Qué cambia al instalar Windows: la clave de producto, las ediciones y los requisitos (TPM y arranque seguro); actualización o personalizada, dónde instalar sin borrar nada y la puesta en marcha. Con el instalador de Windows 11 en simulación.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Requisitos de Windows 11 (Microsoft)",
+      "url": "https://www.microsoft.com/es-es/windows/windows-11-specifications"
+    }
+  ],
+  "actividades": [
+    {
+      "id": "u5s4-requisitos",
+      "tipo": "generador",
+      "titulo": "¿Se puede instalar Windows 11?",
+      "generador": "requisitos-w11",
+      "n": 5
+    }
+  ]
+}

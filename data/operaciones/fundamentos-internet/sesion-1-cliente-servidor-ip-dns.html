@@ -111,10 +111,16 @@
 
 <h3>Actividad 2 — Monta la red de casa</h3>
 <p>Junta todo lo de esta sesión en el Windows de mentira de abajo: la página de tu router, el DNS y el servidor de una web de fans de Minecraft.</p>
-<ol>
-<li>Lee la misión. En Chrome está abierta la página del router (<code>192.168.1.1</code>). En «Red local», escribe la IP fija de cada aparato y pulsa «Guardar». En «Internet» está su IP pública.</li>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
 <li>Abre la <strong>Terminal</strong> (en la barra de tareas) y escribe estas órdenes, cada una seguida de <kbd>Intro</kbd>: <code>ipconfig</code> (la IP de tu ordenador), <code>nslookup bloquecraft.es</code> (preguntar al DNS) y <code>tracert bloquecraft.es</code> (el camino hasta el servidor). Después abre <code>bloquecraft.es</code> en Chrome.</li>
-<li>Cuando salga «¡Misión cumplida!», apunta en tu cuaderno las IP que pusiste y explica, paso a paso, el viaje desde que escribiste <code>bloquecraft.es</code> hasta que se cargó (pregunta 15).</li>
+</ul></div>
+<ol class="instr" start="1">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="toca"><p class="instr__que">En la página del router (192.168.1.1), dale a cada aparato de casa una IP fija privada, sin repetir ninguna</p></li>
+<li data-tipo="teclea"><p class="instr__que">Busca la IP pública del router (Internet) y la de tu ordenador (ipconfig en la Terminal)</p></li>
+<li data-tipo="toca"><p class="instr__que">Pregunta al DNS la IP de bloquecraft.es (nslookup en la Terminal)</p></li>
+<li data-tipo="mira"><p class="instr__que">Mira el camino hasta bloquecraft.es (tracert) y abre la web en Chrome</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 15)</p><p>Cuando salga «¡Misión cumplida!»: las IP que pusiste y explica, paso a paso, el viaje desde que escribiste <code>bloquecraft.es</code> hasta que se cargó.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="red-casa" aria-label="Monta la red de casa"></div>
 <p><strong>Comprobación observable:</strong> las cuatro casillas tienen ✓; <code>tracert</code> enseña los saltos de tu ordenador al router, a la operadora y al servidor de <code>bloquecraft.es</code>, y la web se carga en Chrome.</p>
@@ -183,7 +189,7 @@
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 1 · Sube nota — no entran en el examen</p>
 <p>Solo cuentan si tienes hechas las 15 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 16.</p>
-<ol start="16">
+<ol start="19">
 <li>¿Por qué sería un problema que dos dispositivos tuvieran la misma IP pública al mismo tiempo?</li>
 <li>¿Qué pasaría si intentaras conectarte a una web y tu propio dispositivo no tuviera ninguna dirección IP asignada? Razona tu respuesta.</li>
 <li>Si el DNS dejara de funcionar durante una hora en todo el mundo, ¿podrías seguir navegando escribiendo direcciones IP directamente? Razona la respuesta.</li>
