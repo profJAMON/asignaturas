@@ -9202,3 +9202,35 @@ button.isim__trozo { cursor: pointer; }
   .isim__dlg-cuerpo, .isim__ventana-cuerpo { padding: 0.7rem; }
   .isim__trozo span { display: none; }
 }
+
+/* ============================================================
+   Campus: página de entrar (entrar.html)
+   Formulario de correo + código. Usa los colores de siempre, así
+   que el modo claro funciona sin tocar nada.
+   ============================================================ */
+.campus-entrar { max-width: 560px; margin-inline: auto; }
+.campus-form { display: flex; flex-direction: column; gap: 0.6rem; }
+.campus-form label { font-weight: 600; color: var(--text); }
+.campus-form input {
+  font: 1rem var(--font-mono);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.campus-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.campus-form input#codigo { letter-spacing: 0.4em; font-size: 1.3rem; }
+.campus-form .boton { align-self: flex-start; min-height: 44px; }
+.campus-form__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.campus-form__secundario {
+  font: 0.85rem var(--font-mono);
+  background: none; border: none; color: var(--accent);
+  cursor: pointer; padding: 0.6rem 0.2rem; margin-top: 0.6rem; min-height: 44px;
+}
+.campus-form__secundario:hover { text-decoration: underline; }
+.campus-mensaje { min-height: 1.5em; font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-dim); }
+.campus-mensaje[data-tipo="ok"] { color: var(--ok); }
+.campus-mensaje[data-tipo="error"] { color: var(--error); }

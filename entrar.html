@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar · Material de clase</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body>
+
+<header class="barra">
+  <a class="barra__marca" href="index.html" translate="no">
+    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones del sitio">
+    <a class="barra__enlace" href="index.html">Asignaturas</a>
+  </nav>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+</header>
+
+<main class="main-content campus-entrar">
+  <header class="card">
+    <span class="badge">Aviso importante</span>
+    <h1>Llorado se viene de casa.</h1>
+    <p>Entra con el correo del centro, el mismo de Classroom. Te llegará un código de 6 dígitos.</p>
+  </header>
+
+  <!-- Paso 1: el correo -->
+  <form class="card campus-form" id="form-correo" novalidate>
+    <label for="correo">Correo del centro</label>
+    <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+    <button class="boton" type="submit">Enviarme el código</button>
+  </form>
+
+  <!-- Paso 2: el código -->
+  <form class="card campus-form" id="form-codigo" novalidate hidden>
+    <label for="codigo">Código que te ha llegado a <strong id="correo-enviado"></strong></label>
+    <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+    <div class="campus-form__botones">
+      <button class="boton" type="submit">Entrar</button>
+      <button class="campus-form__secundario" type="button" id="otro-correo">Usar otro correo</button>
+    </div>
+  </form>
+
+  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite"></p>
+
+  <footer class="pie">Solo cuentas de la lista de clase. Sin matrícula no se entra, ni con ensaimadas.</footer>
+</main>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const formCorreo = document.getElementById('form-correo');
+  const formCodigo = document.getElementById('form-codigo');
+  const inCorreo = document.getElementById('correo');
+  const inCodigo = document.getElementById('codigo');
+  const mensaje = document.getElementById('mensaje');
+  let correo = '';
+
+  function avisar(texto, tipo) {
+    mensaje.textContent = texto;
+    mensaje.dataset.tipo = tipo || '';
+  }
+  function ocupado(form, si) {
+    form.querySelectorAll('button, input').forEach(el => { el.disabled = si; });
+  }
+
+  if (!campus.activo) {
+    avisar('El campus todavía no está configurado (falta rellenar js/campus-config.js).', 'error');
+    ocupado(formCorreo, true);
+    return;
+  }
+
+  /* entrar.html?salir=1 es el enlace "Salir" de la barra. */
+  if (new URLSearchParams(location.search).get('salir')) {
+    campus.salir().then(() => avisar('Has salido. Hasta la próxima.', 'ok'));
+    history.replaceState(null, '', 'entrar.html');
+  } else if (campus.sesion()) {
+    avisar('Ya estás dentro como ' + campus.sesion().correo + '.', 'ok');
+  }
+
+  formCorreo.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    correo = inCorreo.value.trim().toLowerCase();
+    if (!correo || !inCorreo.checkValidity()) { avisar('Escribe un correo válido.', 'error'); return; }
+    ocupado(formCorreo, true);
+    avisar('Enviando…');
+    try {
+      const sb = await campus.cliente();
+      const { error } = await sb.auth.signInWithOtp({ email: correo, options: { shouldCreateUser: true } });
+      if (error) throw error;
+      document.getElementById('correo-enviado').textContent = correo;
+      formCorreo.hidden = true;
+      formCodigo.hidden = false;
+      inCodigo.focus();
+      avisar('Código enviado. Mira tu correo (y la carpeta de spam).', 'ok');
+    } catch (err) {
+      /* Si el correo no está en lista_clase, el trigger de la base de
+         datos impide crear la cuenta y Supabase devuelve un error
+         genérico de base de datos. */
+      const txt = String(err && err.message || '');
+      if (/database|lista/i.test(txt)) avisar('Ese correo no está en la lista de clase. Revisa que sea el del centro.', 'error');
+      else if (/rate|seconds|limit/i.test(txt)) avisar('Demasiados intentos seguidos. Espera un minuto y vuelve a probar.', 'error');
+      else avisar('No se pudo enviar el código: ' + txt, 'error');
+    } finally {
+      ocupado(formCorreo, false);
+    }
+  });
+
+  formCodigo.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const token = inCodigo.value.replace(/\D/g, '');
+    if (token.length < 6) { avisar('El código tiene 6 dígitos.', 'error'); return; }
+    ocupado(formCodigo, true);
+    avisar('Comprobando…');
+    try {
+      const sb = await campus.cliente();
+      const { error } = await sb.auth.verifyOtp({ email: correo, token, type: 'email' });
+      if (error) throw error;
+      const datos = await campus.datosDeSesion();
+      if (!datos) throw new Error('Tu correo no tiene ficha en la lista de clase.');
+      campus.guardar(datos);
+      location.href = 'index.html';
+    } catch (err) {
+      avisar('Código incorrecto o caducado. Pide otro si hace falta.', 'error');
+      ocupado(formCodigo, false);
+    }
+  });
+
+  document.getElementById('otro-correo').addEventListener('click', () => {
+    formCodigo.hidden = true;
+    formCorreo.hidden = false;
+    inCodigo.value = '';
+    avisar('');
+    inCorreo.focus();
+  });
+})();
+</script>
+</body>
+</html>

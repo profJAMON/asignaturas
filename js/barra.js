@@ -143,6 +143,15 @@
       ));
     }
 
+    /* 4. Campus (js/campus.js): Entrar o Salir. Solo si el campus está
+          configurado; si no, la barra queda como siempre. */
+    if (window.campus && window.campus.activo) {
+      const dentro = window.campus.sesion();
+      nav.appendChild(dentro
+        ? crearEnlace('Salir', 'entrar.html?salir=1', false)
+        : crearEnlace('Entrar', 'entrar.html', false));
+    }
+
     /* Texto nuevo en pantalla: hay que avisar al traductor, igual que
        hacen el resto de los archivos que pintan cosas. */
     if (typeof retraducir === 'function') retraducir();

@@ -87,6 +87,11 @@ function pintarAsignaturas() {
   if (!contenedor) return;
 
   ASIGNATURAS.forEach(async (asignatura, indice) => {
+    /* Campus: con un alumno dentro, solo sus asignaturas (js/campus.js).
+       Se salta la tarjeta en vez de quitarla de ASIGNATURAS para que
+       cada una conserve su color, que sale de la posición. */
+    if (window.campus && !window.campus.visible(asignatura.id)) return;
+
     const tarjeta = document.createElement('a');
     tarjeta.className = 'asignatura-card';
     tarjeta.href = urlPortadaAsignatura(asignatura);
@@ -760,6 +765,7 @@ function _entradasDeLaSemana(desde, hasta) {
   const entradas = [];
 
   ASIGNATURAS.forEach((asignatura, indice) => {
+    if (window.campus && !window.campus.visible(asignatura.id)) return;
     const datos = ritmo.datos(asignatura.id);
     if (!datos) return;
     const color = String(indice % 3);
