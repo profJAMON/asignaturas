@@ -128,6 +128,17 @@ create policy "leer mi grupo" on public.grupos
   );
 
 
+-- ---------- Qué puede pedir la web (Data API) ----------
+-- Los proyectos nuevos de Supabase ya no exponen las tablas a la web
+-- automáticamente: hay que darle permiso a cada una. Solo lectura y
+-- solo a quien ha entrado ("authenticated"); las reglas RLS de arriba
+-- deciden además qué FILAS ve cada uno. "anon" (sin entrar) no lee nada.
+
+grant usage on schema public to anon, authenticated;
+grant select on public.grupos, public.asignaturas, public.lista_clase, public.matriculas to authenticated;
+grant execute on function public.mi_correo(), public.soy_profesor() to authenticated;
+
+
 -- ---------- Solo entra quien está en la lista ----------
 -- Se ejecuta cuando Supabase va a crear una cuenta nueva (la primera
 -- vez que un correo pide código). Si el correo no está en lista_clase,
