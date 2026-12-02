@@ -93,6 +93,11 @@ async function cargarTema() {
     window.SESION_ACTUAL = id;
 
     pintarLeccion(contenidoHtml);
+    /* Campus: cuadros para responder las preguntas en la web, si el
+       alumno ha entrado y cursa esta asignatura. Ver js/campus-actividades.js. */
+    if (typeof window.campusActividades === 'function') {
+      window.campusActividades(document.getElementById('leccion-contenido'), asignatura, id);
+    }
     pintarMateriales(tema.materiales || []);
     pintarActividades(tema.actividades || []);
     pintarIndicePagina();

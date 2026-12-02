@@ -19,8 +19,15 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 6. **Encender el campus en la web.** En Project Settings → API, copia la URL y la clave anon/publishable en `js/campus-config.js`.
 7. **Que no se duerma.** En GitHub → Settings → Secrets and variables → Actions, crea `SUPABASE_URL` y `SUPABASE_ANON_KEY` con esos mismos dos valores. La Action `Supabase despierto` hace una consulta los lunes y los viernes. Para probarla: pestaña Actions → Supabase despierto → Run workflow.
 
+## Fase 2: responder en la web
+
+1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.
+2. Con un alumno dentro, cada sesión que tenga preguntas (bloques de "preguntas obligatorias" y "Sube nota") muestra un cuadro debajo de cada pregunta. Se responde tecleando (pegar está desactivado), se guarda solo y al final hay un botón **Entregar**. Una vez entregada, la base de datos no deja cambiar nada.
+3. El profesor ve las respuestas en `revisar.html` (enlace **Respuestas** en la barra, o "Ver las respuestas de esta sesión" dentro de cada sesión). Puede **reabrir** una entrega para que el alumno corrija.
+4. Junto a cada respuesta salen unos indicadores: intentos de pegar, veces que se fue a otra pestaña con esa pregunta abierta y tiempo escribiendo. Son pistas, no pruebas.
+
 ## Pendiente
 
 - Copia de seguridad semanal automática a Google Drive.
-- Actividades tecleadas sin pegar, con entrega y corrección.
+- Corrección asistida por IA (propuesta de nota que el profesor revisa).
 - Proteger también los apuntes (middleware de Cloudflare), si se decide que no sean públicos.

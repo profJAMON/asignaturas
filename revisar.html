@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respuestas · Campus</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body>
+
+<header class="barra">
+  <a class="barra__marca" href="index.html" translate="no">
+    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones del sitio">
+    <a class="barra__enlace" href="index.html">Asignaturas</a>
+    <a class="barra__enlace" href="revisar.html" aria-current="page">Respuestas</a>
+    <a class="barra__enlace" href="entrar.html?salir=1">Salir</a>
+  </nav>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+</header>
+
+<main class="main-content campus-revisar">
+  <a class="volver" href="revisar.html" id="volver" hidden>&larr; Todas las sesiones</a>
+  <header class="card">
+    <span class="badge">Campus · profesor</span>
+    <h1 id="titulo">Respuestas de los alumnos</h1>
+    <p id="subtitulo">Sesiones con alguna respuesta, de la más reciente a la más antigua.</p>
+  </header>
+  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+  <div id="contenido"></div>
+</main>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* Las respuestas las escriben los alumnos: TODO lo que viene de la
+     base de datos se pinta con textContent, nunca con innerHTML. */
+  function el(tag, clase, texto) {
+    const n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto !== undefined && texto !== null) n.textContent = texto;
+    return n;
+  }
+  const mensaje = document.getElementById('mensaje');
+  const contenido = document.getElementById('contenido');
+  function avisar(t, tipo) { mensaje.textContent = t; mensaje.dataset.tipo = tipo || ''; }
+  function fecha(iso) {
+    const d = new Date(iso);
+    return `${d.toLocaleDateString('es-ES')} ${d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
+  }
+  function ordenPregunta(a, b) {
+    const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const d = (pa[i] || 0) - (pb[i] || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+
+  const yo = campus.sesion();
+  if (!campus.activo) { avisar('El campus no está configurado.', 'error'); return; }
+  if (!yo) { avisar('Tienes que entrar primero.', 'error'); contenido.append(Object.assign(el('a', 'boton', 'Entrar'), { href: 'entrar.html' })); return; }
+  if (yo.rol !== 'profesor') { avisar('Esta página es solo para el profesor.', 'error'); return; }
+
+  const sesionId = new URLSearchParams(location.search).get('s');
+  (sesionId ? verSesion(sesionId) : verLista()).catch(err => {
+    console.warn('[campus]', err);
+    avisar('No se han podido cargar los datos: ' + (err.message || err), 'error');
+  });
+
+  /* ---------- Lista de sesiones ---------- */
+  async function verLista() {
+    const sb = await campus.cliente();
+    const [r, e] = await Promise.all([
+      sb.from('respuestas').select('sesion_id, asignatura_id, correo, actualizada'),
+      sb.from('entregas').select('sesion_id, correo')
+    ]);
+    if (r.error) throw r.error;
+    if (e.error) throw e.error;
+
+    const sesiones = {};
+    r.data.forEach(x => {
+      const s = sesiones[x.sesion_id] || (sesiones[x.sesion_id] = { id: x.sesion_id, asig: x.asignatura_id, alumnos: new Set(), ultima: x.actualizada, entregas: 0 });
+      s.alumnos.add(x.correo);
+      if (x.actualizada > s.ultima) s.ultima = x.actualizada;
+    });
+    e.data.forEach(x => { if (sesiones[x.sesion_id]) sesiones[x.sesion_id].entregas += 1; });
+
+    const lista = Object.values(sesiones).sort((a, b) => (a.ultima < b.ultima ? 1 : -1));
+    if (!lista.length) { avisar('Todavía no hay respuestas.'); return; }
+    avisar('');
+
+    const tabla = el('table', 'campus-tabla');
+    const cab = el('tr');
+    ['Sesión', 'Asignatura', 'Alumnos', 'Entregadas', 'Última respuesta'].forEach(t => cab.append(el('th', null, t)));
+    tabla.append(el('thead')); tabla.tHead.append(cab);
+    const cuerpo = el('tbody');
+    lista.forEach(s => {
+      const tr = el('tr');
+      const td = el('td');
+      const a = el('a', null, s.id);
+      a.href = `revisar.html?s=${encodeURIComponent(s.id)}`;
+      td.append(a);
+      tr.append(td, el('td', null, s.asig), el('td', null, String(s.alumnos.size)), el('td', null, `${s.entregas} de ${s.alumnos.size}`), el('td', null, fecha(s.ultima)));
+      cuerpo.append(tr);
+    });
+    tabla.append(cuerpo);
+    const caja = el('div', 'campus-tabla-caja');
+    caja.append(tabla);
+    contenido.append(caja);
+  }
+
+  /* ---------- Una sesión: respuestas por alumno ---------- */
+  async function verSesion(id) {
+    document.getElementById('volver').hidden = false;
+    document.getElementById('titulo').textContent = id;
+    const enlace = el('a', null, 'Abrir la sesión');
+    enlace.href = `tema.html?id=${encodeURIComponent(id)}`;
+    const sub = document.getElementById('subtitulo');
+    sub.textContent = 'Respuestas por alumno. ';
+    sub.append(enlace);
+
+    const sb = await campus.cliente();
+    const [r, e] = await Promise.all([
+      sb.from('respuestas').select('correo, pregunta, enunciado, texto, intentos_pegar, cambios_pestana, segundos, actualizada, lista_clase(nombre)').eq('sesion_id', id),
+      sb.from('entregas').select('correo, entregada').eq('sesion_id', id)
+    ]);
+    if (r.error) throw r.error;
+    if (e.error) throw e.error;
+    if (!r.data.length) { avisar('Nadie ha respondido todavía a esta sesión.'); return; }
+    avisar('');
+
+    const entregas = {};
+    e.data.forEach(x => { entregas[x.correo] = x.entregada; });
+
+    const alumnos = {};
+    r.data.forEach(x => {
+      const a = alumnos[x.correo] || (alumnos[x.correo] = { correo: x.correo, nombre: (x.lista_clase && x.lista_clase.nombre) || x.correo, filas: [] });
+      a.filas.push(x);
+    });
+
+    Object.values(alumnos).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).forEach(a => {
+      const tarjeta = el('section', 'card campus-alumno');
+      const cab = el('div', 'campus-alumno__cab');
+      cab.append(el('h2', null, a.nombre));
+      const estado = el('p', 'campus-alumno__estado');
+      if (entregas[a.correo]) {
+        estado.textContent = `Entregada ${fecha(entregas[a.correo])}`;
+        estado.dataset.tipo = 'ok';
+        const reabrir = el('button', 'campus-form__secundario', 'Reabrir');
+        reabrir.type = 'button';
+        reabrir.title = 'Borra la entrega para que el alumno pueda volver a cambiar sus respuestas';
+        reabrir.addEventListener('click', async () => {
+          reabrir.disabled = true;
+          const { error } = await sb.from('entregas').delete().eq('correo', a.correo).eq('sesion_id', id);
+          if (error) { reabrir.disabled = false; estado.textContent = 'No se ha podido reabrir.'; estado.dataset.tipo = 'error'; return; }
+          estado.textContent = 'Reabierta: el alumno puede volver a cambiar sus respuestas.';
+          estado.dataset.tipo = '';
+          reabrir.remove();
+        });
+        cab.append(estado, reabrir);
+      } else {
+        estado.textContent = 'Sin entregar';
+        cab.append(estado);
+      }
+      tarjeta.append(cab);
+
+      a.filas.sort((x, y) => ordenPregunta(x.pregunta, y.pregunta)).forEach(f => {
+        const bloque = el('div', 'campus-r');
+        bloque.append(el('p', 'campus-r__enunciado', `${f.pregunta}. ${f.enunciado}`));
+        bloque.append(el('p', 'campus-r__texto', f.texto || '(vacía)'));
+        const ind = el('p', 'campus-r__ind');
+        const partes = [];
+        const pegar = el('span', f.intentos_pegar ? 'campus-r__alerta' : '', `pegar: ${f.intentos_pegar}`);
+        const pest = el('span', f.cambios_pestana ? 'campus-r__alerta' : '', `otra pestaña: ${f.cambios_pestana}`);
+        partes.push(pegar, pest, el('span', '', `${f.texto.length} caracteres en ${f.segundos} s`), el('span', '', fecha(f.actualizada)));
+        partes.forEach((p, i) => { if (i) ind.append(' · '); ind.append(p); });
+        bloque.append(ind);
+        tarjeta.append(bloque);
+      });
+      contenido.append(tarjeta);
+    });
+  }
+})();
+</script>
+</body>
+</html>

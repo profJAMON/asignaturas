@@ -9235,3 +9235,57 @@ button.isim__trozo { cursor: pointer; }
 .campus-mensaje[data-tipo="ok"] { color: var(--ok); }
 .campus-mensaje[data-tipo="error"] { color: var(--error); }
 .campus-form__ayuda { margin: 0; color: var(--text-dim); line-height: 1.5; }
+
+/* ============================================================
+   Campus: responder en la web (js/campus-actividades.js)
+   El cuadro va dentro de la hoja de cuaderno, así que usa los
+   colores de la hoja (--hoja-*), que son los mismos en modo claro
+   y oscuro.
+   ============================================================ */
+.leccion .campus-resp { margin: 0.3rem 0 var(--paso-linea, 1.2rem); display: flex; flex-direction: column; gap: 0.25rem; }
+.leccion .campus-resp__label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--hoja-dim); line-height: 1.4; }
+.leccion .campus-resp__texto {
+  font: 1rem/1.5 var(--font-body);
+  color: var(--hoja-texto);
+  background: #ffffff;
+  border: 1px solid var(--hoja-borde);
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+  min-height: 4.5rem;
+  resize: vertical;
+  box-sizing: border-box;
+  width: 100%;
+}
+.leccion .campus-resp__texto:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
+.leccion .campus-resp__texto[readonly] { background: transparent; border-style: dashed; }
+.leccion .campus-resp__estado { margin: 0; min-height: 1.2em; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--hoja-faint); }
+.leccion .campus-resp__estado[data-tipo="ok"] { color: var(--hoja-verde); }
+.leccion .campus-resp__estado[data-tipo="aviso"],
+.leccion .campus-resp__estado[data-tipo="error"] { color: var(--hoja-rojo); }
+.leccion .campus-aviso { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin: 1.2rem 0 0.4rem; }
+.leccion .campus-aviso--error { color: var(--error); }
+.leccion .campus-entrega { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0 2rem; }
+.leccion .campus-entrega .boton { min-height: 44px; margin-top: 0; }
+.leccion .campus-entrega__nota { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); flex: 1 1 260px; }
+.leccion .campus-entrega__nota[data-tipo="ok"] { color: var(--ok); }
+.leccion .campus-entrega__nota[data-tipo="aviso"] { color: var(--accent-warm); }
+.leccion .campus-entrega__nota[data-tipo="error"] { color: var(--error); }
+@media print { .leccion .campus-resp, .leccion .campus-entrega, .leccion .campus-aviso { display: none; } }
+
+/* ---- Campus: respuestas para el profesor (revisar.html) ---- */
+.campus-revisar { max-width: 1000px; margin-inline: auto; }
+.campus-tabla-caja { overflow-x: auto; }
+.campus-tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.campus-tabla th, .campus-tabla td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); }
+.campus-tabla th { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); font-weight: 600; }
+.campus-alumno { display: flex; flex-direction: column; gap: 0.9rem; }
+.campus-alumno__cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
+.campus-alumno__cab h2 { margin: 0; font-size: 1.25rem; }
+.campus-alumno__estado { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); }
+.campus-alumno__estado[data-tipo="ok"] { color: var(--ok); }
+.campus-alumno__estado[data-tipo="error"] { color: var(--error); }
+.campus-r { border-top: 1px solid var(--border); padding-top: 0.8rem; }
+.campus-r__enunciado { margin: 0 0 0.4rem; color: var(--text-dim); font-size: 0.92rem; }
+.campus-r__texto { margin: 0 0 0.4rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); line-height: 1.5; }
+.campus-r__ind { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint); }
+.campus-r__alerta { color: var(--accent-warm); font-weight: 600; }

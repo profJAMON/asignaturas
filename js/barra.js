@@ -147,6 +147,7 @@
           configurado; si no, la barra queda como siempre. */
     if (window.campus && window.campus.activo) {
       const dentro = window.campus.sesion();
+      if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Respuestas', 'revisar.html', false));
       nav.appendChild(dentro
         ? crearEnlace('Salir', 'entrar.html?salir=1', false)
         : crearEnlace('Entrar', 'entrar.html', false));
