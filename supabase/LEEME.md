@@ -26,8 +26,20 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 3. El profesor ve las respuestas en `revisar.html` (enlace **Respuestas** en la barra, o "Ver las respuestas de esta sesión" dentro de cada sesión). Puede **reabrir** una entrega para que el alumno corrija.
 4. Junto a cada respuesta salen unos indicadores: intentos de pegar, veces que se fue a otra pestaña con esa pregunta abierta y tiempo escribiendo. Son pistas, no pruebas.
 
+## Copia de seguridad semanal (Google Drive)
+
+El plan gratuito de Supabase no deja descargar copias, así que la copia la hace un Google Apps Script en la cuenta del instituto. Guarda cada domingo un `campus-AAAA-MM-DD_HHmm.json` con todas las tablas en una carpeta de Drive y conserva las 12 últimas.
+
+1. Entra en script.google.com con la cuenta del instituto → **Nuevo proyecto**. Llámalo `Copia campus`.
+2. Borra lo que trae y pega el contenido de `supabase/copia-drive.gs`. Guarda.
+3. **Configuración del proyecto** (rueda dentada) → **Propiedades del script** → añade:
+   - `SUPABASE_URL`: la URL del proyecto.
+   - `SUPABASE_SECRET`: la clave **secret** (Supabase → Project Settings → API Keys → Secret keys). Solo aquí, nunca en la web ni en el repositorio.
+   - `CARPETA_ID`: el id de la carpeta de Drive (lo que va después de `/folders/` en su enlace).
+4. En el editor, elige la función `hacerCopia` y pulsa **Ejecutar**. La primera vez pide permisos: acéptalos. Debe aparecer el archivo en la carpeta.
+5. Elige `programarCopiaSemanal` y pulsa **Ejecutar** una sola vez. Desde entonces se hace sola los domingos hacia las 22:00. Si falla, Google avisa por correo.
+
 ## Pendiente
 
-- Copia de seguridad semanal automática a Google Drive.
 - Corrección asistida por IA (propuesta de nota que el profesor revisa).
 - Proteger también los apuntes (middleware de Cloudflare), si se decide que no sean públicos.
