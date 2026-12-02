@@ -1,0 +1,11 @@
+.git
+.git/**
+.github
+.github/**
+.wrangler
+.wrangler/**
+.assetsignore
+wrangler.jsonc
+supabase
+supabase/**
+README.md

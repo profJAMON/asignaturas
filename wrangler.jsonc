@@ -1,0 +1,12 @@
+// Cloudflare Workers: la web es un sitio estático (sin código de servidor).
+// Sin este archivo, "wrangler versions upload" (el que construye las
+// versiones de prueba de las ramas, como "campus") no sabe qué subir.
+// Lo que NO se publica está en .assetsignore.
+{
+  "name": "asignaturas",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
