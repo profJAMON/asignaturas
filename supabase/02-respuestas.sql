@@ -130,4 +130,5 @@ create policy "reabrir" on public.entregas
 
 grant select, insert, update on public.respuestas to authenticated;
 grant select, insert, delete on public.entregas to authenticated;
+grant select on public.respuestas, public.entregas to service_role;  -- copia semanal a Drive
 grant execute on function public.estoy_matriculado(text), public.ya_entregada(text) to authenticated;

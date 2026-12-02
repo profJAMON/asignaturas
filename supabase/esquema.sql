@@ -137,6 +137,9 @@ create policy "leer mi grupo" on public.grupos
 grant usage on schema public to anon, authenticated;
 grant select on public.grupos, public.asignaturas, public.lista_clase, public.matriculas to authenticated;
 grant execute on function public.mi_correo(), public.soy_profesor() to authenticated;
+-- La copia semanal a Drive (copia-drive.gs) lee con la clave secret: solo lectura.
+grant usage on schema public to service_role;
+grant select on public.grupos, public.asignaturas, public.lista_clase, public.matriculas to service_role;
 
 
 -- ---------- Solo entra quien está en la lista ----------
