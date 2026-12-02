@@ -14,6 +14,6 @@
    ============================================================ */
 
 window.CAMPUS_CONFIG = {
-  url: '',      // p. ej. 'https://abcdefgh.supabase.co'
-  claveAnon: '' // la clave anon/publishable
+  url: 'https://nhjfqiyovebhvppimboc.supabase.co',
+  claveAnon: 'sb_publishable_l5Pw4P5T2ljsEgcYOqyzjw_TJtSMUMr'
 };
