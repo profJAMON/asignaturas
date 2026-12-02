@@ -26,7 +26,7 @@
   <header class="card">
     <span class="badge">Aviso importante</span>
     <h1>Llorado se viene de casa.</h1>
-    <p>Entra con el correo del centro, el mismo de Classroom. Te llegará un código de 6 dígitos.</p>
+    <p>Entra con el correo del centro, el mismo de Classroom. Te llegará un correo para entrar.</p>
   </header>
 
   <!-- Paso 1: el correo -->
@@ -38,7 +38,8 @@
 
   <!-- Paso 2: el código -->
   <form class="card campus-form" id="form-codigo" novalidate hidden>
-    <label for="codigo">Código que te ha llegado a <strong id="correo-enviado"></strong></label>
+    <p class="campus-form__ayuda">Te hemos escrito a <strong id="correo-enviado"></strong>. Pulsa el enlace del correo o, si trae un código, escríbelo aquí.</p>
+    <label for="codigo">Código (si lo trae)</label>
     <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
     <div class="campus-form__botones">
       <button class="boton" type="submit">Entrar</button>
@@ -84,6 +85,31 @@
     history.replaceState(null, '', 'entrar.html');
   } else if (campus.sesion()) {
     avisar('Ya estás dentro como ' + campus.sesion().correo + '.', 'ok');
+  } else {
+    volverDelEnlace();
+  }
+
+  /* Llegada desde el ENLACE del correo. Supabase devuelve al alumno a
+     esta página con la sesión en la dirección; la librería la recoge
+     sola al crear el cliente. Solo queda leer sus datos y pasar a la
+     portada. (El correo de serie de Supabase trae enlace; con SMTP
+     propio la plantilla puede traer también el código de 6 dígitos.) */
+  async function volverDelEnlace() {
+    const enDireccion = /access_token|code=|error_description/.test(location.hash + location.search);
+    if (!enDireccion) return;
+    avisar('Entrando…');
+    try {
+      const sb = await campus.cliente();
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) throw new Error('sin sesión');
+      const datos = await campus.datosDeSesion();
+      if (!datos) throw new Error('sin ficha');
+      campus.guardar(datos);
+      location.replace('index.html');
+    } catch (err) {
+      history.replaceState(null, '', 'entrar.html');
+      avisar('El enlace no ha funcionado o ha caducado. Pide otro.', 'error');
+    }
   }
 
   formCorreo.addEventListener('submit', async (e) => {
@@ -94,13 +120,16 @@
     avisar('Enviando…');
     try {
       const sb = await campus.cliente();
-      const { error } = await sb.auth.signInWithOtp({ email: correo, options: { shouldCreateUser: true } });
+      const { error } = await sb.auth.signInWithOtp({
+        email: correo,
+        options: { shouldCreateUser: true, emailRedirectTo: new URL('entrar.html', location.href).href }
+      });
       if (error) throw error;
       document.getElementById('correo-enviado').textContent = correo;
       formCorreo.hidden = true;
       formCodigo.hidden = false;
       inCodigo.focus();
-      avisar('Código enviado. Mira tu correo (y la carpeta de spam).', 'ok');
+      avisar('Correo enviado. Míralo (y la carpeta de spam).', 'ok');
     } catch (err) {
       /* Si el correo no está en lista_clase, el trigger de la base de
          datos impide crear la cuenta y Supabase devuelve un error

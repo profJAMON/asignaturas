@@ -9234,3 +9234,4 @@ button.isim__trozo { cursor: pointer; }
 .campus-mensaje { min-height: 1.5em; font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-dim); }
 .campus-mensaje[data-tipo="ok"] { color: var(--ok); }
 .campus-mensaje[data-tipo="error"] { color: var(--error); }
+.campus-form__ayuda { margin: 0; color: var(--text-dim); line-height: 1.5; }
