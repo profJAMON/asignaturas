@@ -37,6 +37,7 @@ El plan gratuito de Supabase no deja descargar copias, así que la copia la hace
    - `SUPABASE_SECRET`: la clave **secret** (Supabase → Project Settings → API Keys → Secret keys). Solo aquí, nunca en la web ni en el repositorio.
    - `CARPETA_ID`: el id de la carpeta de Drive (lo que va después de `/folders/` en su enlace).
 4. En el editor, elige la función `hacerCopia` y pulsa **Ejecutar**. La primera vez pide permisos: acéptalos. Debe aparecer el archivo en la carpeta.
+   - Si sale «permission denied for table grupos» (403, 42501): las tablas se crearon con un `esquema.sql` anterior al 02/12/2026. En Supabase → SQL Editor, ejecuta `supabase/03-permisos-copia.sql` y vuelve a ejecutar `hacerCopia`.
 5. Elige `programarCopiaSemanal` y pulsa **Ejecutar** una sola vez. Desde entonces se hace sola los domingos hacia las 22:00. Si falla, Google avisa por correo.
 
 ## Pendiente
