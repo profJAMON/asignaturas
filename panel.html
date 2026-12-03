@@ -1,20 +1,27 @@
 <!DOCTYPE html>
-<html lang="es" data-pagina="portada">
+<html lang="es" data-pagina="escritorio">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tu panel · Material de clase</title>
+<title>Tu escritorio · Material de clase</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
 </head>
 <body>
 
-<!-- Panel del alumno (campus, 03/12/2026). Lógica en js/campus-panel.js;
-     avisos en js/campus-avisos.js; «Te falta entregar» usa
-     supabase/07-panel.sql. La barra la pinta js/barra.js. -->
+<!-- Escritorio del campus (03/12/2026): el del alumno y, con «Modo
+     profesor», el de Carles. Diseño «I · Escritorio», variante 1 de las
+     maquetas (a partir de la propuesta de Gemini), versión suave.
+     · Aspecto: css/escritorio.css. Ventanas, dock y reloj: js/escritorio.js.
+     · Lo del alumno: js/campus-panel.js (pinta dentro de las ventanas,
+       en los mismos id de siempre: #notas, #pendientes, #mes…).
+     · Lo del profesor: js/campus-escritorio-profe.js.
+     · Post-its grandes al entrar: js/campus-avisos.js.
+     La barra de arriba la pinta js/barra.js, como en el resto de la web. -->
 
 <header class="barra">
   <a class="barra__marca" id="barra-marca" href="index.html" translate="no">
@@ -23,54 +30,124 @@
   <nav class="barra__nav" id="barra-nav" aria-label="Secciones del sitio"></nav>
   <div class="selector-idioma" id="selector-idioma" translate="no"></div>
   <div class="selector-aspecto" id="selector-aspecto"></div>
+  <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
 </header>
 
-<main class="main-content campus-pagina panel">
-  <header class="card">
-    <span class="badge">Tu panel</span>
-    <h1 id="hola">Tu panel</h1>
-    <p>Lo que tienes pendiente y lo que viene.</p>
-  </header>
-  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+<main class="esc" id="esc">
+  <p class="campus-mensaje esc-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
 
-  <section class="postit-minis" id="avisos-mini" aria-label="Avisos" hidden></section>
+  <!-- ===== Escritorio del alumno ===== -->
+  <div class="esc-zona" id="zona-alumno">
+    <nav class="esc-carpetas" id="carpetas" aria-label="Tus asignaturas"></nav>
 
-  <section class="seccion panel__bloque" aria-labelledby="t-seguir">
-    <h2 id="t-seguir">Sigue donde lo dejaste</h2>
-    <div class="panel-seguirs" id="seguir"></div>
+    <section class="esc-mision esc-cristal" aria-labelledby="mision-titulo">
+      <p class="esc-etq" id="hola">Tu misión de hoy</p>
+      <h1 class="esc-mision__titulo" id="mision-titulo">Mirando qué toca hoy…</h1>
+      <p class="esc-mision__texto" id="mision-texto"></p>
+      <div id="mision-postit"></div>
+      <a class="esc-boton" id="mision-ir" href="index.html" hidden>Empezar →</a>
+      <details class="esc-seguir">
+        <summary>Sigue donde lo dejaste</summary>
+        <div class="panel-seguirs" id="seguir"></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- ===== Escritorio del profesor ===== -->
+  <div class="esc-zona" id="zona-profe" hidden>
+    <nav class="esc-carpetas" id="carpetas-profe" aria-label="Asignaturas"></nav>
+    <section class="esc-mision esc-cristal" aria-labelledby="actividad-titulo">
+      <span class="esc-profe" id="modo-profe">Modo profesor</span>
+      <p class="esc-etq" id="actividad-cuando">Hoy</p>
+      <h1 class="esc-mision__titulo" id="actividad-titulo">Actividad de clase</h1>
+      <div class="esc-cifras" id="cifras"></div>
+      <a class="esc-boton" href="revisar.html">Corregir y poner notas</a>
+    </section>
+  </div>
+
+  <!-- ===== Dock ===== -->
+  <nav class="esc-dock" id="dock" aria-label="Aplicaciones" hidden>
+    <button type="button" class="esc-app" data-ventana="v-notas" data-rol="alumno"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">🏅</span><span>Mis notas</span><span class="esc-badge" id="badge-notas" hidden></span></button>
+    <button type="button" class="esc-app" data-ventana="v-avisos" data-rol="alumno"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📌</span><span>Avisos</span><span class="esc-badge" id="badge-avisos" hidden></span></button>
+    <button type="button" class="esc-app" data-ventana="v-mes" data-rol="alumno"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">📅</span><span>Calendario</span></button>
+    <button type="button" class="esc-app" data-ventana="v-entregas" data-rol="alumno"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">📝</span><span>Entregas</span><span class="esc-badge" id="badge-entregas" hidden></span></button>
+    <button type="button" class="esc-app" data-ventana="v-ajustes" data-rol="alumno"><span class="esc-app__ic esc-ic--ajustes" aria-hidden="true">⚙️</span><span>Ajustes</span></button>
+
+    <a class="esc-app" href="revisar.html" data-rol="profesor"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span><span class="esc-badge" id="badge-corregir" hidden></span></a>
+    <a class="esc-app" href="cuaderno.html" data-rol="profesor"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+    <a class="esc-app" href="avisos.html" data-rol="profesor"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
+    <a class="esc-app" href="imagen.html" data-rol="profesor"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">👥</span><span>Imágenes</span></a>
+    <button type="button" class="esc-app" data-ventana="v-fondo" data-rol="profesor"><span class="esc-app__ic esc-ic--fondo" aria-hidden="true">🎨</span><span>Fondo</span></button>
+  </nav>
+
+  <!-- ===== Ventanas (se abren desde el dock) ===== -->
+  <section class="esc-ventana esc-cristal" id="v-notas" role="dialog" aria-labelledby="t-notas" hidden>
+    <div class="esc-vbarra"><h2 id="t-notas">Mis notas</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Mis notas»">×</button></div>
+    <div class="esc-vcuerpo">
+      <div id="notas"><p class="panel__vacio">Mirando…</p></div>
+      <section aria-labelledby="t-unidades" id="bloque-unidades" hidden>
+        <h3 id="t-unidades">Tus unidades</h3>
+        <div id="unidades"></div>
+      </section>
+    </div>
   </section>
 
-  <section class="seccion panel__bloque" aria-labelledby="t-pend">
-    <h2 id="t-pend">Te falta entregar</h2>
-    <div id="pendientes"><p class="panel__vacio">Mirando…</p></div>
+  <section class="esc-ventana esc-cristal" id="v-avisos" role="dialog" aria-labelledby="t-avisos" hidden>
+    <div class="esc-vbarra"><h2 id="t-avisos">Avisos</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Avisos»">×</button></div>
+    <div class="esc-vcuerpo">
+      <section class="postit-minis" id="avisos-mini" aria-label="Avisos" hidden></section>
+      <p class="panel__vacio" id="avisos-vacio">Ahora no hay ningún aviso.</p>
+    </div>
   </section>
 
-  <section class="seccion panel__bloque" aria-labelledby="t-notas">
-    <h2 id="t-notas">Tus notas</h2>
-    <div id="notas"><p class="panel__vacio">Mirando…</p></div>
-  </section>
-
-  <section class="seccion panel__bloque" aria-labelledby="t-unidades" id="bloque-unidades" hidden>
-    <h2 id="t-unidades">Tus unidades</h2>
-    <div id="unidades"></div>
-  </section>
-
-  <section class="seccion panel__bloque" aria-labelledby="mes-titulo">
-    <div class="panel-mes__cab">
-      <h2 id="mes-titulo">Tu mes</h2>
-      <div class="panel-mes__leyenda" id="leyenda"><span class="panel-mes__ley"><i class="panel-chip--examen"></i>Examen</span><span class="panel-mes__ley"><i class="panel-chip--aviso"></i>Aviso</span></div>
+  <section class="esc-ventana esc-ventana--ancha esc-cristal" id="v-mes" role="dialog" aria-labelledby="mes-titulo" hidden>
+    <div class="esc-vbarra"><h2 id="mes-titulo">Tu mes</h2>
       <div class="panel-mes__flechas">
         <button type="button" id="mes-antes" aria-label="Mes anterior">‹</button>
         <button type="button" id="mes-despues" aria-label="Mes siguiente">›</button>
       </div>
+      <button type="button" class="esc-cerrar" aria-label="Cerrar el calendario">×</button></div>
+    <div class="esc-vcuerpo">
+      <div class="panel-mes__leyenda" id="leyenda"><span class="panel-mes__ley"><i class="panel-chip--examen"></i>Examen</span><span class="panel-mes__ley"><i class="panel-chip--aviso"></i>Aviso</span></div>
+      <div class="panel-mes" id="mes"></div>
     </div>
-    <div class="panel-mes" id="mes"></div>
+  </section>
+
+  <section class="esc-ventana esc-cristal" id="v-entregas" role="dialog" aria-labelledby="t-pend" hidden>
+    <div class="esc-vbarra"><h2 id="t-pend">Te falta entregar</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Te falta entregar»">×</button></div>
+    <div class="esc-vcuerpo"><div id="pendientes"><p class="panel__vacio">Mirando…</p></div></div>
+  </section>
+
+  <section class="esc-ventana esc-cristal" id="v-ajustes" role="dialog" aria-labelledby="t-ajustes" hidden>
+    <div class="esc-vbarra"><h2 id="t-ajustes">Ajustes</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Ajustes»">×</button></div>
+    <div class="esc-vcuerpo">
+      <a class="esc-fila" href="imagen.html"><span><b>Tu imagen</b><span>Un dibujo, tu personaje… nada de fotos de personas.</span></span><span aria-hidden="true">→</span></a>
+      <a class="esc-fila" href="entrar.html?salir=1"><span><b>Tu contraseña</b><span>Sal y, en la entrada, pulsa «He olvidado la contraseña»: te llega un código y pones otra.</span></span><span aria-hidden="true">→</span></a>
+      <div class="esc-fila"><span><b>Aspecto e idioma</b><span>Arriba: ☾ oscuro o ☀ cuaderno, y el idioma.</span></span></div>
+      <a class="esc-fila" href="entrar.html?salir=1"><span><b>Salir</b><span>Si usas un ordenador del instituto, sal siempre.</span></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="esc-ventana esc-cristal" id="v-fondo" role="dialog" aria-labelledby="t-fondo" hidden>
+    <div class="esc-vbarra"><h2 id="t-fondo">Fondo de la entrada</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Fondo de la entrada»">×</button></div>
+    <div class="esc-vcuerpo">
+      <p class="panel__vacio">Lo ven todos en la pantalla de entrar.</p>
+      <div class="esc-fondos" id="fondos" role="radiogroup" aria-label="Fondo">
+        <button type="button" role="radio" data-fondo="auto" aria-checked="false"><b>Automático</b><span>Navidad del 15/12 al 06/01; el resto, la red</span></button>
+        <button type="button" role="radio" data-fondo="red" aria-checked="false"><b>Red de nodos</b><span>Siempre la red neón</span></button>
+        <button type="button" role="radio" data-fondo="navidad" aria-checked="false"><b>Navidad</b><span>Nieve</span></button>
+        <button type="button" role="radio" data-fondo="liso" aria-checked="false"><b>Liso</b><span>Sin animación</span></button>
+      </div>
+      <p class="panel__vacio" id="fondo-msg" role="status" aria-live="polite"></p>
+      <a class="esc-enlace" href="entrar.html?fondo=navidad">Ver cómo queda la entrada</a>
+    </div>
   </section>
 </main>
 
 <script src="js/campus-config.js"></script>
 <script src="js/idioma.js"></script>
 <script src="js/asignaturas.js"></script>
+<script src="js/iconos.js"></script>
 <script src="data/calendario-operaciones.js"></script>
 <script src="data/calendario-instalaciones.js"></script>
 <script src="data/calendario-proyecto.js"></script>
@@ -79,6 +156,8 @@
 <script src="js/campus.js"></script>
 <script src="js/campus-avisos.js"></script>
 <script src="js/barra.js"></script>
+<script src="js/escritorio.js"></script>
 <script src="js/campus-panel.js"></script>
+<script src="js/campus-escritorio-profe.js"></script>
 </body>
 </html>

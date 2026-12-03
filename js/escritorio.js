@@ -1,0 +1,118 @@
+/* ============================================================
+   Campus — el escritorio (panel.html, 03/12/2026)
+   ============================================================
+   Solo el «sistema operativo»: dock, ventanas y reloj. Lo que va
+   dentro de cada ventana lo pintan js/campus-panel.js (alumno) y
+   js/campus-escritorio-profe.js (profesor).
+
+   · Cada botón del dock con data-ventana="id" abre o trae delante
+     esa ventana; × o Escape la cierran y el foco vuelve al dock.
+   · En pantalla ancha se arrastran por su barra y se apilan (la
+     última tocada, delante). En el móvil salen a lo ancho, encima
+     del dock, y no se arrastran.
+   · window.escritorio.rol('alumno' | 'profesor') enseña el dock y
+     los botones de ese rol; .badge(id, n) pone el globo de un botón.
+   ============================================================ */
+
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const esc = $('esc'), dock = $('dock');
+  if (!esc || !dock) return;
+  const ancho = window.matchMedia('(min-width: 900px)');
+  let z = 30, abiertas = 0;
+
+  function boton(id) { return dock.querySelector('[data-ventana="' + id + '"]'); }
+
+  function colocar(v) {
+    if (!ancho.matches) { v.style.left = v.style.top = ''; return; }
+    if (v.dataset.colocada) return;
+    const w = esc.clientWidth, vw = Math.min(v.offsetWidth || 560, w - 24);
+    const izq = Math.max(12, Math.min(w - vw - 12, Math.round(w / 2 - vw / 2 + 40 + abiertas * 32)));
+    v.style.left = izq + 'px';
+    v.style.top = (24 + abiertas * 30) + 'px';
+    v.dataset.colocada = '1';
+  }
+
+  function abrir(id) {
+    const v = $(id); if (!v) return;
+    const b = boton(id);
+    if (!v.hidden) { v.style.zIndex = ++z; v.querySelector('.esc-cerrar').focus(); return; }
+    v.hidden = false;
+    colocar(v);
+    v.style.zIndex = ++z;
+    abiertas++;
+    if (b) b.setAttribute('aria-expanded', 'true');
+    v.querySelector('.esc-cerrar').focus();
+  }
+  function cerrar(v) {
+    v.hidden = true;
+    abiertas = Math.max(0, abiertas - 1);
+    const b = boton(v.id);
+    if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  }
+
+  dock.querySelectorAll('[data-ventana]').forEach(b => {
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', b.dataset.ventana);
+    b.addEventListener('click', () => {
+      const v = $(b.dataset.ventana);
+      if (v && !v.hidden && Number(v.style.zIndex) === z) cerrar(v); else abrir(b.dataset.ventana);
+    });
+  });
+
+  esc.querySelectorAll('.esc-ventana').forEach(v => {
+    v.querySelector('.esc-cerrar').addEventListener('click', () => cerrar(v));
+    v.addEventListener('pointerdown', () => { v.style.zIndex = ++z; });
+    v.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); cerrar(v); } });
+    const barra = v.querySelector('.esc-vbarra');
+    barra.addEventListener('pointerdown', (e) => {
+      if (!ancho.matches || e.button !== 0 || e.target.closest('button, a, input, select')) return;
+      const r = esc.getBoundingClientRect(), x0 = e.clientX - v.offsetLeft, y0 = e.clientY - v.offsetTop;
+      barra.setPointerCapture(e.pointerId);
+      barra.classList.add('arrastrando');
+      const mover = (ev) => {
+        v.style.left = Math.max(0, Math.min(r.width - 140, ev.clientX - x0)) + 'px';
+        v.style.top = Math.max(0, Math.min(r.height - 60, ev.clientY - y0)) + 'px';
+      };
+      const soltar = () => {
+        barra.classList.remove('arrastrando');
+        barra.removeEventListener('pointermove', mover);
+        barra.removeEventListener('pointerup', soltar);
+        barra.removeEventListener('pointercancel', soltar);
+      };
+      barra.addEventListener('pointermove', mover);
+      barra.addEventListener('pointerup', soltar);
+      barra.addEventListener('pointercancel', soltar);
+    });
+  });
+  ancho.addEventListener('change', () => esc.querySelectorAll('.esc-ventana').forEach(v => { delete v.dataset.colocada; if (!v.hidden) colocar(v); }));
+
+  /* Reloj de la barra (hora del ordenador). */
+  const reloj = $('reloj');
+  function hora() {
+    if (!reloj) return;
+    const d = new Date();
+    reloj.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  hora(); setInterval(hora, 15000);
+
+  window.escritorio = {
+    abrir,
+    rol(r) {
+      document.documentElement.dataset.rol = r;
+      dock.querySelectorAll('[data-rol]').forEach(b => { b.hidden = b.dataset.rol !== r; });
+      dock.hidden = false;
+      if (r === 'profesor') { $('zona-alumno').hidden = true; $('zona-profe').hidden = false; }
+    },
+    badge(id, n) {
+      const b = $(id); if (!b) return;
+      b.hidden = !n; b.textContent = n ? String(n) : '';
+      const app = b.closest('.esc-app');
+      if (app) {
+        const nombre = app.querySelector('span:not([aria-hidden]):not(.esc-badge)');
+        app.setAttribute('aria-label', (nombre ? nombre.textContent : '') + (n ? ' (' + n + ')' : ''));
+      }
+    }
+  };
+})();

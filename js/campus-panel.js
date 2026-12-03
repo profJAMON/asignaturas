@@ -21,6 +21,15 @@
         (del calendario de la web, con su grupo), los exámenes y los
         avisos. Cada sesión abre sus apuntes.
 
+   Desde el 03/12/2026 todo esto va en un ESCRITORIO (panel.html,
+   js/escritorio.js): las carpetas de sus asignaturas con un anillo
+   «entregadas de las que se han hecho» (un dato real, no un % de
+   avance), «Tu misión de hoy» (la sesión de hoy según el calendario
+   de su grupo, si no la última que abrió) con el próximo examen en un
+   post-it, y un dock que abre cada bloque en una ventana: Mis notas
+   (globo = notas nuevas, nunca una media), Avisos, Calendario,
+   Entregas (globo = lo que le falta) y Ajustes.
+
    Grupo: el del campus (lista_clase.grupo_id, p. ej. «fpb2») se
    traduce al del calendario («2n») con campus.grupoWeb(). Si no se
    puede, se usa el que eligió en el selector de grupo.
@@ -56,10 +65,13 @@
   const yo = campus && campus.activo ? campus.sesion() : null;
   if (!campus || !campus.activo) { avisar('El campus no está configurado.', 'error'); return; }
   if (!yo) { location.replace('entrar.html'); return; }
-  if (yo.rol === 'profesor') { avisar('Este es el panel de los alumnos. El tuyo está en «Avisos» y «Respuestas».'); }
+  /* El profesor tiene su propio escritorio (js/campus-escritorio-profe.js). */
+  if (yo.rol === 'profesor') return;
+  const esc = window.escritorio;
+  if (esc) esc.rol('alumno');
 
   const nombre = String(yo.nombre || '').trim().split(/\s+/)[0];
-  $('hola').textContent = nombre ? 'Hola, ' + nombre : 'Tu panel';
+  $('hola').textContent = nombre ? 'Hola, ' + nombre + ' · tu misión de hoy' : 'Tu misión de hoy';
   const misAsignaturas = (yo.rol === 'profesor' ? ASIGNATURAS.map(a => a.id) : (yo.asignaturas || []))
     .filter(id => asignaturaPorId(id));
 
@@ -99,6 +111,110 @@
   }
   function enlace(asig, sesionId) { return urlSesion(sesionId) + '&a=' + encodeURIComponent(asig); }
   function nombreCorto(asig) { const a = asignaturaPorId(asig); return a ? (a.corto || a.nombre) : asig; }
+
+  /* ---------- 1. Carpetas de sus asignaturas, con su anillo ----------
+     anillos[asig] = { h: entregadas, d: hechas } (de pintarPendientes). */
+  const anillos = {};
+  function anillo(h, d) {
+    const r = 24, L = 2 * Math.PI * r, f = d ? Math.min(1, h / d) : 0;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'esc-anillo'); svg.setAttribute('viewBox', '0 0 62 62'); svg.setAttribute('aria-hidden', 'true');
+    const c1 = document.createElementNS(ns, 'circle'), c2 = document.createElementNS(ns, 'circle'), t = document.createElementNS(ns, 'text');
+    [c1, c2].forEach(c => { c.setAttribute('cx', '31'); c.setAttribute('cy', '31'); c.setAttribute('r', String(r)); });
+    c1.setAttribute('class', 'fondo'); c2.setAttribute('class', 'valor');
+    c2.setAttribute('stroke-dasharray', (L * f).toFixed(1) + ' ' + L.toFixed(1));
+    t.setAttribute('x', '31'); t.setAttribute('y', '31');
+    t.textContent = d === undefined ? '…' : d ? h + '/' + d : '—';
+    if (f > 0) svg.append(c1, c2, t); else svg.append(c1, t);
+    return svg;
+  }
+  function pintarCarpetas() {
+    const nav = $('carpetas');
+    nav.textContent = '';
+    misAsignaturas.forEach(asig => {
+      const a = asignaturaPorId(asig);
+      const x = el('a', 'esc-carpeta panel-asig--' + (CLASE_ASIG[asig] || 'op'));
+      x.href = urlPortadaAsignatura(a);
+      const ic = el('span', 'esc-carpeta__ic');
+      ic.setAttribute('aria-hidden', 'true');
+      if (typeof iconoDeAsignatura === 'function') ic.innerHTML = iconoDeAsignatura(asig);   // SVG propio de la web, no datos
+      x.appendChild(ic);
+      x.appendChild(el('span', 'esc-carpeta__t', nombreCorto(asig)));
+      const n = anillos[asig];
+      x.appendChild(anillo(n ? n.h : 0, n ? n.d : undefined));
+      x.setAttribute('aria-label', nombreCorto(asig) + (n ? (n.d ? ': has entregado ' + n.h + ' de las ' + n.d + ' sesiones que se han hecho' : ': todavía no hay sesiones hechas') : ''));
+      nav.appendChild(x);
+    });
+  }
+
+  /* ---------- 1 bis. Tu misión de hoy ----------
+     La sesión de hoy (calendario de su grupo); si hoy no hay clase, la
+     última que abrió; si no, la próxima. Debajo, el próximo examen. */
+  function sesionesDelDia(f) {
+    const r = [];
+    misAsignaturas.forEach(asig => {
+      const d = cal && cal.datos(asig);
+      if (!d) return;
+      const g = grupoDe(asig);
+      if (cal.tieneGrupos(asig) && !g) return;
+      Object.keys(d.sesiones || {}).forEach(id => { if (cal.fechaSesion(asig, id, g) === f) r.push({ asig, id, s: d.sesiones[id] }); });
+    });
+    return r;
+  }
+  function proximaSesion() {
+    let mejor = null;
+    misAsignaturas.forEach(asig => {
+      const d = cal && cal.datos(asig);
+      if (!d) return;
+      const g = grupoDe(asig);
+      if (cal.tieneGrupos(asig) && !g) return;
+      Object.keys(d.sesiones || {}).forEach(id => {
+        const f = cal.fechaSesion(asig, id, g);
+        if (f && f > HOY && (!mejor || f < mejor.f)) mejor = { asig, id, s: d.sesiones[id], f };
+      });
+    });
+    return mejor;
+  }
+  function pintarMision() {
+    const t = $('mision-titulo'), p = $('mision-texto'), ir = $('mision-ir');
+    const hoy = sesionesDelDia(HOY);
+    const ultimas = leerUltimasSesiones().filter(u => misAsignaturas.includes(u.asignatura));
+    ir.hidden = false;
+    if (hoy.length) {
+      const h = hoy[0];
+      t.textContent = nombreCorto(h.asig) + ' · ' + h.s.titulo;
+      p.textContent = hoy.length > 1 ? 'Hoy también: ' + hoy.slice(1).map(x => nombreCorto(x.asig) + ' · ' + x.s.titulo).join('; ') + '.' : 'Es la sesión de hoy. Haz las actividades y entrega las preguntas del final.';
+      ir.href = enlace(h.asig, h.id); ir.textContent = 'Empezar →';
+    } else if (ultimas.length) {
+      const u = ultimas[0];
+      t.textContent = nombreCorto(u.asignatura) + ' · ' + u.titulo;
+      p.textContent = 'Hoy no tienes clase de tus asignaturas. Puedes seguir donde lo dejaste.';
+      ir.href = urlUltimaSesion(u); ir.textContent = 'Seguir →';
+    } else {
+      const n = proximaSesion();
+      if (n) {
+        t.textContent = nombreCorto(n.asig) + ' · ' + n.s.titulo;
+        p.textContent = 'Es la próxima clase: el ' + largo(n.f) + '.';
+        ir.href = enlace(n.asig, n.id); ir.textContent = 'Echar un vistazo →';
+      } else {
+        t.textContent = 'Hoy no hay nada que hacer';
+        p.textContent = 'Cuando quieras, repasa tus asignaturas.';
+        ir.href = 'index.html'; ir.textContent = 'Tus asignaturas →';
+      }
+    }
+    /* El próximo examen, en un post-it pequeño. */
+    const caja = $('mision-postit');
+    caja.textContent = '';
+    const mapa = eventos();
+    const dia = Object.keys(mapa).filter(f => f >= HOY && mapa[f].some(e => e.tipo === 'examen')).sort()[0];
+    if (dia) {
+      const ev = mapa[dia].find(e => e.tipo === 'examen');
+      const cuenta = window.campusAvisos && window.campusAvisos.cuenta ? window.campusAvisos.cuenta(dia) : '';
+      caja.appendChild(el('span', 'esc-mini-postit', ev.texto + ': ' + largo(dia) + (cuenta ? ' · ' + cuenta : '')));
+    }
+    retraducir();
+  }
 
   /* ---------- 2. Sigue donde lo dejaste ---------- */
   function pintarSeguir() {
@@ -140,12 +256,15 @@
       const r = await sb.rpc('sesiones_hechas', { asig });
       if (r.error) { sinFuncion = true; continue; }
       r.data.forEach(s => pendientes.set(s.sesion_id, asig));
+      anillos[asig] = { d: r.data.length, h: r.data.filter(s => entregadas.has(s.sesion_id)).length };
     }
+    pintarCarpetas();
     const lista = [...pendientes].filter(([id]) => !entregadas.has(id))
       .map(([id, asig]) => ({ id, asig, fecha: fechaDe(asig, id), examen: examenDe(asig, id), info: sesionInfo(asig, id) }))
       .sort((x, y) => (x.fecha || '9').localeCompare(y.fecha || '9'));
 
     caja.textContent = '';
+    if (esc) esc.badge('badge-entregas', lista.length);
     if (!lista.length) {
       caja.appendChild(el('p', 'panel__vacio', sinFuncion
         ? 'Nada pendiente de lo que has empezado.'
@@ -189,6 +308,7 @@
     const resp = {};
     (r.data || []).forEach(x => { (resp[x.sesion_id] = resp[x.sesion_id] || []).push(x); });
     const semana = Date.now() - 7 * 86400000;
+    if (esc) esc.badge('badge-notas', n.data.filter(x => x.enviada_en && new Date(x.enviada_en).getTime() > semana).length);
     const lista = el('div', 'panel-notas');
     n.data.forEach(x => {
       const info = sesionInfo(x.asignatura_id, x.sesion_id);
@@ -350,9 +470,21 @@
     $('leyenda').appendChild(s);
   });
 
+  /* Globo de «Avisos»: los que siguen pegados en #avisos-mini (los
+     pinta js/campus-avisos.js cuando le llegan). */
+  function contarAvisos() {
+    const n = $('avisos-mini').children.length;
+    if (esc) esc.badge('badge-avisos', n);
+    $('avisos-vacio').hidden = n > 0;
+  }
+  new MutationObserver(contarAvisos).observe($('avisos-mini'), { childList: true });
+  contarAvisos();
+
   /* ---------- Arranque ---------- */
+  pintarCarpetas();
   pintarSeguir();
   pintarMes();
+  pintarMision();
   avisar('');
   const listoGrupo = campus.cliente().then(async sb => {
     const [g, m] = await Promise.all([
@@ -362,10 +494,13 @@
     if (g && g.data) nombreGrupo = g.data.nombre;
     try { if (m && m.data) mapaGrupos = JSON.parse(m.data.valor) || {}; } catch (e) { /* sin mapa */ }
     pintarMes();
+    pintarMision();
   }).catch(() => {});
   campus.cliente()
     .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia').order('dia'))
-    .then(r => { if (r && !r.error) { avisos = r.data; pintarMes(); } })
+    .then(r => {
+      if (r && !r.error) { avisos = r.data; pintarMes(); pintarMision(); }
+    })
     .catch(() => {});
   pintarUnidades().catch(() => {});
   pintarNotas().catch(err => {

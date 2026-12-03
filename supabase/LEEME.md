@@ -43,14 +43,14 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 ## Panel del alumno (03/12/2026)
 
 - Ejecutar `07-panel.sql` una vez (después de `06-avisos.sql`). Crea `sesiones_hechas(asig)`: qué sesiones ha entregado alguien del grupo, sin decir quién.
-- `panel.html` («Tu panel» en la barra del alumno): avisos en pequeño, «Sigue donde lo dejaste», «Te falta entregar» (a tiempo / tarde, como mucho un 5 / pasado el examen, 0) y «Tu mes» con sesiones, exámenes, avisos y festivos.
+- `panel.html` («Tu escritorio» en la barra; desde el 03/12/2026, un escritorio con carpetas, «Tu misión de hoy», dock y ventanas): avisos en pequeño, «Sigue donde lo dejaste», «Te falta entregar» (a tiempo / tarde, como mucho un 5 / pasado el examen, 0) y «Tu mes» con sesiones, exámenes, avisos y festivos.
 - Grupo: el del campus se traduce al del calendario por el número (`fpb2` → `2n`). Si los grupos de Supabase no llevan número, usa el que el alumno eligió en el selector.
 
 ## Notas por actividad (03/12/2026)
 
 - Ejecutar `08-notas.sql` una vez. Crea `notas` (nota 0–10, comentario general, enviada) y `comentarios` (uno por pregunta).
 - Se corrige en «Respuestas» → una sesión: nota, comentario general, comentario en cada pregunta y botón «Sin enviar / Enviada». «Enviar todas las que tienen nota» las envía de golpe. Se guarda solo al salir de cada casilla.
-- El alumno solo ve las enviadas, en «Tu panel» → «Tus notas», sin medias; al abrir una, su respuesta y tu comentario en cada pregunta.
+- El alumno solo ve las enviadas, en «Tu escritorio» → «Mis notas», sin medias; al abrir una, su respuesta y tu comentario en cada pregunta.
 - Copia semanal: `TABLAS` incluye `notas` y `comentarios`.
 
 ## Cuaderno de notas (03/12/2026)
@@ -60,7 +60,7 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - Ejecutar `09-cuaderno.sql` una vez (después de `08-notas.sql`). Crea `cuaderno_ajustes`, `examenes`, `examen_notas` y `unidad_alumno`.
 - `cuaderno.html` («Cuaderno» en la barra del profesor): asignatura, grupo y evaluación; % del examen (60 por defecto), evaluación y peso de cada unidad; exámenes (uno puede ser de varias unidades; opción de poner el post-it); la hoja (trabajos, examen, unidad, evaluación, GestIB) con «Copiar la columna GestIB»; el detalle de sesiones de una unidad.
 - Reglas: a tiempo hasta las 23:59 del día de la sesión (hora de Mallorca); tarde hasta la **hora** del examen (`10-hora-examen.sql`; sin hora apuntada, todo ese día), como mucho 5; después o sin entregar, 0; una sesión que no ha entregado nadie del grupo no cuenta; entregada sin nota = «sin corregir», no cuenta hasta tener nota.
-- «Publicar Ux»: el alumno ve en «Tu panel» qué nota necesita en el examen (5, 7, 9) o, con el examen puesto, su nota de la unidad. La de evaluación, nunca.
+- «Publicar Ux»: el alumno ve en «Tu escritorio» → «Mis notas» qué nota necesita en el examen (5, 7, 9) o, con el examen puesto, su nota de la unidad. La de evaluación, nunca.
 - Copia semanal: `TABLAS` incluye las cuatro tablas.
 
 ## Fase 2: responder en la web

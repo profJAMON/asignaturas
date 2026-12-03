@@ -3,7 +3,7 @@
    ============================================================
 
    · Al alumno que ha entrado, cada aviso nuevo le tapa la pantalla
-     como un post-it, con la cuenta atrás, hasta que pulsa «Vale».
+     como un post-it, con la cuenta atrás, hasta que pulsa su botón («Vale», «Que sí, pesado»…, al azar).
      Ese «Vale» se apunta en la tabla avisos_vistos (el profesor ve
      quién lo ha visto) y ya no vuelve a salir grande.
    · En la portada (#avisos-mini) siguen pegados en pequeño todos
@@ -18,6 +18,7 @@
 
 (function () {
   'use strict';
+  const FRASES_VALE = ['Vale', 'Que sí, pesado', 'Entendido', 'Me lo apunto', 'Ya voy, ya voy', 'Pillado'];
 
   const CORTOS = { operaciones: 'Operaciones', instalaciones: 'Instalaciones', proyecto: 'Proyecto' };
   const DIA_MS = 86400000;
@@ -76,7 +77,8 @@
     const faltan = el('div', 'postit__faltan');
     faltan.appendChild(el('span', '', cuenta(a.dia)));
     p.appendChild(faltan);
-    const vale = el('button', 'postit__vale', examen ? 'Vale, me lo apunto' : 'Vale');
+    /* Un solo botón, con una frase distinta cada vez (Carles, 03/12/2026). */
+    const vale = el('button', 'postit__vale', FRASES_VALE[Math.floor(Math.random() * FRASES_VALE.length)]);
     vale.type = 'button';
     vale.addEventListener('click', () => alPulsar(p, a));
     p.appendChild(vale);

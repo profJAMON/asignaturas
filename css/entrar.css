@@ -13,6 +13,10 @@
 
 :root {
   color-scheme: dark;
+  --pas-cristal: rgba(16, 21, 26, 0.55);        /* tarjeta de cristal (03/12/2026) */
+  --pas-cristal-borde: rgba(255, 255, 255, 0.10);
+  --pas-cristal-brillo: rgba(255, 255, 255, 0.06);
+  --pas-cristal-sombra: rgba(0, 0, 0, 0.45);
   --pas-negro: #06080a;
   --pas-texto: #e9f5ee;
   --pas-dim: #a9bdb2;          /* 9,6:1 sobre el negro */
@@ -138,10 +142,28 @@ body::after {
 
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Tarjeta de cristal (03/12/2026): el formulario va en una tarjeta
+   difuminada en el centro, como el escritorio del campus (panel.html,
+   css/escritorio.css). La red de nodos sigue detrás, entera. */
+body::after { background: radial-gradient(ellipse at center, transparent 0 30%, color-mix(in srgb, var(--pas-negro) 55%, transparent) 100%); }
+.pas__cuerpo {
+  margin-inline: auto;
+  width: min(440px, 100%);
+  padding: 34px 30px 26px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--pas-cristal-brillo), transparent 60%), var(--pas-cristal);
+  border: 1px solid var(--pas-cristal-borde);
+  box-shadow: 0 24px 60px var(--pas-cristal-sombra);
+  backdrop-filter: blur(22px) saturate(1.1); -webkit-backdrop-filter: blur(22px) saturate(1.1);
+}
+.pas__titulo { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+.pas__campo input { border-radius: 14px; background: color-mix(in srgb, var(--pas-campo) 80%, transparent); }
+.pas__boton { border-radius: 999px; min-height: 54px; }
+
 /* Móvil: el formulario en el centro, la red de fondo más apagada. */
 @media (max-width: 760px) {
   body::after { background: var(--pas-velo); }
-  .pas__cuerpo { margin-inline: auto; }
+  .pas__cuerpo { margin-inline: auto; padding: 26px 18px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

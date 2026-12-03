@@ -1,0 +1,320 @@
+/* ============================================================
+   Campus — el escritorio (panel.html), 03/12/2026
+   ============================================================
+   Diseño «I · Escritorio», variante 1 de las maquetas del campus
+   (a partir de la propuesta de Gemini), en su versión suave: cristal
+   muy difuminado, colores apagados, sombras ligeras y el color solo en
+   lo importante (icono y anillo de cada carpeta, botón azul).
+
+   Va DESPUÉS de estilos.css y solo sirve a panel.html
+   (data-pagina="escritorio"), así que no toca el resto de la web.
+   Los bloques de dentro de las ventanas (notas, mes, pendientes,
+   avisos) usan sus clases de siempre de estilos.css; aquí solo se
+   cambian las variables para que se vean sobre cristal.
+
+   Dos aspectos, los de la web: oscuro (#16161a) y claro, que aquí es
+   «cuaderno» (papel hueso #f8f7f4). Todo color, como variable en los
+   dos (guia-web.md §4).
+   ============================================================ */
+
+:root[data-pagina="escritorio"] {
+  --esc-fondo: #16161a;
+  --esc-fondo-a: #2b3447;
+  --esc-fondo-b: #251f30;
+  --esc-fondo-c: #1c1e23;
+  --esc-fondo-d: #121317;
+  --esc-cristal: rgba(70, 72, 80, 0.38);
+  --esc-brillo: rgba(255, 255, 255, 0.07);
+  --esc-brillo-2: rgba(255, 255, 255, 0.015);
+  --esc-borde: rgba(255, 255, 255, 0.08);
+  --esc-campo: rgba(255, 255, 255, 0.045);
+  --esc-barra: rgba(20, 21, 25, 0.35);
+  --esc-sombra: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --esc-sombra-chica: 0 4px 10px rgba(0, 0, 0, 0.18);
+  --esc-texto: #ececf0;
+  --esc-dim: #a9abb4;
+  --esc-azul: #4b8ef0;
+  --esc-azul-texto: #ffffff;
+  --esc-lima: #b5d98a;
+  --esc-globo: #c86aa8;          /* magenta apagado: los globos son avisos */
+  --esc-globo-texto: #ffffff;
+  --esc-anillo-fondo: rgba(127, 127, 140, 0.22);
+  --esc-velo-capa: rgba(10, 10, 14, 0.35);
+  /* Colores de las asignaturas, apagados (solo icono y anillo). */
+  --esc-op: #7d6ccf;
+  --esc-inst: #b2506a;
+  --esc-proy: #3a9aae;
+  /* Iconos del dock */
+  --esc-ic-notas: #7c3aed;
+  --esc-ic-avisos: #d97706;
+  --esc-ic-cal: #0891b2;
+  --esc-ic-entregas: #2563eb;
+  --esc-ic-ajustes: #52525b;
+  --esc-ic-cuaderno: #7c3aed;
+  --esc-ic-fondo: #db2777;
+}
+:root[data-pagina="escritorio"][data-tema="claro"] {
+  --esc-fondo: #f8f7f4;
+  --esc-fondo-a: #ece6d8;
+  --esc-fondo-b: #e8ecef;
+  --esc-fondo-c: #f8f7f4;
+  --esc-fondo-d: #f3f1eb;
+  --esc-cristal: rgba(255, 255, 255, 0.55);
+  --esc-brillo: rgba(255, 255, 255, 0.35);
+  --esc-brillo-2: rgba(255, 255, 255, 0.1);
+  --esc-borde: rgba(60, 50, 30, 0.09);
+  --esc-campo: rgba(255, 255, 255, 0.6);
+  --esc-barra: rgba(255, 255, 255, 0.45);
+  --esc-sombra: 0 14px 40px rgba(60, 50, 30, 0.10);
+  --esc-sombra-chica: 0 3px 8px rgba(60, 50, 30, 0.14);
+  --esc-texto: #1f1d19;
+  --esc-dim: #57534a;
+  --esc-azul: #2f6fd6;
+  --esc-azul-texto: #ffffff;
+  --esc-lima: #4d6b1f;
+  --esc-globo: #a8558f;
+  --esc-globo-texto: #ffffff;
+  --esc-anillo-fondo: rgba(60, 50, 30, 0.12);
+  --esc-velo-capa: rgba(248, 247, 244, 0.35);
+  --esc-op: #7565c9;
+  --esc-inst: #b4506b;
+  --esc-proy: #2f8ea2;
+  --esc-ic-notas: #7c3aed;
+  --esc-ic-avisos: #d97706;
+  --esc-ic-cal: #0891b2;
+  --esc-ic-entregas: #2563eb;
+  --esc-ic-ajustes: #6b6b74;
+  --esc-ic-cuaderno: #7c3aed;
+  --esc-ic-fondo: #db2777;
+}
+
+/* Las variables de la web, pasadas a cristal dentro del escritorio. */
+:root[data-pagina="escritorio"] .esc {
+  --surface: var(--esc-campo);
+  --surface-2: var(--esc-campo);
+  --border: transparent;
+  --text: var(--esc-texto);
+  --text-dim: var(--esc-dim);
+}
+
+/* ---------- Página ---------- */
+:root[data-pagina="escritorio"] body {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 700px at 78% 25%, var(--esc-fondo-a) 0%, transparent 65%),
+    radial-gradient(800px 600px at 10% 100%, var(--esc-fondo-b) 0%, transparent 60%),
+    linear-gradient(165deg, var(--esc-fondo-c), var(--esc-fondo-d));
+  background-attachment: fixed;
+  color: var(--esc-texto);
+  font-size: 18px;
+}
+:root[data-pagina="escritorio"] body::before { display: none; }
+:root[data-pagina="escritorio"] .barra {
+  background: var(--esc-barra);
+  border-bottom-color: var(--esc-borde);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+.esc-reloj { font: 500 0.9rem var(--font-mono); color: var(--esc-dim); min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+.esc-profe {
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--esc-lima); background: color-mix(in srgb, var(--esc-lima) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--esc-lima) 40%, transparent);
+}
+.esc-profe[hidden] { display: none; }
+
+.esc {
+  position: relative;
+  min-height: calc(100vh - var(--alto-barra, 56px));
+  padding: 26px 26px 140px;
+}
+.esc-mensaje:empty { display: none; }
+.esc-zona { display: grid; grid-template-columns: 310px minmax(0, 640px); gap: 34px; align-items: start; }
+.esc-zona[hidden] { display: none; }
+
+/* ---------- Cristal ---------- */
+.esc-cristal {
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 20px;
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+}
+
+/* ---------- Carpetas ---------- */
+.esc-carpetas { display: grid; gap: 26px; padding-top: 10px; }
+.esc-carpeta {
+  --c: var(--esc-op);
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  min-height: 100px; padding: 18px 16px;
+  border-radius: 6px 18px 18px 18px;
+  color: var(--esc-texto); text-decoration: none;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  transition: transform 0.15s ease;
+}
+.esc-carpeta::before {
+  content: ""; position: absolute; left: -1px; top: -10px; width: 40%; height: 11px;
+  border-radius: 10px 12px 0 0; background: var(--esc-brillo);
+}
+.esc-carpeta:hover { transform: translateY(-2px); }
+.esc-carpeta.panel-asig--op { --c: var(--esc-op); }
+.esc-carpeta.panel-asig--inst { --c: var(--esc-inst); }
+.esc-carpeta.panel-asig--proy { --c: var(--esc-proy); }
+.esc-carpeta__ic {
+  width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center;
+  color: #fff; background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: var(--esc-sombra-chica);
+}
+.esc-carpeta__ic svg { width: 30px; height: 30px; }
+.esc-carpeta__t { font-weight: 500; font-size: 1.08rem; line-height: 1.2; overflow-wrap: break-word; min-width: 0; }
+.esc-anillo { width: 64px; height: 64px; }
+.esc-anillo circle { fill: none; stroke-width: 6; }
+.esc-anillo .fondo { stroke: var(--esc-anillo-fondo); }
+.esc-anillo .valor { stroke: var(--c); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.esc-anillo text { fill: var(--esc-texto); font: 500 12.5px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* ---------- Tu misión de hoy / Actividad de clase ---------- */
+.esc-mision { padding: 30px 32px; display: grid; gap: 14px; justify-items: start; }
+.esc-etq { margin: 0; font: 500 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--esc-dim); }
+.esc-mision__titulo { margin: 0; font: 500 clamp(1.6rem, 3.2vw, 2.1rem)/1.15 var(--font-body); letter-spacing: -0.01em; color: var(--esc-texto); text-wrap: balance; }
+.esc-mision__texto { margin: 0; color: var(--esc-dim); font-size: 1.1rem; }
+.esc-mision__texto:empty { display: none; }
+.esc-mini-postit {
+  display: inline-block; padding: 8px 14px; background: var(--postit); color: var(--postit-tinta);
+  font: 1.25rem/1.15 var(--font-mano); transform: rotate(-1.5deg); box-shadow: var(--esc-sombra-chica);
+}
+.esc-boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px;
+  border-radius: 999px; background: var(--esc-azul); color: var(--esc-azul-texto); text-decoration: none;
+  font-weight: 500; font-size: 1.1rem;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--esc-azul) 25%, transparent);
+}
+.esc-boton:hover { filter: brightness(1.08); }
+.esc-boton[hidden] { display: none; }
+.esc-seguir { width: 100%; color: var(--esc-dim); }
+.esc-seguir summary { cursor: pointer; font-size: 0.95rem; padding: 4px 0; }
+.esc-seguir .panel-seguirs { margin-top: 10px; }
+.esc-cifras { display: flex; flex-wrap: wrap; gap: 12px; }
+.esc-cifra {
+  display: grid; gap: 2px; min-width: 150px; padding: 14px 18px; border-radius: 16px;
+  background: var(--esc-campo); color: var(--esc-texto); text-decoration: none;
+}
+a.esc-cifra:hover { background: var(--esc-brillo); }
+.esc-cifra b { font: 500 2rem/1 var(--font-body); }
+.esc-cifra span { color: var(--esc-dim); font-size: 0.95rem; }
+
+/* ---------- Dock ---------- */
+.esc-dock {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  display: flex; gap: 6px; padding: 10px 12px;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde); border-radius: 22px; box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+}
+.esc-dock[hidden], .esc-app[hidden] { display: none; }
+.esc-app {
+  position: relative; display: grid; justify-items: center; gap: 4px; width: 88px; padding: 6px 2px;
+  border: 0; border-radius: 14px; background: none; color: var(--esc-texto); text-decoration: none;
+  font: 500 0.82rem var(--font-body); cursor: pointer;
+}
+.esc-app:hover { background: var(--esc-campo); }
+.esc-app__ic {
+  --ic: var(--esc-ic-ajustes);
+  width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 1.5rem;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ic) 85%, #fff), color-mix(in srgb, var(--ic) 75%, #000));
+  box-shadow: var(--esc-sombra-chica);
+}
+.esc-ic--notas { --ic: var(--esc-ic-notas); }
+.esc-ic--avisos { --ic: var(--esc-ic-avisos); }
+.esc-ic--cal { --ic: var(--esc-ic-cal); }
+.esc-ic--entregas { --ic: var(--esc-ic-entregas); }
+.esc-ic--ajustes { --ic: var(--esc-ic-ajustes); }
+.esc-ic--cuaderno { --ic: var(--esc-ic-cuaderno); }
+.esc-ic--fondo { --ic: var(--esc-ic-fondo); }
+.esc-app[aria-expanded="true"]::after { content: ""; position: absolute; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--esc-texto); }
+.esc-badge {
+  position: absolute; top: 0; right: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  display: grid; place-items: center; font: 600 0.72rem var(--font-mono);
+  background: var(--esc-globo); color: var(--esc-globo-texto);
+}
+.esc-badge[hidden] { display: none; }
+
+/* ---------- Ventanas ---------- */
+.esc-ventana {
+  position: absolute; z-index: 30;
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100vh - var(--alto-barra, 56px) - 150px);
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+}
+.esc-ventana--ancha { width: min(900px, calc(100% - 24px)); }
+.esc-ventana[hidden] { display: none; }
+.esc-vbarra { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px 22px; cursor: grab; user-select: none; touch-action: none; }
+.esc-vbarra.arrastrando { cursor: grabbing; }
+.esc-vbarra h2 { margin: 0; flex: 1; font: 500 1.2rem var(--font-body); color: var(--esc-texto); }
+.esc-vbarra .panel-mes__flechas { margin: 0; }
+.esc-cerrar {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0;
+  background: var(--esc-campo); color: var(--esc-texto); font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.esc-cerrar:hover { background: var(--esc-brillo); }
+.esc-vcuerpo { overflow: auto; padding: 4px 22px 22px; display: grid; gap: 12px; align-content: start; }
+.esc-vcuerpo h3 { margin: 10px 0 0; font: 500 1.05rem var(--font-body); }
+.esc-vcuerpo .postit-minis { margin: 0; }
+.esc-fila {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px;
+  background: var(--esc-campo); color: var(--esc-texto); text-decoration: none;
+}
+a.esc-fila:hover { background: var(--esc-brillo); }
+.esc-fila > span:first-child { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.esc-fila b { font-weight: 600; }
+.esc-fila span span { color: var(--esc-dim); font-size: 0.92rem; }
+.esc-fondos { display: grid; gap: 8px; }
+.esc-fondos button {
+  display: grid; gap: 2px; text-align: left; padding: 12px 16px; border-radius: 14px; cursor: pointer;
+  border: 2px solid transparent; background: var(--esc-campo); color: var(--esc-texto); font: inherit;
+}
+.esc-fondos button span { color: var(--esc-dim); font-size: 0.9rem; }
+.esc-fondos button[aria-checked="true"] { border-color: var(--esc-azul); }
+.esc-enlace { color: var(--esc-dim); }
+
+/* Foco bien visible sobre el cristal. */
+.esc :focus-visible, .barra :focus-visible { outline: 3px solid var(--esc-azul); outline-offset: 2px; }
+
+/* El post-it grande, encima del escritorio difuminado. */
+:root[data-pagina="escritorio"] .postit-capa { background: var(--esc-velo-capa); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* ---------- Pantalla estrecha ---------- */
+@media (max-width: 899px) {
+  .esc { padding: 16px 14px 120px; }
+  .esc-zona { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .esc-carpetas { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; order: 2; }
+  .esc-carpeta { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; padding: 14px 12px; min-height: 0; }
+  .esc-carpeta__ic { width: 40px; height: 40px; border-radius: 11px; }
+  .esc-carpeta__ic svg { width: 24px; height: 24px; }
+  .esc-carpeta__t { font-size: 0.95rem; }
+  .esc-anillo { width: 50px; height: 50px; }
+  .esc-mision { padding: 22px 20px; }
+  .esc-dock { left: 0; right: 0; bottom: 0; transform: none; border-radius: 18px 18px 0 0; justify-content: space-around; gap: 0; padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); }
+  .esc-app { width: auto; flex: 1; font-size: 0.72rem; }
+  .esc-app__ic { width: 42px; height: 42px; border-radius: 12px; font-size: 1.25rem; }
+  .esc-badge { right: 4px; }
+  .esc-ventana, .esc-ventana--ancha {
+    position: fixed; left: 8px !important; right: 8px; top: calc(var(--alto-barra, 56px) + 8px) !important; bottom: 96px;
+    width: auto; max-height: none; z-index: 70;
+  }
+  .esc-vbarra { cursor: default; touch-action: auto; }
+  .esc-reloj { display: none; }
+}
+@media (max-width: 420px) {
+  .esc-carpetas { grid-template-columns: minmax(0, 1fr); }
+  .esc-carpeta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esc-carpeta { transition: none; }
+  .esc-carpeta:hover { transform: none; }
+}
