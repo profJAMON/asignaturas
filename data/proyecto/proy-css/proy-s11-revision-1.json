@@ -3,13 +3,5 @@
   "titulo": "Sesión 11 — Taller de CSS y primera revisión",
   "fecha": "",
   "descripcion": "Taller en pareja: un único estilos.css para todas las páginas, colores y letra del boceto, tarjetas con hover, menú y tarjetas en fila con Flexbox. Revisión cruzada entre parejas, subida a GitHub y primera revisión de la web (HTML + CSS).",
-  "materiales": [],
-  "actividades": [
-    {
-      "id": "reto-repaso-css",
-      "tipo": "reto-web",
-      "titulo": "Repaso de CSS",
-      "banco": "css-colores,css-clases,caja,hover,flex"
-    }
-  ]
+  "materiales": []
 }

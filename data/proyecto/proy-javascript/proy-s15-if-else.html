@@ -1,4 +1,4 @@
-<div class="nota">Hoy: haces que la página <strong>responda distinto según lo que pase</strong>, con <code>if</code> y <code>else</code>. Terminas con una calculadora y un mini test. Trabajas <strong>solo</strong>, en tu carpeta de ejercicios. <strong>A las 17:10</strong>, en pareja, lo ponéis en vuestra web.</div>
+<div class="nota">Hoy: haces que la página <strong>responda distinto según lo que pase</strong>, con <code>if</code> y <code>else</code>. Terminas con una calculadora y un mini test. Trabajas <strong>solo</strong>, en tu carpeta de ejercicios. <strong>A las 17:10</strong>, en pareja, lo ponéis en vuestra web. Al acabar los ejercicios, el <strong>«Arregla»</strong>: una página con fallos que arreglas tú.</div>
 
 <div class="nota" id="descarga-s15">
 <p><strong>📥 Lo primero de todo: descarga el HTML de hoy</strong></p>
@@ -56,10 +56,6 @@ if (edad >= 12) {
 </tbody>
 </table>
 <div class="nota">⚠️ Un solo <code>=</code> <strong>guarda</strong> un valor (<code>let edad = 10</code>). Para <strong>comparar</strong> se usan tres: <code>===</code>. Confundirlos es el error más típico con <code>if</code>.</div>
-
-<h3>Simulación: Prueba el límite</h3>
-<p>Un <code>if</code> que parece que funciona, pero tiene un fallo. Para encontrarlo hay que probar bien: con el número del límite y con los de al lado. No se entrega: es para que veas cómo se arregla antes de hacerlo en VS Code.</p>
-<div class="lab" data-lab="simulacion" data-sim="prueba-casos" aria-label="Prueba el límite"></div>
 
 <h3>Ejercicio 1 — Montaña rusa</h3>
 <p>Hazlo <strong>paso a paso</strong>. Después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong> (y la consola, con F12 → <strong>Console</strong>). Si no pasa lo que dice el 👀, no sigas: arréglalo primero.</p>
@@ -191,9 +187,6 @@ boton.addEventListener("click", function () {
 </details>
 <div class="nota">💡 <strong>Truco de VS Code</strong>: pon el cursor al lado de una llave <code>{</code> y VS Code marca con un recuadro <strong>su pareja</strong> <code>}</code>. Si el código se ve desordenado, pulsa <strong>Mayús + Alt + F</strong>: con las sangrías bien puestas se ve enseguida qué llave falta.</div>
 
-<p>Reto rápido: ¿qué camino sigue?</p>
-<div data-actividad="reto-js-if"></div>
-
 <h3>Ejercicio 3 — Mini test de cultura</h3>
 <p>El ejercicio más largo de hoy: junta todo. Abre <code>s15-ej3.html</code> y crea <code>s15-ej3.js</code> al lado. Tres preguntas con desplegable; al pulsar "Corregir", cuenta los aciertos y da un mensaje distinto según cuántos hay.</p>
 <figure class="captura"><a href="data/proyecto/proy-javascript/img/proy-s15/ej3.webp" target="_blank"><img src="data/proyecto/proy-javascript/img/proy-s15/ej3.webp" alt="Página Mini test de cultura después de elegir París, 6 y 60 y pulsar Corregir: la pregunta ¿Cuál es la capital de Francia? (1), ¿Cuántas patas tiene una araña? (2) y ¿Cuántos minutos tiene una hora? (3), cada una con su desplegable, el botón Corregir y el párrafo Has acertado 2 de 3. ¡Casi! (4). Notas: 5, las opciones son Roma, París, Berlín; 6, 8, 10; 30, 60, 100; 6, con las 3 bien sale ¡Perfecto! 3 de 3. y con ninguna bien, Ninguna bien. ¡Inténtalo otra vez!" loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
@@ -210,6 +203,25 @@ boton.addEventListener("click", function () {
 <p>Pon <code>console.log(pregunta1.value);</code> antes de los <code>if</code> para ver qué vale de verdad. Quizá la opción tiene otra tilde u otra mayúscula.</p>
 </details>
 <p>Si lo has hecho bien: pruebas a propósito las tres respuestas (3, 1 y 0 aciertos) y salen los tres mensajes.</p>
+
+<h2>Arregla: la mesa de encantamientos</h2>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-javascript/descargas/s15-arregla.zip" download>📥 Descargar s15-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-javascript/img/proy-s15/arregla.webp" target="_blank"><img src="data/proyecto/proy-javascript/img/proy-s15/arregla.webp" alt="Página Mesa de encantamientos con 30 en Tus niveles y el botón Encantar. 1, el mensaje: Encantamiento máximo. Nota 2: con 30 o más, Encantamiento máximo; de 10 a 29, Encantamiento normal; con menos de 10, Te faltan niveles." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s15-arregla.html</code> y <code>s15-arregla.js</code> <strong>sueltos</strong> a tu carpeta de ejercicios.</li>
+<li>Abre <code>s15-arregla.html</code> y pulsa <strong>Go Live</strong>. La regla: con <strong>30 o más</strong>, encantamiento máximo; de <strong>10 a 29</strong>, normal; con menos, te faltan niveles.<span class="mira">Parece que funciona…</span></li>
+<li>Prueba con <code>5</code>, <code>10</code>, <code>29</code>, <code>30</code> y <code>40</code>. Apunta en un papel qué sale con cada uno.<span class="mira">Nunca sale el máximo.</span></li>
+<li>① Arregla el orden de las condiciones.<span class="mira">Con 40 sale el máximo. Con 30, todavía no.</span></li>
+<li>① Arregla la condición del máximo.<span class="mira">Con 30 sale el máximo.</span></li>
+</ol>
+<details><summary>Pista 1: nunca sale el máximo</summary>
+<p>El <code>if</code> mira las condiciones de arriba abajo y se queda con la primera que se cumple. Con 40, ¿cuál se cumple primero?</p>
+</details>
+<details><summary>Pista 2: con 30 no sale</summary>
+<p><code>&gt;</code> es «mayor que»: 30 no es mayor que 30. ¿Cuál es «mayor o igual»?</p>
+</details>
+<p>Si lo has hecho bien: vuelves a probar 5, 10, 29, 30 y 40, y cada uno da lo que dice la regla.</p>
 
 <h2>A las 17:10: paso a vuestra web (en pareja)</h2>
 <p>Lo que acabas de practicar, ahora en <strong>vuestra web</strong>. A las 17:10 paro la clase, aunque no hayas acabado el último ejercicio: lo que te falte lo entregas la semana que viene. Os juntáis en pareja; el alumno solo lo hace en su ordenador.</p>

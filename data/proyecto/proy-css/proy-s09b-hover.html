@@ -1,4 +1,4 @@
-<div class="nota">Hoy sigues con la sesión 9: cosas que cambian al pasar el ratón por encima (<code>:hover</code>) y bordes para las tablas. Haces los ejercicios 3, 4 y 5 (<code>s09-ej3</code>, <code>s09-ej4</code> y <code>s09-ej5</code>). Trabajas <strong>tú solo</strong>, en tu carpeta de ejercicios.</div>
+<div class="nota">Hoy sigues con la sesión 9: cosas que cambian al pasar el ratón por encima (<code>:hover</code>) y bordes para las tablas. Haces los ejercicios 3, 4 y 5 (<code>s09-ej3</code>, <code>s09-ej4</code> y <code>s09-ej5</code>). Trabajas <strong>tú solo</strong>, en tu carpeta de ejercicios. Al acabar los ejercicios, el <strong>«Arregla»</strong>: una página con fallos que arreglas tú.</div>
 
 <div class="nota" id="descarga-s09b">
 <p><strong>📥 Lo primero de todo: busca <code>s09-ej3.html</code> y <code>s09-ej4.html</code> en tu carpeta</strong></p>
@@ -67,10 +67,6 @@ body {
 <p>No. Con el espacio significa otra cosa. Tiene que ir pegado: <code>.boton:hover</code>.</p>
 </details>
 
-<h3>Simulación: Arregla la tarjeta y los botones</h3>
-<p>Una tarjeta y unos botones con tres fallos de los que no dan error: el navegador simplemente no aplica la regla. Encuéntralos y arréglalos. No se entrega: es para que veas cómo se arregla antes de hacerlo en VS Code.</p>
-<div class="lab" data-lab="simulacion" data-sim="arregla-caja" aria-label="Arregla la tarjeta y los botones"></div>
-
 <h3>Ejercicio 3 — Los botones de un videojuego</h3>
 <p>Mira las dos imágenes: tu página se tiene que ver igual. Hazlo <strong>paso a paso</strong>. Después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong>. Si no pasa lo que dice el 👀, no sigas: arréglalo primero.</p>
 <figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej3.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej3.webp" alt="Página en letra Arial con todo centrado. 1, el título Space Cats en morado. 2, tres enlaces con forma de botón: fondo morado, texto blanco, sin subrayado y esquinas redondeadas. Nota 3: al pasar el ratón por encima de un botón, su fondo se vuelve rosa." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
@@ -136,9 +132,6 @@ tr:hover {
 <li><code>tr:hover</code>: la <strong>fila</strong> por la que pasa el ratón cambia de fondo. Así es más fácil leer una fila larga.</li>
 </ul>
 
-<p>Reto rápido: hover y tablas.</p>
-<div data-actividad="reto-hover"></div>
-
 <h3>Ejercicio 4 — La clasificación de una liga</h3>
 <p>Solo la tabla, para practicar sus bordes antes del ejercicio grande. El HTML ya está hecho: tú pones el CSS. Hazlo <strong>paso a paso</strong>: después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong>.</p>
 <figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej4.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej4.webp" alt="Página en letra Arial con el título Liga de fútbol sala y una tabla de cuatro equipos con tres columnas: Equipo, Partidos y Puntos. 1, la tabla tiene líneas finas azules, simples y no dobles, y espacio entre el texto y las líneas. 2, la fila de encabezados tiene el fondo azul y las letras blancas. Nota 3: al pasar el ratón por una fila, su fondo se vuelve azul claro." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
@@ -193,6 +186,29 @@ tr:hover {
 <p>Te falta una propiedad en la regla de <code>table</code>. Mira tu ejercicio 4.</p>
 </details>
 <p>Si lo has hecho bien: pasas el ratón de arriba abajo por la tabla y se ilumina una fila cada vez.</p>
+
+<h2>Arregla: la tarjeta, los botones y la tabla</h2>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-css/descargas/s09b-arregla.zip" download>📥 Descargar s09b-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/arregla-b.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/arregla-b.webp" alt="Página en letra Arial. 1, una tarjeta con borde verde, esquinas redondeadas y espacio por dentro: Creeper, Explota si te acercas. 2, los botones verdes Jugar y Opciones. 3, una tabla Mob y Vidas con Zombi 20 y Esqueleto 20, con bordes marrones de una sola línea. Nota 4: al pasar el ratón por un botón, se vuelve verde oscuro." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s09b-arregla.html</code> y <code>s09b-arregla.css</code> <strong>sueltos</strong> a tu carpeta de ejercicios.</li>
+<li>Abre <code>s09b-arregla.html</code> y pulsa <strong>Go Live</strong>. Ninguno de estos fallos da error: el navegador, simplemente, no aplica la regla.<span class="mira">La tarjeta sin borde y con el texto pegado.</span></li>
+<li>① Arregla el relleno de la tarjeta.<span class="mira">El texto se separa del borde.</span></li>
+<li>① Arregla el borde.<span class="mira">Sale un borde verde.</span></li>
+<li>② Pasa el ratón por los botones.<span class="mira">No cambian. Arréglalo hasta que se pongan verde oscuro.</span></li>
+<li>③ Mira la tabla.<span class="mira">Tiene líneas dobles. Déjalas en una sola.</span></li>
+</ol>
+<details><summary>Pista 1: el relleno o el borde no hacen nada</summary>
+<p>Mira cómo está escrito el número del <code>padding</code>: número y <code>px</code> van juntos. Y un <code>border</code> necesita tres cosas: grosor, tipo de línea y color.</p>
+</details>
+<details><summary>Pista 2: los botones no cambian</summary>
+<p>El <code>:hover</code> va pegado al nombre de la clase, sin espacio.</p>
+</details>
+<details><summary>Pista 3: las líneas dobles</summary>
+<p>Lo viste en el ejercicio 4: una propiedad en la regla de <code>table</code>.</p>
+</details>
+<p>Si lo has hecho bien: la página es igual que la captura y los botones cambian al pasar el ratón.</p>
 
 <h2>Antes de irte</h2>
 <ul class="checklist">

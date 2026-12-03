@@ -9,13 +9,5 @@
       "titulo": "MDN: Flexbox",
       "url": "https://developer.mozilla.org/es/docs/Learn/CSS/CSS_layout/Flexbox"
     }
-  ],
-  "actividades": [
-    {
-      "id": "reto-flex-repaso",
-      "tipo": "reto-web",
-      "titulo": "Menú y tarjetas en fila",
-      "banco": "flex"
-    }
   ]
 }

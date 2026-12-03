@@ -1,0 +1,13 @@
+body {
+    background-color: #1b1b3a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #7cb342;
+
+peligro {
+    color: red;
+    font-weight: bold;
+}

@@ -9,13 +9,5 @@
       "titulo": "MDN: :hover",
       "url": "https://developer.mozilla.org/es/docs/Web/CSS/:hover"
     }
-  ],
-  "actividades": [
-    {
-      "id": "reto-hover",
-      "tipo": "reto-web",
-      "titulo": "Hover y bordes de tabla",
-      "banco": "hover"
-    }
   ]
 }

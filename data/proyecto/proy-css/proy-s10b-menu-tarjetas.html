@@ -1,4 +1,4 @@
-<div class="nota">Hoy sigues con Flexbox: un <strong>menú en fila</strong>, una <strong>fila de tarjetas</strong> y, al final, una mini web entera. Haces los ejercicios 5, 6 y 7 (<code>s10-ej5</code>, <code>s10-ej6</code> y <code>s10-ej7</code>). Trabajas <strong>tú solo</strong>, en tu carpeta de ejercicios. <strong>A las 17:25</strong> os juntáis en pareja para dibujar el boceto de vuestra web.</div>
+<div class="nota">Hoy sigues con Flexbox: un <strong>menú en fila</strong>, una <strong>fila de tarjetas</strong> y, al final, una mini web entera. Haces los ejercicios 5, 6 y 7 (<code>s10-ej5</code>, <code>s10-ej6</code> y <code>s10-ej7</code>) y, antes del boceto, el «Arregla»: una página con fallos que arreglas tú. Trabajas <strong>tú solo</strong>, en tu carpeta de ejercicios. <strong>A las 17:25</strong> os juntáis en pareja para dibujar el boceto de vuestra web.</div>
 
 <div class="nota" id="descarga-s10b">
 <p><strong>📥 Lo primero de todo: busca <code>s10-ej5.html</code>, <code>s10-ej6.html</code> y <code>s10-ej7.html</code> en tu carpeta</strong></p>
@@ -79,10 +79,6 @@ nav a:hover {
 <li><code>*4</code> quiere decir "4 veces".</li>
 </ul>
 <p>Después, pulsa <strong>Tab</strong> para saltar de un hueco al siguiente y escribir cada <code>href</code> y cada texto. Hoy el HTML ya viene hecho, pero lo vas a usar en vuestra web y en la <a href="tema.html?id=proy-s11b-repaso">sesión de repaso</a>.</p>
-
-<h3>Simulación: Ponlo en fila</h3>
-<p>Un menú y unas tarjetas que no se ponen en fila, aunque el CSS lleva <code>display: flex</code>. Descubre por qué. No se entrega: es para que veas cómo se arregla antes de hacerlo en VS Code.</p>
-<div class="lab" data-lab="simulacion" data-sim="en-fila" aria-label="Ponlo en fila"></div>
 
 <h3>Ejercicio 5 — El menú de un zoo</h3>
 <p>Mira la imagen: tu página se tiene que ver igual. Hazlo <strong>paso a paso</strong>. Después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong>. Si no pasa lo que dice el 👀, no sigas: arréglalo primero.</p>
@@ -186,9 +182,6 @@ body {
 </details>
 <p>Si lo has hecho bien: estrechas la ventana y la tercera tarjeta baja a la línea de abajo, centrada.</p>
 
-<p>Reto rápido de Flexbox, para repasar antes del ejercicio 7:</p>
-<div data-actividad="reto-flex-repaso"></div>
-
 <h3>Ejercicio 7 — La mini web de un acuario</h3>
 <p>El ejercicio más largo de hoy: una web de una página con cabecera, menú y tarjetas. Junta todo lo de las sesiones 8, 9 y 10. El HTML viene hecho: tú pones todo el CSS.</p>
 <ol class="paso-a-paso">
@@ -222,6 +215,25 @@ body {
 <p>El selector tiene dos partes separadas por un espacio: la clase de la tarjeta y la etiqueta del título.</p>
 </details>
 <p>Si lo has hecho bien: en Chrome, pulsa <strong>F12</strong> y después el icono del <strong>móvil</strong> (arriba a la izquierda del panel). La página se ve como en un móvil: las tarjetas bajan una debajo de otra y nada se sale por la derecha.</p>
+
+<h2>Arregla: el menú y las tarjetas</h2>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-css/descargas/s10b-arregla.zip" download>📥 Descargar s10b-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s10/arregla-b.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s10/arregla-b.webp" alt="Página en letra Arial. 1, una franja verde oscuro con el menú en fila: Inicio, Mobs y Biomas, en blanco. 2, tres tarjetas con borde marrón en fila y separadas: Creeper, Zombi y Enderman." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s10b-arregla.html</code> y <code>s10b-arregla.css</code> <strong>sueltos</strong> a tu carpeta de ejercicios.</li>
+<li>Abre <code>s10b-arregla.html</code> y pulsa <strong>Go Live</strong>.<span class="mira">El menú y las tarjetas, en columna, aunque el CSS lleva <code>display: flex</code> dos veces.</span></li>
+<li>① Pon el menú en fila.<span class="mira">Inicio, Mobs y Biomas, uno al lado del otro.</span></li>
+<li>② Pon las tarjetas en fila.<span class="mira">Las tres tarjetas una al lado de otra, pegadas.</span></li>
+<li>② Sepáralas <code>15px</code>.<span class="mira">Un hueco entre tarjeta y tarjeta.</span></li>
+</ol>
+<details><summary>Pista 1: el menú sigue en columna</summary>
+<p><code>display: flex</code> está en <code>nav a</code>, en cada enlace. Tiene que ir en la caja de fuera.</p>
+</details>
+<details><summary>Pista 2: las tarjetas siguen en columna</summary>
+<p>¿Qué caja envuelve a las tres? En el CSS no tiene regla: créala, con <code>display: flex</code> y el <code>gap</code>.</p>
+</details>
+<p>Si lo has hecho bien: quitas los <code>display: flex</code> que sobran y la página sigue igual que la captura.</p>
 
 <h2>A las 17:25: el boceto de vuestra web (en pareja)</h2>
 <p>En el próximo taller, la <a href="tema.html?id=proy-s11-revision-1">sesión 11</a>, ponéis el CSS en vuestra web. Para no perder tiempo probando colores al azar, hoy decidís <strong>cómo queréis que se vea</strong>. Dejad lo que estéis haciendo, aunque no hayáis acabado: lo que os falte lo podéis entregar en la sesión siguiente.</p>

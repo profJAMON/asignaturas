@@ -1,4 +1,4 @@
-<div class="nota">Hoy, <strong>cada uno en su ordenador</strong>: enlaces, páginas con menú y tablas. Trabaja en tu carpeta de ejercicios y, al acabar, entrega el zip en Classroom.</div>
+<div class="nota">Hoy, <strong>cada uno en su ordenador</strong>: enlaces, páginas con menú y tablas. Trabaja en tu carpeta de ejercicios y, al acabar, entrega el zip en Classroom. Al acabar los ejercicios, el <strong>«Arregla»</strong>: una página con fallos que arreglas tú.</div>
 
 <div class="palabras">
 <p><strong>📖 Palabras de hoy</strong></p>
@@ -79,9 +79,6 @@
 <p>No cambian nada de lo que se ve, pero ordenan el código. Con CSS pondremos el menú en fila y con colores.</p>
 <div class="nota">⚠️ El menú tiene que ser <strong>exactamente el mismo en todas las páginas</strong>. Cuando esté bien en una, cópialo y pégalo en las demás.</div>
 
-<p>Reto rápido de enlaces:</p>
-<div data-actividad="reto-enlaces"></div>
-
 <h3>Truco de VS Code: duplicar una página</h3>
 <ol>
 <li>En el panel de la izquierda, botón derecho sobre la página que ya tienes → <strong>Copy</strong>.</li>
@@ -89,10 +86,6 @@
 <li>Botón derecho sobre la copia → <strong>Rename…</strong>, escribe el nombre nuevo (acabado en <code>.html</code>) e <strong>Intro</strong>.</li>
 <li>Ábrela y cambia el <code>&lt;title&gt;</code> y lo que hay dentro de <code>&lt;main&gt;</code>. El menú se queda igual.</li>
 </ol>
-
-<h3>Simulación: Arregla el menú</h3>
-<p>Tres páginas de BloqueCraft (una web de fans de Minecraft inventada) con el menú roto y un enlace a otra web mal hecho. Para cambiar de página, pulsa su nombre arriba. No se entrega: es para que veas cómo se hace antes de hacerlo en VS Code.</p>
-<div class="lab" data-lab="simulacion" data-sim="menu-roto" aria-label="Arregla el menú"></div>
 
 <h3>Ejercicio 2 — Dos páginas con menú</h3>
 <p>Crea <code>s04-ej2.html</code> como en la imagen. Después, duplícala con el truco y llama a la copia <code>s04-ej2-horario.html</code>. En la copia, cambia el <code>&lt;h1&gt;</code> por "Horario" y el párrafo por "Nos vemos los martes en la biblioteca."</p>
@@ -149,9 +142,6 @@
 <li><strong>Todas las filas tienen el mismo número de celdas.</strong> Si una tiene menos, la tabla se descuadra.</li>
 <li><code>border="1"</code> dibuja los bordes. Es una forma antigua: de momento la usamos para ver bien la tabla, y en la parte de CSS la cambiarás por estilos.</li>
 </ul>
-
-<p>Reto rápido de tablas:</p>
-<div data-actividad="reto-tablas"></div>
 
 <h3>Truco de VS Code: una tabla entera de golpe</h3>
 <p>Escribe <code>table&gt;tr*3&gt;td*2</code> y pulsa <strong>Tab</strong>: sale una tabla de 3 filas con 2 celdas cada una. Después cambia las celdas de la primera fila de <code>td</code> a <code>th</code>.</p>
@@ -236,6 +226,28 @@
 <li>El <code>&lt;title&gt;</code> es <code>Cine de verano</code>.</li>
 </ul>
 <p>Si lo has hecho bien: desde "Club de lectura" llegas al ejercicio 2, y desde el ejercicio 2 puedes volver con el botón de atrás de Chrome.</p>
+
+<h2>Arregla: el menú de BloqueCraft</h2>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-html/descargas/s04-arregla.zip" download>📥 Descargar s04-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s04/arregla.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s04/arregla.webp" alt="Portada de BloqueCraft. 1, el menú con Inicio, Mobs y Biomas. 2, el enlace a la wiki de Minecraft. Notas: 3, el menú es el mismo en las tres páginas y sus tres enlaces llevan a una página que existe; 4, la wiki se abre en una pestaña nueva." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve los tres archivos (<code>s04-arregla.html</code>, <code>s04-arregla-mobs.html</code> y <code>s04-arregla-biomas.html</code>) <strong>sueltos</strong> a tu carpeta de ejercicios.</li>
+<li>Abre <code>s04-arregla.html</code> y pulsa <strong>Go Live</strong>. Pulsa cada enlace del menú.<span class="mira">Dos enlaces llevan a «Cannot GET»: una página que no existe.</span></li>
+<li>① Arregla los dos <code>href</code> del menú que fallan.<span class="mira">Los tres enlaces del menú llevan a su página.</span></li>
+<li>① Ve a la página Biomas con el menú.<span class="mira">Su menú es distinto: le falta un enlace. Déjalo igual que el de las otras dos.</span></li>
+<li>② Pulsa el enlace a la wiki. Arréglalo para que vaya a <code>https://minecraft.wiki</code> y se abra en una pestaña nueva.<span class="mira">Se abre la wiki en otra pestaña.</span></li>
+</ol>
+<details><summary>Pista 1: un enlace del menú da «Cannot GET»</summary>
+<p>Compara cada <code>href</code> con los nombres del panel de la izquierda: mayúsculas y <code>.html</code> cuentan.</p>
+</details>
+<details><summary>Pista 2: el menú de Biomas</summary>
+<p>Lo más rápido: copia el <code>&lt;nav&gt;</code> entero de una página buena y pégalo encima.</p>
+</details>
+<details><summary>Pista 3: la wiki no se abre</summary>
+<p>A otra web se va con <code>https://</code> delante. Y para otra pestaña, <code>target="_blank"</code>, como en el ejercicio 1.</p>
+</details>
+<p>Si lo has hecho bien: desde cualquiera de las tres páginas llegas a las otras dos, y la wiki se abre en otra pestaña.</p>
 
 <h2>Antes de irte</h2>
 <ul class="checklist">

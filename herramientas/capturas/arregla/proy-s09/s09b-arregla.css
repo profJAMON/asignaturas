@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+.tarjeta {
+    width: 200px;
+    padding: 15 px;
+    border: 3px #7cb342;
+    border-radius: 10px;
+}
+
+.boton {
+    background-color: #7cb342;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+.boton :hover {
+    background-color: #33691e;
+}
+
+table {
+    margin-top: 25px;
+}
+
+th, td {
+    border: 1px solid #795548;
+    padding: 8px;
+}
