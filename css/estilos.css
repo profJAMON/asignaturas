@@ -9246,37 +9246,49 @@ button.isim__trozo { cursor: pointer; }
    colores de la hoja (--hoja-*), que son los mismos en modo claro
    y oscuro.
    ============================================================ */
-.leccion .campus-resp { margin: 0.3rem 0 var(--paso-linea, 1.2rem); display: flex; flex-direction: column; gap: 0.25rem; }
-.leccion .campus-resp__label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--hoja-dim); line-height: 1.4; }
+/* Todo en múltiplos de --paso-linea: así el texto de la hoja sigue
+   cayendo encima de las rayas aunque se metan los cuadros. */
+.leccion .campus-resp { margin: 0 0 var(--paso-linea, 1.75rem); display: block; }
+.leccion .papel .campus-resp p,
+.leccion .papel .campus-resp label {
+  display: block;
+  margin: 0;
+  line-height: var(--paso-linea, 1.75rem);
+  min-height: var(--paso-linea, 1.75rem);
+}
+.leccion .campus-resp__label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--hoja-dim); }
 .leccion .campus-resp__texto {
-  font: 1rem/1.5 var(--font-body);
+  display: block;
+  font: 1rem/var(--paso-linea, 1.75rem) var(--font-body);
   color: var(--hoja-texto);
   background: var(--campus-cuadro);
   border: 1px solid var(--hoja-borde);
   border-radius: 6px;
-  padding: 0.55rem 0.7rem;
-  min-height: 4.5rem;
-  resize: vertical;
+  padding: 0 0.7rem;
+  height: calc(3 * var(--paso-linea, 1.75rem));
+  min-height: calc(3 * var(--paso-linea, 1.75rem));
+  resize: none;
+  overflow-y: hidden;
   box-sizing: border-box;
   width: 100%;
+  margin: 0;
 }
 .leccion .campus-resp__cuaderno {
-  margin: 0;
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--hoja-rojo);
 }
 .leccion .campus-resp--cuaderno .campus-resp__texto {
-  min-height: 2.6rem;
+  height: var(--paso-linea, 1.75rem);
+  min-height: var(--paso-linea, 1.75rem);
   background: var(--campus-cuadro-off);
   border-style: dashed;
   cursor: not-allowed;
-  resize: none;
 }
 .leccion .campus-resp__texto:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
 .leccion .campus-resp__texto[readonly] { background: transparent; border-style: dashed; }
-.leccion .campus-resp__estado { margin: 0; min-height: 1.2em; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--hoja-faint); }
+.leccion .campus-resp__estado { font-family: var(--font-mono); font-size: 0.72rem; color: var(--hoja-faint); }
 .leccion .campus-resp__estado[data-tipo="ok"] { color: var(--hoja-verde); }
 .leccion .campus-resp__estado[data-tipo="aviso"],
 .leccion .campus-resp__estado[data-tipo="error"] { color: var(--hoja-rojo); }

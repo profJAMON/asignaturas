@@ -100,6 +100,15 @@
     return lista;
   }
 
+  /* Alto del cuadro en rayas enteras de la hoja (--paso-linea), para
+     que el texto que va detrás siga cayendo encima de las rayas. */
+  function ajustarAltura(area) {
+    const raya = parseFloat(getComputedStyle(area).lineHeight) || 28;
+    area.style.height = 'auto';
+    const rayas = Math.max(3, Math.ceil((area.scrollHeight - 1) / raya));
+    area.style.height = (rayas * raya) + 'px';
+  }
+
   /* ---------- Un cuadro de respuesta ---------- */
 
   function crearCuadro(p, guardado, alGuardar) {
@@ -170,9 +179,8 @@
       datos.ultimaTecla = ahora;
       estado.textContent = 'Escribiendo…';
       estado.dataset.tipo = '';
-      /* Que el cuadro crezca con el texto. */
-      area.style.height = 'auto';
-      area.style.height = area.scrollHeight + 'px';
+      /* Que el cuadro crezca con el texto, de raya en raya. */
+      ajustarAltura(area);
       programar();
     });
     area.addEventListener('blur', () => { datos.ultimaTecla = 0; if (datos.pendiente) { clearTimeout(datos.temporizador); alGuardar(datos); } });
@@ -289,7 +297,7 @@
     cambiarRotulos(raiz, preguntas);
 
     /* Ajustar la altura de los que ya traen texto. */
-    cuadros.forEach(d => { if (d.area.value) { d.area.style.height = 'auto'; d.area.style.height = d.area.scrollHeight + 'px'; } });
+    cuadros.forEach(d => { if (d.area.value) ajustarAltura(d.area); });
 
     /* Cambios de pestaña: cuenta para la pregunta que tenía el foco. */
     let enfocada = null;
