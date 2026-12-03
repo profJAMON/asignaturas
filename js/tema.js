@@ -320,6 +320,15 @@ function pintarPreguntas(raiz) {
   });
 }
 
+/* ¿Este h3 va detrás de un h2 «Sube nota»? Se mira el último h2 anterior. */
+function _enSubeNota(h) {
+  let n = h.parentElement.classList.contains('subseccion') ? h.parentElement : h;
+  while ((n = n.previousElementSibling)) {
+    if (n.tagName === 'H2') return /sube nota/i.test(n.textContent);
+  }
+  return false;
+}
+
 function marcarTareas(raiz) {
   const destinos = {};
   raiz.querySelectorAll('h3').forEach(h => {
@@ -328,6 +337,16 @@ function marcarTareas(raiz) {
     if (!m && !_TAREA_SIN_NUM.test(texto)) return;
     h.classList.add('h3--tarea');
     if (h.parentElement.classList.contains('subseccion')) h.parentElement.classList.add('subseccion--tarea');
+    /* «Obligatorio» (03/12/2026, Carles): etiqueta encima del título de
+       todo lo que el alumno tiene que hacer, salvo lo que va detrás de
+       un «⭐ Sube nota» (voluntario). Va fuera del h3 para no entrar en
+       el índice «En esta página». */
+    if (!_enSubeNota(h) && !(h.previousElementSibling && h.previousElementSibling.classList.contains('etq-obligatorio'))) {
+      const etq = document.createElement('p');
+      etq.className = 'etq-obligatorio';
+      etq.textContent = 'Obligatorio';
+      h.insertAdjacentElement('beforebegin', etq);
+    }
     if (m) {
       const clave = `${m[1].toLowerCase()}-${m[2]}`;
       if (!h.id) h.id = clave;
