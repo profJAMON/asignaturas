@@ -45,6 +45,28 @@
     return copia.textContent.replace(/\s+/g, ' ').trim().slice(0, 2000);
   }
 
+  /* Dibujos, esquemas y tablas se hacen a mano en el cuaderno (decisión
+     del 03/12/2026): la pregunta, o su bloque, lleva data-campus="cuaderno". */
+  function esDeCuaderno(el) {
+    return !!el.closest('[data-campus="cuaderno"]');
+  }
+
+  /* Cuadro que se ve pero no se puede usar, con el aviso encima. */
+  function crearCuadroCuaderno(p) {
+    const caja = document.createElement('div');
+    caja.className = 'campus-resp campus-resp--cuaderno';
+    const aviso = document.createElement('p');
+    aviso.className = 'campus-resp__cuaderno';
+    aviso.textContent = '✍️ Esta se hace a mano, en tu cuaderno.';
+    const area = document.createElement('textarea');
+    area.className = 'campus-resp__texto';
+    area.rows = 2;
+    area.disabled = true;
+    area.setAttribute('aria-label', `Pregunta ${p.n}: se responde en el cuaderno`);
+    caja.append(aviso, area);
+    return caja;
+  }
+
   /* Devuelve [{ clave, enunciado, ancla }]: ancla es el elemento
      debajo del cual va el cuadro. */
   function buscarPreguntas(raiz) {
@@ -57,14 +79,17 @@
         const inicio = ol.start || 1;
         Array.from(ol.children).filter(li => li.tagName === 'LI').forEach((li, i) => {
           const n = li.value || (inicio + i);
-          lista.push({ n: String(n), bloque: iBloque + 1, enunciado: textoLimpio(li), ancla: li, extra: papel.classList.contains('papel--extra') });
+          /* Las de repaso con «Ver respuesta» son para repasar en casa:
+             sin cuadro (no cuentan para la numeración de claves). */
+          if (li.querySelector(':scope > details.respuesta')) return;
+          lista.push({ n: String(n), bloque: iBloque + 1, enunciado: textoLimpio(li), ancla: li, extra: papel.classList.contains('papel--extra'), cuaderno: esDeCuaderno(li) });
         });
       });
     });
 
     /* Formato 2: preguntas por el camino. */
     raiz.querySelectorAll('.pregunta[data-n]').forEach(p => {
-      lista.push({ n: String(p.dataset.n), bloque: 0, enunciado: textoLimpio(p), ancla: p, extra: false });
+      lista.push({ n: String(p.dataset.n), bloque: 0, enunciado: textoLimpio(p), ancla: p, extra: false, cuaderno: esDeCuaderno(p) });
     });
 
     /* La clave es el número de la pregunta. Solo si una sesión repite
@@ -156,6 +181,21 @@
     return { caja, datos };
   }
 
+  /* ---------- Rótulos que mandan al cuaderno ----------
+     Las sesiones dicen «a mano, en el cuaderno» y «Apunta en tu cuaderno
+     (pregunta N)». Con el alumno dentro, se cambian al vuelo, sin tocar
+     el HTML. Las preguntas de cuaderno conservan su texto. */
+  function cambiarRotulos(raiz, preguntas) {
+    raiz.querySelectorAll('.papel__titulo').forEach(t => {
+      t.textContent = t.textContent.replace('a mano, en el cuaderno', 'respóndelas aquí; dibujos y tablas, en el cuaderno');
+    });
+    const deCuaderno = new Set(preguntas.filter(p => p.cuaderno).map(p => p.n));
+    raiz.querySelectorAll('ol.instr li[data-tipo="apunta"] .instr__que').forEach(q => {
+      const m = q.textContent.match(/^Apunta en tu cuaderno \(pregunta (\d+)\)$/);
+      if (m && !deCuaderno.has(m[1])) q.textContent = `Responde la pregunta ${m[1]}, en su cuadro`;
+    });
+  }
+
   /* ---------- Para el profesor ---------- */
 
   function avisoProfesor(raiz, sesionId) {
@@ -240,11 +280,13 @@
       }
     }
 
-    const cuadros = preguntas.map(p => {
+    preguntas.filter(p => p.cuaderno).forEach(p => p.ancla.appendChild(crearCuadroCuaderno(p)));
+    const cuadros = preguntas.filter(p => !p.cuaderno).map(p => {
       const { caja, datos } = crearCuadro(p, porClave[p.clave], guardar);
       p.ancla.appendChild(caja);
       return datos;
     });
+    cambiarRotulos(raiz, preguntas);
 
     /* Ajustar la altura de los que ya traen texto. */
     cuadros.forEach(d => { if (d.area.value) { d.area.style.height = 'auto'; d.area.style.height = d.area.scrollHeight + 'px'; } });
@@ -265,7 +307,7 @@
     const primero = preguntas[0].ancla.closest('.papel, .pregunta') || preguntas[0].ancla;
     const aviso = document.createElement('p');
     aviso.className = 'campus-aviso';
-    aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado.';
+    aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado. Las de dibujar o hacer tablas, a mano en el cuaderno.';
     primero.before(aviso);
 
     /* Botón de entregar, al final del último bloque de preguntas. */
@@ -289,6 +331,7 @@
       nota.textContent = `Entregada el ${fecha.toLocaleDateString('es-ES')} a las ${fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}. Ya no se puede cambiar; si tienes que corregir algo, pídeselo a tu profesor.`;
       nota.dataset.tipo = 'ok';
     }
+    if (typeof retraducir === 'function') retraducir();
     if (entregada) { cerrar(entregada); return; }
 
     let confirmando = false;

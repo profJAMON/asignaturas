@@ -201,6 +201,8 @@
   --hoja-tinta-2: #163d8a;
   --hoja-rojo: #b0185a;
   --hoja-verde: #2f6b12;
+  --campus-cuadro: #ffffff;
+  --campus-cuadro-off: rgba(176, 24, 90, 0.06);
   --hoja-cuadro: rgba(29, 79, 176, 0.10);
   --hoja-linea: rgba(29, 79, 176, 0.20);
   --hoja-margen: rgba(200, 30, 80, 0.45);
@@ -638,6 +640,8 @@
   --hoja-tinta-2: #163d8a;
   --hoja-rojo: #b0185a;
   --hoja-verde: #2f6b12;
+  --campus-cuadro: #ffffff;
+  --campus-cuadro-off: rgba(176, 24, 90, 0.06);
   --hoja-cuadro: rgba(29, 79, 176, 0.10);
   --hoja-linea: rgba(29, 79, 176, 0.20);
   --hoja-margen: rgba(200, 30, 80, 0.45);
@@ -9247,7 +9251,7 @@ button.isim__trozo { cursor: pointer; }
 .leccion .campus-resp__texto {
   font: 1rem/1.5 var(--font-body);
   color: var(--hoja-texto);
-  background: #ffffff;
+  background: var(--campus-cuadro);
   border: 1px solid var(--hoja-borde);
   border-radius: 6px;
   padding: 0.55rem 0.7rem;
@@ -9256,13 +9260,27 @@ button.isim__trozo { cursor: pointer; }
   box-sizing: border-box;
   width: 100%;
 }
+.leccion .campus-resp__cuaderno {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hoja-rojo);
+}
+.leccion .campus-resp--cuaderno .campus-resp__texto {
+  min-height: 2.6rem;
+  background: var(--campus-cuadro-off);
+  border-style: dashed;
+  cursor: not-allowed;
+  resize: none;
+}
 .leccion .campus-resp__texto:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
 .leccion .campus-resp__texto[readonly] { background: transparent; border-style: dashed; }
 .leccion .campus-resp__estado { margin: 0; min-height: 1.2em; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--hoja-faint); }
 .leccion .campus-resp__estado[data-tipo="ok"] { color: var(--hoja-verde); }
 .leccion .campus-resp__estado[data-tipo="aviso"],
 .leccion .campus-resp__estado[data-tipo="error"] { color: var(--hoja-rojo); }
-.leccion .campus-aviso { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin: 1.2rem 0 0.4rem; }
+.leccion .campus-aviso { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-warm); margin: 1.2rem 0 0.4rem; }
 .leccion .campus-aviso--error { color: var(--error); }
 .leccion .campus-entrega { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0 2rem; }
 .leccion .campus-entrega .boton { min-height: 44px; margin-top: 0; }
