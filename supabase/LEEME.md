@@ -70,6 +70,7 @@ Cada noche, hacia las 23:00, un Apps Script corrige con Gemini (plan gratuito) l
 - **A Gemini va:** enunciado, respuesta (con el nombre del alumno cambiado por «[nombre]» si lo escribió), sus indicadores (caracteres, segundos, pegar, pestañas) y el texto de la sesión. **Nunca** nombres, correos ni ids: «Alumno 1, 2…».
 - **Criterio duro:** baja si falta un dato, sobra algo o está mal explicado; con sus palabras y correcto, 10.
 - **Peso:** cada pregunta obligatoria vale 10 / nº de obligatorias (las del cuaderno cuentan en el número). Las de «⭐ Sube nota» valen lo mismo y suman encima, hasta 10. En blanco = 0. Una entrega sin nada tecleado no se corrige (nota a mano).
+- **«⭐ Sube nota» en el Cuaderno:** columnas «⭐ Sube nota» (respondidas de las que había, en las sesiones que ha entregado) y «⭐ bien (IA)» (con 5 o más). Salen también en «Copiar para Excel», para valorar el interés en la nota de la evaluación.
 - **«⚠ Parece IA»:** Gemini no resta. Sale el motivo y el botón **Aplicar**: esa respuesta vale la mitad de lo que sacó (un 9 pasa a 4,5). Se puede quitar.
 - **Sesiones con cuaderno:** la IA puntúa lo tecleado; tú pones «Tus puntos del cuaderno» y la nota total se suma sola.
 - **No pisa lo tuyo:** si cambias la nota o un comentario a mano, la IA no los toca. Si reabres y el alumno vuelve a entregar, se corrige otra vez. Lo ya enviado no se corrige.

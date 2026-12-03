@@ -23,6 +23,12 @@
        examen, la de su última sesión (provisional); se puede fijar a mano.
      · «Copiar para Excel»: la hoja entera (alumno, cada unidad y media),
        separada por tabuladores y con coma decimal.
+     · «⭐ Sube nota» (Carles, 03/12/2026: para valorar el interés en la
+       nota de la evaluación, en su Excel): de las sesiones de la
+       evaluación que ha entregado, cuántas «Sube nota» ha respondido de
+       las que había y, si la IA las ha corregido, cuántas tienen 5 o más.
+       Las preguntas «Sube nota» salen del HTML de cada sesión, con la
+       misma regla que js/campus-actividades.js.
    Los exámenes se apuntan aquí solo por la fecha y la hora (límite de
    las entregas tardías, evaluación de la unidad y post-it).
    Al alumno no se le publica ninguna media.
@@ -171,7 +177,77 @@
     else if (cal.tieneGrupos(asig) && !gcal) avisar('Elige en «En el calendario es» qué grupo de la web es este: sin eso no hay fechas de sesión ni de examen.', 'error');
     else avisar('');
     pintarTodo();
+    cargarSubeNota(d).then(() => { if (d && d.subeNota) pintarHoja(); }).catch(e => console.warn('[cuaderno] Sube nota', e));
   }
+
+  /* ---------- «⭐ Sube nota» ---------- */
+  /* Claves de las preguntas «Sube nota» de una sesión (misma regla que
+     buscarPreguntas de js/campus-actividades.js). */
+  const _extraCache = {};
+  async function clavesExtra(asig, uid, sid) {
+    const k = asig + '|' + sid;
+    if (_extraCache[k]) return _extraCache[k];
+    const r = await fetch('data/' + encodeURIComponent(asig) + '/' + encodeURIComponent(uid) + '/' + encodeURIComponent(sid) + '.html');
+    if (!r.ok) return (_extraCache[k] = []);
+    const raiz = new DOMParser().parseFromString(await r.text(), 'text/html').body;
+    const lista = [];
+    raiz.querySelectorAll('.papel').forEach((papel, iBloque) => {
+      if (papel.classList.contains('pregunta') || papel.classList.contains('papel--lista')) return;
+      papel.querySelectorAll(':scope > ol').forEach(ol => {
+        const inicio = ol.start || 1;
+        Array.from(ol.children).filter(li => li.tagName === 'LI').forEach((li, i) => {
+          if (li.querySelector(':scope > details.respuesta')) return;
+          lista.push({ n: String(li.value || (inicio + i)), bloque: iBloque + 1, extra: papel.classList.contains('papel--extra'), cuaderno: !!li.closest('[data-campus="cuaderno"]') });
+        });
+      });
+    });
+    raiz.querySelectorAll('.pregunta[data-n]').forEach(q => lista.push({ n: String(q.dataset.n), bloque: 0, extra: false, cuaderno: false }));
+    const vistos = {};
+    lista.forEach(q => { vistos[q.n] = (vistos[q.n] || 0) + 1; });
+    return (_extraCache[k] = lista.filter(q => q.extra && !q.cuaderno).map(q => (vistos[q.n] > 1 ? q.bloque + '.' + q.n : q.n)));
+  }
+  /* Lee todas las páginas de una consulta (la Data API da 1000 filas por vez). */
+  async function todasLasFilas(hacer) {
+    const filas = [];
+    for (let desde = 0; ; desde += 1000) {
+      const r = await hacer().range(desde, desde + 999);
+      if (r.error) throw r.error;
+      filas.push(...r.data);
+      if (r.data.length < 1000) return filas;
+    }
+  }
+  async function cargarSubeNota(dd) {
+    const extras = {};   // sid → [claves]
+    await Promise.all(unidadesDe(dd.asig).flatMap(u => u.sesiones.map(async sid => { extras[sid] = await clavesExtra(dd.asig, u.id, sid); })));
+    if (!Object.values(extras).some(x => x.length)) return;
+    const resp = await todasLasFilas(() => sb.from('respuestas').select('correo, sesion_id, pregunta').eq('asignatura_id', dd.asig).neq('texto', ''));
+    const hechas = new Set(resp.map(x => x.correo + '|' + x.sesion_id + '|' + x.pregunta));
+    const ia = {};
+    try {
+      const filas = await todasLasFilas(() => sb.from('correccion_ia').select('correo, sesion_id, pregunta, puntos, mitad').eq('extra', true));
+      filas.forEach(x => { ia[x.correo + '|' + x.sesion_id + '|' + x.pregunta] = Number(x.puntos) * (x.mitad ? 0.5 : 1); });
+    } catch (e) { /* sin 11-correccion-ia.sql: solo las hechas */ }
+    if (d !== dd) return;   // ha cambiado de asignatura o grupo mientras tanto
+    dd.subeNota = { extras, hechas, ia, conIa: Object.keys(ia).length > 0 };
+  }
+  /* { hechas, de, bien } de un alumno en la evaluación elegida, solo en
+     sesiones que ha entregado (o con nota puesta). */
+  function subeNotaDe(correo) {
+    const sn = d.subeNota;
+    let hechas = 0, de = 0, bien = 0;
+    unidadesEv().forEach(u => u.sesiones.forEach(sid => {
+      const claves = sn.extras[sid] || [];
+      if (!claves.length || !d.entregas[correo + '|' + sid]) return;
+      de += claves.length;
+      claves.forEach(c => {
+        const k = correo + '|' + sid + '|' + c;
+        if (sn.hechas.has(k)) hechas++;
+        if (ia_ok(sn.ia[k])) bien++;
+      });
+    }));
+    return { hechas, de, bien };
+  }
+  const ia_ok = v => v !== undefined && v >= 5;
 
   function guardarAjustes() {
     clearTimeout(guardarTimer);
@@ -360,10 +436,15 @@
     f1.appendChild(el('th', '', 'Alumno'));
     unis.forEach(u => { const th = el('th', 'cuaderno__u', etiquetaU(u)); th.title = u.titulo + ': media de sus trabajos'; f1.appendChild(th); });
     const thM = el('th', 'cuaderno__gestib', 'Media de trabajos'); thM.title = 'Todas las sesiones de la evaluación, cada una con el mismo peso'; f1.appendChild(thM);
+    const sn = d.subeNota;
+    if (sn) {
+      const thS = el('th', 'cuaderno__u', '⭐ Sube nota'); thS.title = 'De las sesiones que ha entregado: «Sube nota» respondidas de las que había'; f1.appendChild(thS);
+      if (sn.conIa) { const thB = el('th', '', '⭐ bien (IA)'); thB.title = 'Sube nota con 5 o más según la IA'; f1.appendChild(thB); }
+    }
     thead.appendChild(f1);
     t.appendChild(thead);
     const tb = el('tbody');
-    const filas = [['Alumno', ...unis.map(etiquetaU), 'Media de trabajos']];
+    const filas = [['Alumno', ...unis.map(etiquetaU), 'Media de trabajos', ...(sn ? ['Sube nota hechas', 'Sube nota de', ...(sn.conIa ? ['Sube nota bien (IA)'] : [])] : [])]];
     d.alumnos.forEach(a => {
       const tr = el('tr');
       tr.appendChild(el('th', '', a.nombre));
@@ -372,6 +453,13 @@
       const m = mediaEv(a.correo);
       tr.appendChild(el('td', 'cuaderno__num cuaderno__gestib', coma(m)));
       fila.push(m === null ? '' : coma(m));
+      if (sn) {
+        const x = subeNotaDe(a.correo);
+        const td = el('td', 'cuaderno__num cuaderno__u', x.de ? `${x.hechas} de ${x.de}` : '—');
+        tr.appendChild(td);
+        fila.push(String(x.hechas), String(x.de));
+        if (sn.conIa) { tr.appendChild(el('td', 'cuaderno__num', x.de ? String(x.bien) : '—')); fila.push(String(x.bien)); }
+      }
       filas.push(fila);
       tb.appendChild(tr);
     });
