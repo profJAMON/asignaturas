@@ -35,7 +35,7 @@
   <header class="card">
     <span class="badge">Campus · profesor</span>
     <h1>Cuaderno de notas</h1>
-    <p>Calcula solo con las entregas y las notas que pones en «Respuestas». Los exámenes los escribes aquí. La última columna es la de GestIB.</p>
+    <p>Saca solo la media de los trabajos de las sesiones, con las entregas y las notas que pones en «Respuestas». El examen y la ponderación, en tu Excel: copia la hoja y pégala allí.</p>
   </header>
   <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
 
@@ -50,22 +50,21 @@
     <div class="cuaderno__dos">
       <section class="card">
         <h2>Cómo se calcula</h2>
-        <p class="cuaderno__regla"><b>Nota de unidad</b> = examen <input id="peso-examen" type="number" min="0" max="100" aria-label="Peso del examen"> % + trabajos <input id="peso-trabajos" type="number" min="0" max="100" aria-label="Peso de los trabajos"> % (si cambias uno, el otro se ajusta para sumar 100)</p>
-        <p class="cuaderno__regla"><b>Trabajos</b> = media de las sesiones de la unidad, todas con el mismo peso. A tiempo (hasta las 23:59 del día): su nota. Tarde, hasta la hora del examen: como mucho un 5. Después del examen o sin entregar: 0. Si nadie del grupo entrega una sesión, no cuenta.</p>
-        <p class="cuaderno__regla"><b>GestIB</b> = la de evaluación redondeada de 0,5 hacia arriba, como mínimo 1.</p>
-        <p class="cuaderno__regla"><b>Evaluación de cada unidad</b> = la de su examen. Sin examen todavía, la de su última sesión (provisional). Notas de la 1.ª hasta el <input id="fin1" type="date" aria-label="Último día de la 1.ª evaluación">; de la 2.ª hasta el <input id="fin2" type="date" aria-label="Último día de la 2.ª evaluación">. Peso vacío = a partes iguales.</p>
+        <p class="cuaderno__regla"><b>Trabajos de una unidad</b> = media de sus sesiones, todas con el mismo peso. A tiempo (hasta las 23:59 del día): su nota. Tarde, hasta la hora del examen: como mucho un 5. Después del examen o sin entregar: 0. Si nadie del grupo entrega una sesión, no cuenta.</p>
+        <p class="cuaderno__regla"><b>Media de trabajos</b> = media de todas las sesiones de las unidades de la evaluación, cada una con el mismo peso.</p>
+        <p class="cuaderno__regla"><b>Evaluación de cada unidad</b> = la de su examen. Sin examen todavía, la de su última sesión (provisional). Notas de la 1.ª hasta el <input id="fin1" type="date" aria-label="Último día de la 1.ª evaluación">; de la 2.ª hasta el <input id="fin2" type="date" aria-label="Último día de la 2.ª evaluación">.</p>
         <div class="campus-tabla-caja">
           <table class="campus-tabla cuaderno__unidades">
-            <thead><tr><th>Unidad</th><th>Evaluación</th><th>Peso</th></tr></thead>
+            <thead><tr><th>Unidad</th><th>Evaluación</th></tr></thead>
             <tbody id="tabla-unidades"></tbody>
           </table>
         </div>
-        <p class="cuaderno__nota" id="suma-pesos"></p>
         <p class="cuaderno__nota" id="estado-ajustes" role="status"></p>
       </section>
 
       <section class="card">
         <h2>Exámenes</h2>
+        <p class="cuaderno__nota">Solo el día y la hora: marcan hasta cuándo valen las entregas tardías y en qué evaluación cae cada unidad. La nota del examen va en tu Excel.</p>
         <ul class="cuaderno__examenes" id="lista-examenes"></ul>
         <form class="cuaderno__nuevo" id="nuevo-examen" novalidate>
           <h3>Nuevo examen</h3>
@@ -81,12 +80,9 @@
       <h2>La hoja</h2>
       <div class="campus-tabla-caja"><table class="campus-tabla cuaderno__hoja" id="hoja"></table></div>
       <div class="cuaderno__pie">
-        <button class="boton" type="button" id="copiar">Copiar la columna GestIB</button>
+        <button class="boton" type="button" id="copiar">Copiar para Excel</button>
         <span class="cuaderno__nota" id="estado-copiar" role="status"></span>
       </div>
-      <h3>Publicar a los alumnos</h3>
-      <p class="cuaderno__nota">Antes del examen ven qué nota necesitan; con el examen puesto, su nota de la unidad. La de evaluación no la ven nunca.</p>
-      <div id="publicar"></div>
     </section>
 
     <section class="card">

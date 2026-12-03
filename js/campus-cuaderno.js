@@ -2,33 +2,30 @@
    Campus — cuaderno de notas del profesor (cuaderno.html, 03/12/2026)
    ============================================================
 
-   Como un Excel que calcula solo, por asignatura, grupo y evaluación.
+   Solo la media de los TRABAJOS de las sesiones (Carles, 03/12/2026:
+   «que la nota que calcule el servidor sea únicamente la de los
+   trabajos; el examen y la ponderación, en mi Excel»). Nada de nota
+   de examen, ni de unidad, ni de evaluación, ni GestIB.
 
-   Cómo se calcula (lo cambia el profesor; se guarda en
-   cuaderno_ajustes, supabase/09-cuaderno.sql):
-     · Nota de unidad = examen × E % + trabajos × (100 − E) %   (E = 60)
-     · Trabajos = media de las sesiones de la unidad que cuentan, todas
-       con el mismo peso. Una sesión cuenta si alguien del grupo la ha
-       entregado (si no, es que no se hizo).
-     · Cada sesión (Carles, 03/12/2026):
+   Cómo se calcula (ajustes en cuaderno_ajustes, supabase/09-cuaderno.sql):
+     · Cada sesión:
          entregada hasta las 23:59 del día de la sesión → su nota
          entregada después, hasta la hora del examen    → como mucho 5
          después del examen, o sin entregar             → 0
        El día de cada sesión sale del calendario de la web, con el
-       grupo; el del examen, de la lista de exámenes de aquí (si no hay,
-       del calendario). Entregada y sin nota = «sin corregir»: no cuenta
-       hasta que se le pone nota en «Respuestas».
-     · Cada unidad cuenta en la evaluación en la que cae su EXAMEN
-       (Carles, 03/12/2026); sin examen, provisionalmente la de su
-       última sesión; se puede fijar a mano.
-     · Evaluación = media de sus unidades con el peso de cada una.
-       GestIB = redondeada de 0,5 hacia arriba, como mínimo 1.
-     · Un examen puede ser de varias unidades: la misma nota vale para
-       todas.
-
-   Publicar una unidad copia a unidad_alumno sus trabajos y el % del
-   examen (el alumno ve qué nota necesita) y, si ya tiene examen, la
-   nota de la unidad. La de evaluación no se publica.
+       grupo; el del examen, de la lista de exámenes de aquí. Entregada
+       y sin nota = «sin corregir»: no cuenta hasta que tiene nota.
+       Una sesión cuenta si alguien del grupo la ha entregado.
+     · Trabajos de una unidad = media de sus sesiones que cuentan.
+     · Media de la evaluación = media de TODAS las sesiones que cuentan
+       de las unidades de esa evaluación, cada sesión con el mismo peso.
+     · Cada unidad va a la evaluación en la que cae su examen; sin
+       examen, la de su última sesión (provisional); se puede fijar a mano.
+     · «Copiar para Excel»: la hoja entera (alumno, cada unidad y media),
+       separada por tabuladores y con coma decimal.
+   Los exámenes se apuntan aquí solo por la fecha y la hora (límite de
+   las entregas tardías, evaluación de la unidad y post-it).
+   Al alumno no se le publica ninguna media.
 
    Nombres y correos solo los ve el profesor (RLS); todo con textContent.
    ============================================================ */
@@ -64,8 +61,6 @@
     const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     return (ts) => { const p = {}; f.formatToParts(new Date(ts)).forEach(x => { p[x.type] = x.value; }); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`; };
   })();
-  /* GestIB: de 0,5 hacia arriba; como mínimo 1. */
-  const gestib = (v) => Math.max(1, Math.floor(v + 0.5 + 1e-9));
   function fechaCorta(iso) { return cal ? cal.formatearFecha(iso) : iso; }
 
   const yo = campus && campus.activo ? campus.sesion() : null;
@@ -76,7 +71,7 @@
   let sb = null;
   const base = { alumnos: [], matriculas: [], grupos: [] };
   let d = null;              // datos de la asignatura y grupo elegidos
-  let ajustes = null;        // { examen: 60, unidades: { id: { ev, peso } } }
+  let ajustes = null;        // { unidades: { id: { ev, manual } }, fin1, fin2 }
   let guardarTimer = null;
 
   /* ---------- Unidades de la asignatura (del calendario de la web) ---------- */
@@ -117,18 +112,6 @@
     const f = cal.fechasUnidad(d.asig, u.id, d.gcal);
     return { ev: evDeFecha(f && (f.fin || f.inicio)), como: 'provisional' };
   }
-  /* Peso: el que ponga el profesor; las que no tienen, se reparten a
-     partes iguales lo que falta hasta 100. */
-  function pesoDe(u) {
-    const a = ajustes.unidades[u.id] || {};
-    if (a.pesoManual) return Number(a.peso) || 0;
-    const unis = unidadesEv();
-    const fijos = unis.filter(x => (ajustes.unidades[x.id] || {}).pesoManual);
-    const resto = Math.max(0, 100 - fijos.reduce((s2, x) => s2 + (Number(ajustes.unidades[x.id].peso) || 0), 0));
-    const libres = unis.length - fijos.length;
-    return libres ? Math.round((resto / libres) * 10) / 10 : 0;
-  }
-
   /* ---------- Cargar ---------- */
   async function cargarBase() {
     sb = await campus.cliente();
@@ -170,30 +153,20 @@
       .filter(a => a.grupo_id === grupo && base.matriculas.some(m => m.correo === a.correo && m.asignatura_id === asig))
       .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     const correos = alumnos.map(a => a.correo);
-    const [aj, ex, en, no, ua] = await Promise.all([
+    const [aj, ex, en, no] = await Promise.all([
       sb.from('cuaderno_ajustes').select('datos').eq('asignatura_id', asig).eq('grupo_id', grupo).maybeSingle(),
       sb.from('examenes').select('id, unidades, dia, hora').eq('asignatura_id', asig).eq('grupo_id', grupo).order('dia'),
       sb.from('entregas').select('correo, sesion_id, entregada').eq('asignatura_id', asig),
-      sb.from('notas').select('correo, sesion_id, nota').eq('asignatura_id', asig),
-      sb.from('unidad_alumno').select('correo, unidad_id, publicada_en').eq('asignatura_id', asig)
+      sb.from('notas').select('correo, sesion_id, nota').eq('asignatura_id', asig)
     ]);
-    [aj, ex, en, no, ua].forEach(r => { if (r.error) throw r.error; });
-    const exIds = ex.data.map(e => e.id);
-    let exNotas = [];
-    if (exIds.length) {
-      const r = await sb.from('examen_notas').select('examen_id, correo, nota').in('examen_id', exIds);
-      if (r.error) throw r.error;
-      exNotas = r.data;
-    }
-    ajustes = (aj.data && aj.data.datos && aj.data.datos.unidades) ? aj.data.datos : { examen: 60, unidades: {} };
+    [aj, ex, en, no].forEach(r => { if (r.error) throw r.error; });
+    ajustes = (aj.data && aj.data.datos && aj.data.datos.unidades) ? aj.data.datos : { unidades: {} };
     unidadesDe(asig).forEach(u => { if (!ajustes.unidades[u.id]) ajustes.unidades[u.id] = {}; });
 
-    const entregas = {}, notas = {}, notaEx = {}, publicadas = {};
+    const entregas = {}, notas = {};
     en.data.filter(e => correos.includes(e.correo)).forEach(e => { entregas[e.correo + '|' + e.sesion_id] = e.entregada; });
     no.data.forEach(n => { if (n.nota !== null) notas[n.correo + '|' + n.sesion_id] = Number(n.nota); });
-    exNotas.forEach(n => { if (n.nota !== null) notaEx[n.examen_id + '|' + n.correo] = Number(n.nota); });
-    ua.data.forEach(u => { if (!publicadas[u.unidad_id] || u.publicada_en > publicadas[u.unidad_id]) publicadas[u.unidad_id] = u.publicada_en; });
-    d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas, notaEx, publicadas };
+    d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas };
     if (!alumnos.length) avisar('No hay alumnos de este grupo matriculados en esta asignatura.');
     else if (cal.tieneGrupos(asig) && !gcal) avisar('Elige en «En el calendario es» qué grupo de la web es este: sin eso no hay fechas de sesión ni de examen.', 'error');
     else avisar('');
@@ -246,32 +219,18 @@
     const vals = u.sesiones.filter(sesionCuenta).map(s => valorSesion(correo, s, u.id)).filter(x => x.v !== null).map(x => x.v);
     return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
   }
-  function notaExamen(correo, uid) {
-    const e = examenDe(uid);
-    if (!e) return null;
-    const n = d.notaEx[e.id + '|' + correo];
-    return n === undefined ? null : n;
-  }
-  function notaUnidad(correo, u) {
-    const ex = notaExamen(correo, u.id), tr = trabajos(correo, u), p = ajustes.examen / 100;
-    if (ex === null) return null;
-    if (tr === null) return ex;
-    return p * ex + (1 - p) * tr;
-  }
   function unidadesEv() {
     const ev = Number($('ev').value);
     return unidadesDe(d.asig).filter(u => evDe(u).ev === ev);
   }
-  function evaluacion(correo) {
-    let suma = 0, pesos = 0, completa = true;
-    unidadesEv().forEach(u => {
-      const p = pesoDe(u);
-      if (!p) return;
-      const n = notaUnidad(correo, u);
-      if (n === null) { completa = false; return; }
-      suma += n * p; pesos += p;
-    });
-    return { v: pesos ? suma / pesos : null, completa };
+  /* Media de la evaluación: todas las sesiones que cuentan, mismo peso. */
+  function mediaEv(correo) {
+    const vals = [];
+    unidadesEv().forEach(u => u.sesiones.filter(sesionCuenta).forEach(s => {
+      const x = valorSesion(correo, s, u.id);
+      if (x.v !== null) vals.push(x.v);
+    }));
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
   }
 
   /* ---------- Pintar ---------- */
@@ -289,8 +248,6 @@
   }
 
   function pintarAjustes() {
-    $('peso-examen').value = ajustes.examen;
-    $('peso-trabajos').value = 100 - ajustes.examen;
     $('fin1').value = ajustes.fin1 || FIN_POR_DEFECTO.fin1;
     $('fin2').value = ajustes.fin2 || FIN_POR_DEFECTO.fin2;
     const tb = $('tabla-unidades');
@@ -316,49 +273,14 @@
       const info = el('small', 'cuaderno__como' + (e.como === 'provisional' ? ' cuaderno__como--prov' : ''), (e.ev ? e.ev + '.ª · ' : '') + COMO[e.como]);
       tdEv.appendChild(info);
       tr.appendChild(tdEv);
-      const tdP = el('td');
-      if (e.ev === ev && ev) {
-        const p = el('input');
-        p.type = 'number'; p.min = 0; p.max = 100; p.step = 'any';
-        p.value = a.pesoManual ? a.peso : '';
-        p.placeholder = String(pesoDe(u)).replace('.', ',');
-        p.setAttribute('aria-label', 'Peso de ' + u.titulo + ' en la evaluación (vacío = a partes iguales)');
-        p.addEventListener('change', () => {
-          if (p.value === '') { delete a.pesoManual; delete a.peso; }
-          else { a.pesoManual = true; a.peso = Math.max(0, Math.min(100, Number(p.value) || 0)); }
-          guardarAjustes(); pintarAjustes(); pintarHoja();
-        });
-        tdP.append(p, ' %');
-      } else tdP.textContent = e.ev ? 'en la ' + e.ev + '.ª' : '—';
-      tr.appendChild(tdP);
       if (e.ev !== ev) tr.classList.add('cuaderno__otra');
       tb.appendChild(tr);
     });
-    avisoPesos();
-  }
-  function avisoPesos() {
-    const suma = Math.round(unidadesEv().reduce((s2, u) => s2 + pesoDe(u), 0));
-    $('suma-pesos').textContent = suma === 100 || !suma ? '' : 'Los pesos suman ' + suma + ' %: se reparte en proporción.';
   }
   ['fin1', 'fin2'].forEach(id => $(id).addEventListener('change', () => {
     if ($(id).value) ajustes[id] = $(id).value; else delete ajustes[id];
     guardarAjustes(); pintarTodo();
   }));
-  $('peso-examen').addEventListener('change', () => {
-    ajustes.examen = Math.max(0, Math.min(100, Number($('peso-examen').value) || 0));
-    $('peso-examen').value = ajustes.examen;
-    $('peso-trabajos').value = 100 - ajustes.examen;
-    guardarAjustes();
-    pintarHoja();
-  });
-  $('peso-trabajos').addEventListener('change', () => {
-    const t = Math.max(0, Math.min(100, Number($('peso-trabajos').value) || 0));
-    ajustes.examen = 100 - t;
-    $('peso-trabajos').value = t;
-    $('peso-examen').value = ajustes.examen;
-    guardarAjustes();
-    pintarHoja();
-  });
   $('grupo-cal').addEventListener('change', async () => {
     const v = $('grupo-cal').value;
     if (v) mapaGrupos[$('grupo').value] = v; else delete mapaGrupos[$('grupo').value];
@@ -372,7 +294,7 @@
     ul.textContent = '';
     const nombres = {};
     unidadesDe(d.asig).forEach(u => { nombres[u.id] = etiquetaU(u); });
-    if (!d.examenes.length) ul.appendChild(el('li', 'cuaderno__nota', 'Ninguno todavía. Sin examen, la nota de la unidad no sale.'));
+    if (!d.examenes.length) ul.appendChild(el('li', 'cuaderno__nota', 'Ninguno todavía. Sin examen, las entregas tardías valen como mucho 5, sin límite.'));
     d.examenes.forEach(e => {
       const li = el('li');
       li.appendChild(el('span', '', fechaCorta(e.dia) + ' · ' + e.unidades.map(u => nombres[u] || u).join(' + ')));
@@ -434,105 +356,32 @@
     const t = $('hoja');
     t.textContent = '';
     const unis = unidadesEv();
-    const thead = el('thead');
-    const f1 = el('tr'), f2 = el('tr');
-    const th0 = el('th', '', 'Alumno'); th0.rowSpan = 2; f1.appendChild(th0);
-    unis.forEach(u => {
-      const th = el('th', 'cuaderno__u', etiquetaU(u)); th.colSpan = 3; th.title = u.titulo; f1.appendChild(th);
-      ['Trab.', 'Examen', 'Unidad'].forEach(x => f2.appendChild(el('th', '', x)));
-    });
-    const thE = el('th', '', 'Evaluación'); thE.rowSpan = 2; f1.appendChild(thE);
-    const thG = el('th', 'cuaderno__gestib', 'GestIB'); thG.rowSpan = 2; f1.appendChild(thG);
-    thead.append(f1, f2);
+    const thead = el('thead'), f1 = el('tr');
+    f1.appendChild(el('th', '', 'Alumno'));
+    unis.forEach(u => { const th = el('th', 'cuaderno__u', etiquetaU(u)); th.title = u.titulo + ': media de sus trabajos'; f1.appendChild(th); });
+    const thM = el('th', 'cuaderno__gestib', 'Media de trabajos'); thM.title = 'Todas las sesiones de la evaluación, cada una con el mismo peso'; f1.appendChild(thM);
+    thead.appendChild(f1);
     t.appendChild(thead);
     const tb = el('tbody');
+    const filas = [['Alumno', ...unis.map(etiquetaU), 'Media de trabajos']];
     d.alumnos.forEach(a => {
       const tr = el('tr');
       tr.appendChild(el('th', '', a.nombre));
-      const celdasU = [];
-      unis.forEach(u => {
-        tr.appendChild(el('td', 'cuaderno__num', coma(trabajos(a.correo, u))));
-        const tdEx = el('td');
-        const e = examenDe(u.id);
-        if (e) {
-          const inp = el('input', 'cuaderno__ex');
-          inp.inputMode = 'decimal';
-          inp.dataset.examen = e.id;
-          inp.dataset.correo = a.correo;
-          inp.setAttribute('aria-label', 'Examen de ' + a.nombre + ', ' + etiquetaU(u));
-          const n = notaExamen(a.correo, u.id);
-          inp.value = n === null ? '' : String(n).replace('.', ',');
-          inp.addEventListener('change', async () => {
-            const v = leerNota(inp.value);
-            if (Number.isNaN(v)) { inp.setAttribute('aria-invalid', 'true'); avisar('La nota va de 0 a 10.', 'error'); return; }
-            inp.removeAttribute('aria-invalid');
-            const r = await sb.from('examen_notas').upsert({ examen_id: e.id, correo: a.correo, nota: v });
-            if (r.error) { avisar('No se ha guardado: ' + r.error.message, 'error'); return; }
-            if (v === null) delete d.notaEx[e.id + '|' + a.correo]; else d.notaEx[e.id + '|' + a.correo] = v;
-            avisar('');
-            /* Un examen de dos unidades: la misma nota en las dos casillas. */
-            t.querySelectorAll(`input[data-examen="${e.id}"]`).forEach(o => { if (o.dataset.correo === a.correo && o !== inp) o.value = inp.value; });
-            refrescar();
-          });
-          tdEx.appendChild(inp);
-        } else {
-          tdEx.textContent = '—';
-          tdEx.title = 'Pon el examen arriba';
-        }
-        tr.appendChild(tdEx);
-        const tdU = el('td', 'cuaderno__num cuaderno__unidad');
-        celdasU.push([u, tdU]);
-        tr.appendChild(tdU);
-      });
-      const tdEv = el('td', 'cuaderno__num');
-      const tdG = el('td', 'cuaderno__num cuaderno__gestib');
-      tr.append(tdEv, tdG);
-      function refrescar() {
-        celdasU.forEach(([u, td]) => { td.textContent = coma(notaUnidad(a.correo, u)); });
-        const ev = evaluacion(a.correo);
-        tdEv.textContent = coma(ev.v);
-        tdEv.classList.toggle('cuaderno__parcial', !ev.completa);
-        tdEv.title = !ev.completa && ev.v !== null ? 'Parcial: falta la nota de alguna unidad' : '';
-        tdG.textContent = ev.completa && ev.v !== null ? String(gestib(ev.v)) : '—';
-      }
-      refrescar();
+      const fila = [a.nombre];
+      unis.forEach(u => { const v = trabajos(a.correo, u); tr.appendChild(el('td', 'cuaderno__num', coma(v))); fila.push(v === null ? '' : coma(v)); });
+      const m = mediaEv(a.correo);
+      tr.appendChild(el('td', 'cuaderno__num cuaderno__gestib', coma(m)));
+      fila.push(m === null ? '' : coma(m));
+      filas.push(fila);
       tb.appendChild(tr);
     });
     t.appendChild(tb);
     $('copiar').onclick = async () => {
-      const valores = d.alumnos.map(a => { const ev = evaluacion(a.correo); return ev.completa && ev.v !== null ? String(gestib(ev.v)) : ''; });
       try {
-        await navigator.clipboard.writeText(valores.join('\n'));
-        $('estado-copiar').textContent = 'Copiada: pégala en GestIB con los alumnos en el mismo orden (alfabético).';
+        await navigator.clipboard.writeText(filas.map(f => f.join('\t')).join('\n'));
+        $('estado-copiar').textContent = 'Copiada: pégala en tu Excel (una fila por alumno, por orden alfabético).';
       } catch (e) { $('estado-copiar').textContent = 'No se ha podido copiar.'; }
     };
-    pintarPublicar(unis);
-  }
-
-  function pintarPublicar(unis) {
-    const caja = $('publicar');
-    caja.textContent = '';
-    unis.forEach(u => {
-      const fila = el('div', 'cuaderno__pub');
-      const b = el('button', 'boton', 'Publicar ' + etiquetaU(u));
-      b.type = 'button';
-      const pub = d.publicadas[u.id];
-      const est = el('span', 'cuaderno__nota', pub ? 'Publicada el ' + new Date(pub).toLocaleDateString('es-ES') : 'Sin publicar');
-      b.addEventListener('click', async () => {
-        b.disabled = true;
-        const filas = d.alumnos.map(a => {
-          const tr = trabajos(a.correo, u), nu = notaUnidad(a.correo, u);
-          return { correo: a.correo, asignatura_id: d.asig, unidad_id: u.id, trabajos: tr === null ? null : Math.round(tr * 100) / 100, peso_examen: ajustes.examen, nota: nu === null ? null : Math.round(nu * 100) / 100, publicada_en: new Date().toISOString() };
-        });
-        const r = await sb.from('unidad_alumno').upsert(filas);
-        b.disabled = false;
-        if (r.error) { est.textContent = 'No se ha publicado: ' + r.error.message; return; }
-        d.publicadas[u.id] = new Date().toISOString();
-        est.textContent = 'Publicada hoy: ' + (filas.some(f => f.nota !== null) ? 'ven su nota de la unidad.' : 'ven qué nota necesitan en el examen.');
-      });
-      fila.append(b, est);
-      caja.appendChild(fila);
-    });
   }
 
   /* Detalle: las sesiones de una unidad, alumno por alumno. */
@@ -593,7 +442,7 @@
   function fallo(err) {
     console.warn('[campus cuaderno]', err);
     const t = String(err && err.message || err);
-    avisar(/cuaderno_ajustes|examenes|unidad_alumno|notas|relation|does not exist|schema cache/i.test(t)
+    avisar(/cuaderno_ajustes|examenes|notas|relation|does not exist|schema cache/i.test(t)
       ? 'Falta ejecutar en Supabase supabase/08-notas.sql y supabase/09-cuaderno.sql.'
       : 'No se han podido cargar los datos: ' + t, 'error');
   }

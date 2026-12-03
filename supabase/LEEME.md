@@ -58,9 +58,9 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - Ejecutar también `10-hora-examen.sql` (hora de cada examen; el alumno ve día y hora de los exámenes de su grupo).
 
 - Ejecutar `09-cuaderno.sql` una vez (después de `08-notas.sql`). Crea `cuaderno_ajustes`, `examenes`, `examen_notas` y `unidad_alumno`.
-- `cuaderno.html` («Cuaderno» en la barra del profesor): asignatura, grupo y evaluación; % del examen (60 por defecto), evaluación y peso de cada unidad; exámenes (uno puede ser de varias unidades; opción de poner el post-it); la hoja (trabajos, examen, unidad, evaluación, GestIB) con «Copiar la columna GestIB»; el detalle de sesiones de una unidad.
+- `cuaderno.html` («Cuaderno» en el dock del profesor), **desde el 03/12/2026 solo media de trabajos** (Carles: el examen y la ponderación, en su Excel): asignatura, grupo y evaluación; evaluación de cada unidad; exámenes solo con día y hora (uno puede ser de varias unidades; opción de poner el post-it); la hoja (trabajos de cada unidad y «Media de trabajos» de la evaluación, todas las sesiones con el mismo peso) con «Copiar para Excel»; el detalle de sesiones de una unidad. Ya no se usan `examen_notas` ni `unidad_alumno` (se pueden dejar; no molestan) ni el `examen` de `cuaderno_ajustes`.
 - Reglas: a tiempo hasta las 23:59 del día de la sesión (hora de Mallorca); tarde hasta la **hora** del examen (`10-hora-examen.sql`; sin hora apuntada, todo ese día), como mucho 5; después o sin entregar, 0; una sesión que no ha entregado nadie del grupo no cuenta; entregada sin nota = «sin corregir», no cuenta hasta tener nota.
-- «Publicar Ux»: el alumno ve en «Tu escritorio» → «Mis notas» qué nota necesita en el examen (5, 7, 9) o, con el examen puesto, su nota de la unidad. La de evaluación, nunca.
+- Al alumno no se le publica ninguna media (fuera «Publicar Ux» y «Tus unidades», 03/12/2026).
 - Copia semanal: `TABLAS` incluye las cuatro tablas.
 
 ## Fase 2: responder en la web

@@ -168,6 +168,19 @@
       avisar('Para poner notas, falta ejecutar supabase/08-notas.sql.');
     }
     const asignatura = r.data[0].asignatura_id;
+    /* ¿La sesión tiene parte en el cuaderno (dibujo, esquema, tabla:
+       data-campus="cuaderno", 03/12/2026)? Entonces la nota de la web
+       (y, más adelante, la que proponga la IA) es solo de lo tecleado:
+       Carles le suma sus puntos y eso es la nota total de la sesión. */
+    let conCuaderno = false;
+    try {
+      const curso = await (await fetch('data/curso-' + encodeURIComponent(asignatura) + '.json')).json();
+      const u = (curso.unidades || []).find(x => (x.sesiones || []).includes(id));
+      if (u) {
+        const html = await (await fetch('data/' + encodeURIComponent(asignatura) + '/' + encodeURIComponent(u.id) + '/' + encodeURIComponent(id) + '.html')).text();
+        conCuaderno = /data-campus=["']cuaderno["']/.test(html);
+      }
+    } catch (e) { /* sin saberlo, sin aviso */ }
     const interruptores = [];
 
     function leerNota(txt) {
@@ -197,6 +210,7 @@
       nota.size = 4;
       nota.value = x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',');
       lNota.append(nota, ' / 10');
+      if (conCuaderno) lNota.firstChild.textContent = 'Nota total ';
       const lCom = el('label', 'campus-notas__general', 'Comentario general');
       const general = el('textarea');
       general.rows = 2;
@@ -223,9 +237,13 @@
       });
       interruptores.push({ correo: a.correo, boton: enviar });
       pie.append(lNota, lCom, enviar, estado);
+      if (conCuaderno) pie.prepend(el('p', 'campus-cuaderno-aviso campus-cuaderno-aviso--mini', '📒 Completa la nota: lo de la web + tus puntos del cuaderno.'));
       return pie;
     }
 
+    if (corregir && conCuaderno) {
+      contenido.append(el('p', 'campus-cuaderno-aviso', '📒 Esta sesión tiene parte en el cuaderno (dibujo, esquema o tabla). Lo de la web es solo lo tecleado: antes de enviar, rectifica cada nota sumando tus puntos del cuaderno. Esa es la nota total de la sesión.'));
+    }
     if (corregir) {
       const barra = el('div', 'campus-notas__barra');
       const todas = el('button', 'boton', 'Enviar todas las que tienen nota');
