@@ -18,6 +18,9 @@
        grupo; el del examen, de la lista de exámenes de aquí (si no hay,
        del calendario). Entregada y sin nota = «sin corregir»: no cuenta
        hasta que se le pone nota en «Respuestas».
+     · Cada unidad cuenta en la evaluación en la que cae su EXAMEN
+       (Carles, 03/12/2026); sin examen, provisionalmente la de su
+       última sesión; se puede fijar a mano.
      · Evaluación = media de sus unidades con el peso de cada una.
        GestIB = redondeada de 0,5 hacia arriba, como mínimo 1.
      · Un examen puede ser de varias unidades: la misma nota vale para
@@ -85,23 +88,37 @@
     if (!cal || !cal.tieneGrupos(asig)) return null;
     return campus.grupoWeb(grupoCampus, cal.datos(asig).grupos.map(g => g.id));
   }
-  function evPorDefecto(asig, u, gcal) {
-    if (/antes-de-empezar|evaluacion-inicial|examen-final/.test(u.id)) return 0;
-    const f = cal.fechasUnidad(asig, u.id, gcal);
-    const fin = f && (f.fin || f.inicio);
-    if (!fin || fin <= '2026-12-23') return 1;
-    if (fin <= '2027-03-25') return 2;
+  /* ¿En qué evaluación cuenta una unidad? (Carles, 03/12/2026) En la
+     que cae su EXAMEN, aunque alguna sesión sea de antes. Sin examen
+     todavía, provisionalmente la de su última sesión. El profesor la
+     puede fijar a mano. Los límites de cada evaluación (día en que se
+     cierran las notas) se cambian en «Cómo se calcula». */
+  const FIN_POR_DEFECTO = { fin1: '2026-12-15', fin2: '2027-03-24' };
+  function evDeFecha(f) {
+    if (!f || f <= (ajustes.fin1 || FIN_POR_DEFECTO.fin1)) return 1;
+    if (f <= (ajustes.fin2 || FIN_POR_DEFECTO.fin2)) return 2;
     return 3;
   }
-  function ajustesPorDefecto(asig, gcal) {
-    const a = { examen: 60, unidades: {} };
-    const unis = unidadesDe(asig);
-    unis.forEach(u => { a.unidades[u.id] = { ev: evPorDefecto(asig, u, gcal), peso: 0 }; });
-    [1, 2, 3].forEach(ev => {
-      const ids = unis.filter(u => a.unidades[u.id].ev === ev).map(u => u.id);
-      ids.forEach((id, i) => { a.unidades[id].peso = Math.floor(100 / ids.length) + (i < 100 % ids.length ? 1 : 0); });
-    });
-    return a;
+  /* { ev, como } — como: 'examen' | 'provisional' | 'mano' | 'fuera' */
+  function evDe(u) {
+    const a = ajustes.unidades[u.id] || {};
+    if (a.manual) return { ev: Number(a.ev) || 0, como: 'mano' };
+    if (/antes-de-empezar|evaluacion-inicial|examen-final/.test(u.id)) return { ev: 0, como: 'fuera' };
+    const ex = diaExamen(u.id);
+    if (ex) return { ev: evDeFecha(ex), como: 'examen' };
+    const f = cal.fechasUnidad(d.asig, u.id, d.gcal);
+    return { ev: evDeFecha(f && (f.fin || f.inicio)), como: 'provisional' };
+  }
+  /* Peso: el que ponga el profesor; las que no tienen, se reparten a
+     partes iguales lo que falta hasta 100. */
+  function pesoDe(u) {
+    const a = ajustes.unidades[u.id] || {};
+    if (a.pesoManual) return Number(a.peso) || 0;
+    const unis = unidadesEv();
+    const fijos = unis.filter(x => (ajustes.unidades[x.id] || {}).pesoManual);
+    const resto = Math.max(0, 100 - fijos.reduce((s2, x) => s2 + (Number(ajustes.unidades[x.id].peso) || 0), 0));
+    const libres = unis.length - fijos.length;
+    return libres ? Math.round((resto / libres) * 10) / 10 : 0;
   }
 
   /* ---------- Cargar ---------- */
@@ -149,8 +166,8 @@
       if (r.error) throw r.error;
       exNotas = r.data;
     }
-    ajustes = (aj.data && aj.data.datos && aj.data.datos.unidades) ? aj.data.datos : ajustesPorDefecto(asig, gcal);
-    unidadesDe(asig).forEach(u => { if (!ajustes.unidades[u.id]) ajustes.unidades[u.id] = { ev: evPorDefecto(asig, u, gcal), peso: 0 }; });
+    ajustes = (aj.data && aj.data.datos && aj.data.datos.unidades) ? aj.data.datos : { examen: 60, unidades: {} };
+    unidadesDe(asig).forEach(u => { if (!ajustes.unidades[u.id]) ajustes.unidades[u.id] = {}; });
 
     const entregas = {}, notas = {}, notaEx = {}, publicadas = {};
     en.data.filter(e => correos.includes(e.correo)).forEach(e => { entregas[e.correo + '|' + e.sesion_id] = e.entregada; });
@@ -217,12 +234,12 @@
   }
   function unidadesEv() {
     const ev = Number($('ev').value);
-    return unidadesDe(d.asig).filter(u => ajustes.unidades[u.id] && ajustes.unidades[u.id].ev === ev);
+    return unidadesDe(d.asig).filter(u => evDe(u).ev === ev);
   }
   function evaluacion(correo) {
     let suma = 0, pesos = 0, completa = true;
     unidadesEv().forEach(u => {
-      const p = Number(ajustes.unidades[u.id].peso) || 0;
+      const p = pesoDe(u);
       if (!p) return;
       const n = notaUnidad(correo, u);
       if (n === null) { completa = false; return; }
@@ -248,39 +265,59 @@
   function pintarAjustes() {
     $('peso-examen').value = ajustes.examen;
     $('peso-trabajos').textContent = 100 - ajustes.examen;
+    $('fin1').value = ajustes.fin1 || FIN_POR_DEFECTO.fin1;
+    $('fin2').value = ajustes.fin2 || FIN_POR_DEFECTO.fin2;
     const tb = $('tabla-unidades');
     tb.textContent = '';
     const ev = Number($('ev').value);
+    const COMO = { examen: 'por su examen', provisional: 'provisional: aún sin examen', mano: 'puesta a mano', fuera: 'no cuenta' };
     unidadesDe(d.asig).forEach(u => {
       const a = ajustes.unidades[u.id];
+      const e = evDe(u);
       const tr = el('tr');
       tr.appendChild(el('td', '', u.titulo));
       const tdEv = el('td');
       const sel = el('select');
       sel.setAttribute('aria-label', 'Evaluación de ' + u.titulo);
+      sel.appendChild(Object.assign(el('option', '', 'Automática'), { value: 'auto' }));
       [['0', 'No cuenta'], ['1', '1.ª'], ['2', '2.ª'], ['3', '3.ª']].forEach(([v, t]) => sel.appendChild(Object.assign(el('option', '', t), { value: v })));
-      sel.value = String(a.ev);
-      sel.addEventListener('change', () => { a.ev = Number(sel.value); guardarAjustes(); pintarTodo(); });
+      sel.value = a.manual ? String(a.ev) : 'auto';
+      sel.addEventListener('change', () => {
+        if (sel.value === 'auto') { delete a.manual; delete a.ev; } else { a.manual = true; a.ev = Number(sel.value); }
+        guardarAjustes(); pintarTodo();
+      });
       tdEv.appendChild(sel);
+      const info = el('small', 'cuaderno__como' + (e.como === 'provisional' ? ' cuaderno__como--prov' : ''), (e.ev ? e.ev + '.ª · ' : '') + COMO[e.como]);
+      tdEv.appendChild(info);
       tr.appendChild(tdEv);
       const tdP = el('td');
-      if (a.ev === ev && ev) {
+      if (e.ev === ev && ev) {
         const p = el('input');
-        p.type = 'number'; p.min = 0; p.max = 100; p.value = a.peso;
-        p.setAttribute('aria-label', 'Peso de ' + u.titulo + ' en la evaluación');
-        p.addEventListener('change', () => { a.peso = Math.max(0, Math.min(100, Number(p.value) || 0)); guardarAjustes(); pintarHoja(); avisoPesos(); });
+        p.type = 'number'; p.min = 0; p.max = 100; p.step = 'any';
+        p.value = a.pesoManual ? a.peso : '';
+        p.placeholder = String(pesoDe(u)).replace('.', ',');
+        p.setAttribute('aria-label', 'Peso de ' + u.titulo + ' en la evaluación (vacío = a partes iguales)');
+        p.addEventListener('change', () => {
+          if (p.value === '') { delete a.pesoManual; delete a.peso; }
+          else { a.pesoManual = true; a.peso = Math.max(0, Math.min(100, Number(p.value) || 0)); }
+          guardarAjustes(); pintarAjustes(); pintarHoja();
+        });
         tdP.append(p, ' %');
-      } else tdP.textContent = a.ev ? 'en la ' + a.ev + '.ª' : '—';
+      } else tdP.textContent = e.ev ? 'en la ' + e.ev + '.ª' : '—';
       tr.appendChild(tdP);
-      if (a.ev !== ev) tr.classList.add('cuaderno__otra');
+      if (e.ev !== ev) tr.classList.add('cuaderno__otra');
       tb.appendChild(tr);
     });
     avisoPesos();
   }
   function avisoPesos() {
-    const suma = unidadesEv().reduce((s, u) => s + (Number(ajustes.unidades[u.id].peso) || 0), 0);
+    const suma = Math.round(unidadesEv().reduce((s2, u) => s2 + pesoDe(u), 0));
     $('suma-pesos').textContent = suma === 100 || !suma ? '' : 'Los pesos suman ' + suma + ' %: se reparte en proporción.';
   }
+  ['fin1', 'fin2'].forEach(id => $(id).addEventListener('change', () => {
+    if ($(id).value) ajustes[id] = $(id).value; else delete ajustes[id];
+    guardarAjustes(); pintarTodo();
+  }));
   $('peso-examen').addEventListener('change', () => {
     ajustes.examen = Math.max(0, Math.min(100, Number($('peso-examen').value) || 0));
     $('peso-trabajos').textContent = 100 - ajustes.examen;

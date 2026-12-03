@@ -9622,3 +9622,6 @@ a.panel-chip:hover { text-decoration: underline; }
 .cuaderno__unidades td:last-child { white-space: nowrap; }
 .cuaderno__diahora { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .cuaderno input[type="time"], .cuaderno__hora { min-height: 40px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+.cuaderno__como { display: block; margin-top: 0.25rem; color: var(--text-dim); font-size: 0.78rem; }
+.cuaderno__como--prov { color: var(--accent-warm); }
+.cuaderno__unidades input[type="number"] { width: 4.5em; }
