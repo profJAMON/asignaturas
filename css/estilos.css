@@ -4024,6 +4024,17 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
 }
 .leccion .papel--extra { background-color: transparent; }
 .leccion .papel li { overflow-wrap: anywhere; }
+/* Que el texto no se salga de las rayas (03/12/2026): el código, las
+   negritas, los enlaces a la actividad y los «Ver respuesta» hacían más
+   alta alguna línea y, de ahí para abajo, el texto caía entre rayas.
+   Lo de dentro de una línea no puede crecerla; el desplegable mide rayas
+   enteras (cerrado, una). */
+.leccion .papel :is(li, p) :is(code, kbd, a, strong, em, span, b, i, sub, sup, small, mark) { line-height: 1; }
+.leccion .papel details,
+.leccion .papel details[open] { margin: 0; padding: 0 1rem; border-top: 0; border-bottom: 0; border-radius: 0; }
+.leccion .papel details > summary,
+.leccion .papel details[open]:not(.pasos__mas) > summary { margin: 0; line-height: var(--paso-linea); }
+.leccion .papel details > :last-child:not(summary) { margin-bottom: 0; }
 @media (max-width: 640px) {
   .leccion .papel {
     padding-left: 2.1rem;
