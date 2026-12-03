@@ -49,7 +49,7 @@
       <section class="card">
         <h2>Cómo se calcula</h2>
         <p class="cuaderno__regla"><b>Nota de unidad</b> = examen <input id="peso-examen" type="number" min="0" max="100" aria-label="Peso del examen"> % + trabajos <span id="peso-trabajos">40</span> %</p>
-        <p class="cuaderno__regla"><b>Trabajos</b> = media de las sesiones de la unidad, todas con el mismo peso. A tiempo (hasta las 23:59 del día): su nota. Tarde, hasta el día del examen: como mucho un 5. Después del examen o sin entregar: 0. Si nadie del grupo entrega una sesión, no cuenta.</p>
+        <p class="cuaderno__regla"><b>Trabajos</b> = media de las sesiones de la unidad, todas con el mismo peso. A tiempo (hasta las 23:59 del día): su nota. Tarde, hasta la hora del examen: como mucho un 5. Después del examen o sin entregar: 0. Si nadie del grupo entrega una sesión, no cuenta.</p>
         <p class="cuaderno__regla"><b>GestIB</b> = la de evaluación redondeada de 0,5 hacia arriba, como mínimo 1.</p>
         <div class="campus-tabla-caja">
           <table class="campus-tabla cuaderno__unidades">
@@ -66,7 +66,7 @@
         <ul class="cuaderno__examenes" id="lista-examenes"></ul>
         <form class="cuaderno__nuevo" id="nuevo-examen" novalidate>
           <h3>Nuevo examen</h3>
-          <label>Día<input id="nuevo-dia" type="date"></label>
+          <div class="cuaderno__diahora"><label>Día<input id="nuevo-dia" type="date"></label><label>Hora<input id="nuevo-hora" type="time"></label></div>
           <fieldset><legend>Unidades que entran</legend><div id="nuevo-unidades"></div></fieldset>
           <label class="cuaderno__check"><input type="checkbox" id="nuevo-aviso" checked> Poner también el post-it del examen</label>
           <button class="boton" type="submit">Guardar examen</button>

@@ -76,10 +76,21 @@
     const d = cal && cal.datos(asig);
     return d && d.sesiones ? d.sesiones[sesionId] || null : null;
   }
+  /* El examen de la unidad de una sesión: { dia, hora } o null. Primero
+     el que ha puesto el profesor en el cuaderno (examenes, con su hora;
+     supabase/10-hora-examen.sql); si no, el del calendario de la web. */
+  let examenesBD = [];
   function examenDe(asig, sesionId) {
     const s = sesionInfo(asig, sesionId);
     if (!s || !s.unidad) return null;
-    return cal.fechaExamen(asig, s.unidad, grupoDe(asig));
+    const e = examenesBD.find(x => x.asignatura_id === asig && (x.unidades || []).includes(s.unidad));
+    if (e) return { dia: e.dia, hora: e.hora ? String(e.hora).slice(0, 5) : null };
+    const dia = cal.fechaExamen(asig, s.unidad, grupoDe(asig));
+    return dia ? { dia, hora: null } : null;
+  }
+  function ahoraLocal() {
+    const d = new Date();
+    return iso(d.getFullYear(), d.getMonth(), d.getDate()) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   }
   function enlace(asig, sesionId) { return urlSesion(sesionId) + '&a=' + encodeURIComponent(asig); }
   function nombreCorto(asig) { const a = asignaturaPorId(asig); return a ? (a.corto || a.nombre) : asig; }
@@ -107,6 +118,10 @@
   async function pintarPendientes() {
     const caja = $('pendientes');
     const sb = await campus.cliente();
+    try {
+      const ex = await sb.from('examenes').select('asignatura_id, unidades, dia, hora');
+      if (!ex.error) examenesBD = ex.data;
+    } catch (e) { /* sin la tabla: el del calendario */ }
     const [mias, resp] = await Promise.all([
       sb.from('entregas').select('sesion_id').eq('correo', yo.correo),
       sb.from('respuestas').select('sesion_id, asignatura_id').eq('correo', yo.correo)
@@ -142,9 +157,10 @@
       if (p.fecha) meta.push((p.fecha < HOY ? 'era el ' : 'es el ') + largo(p.fecha));
       li.appendChild(el('span', 'panel-pend__meta', meta.join(' · ')));
       let estado, tipo;
-      if (p.examen && HOY > p.examen) { estado = 'Pasado el examen: ya cuenta como 0'; tipo = 'cero'; }
-      else if (!p.fecha || HOY <= p.fecha) { estado = 'A tiempo: hasta hoy a las 23:59'; tipo = 'ok'; }
-      else { estado = 'Tarde: como mucho un 5' + (p.examen ? ', hasta el examen del ' + largo(p.examen) : ''); tipo = 'tarde'; }
+      const lim = p.examen ? p.examen.dia + ' ' + (p.examen.hora || '23:59') : null;
+      if (lim && ahoraLocal() >= lim) { estado = 'Pasado el examen: ya cuenta como 0'; tipo = 'cero'; }
+      else if (!p.fecha || HOY <= p.fecha) { estado = 'A tiempo: hasta ' + (!p.fecha || p.fecha === HOY ? 'hoy' : 'el ' + largo(p.fecha)) + ' a las 23:59'; tipo = 'ok'; }
+      else { estado = 'Tarde: como mucho un 5' + (p.examen ? ', hasta el examen del ' + largo(p.examen.dia) + (p.examen.hora ? ' a las ' + p.examen.hora : '') : ''); tipo = 'tarde'; }
       li.appendChild(el('span', 'panel-pend__estado panel-pend__estado--' + tipo, estado));
       ul.appendChild(li);
     });

@@ -12,7 +12,7 @@
        entregado (si no, es que no se hizo).
      · Cada sesión (Carles, 03/12/2026):
          entregada hasta las 23:59 del día de la sesión → su nota
-         entregada después, hasta el día del examen     → como mucho 5
+         entregada después, hasta la hora del examen    → como mucho 5
          después del examen, o sin entregar             → 0
        El día de cada sesión sale del calendario de la web, con el
        grupo; el del examen, de la lista de exámenes de aquí (si no hay,
@@ -56,6 +56,11 @@
     return (ts) => f.format(new Date(ts));
   })();
   const HOY = diaLocal(Date.now());
+  /* Día y hora de un instante, en hora de Mallorca: «2026-12-10 09:30». */
+  const momentoLocal = (() => {
+    const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    return (ts) => { const p = {}; f.formatToParts(new Date(ts)).forEach(x => { p[x.type] = x.value; }); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`; };
+  })();
   /* GestIB: de 0,5 hacia arriba; como mínimo 1. */
   const gestib = (v) => Math.max(1, Math.floor(v + 0.5 + 1e-9));
   function fechaCorta(iso) { return cal ? cal.formatearFecha(iso) : iso; }
@@ -131,7 +136,7 @@
     const correos = alumnos.map(a => a.correo);
     const [aj, ex, en, no, ua] = await Promise.all([
       sb.from('cuaderno_ajustes').select('datos').eq('asignatura_id', asig).eq('grupo_id', grupo).maybeSingle(),
-      sb.from('examenes').select('id, unidades, dia').eq('asignatura_id', asig).eq('grupo_id', grupo).order('dia'),
+      sb.from('examenes').select('id, unidades, dia, hora').eq('asignatura_id', asig).eq('grupo_id', grupo).order('dia'),
       sb.from('entregas').select('correo, sesion_id, entregada').eq('asignatura_id', asig),
       sb.from('notas').select('correo, sesion_id, nota').eq('asignatura_id', asig),
       sb.from('unidad_alumno').select('correo, unidad_id, publicada_en').eq('asignatura_id', asig)
@@ -171,16 +176,24 @@
     const e = examenDe(uid);
     return e ? e.dia : cal.fechaExamen(d.asig, uid, d.gcal);
   }
+  /* Hasta cuándo vale una entrega tarde (Carles, 03/12/2026): hasta la
+     HORA del examen. Sin hora apuntada, todo ese día. «dia HH:MM». */
+  function limiteExamen(uid) {
+    const e = examenDe(uid);
+    const dia = diaExamen(uid);
+    if (!dia) return null;
+    return dia + ' ' + (e && e.hora ? String(e.hora).slice(0, 5) : '23:59');
+  }
   function sesionCuenta(sid) { return d.alumnos.some(a => d.entregas[a.correo + '|' + sid]); }
 
   /* { v, estado } de un alumno en una sesión. estado: ok | tarde | fuera | falta | sincorregir */
   function valorSesion(correo, sid, uid) {
     const ent = d.entregas[correo + '|' + sid];
     const dia = cal.fechaSesion(d.asig, sid, d.gcal);
-    const exa = diaExamen(uid);
-    if (!ent) return { v: 0, estado: exa && HOY > exa ? 'fuera' : 'falta' };
+    const lim = limiteExamen(uid);
+    if (!ent) return { v: 0, estado: lim && momentoLocal(Date.now()) >= lim ? 'fuera' : 'falta' };
     const cuando = diaLocal(ent);
-    if (exa && cuando > exa) return { v: 0, estado: 'fuera' };
+    if (lim && momentoLocal(ent) >= lim) return { v: 0, estado: 'fuera' };
     const n = d.notas[correo + '|' + sid];
     if (n === undefined) return { v: null, estado: 'sincorregir' };
     if (!dia || cuando <= dia) return { v: n, estado: 'ok' };
@@ -284,6 +297,19 @@
     d.examenes.forEach(e => {
       const li = el('li');
       li.appendChild(el('span', '', fechaCorta(e.dia) + ' · ' + e.unidades.map(u => nombres[u] || u).join(' + ')));
+      const hora = el('input', 'cuaderno__hora');
+      hora.type = 'time';
+      hora.value = e.hora ? String(e.hora).slice(0, 5) : '';
+      hora.setAttribute('aria-label', 'Hora del examen del ' + fechaCorta(e.dia));
+      if (!e.hora) hora.title = 'Sin hora: las entregas tarde valen todo ese día';
+      hora.addEventListener('change', async () => {
+        const r = await sb.from('examenes').update({ hora: hora.value || null }).eq('id', e.id);
+        if (r.error) { avisar('No se ha guardado la hora: ' + r.error.message, 'error'); return; }
+        e.hora = hora.value || null;
+        avisar('Hora guardada.', 'ok');
+        pintarHoja(); pintarSesiones();
+      });
+      li.appendChild(hora);
       const b = el('button', 'cuaderno__borrar', 'Borrar');
       b.type = 'button';
       b.addEventListener('click', async () => {
@@ -310,15 +336,17 @@
   $('nuevo-examen').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const dia = $('nuevo-dia').value;
+    const hora = $('nuevo-hora').value;
     const unidades = [...$('nuevo-unidades').querySelectorAll('input:checked')].map(c => c.value);
-    if (!dia || !unidades.length) { avisar('Pon el día y marca al menos una unidad.', 'error'); return; }
-    const r = await sb.from('examenes').insert({ asignatura_id: d.asig, grupo_id: d.grupo, unidades, dia });
+    if (!dia || !hora || !unidades.length) { avisar('Pon el día, la hora y al menos una unidad.', 'error'); return; }
+    const r = await sb.from('examenes').insert({ asignatura_id: d.asig, grupo_id: d.grupo, unidades, dia, hora });
     if (r.error) { avisar('No se ha podido guardar: ' + r.error.message, 'error'); return; }
     if ($('nuevo-aviso').checked && dia >= HOY) {
       const nombres = unidadesDe(d.asig).filter(u => unidades.includes(u.id)).map(u => u.titulo.replace(/^(Unidad|Bloque)\s+(\d+)\.\s*/i, '$1 $2: '));
-      await sb.from('avisos').insert({ tipo: 'examen', asignatura_id: d.asig, grupo_id: d.grupo, titulo: nombres.join(' y ').slice(0, 120), dia });
+      await sb.from('avisos').insert({ tipo: 'examen', asignatura_id: d.asig, grupo_id: d.grupo, titulo: nombres.join(' y ').slice(0, 120), texto: 'A las ' + hora + '.', dia });
     }
     $('nuevo-dia').value = '';
+    $('nuevo-hora').value = '';
     avisar('Examen guardado.' + ($('nuevo-aviso').checked && dia >= HOY ? ' Y su post-it, en «Avisos».' : ''), 'ok');
     await cargar();
   });
@@ -471,8 +499,9 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    const ex = diaExamen(u.id);
-    $('sesiones-nota').textContent = ex ? 'Examen: ' + fechaCorta(ex) + '. Entregas tardías válidas hasta ese día.' : 'Esta unidad aún no tiene examen: las entregas tardías valen como mucho 5, sin límite.';
+    const ex = diaExamen(u.id), lim = limiteExamen(u.id);
+    const conHora = examenDe(u.id) && examenDe(u.id).hora;
+    $('sesiones-nota').textContent = ex ? 'Examen: ' + fechaCorta(ex) + (conHora ? ' a las ' + lim.slice(11) + '. Entregas tardías válidas hasta esa hora.' : '. Sin hora apuntada: entregas tardías válidas todo ese día.') : 'Esta unidad aún no tiene examen: las entregas tardías valen como mucho 5, sin límite.';
   }
   $('ver-unidad').addEventListener('change', pintarSesiones);
 

@@ -9620,3 +9620,5 @@ a.panel-chip:hover { text-decoration: underline; }
 .cuaderno__ley span { margin-right: 0.8rem; font-family: var(--font-mono); font-size: 0.85rem; }
 .cuaderno .campus-tabla tbody th { font-family: var(--font-body); font-size: 0.95rem; color: var(--text); }
 .cuaderno__unidades td:last-child { white-space: nowrap; }
+.cuaderno__diahora { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.cuaderno input[type="time"], .cuaderno__hora { min-height: 40px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
