@@ -122,7 +122,10 @@
 
     /* 1. Siempre: el listado de asignaturas. Es "la página actual" solo
           en la portada sin asignatura elegida. */
-    nav.appendChild(crearEnlace('Asignaturas', 'index.html', enPortada && !asignatura));
+    /*    Con el campus y alguien dentro no hay portada: la portada es su
+          escritorio (Carles, 03/12/2026), que va en el punto 4. */
+    const conEscritorio = !!(window.campus && window.campus.activo && window.campus.sesion());
+    if (!conEscritorio) nav.appendChild(crearEnlace('Asignaturas', 'index.html', enPortada && !asignatura));
 
     /* 2. Las unidades de la asignatura abierta. No existe si todavía no
           hay ninguna elegida. */
@@ -148,7 +151,7 @@
           configurado; si no, la barra queda como siempre. */
     if (window.campus && window.campus.activo) {
       const dentro = window.campus.sesion();
-      if (dentro) nav.appendChild(crearEnlace(dentro.rol === 'profesor' ? 'Escritorio' : 'Tu escritorio', 'panel.html', pagina === 'panel.html'));
+      if (dentro) nav.insertBefore(crearEnlace(dentro.rol === 'profesor' ? 'Escritorio' : 'Tu escritorio', 'panel.html', pagina === 'panel.html'), nav.firstChild);
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Respuestas', 'revisar.html', false));
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Avisos', 'avisos.html', pagina === 'avisos.html'));
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Cuaderno', 'cuaderno.html', false));

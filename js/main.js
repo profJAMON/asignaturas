@@ -9,8 +9,14 @@
 
 const _asignaturaPortada = asignaturaDeLaUrl();
 
-cargarBarraLateral(null, _asignaturaPortada);
-arrancarPortada();
+/* En el escritorio del campus (panel.html, data-solo-semana) solo se
+   usa el bloque «Esta semana»: allí no hay portada (Carles, 03/12/2026). */
+if (document.documentElement.hasAttribute('data-solo-semana')) {
+  pintarSemana();
+} else {
+  cargarBarraLateral(null, _asignaturaPortada);
+  arrancarPortada();
+}
 
 function arrancarPortada() {
   if (_asignaturaPortada) {

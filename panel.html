@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-pagina="escritorio" data-escritorio>
+<html lang="es" data-pagina="escritorio" data-escritorio data-solo-semana>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,6 +40,7 @@
   <div class="esc-zona" id="zona-alumno">
     <nav class="esc-carpetas" id="carpetas" aria-label="Tus asignaturas"></nav>
 
+    <div class="esc-col">
     <section class="esc-mision esc-cristal" aria-labelledby="mision-titulo">
       <p class="esc-etq" id="hola">Tu misión de hoy</p>
       <h1 class="esc-mision__titulo" id="mision-titulo">Mirando qué toca hoy…</h1>
@@ -51,11 +52,14 @@
         <div class="panel-seguirs" id="seguir"></div>
       </details>
     </section>
+      <section class="esc-semana esc-cristal" id="portada-semana" hidden></section>
+    </div>
   </div>
 
   <!-- ===== Escritorio del profesor ===== -->
   <div class="esc-zona" id="zona-profe" hidden>
     <nav class="esc-carpetas" id="carpetas-profe" aria-label="Asignaturas"></nav>
+    <div class="esc-col">
     <section class="esc-mision esc-cristal" aria-labelledby="actividad-titulo">
       <span class="esc-profe" id="modo-profe">Modo profesor</span>
       <p class="esc-etq" id="actividad-cuando">Hoy</p>
@@ -63,6 +67,8 @@
       <div class="esc-cifras" id="cifras"></div>
       <a class="esc-boton" href="revisar.html">Corregir y poner notas</a>
     </section>
+      <div id="semana-profe"></div>
+    </div>
   </div>
 
   <!-- ===== Dock ===== -->
@@ -159,5 +165,6 @@
 <script src="js/escritorio.js"></script>
 <script src="js/campus-panel.js"></script>
 <script src="js/campus-escritorio-profe.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

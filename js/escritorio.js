@@ -106,7 +106,11 @@
       document.documentElement.dataset.rol = r;
       dock.querySelectorAll('[data-rol]').forEach(b => { b.hidden = b.dataset.rol !== r; });
       dock.hidden = false;
-      if (r === 'profesor') { $('zona-alumno').hidden = true; $('zona-profe').hidden = false; }
+      if (r === 'profesor') {
+        $('zona-alumno').hidden = true; $('zona-profe').hidden = false;
+        const sem = $('portada-semana'), sitio = $('semana-profe');
+        if (sem && sitio) sitio.replaceWith(sem);
+      }
     },
     badge(id, n) {
       const b = $(id); if (!b) return;

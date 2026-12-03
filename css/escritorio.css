@@ -17,7 +17,7 @@
    dos (guia-web.md §4).
    ============================================================ */
 
-:root[data-escritorio] {
+:root:is([data-escritorio], [data-escritorio-web]) {
   --esc-fondo: #16161a;
   --esc-fondo-a: #2b3447;
   --esc-fondo-b: #251f30;
@@ -53,7 +53,7 @@
   --esc-ic-cuaderno: #7c3aed;
   --esc-ic-fondo: #db2777;
 }
-:root[data-escritorio][data-tema="claro"] {
+:root:is([data-escritorio], [data-escritorio-web])[data-tema="claro"] {
   --esc-fondo: #f8f7f4;
   --esc-fondo-a: #ece6d8;
   --esc-fondo-b: #e8ecef;
@@ -364,3 +364,82 @@ a.esc-fila:hover { background: var(--esc-brillo); }
 
 /* En las páginas sin selector de idioma, el aspecto y el reloj van a la derecha. */
 :root[data-escritorio] .barra__nav + .selector-aspecto { margin-left: auto; }
+
+
+/* ============================================================
+   Los apuntes con el aire del escritorio (03/12/2026)
+   ============================================================
+   index.html, tema.html y calendario.html llevan data-escritorio-web.
+   Toda la web: el fondo y la barra de cristal del escritorio.
+   Portada general y portada de cada asignatura: las tarjetas pasan a
+   cristal, con el color solo en el icono (como las carpetas).
+   Las sesiones se quedan con su lectura de siempre (menú, índice,
+   bloques): solo cambian fondo y barra. */
+:root[data-escritorio-web] body {
+  background:
+    radial-gradient(1100px 700px at 78% 25%, var(--esc-fondo-a) 0%, transparent 65%),
+    radial-gradient(800px 600px at 10% 100%, var(--esc-fondo-b) 0%, transparent 60%),
+    linear-gradient(165deg, var(--esc-fondo-c), var(--esc-fondo-d));
+  background-attachment: fixed;
+}
+:root[data-escritorio-web] body::before { display: none; }
+:root[data-escritorio-web] .barra {
+  background: var(--esc-barra);
+  border-bottom-color: var(--esc-borde);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+:root[data-escritorio-web]:is([data-pagina="portada"], [data-pagina="asignatura"]) .main-content {
+  --surface: var(--esc-campo);
+  --surface-2: var(--esc-brillo);
+  --border: var(--esc-borde);
+}
+:root[data-escritorio-web]:is([data-pagina="portada"], [data-pagina="asignatura"]) :is(.main-content > .card, .terminal, .unidad-card, .continuar-asig) {
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 20px;
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+}
+:root[data-escritorio-web][data-pagina="portada"] .main-content > .card h1 { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.02em; }
+
+/* Las tarjetas de asignatura, como carpetas de cristal. */
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card { --c: var(--esc-op); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="1"] { --c: var(--esc-inst); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="2"] { --c: var(--esc-proy); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card,
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover {
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 6px 20px 20px 20px;
+  box-shadow: var(--esc-sombra);
+  color: var(--esc-texto);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+  margin-top: 12px;
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card::after {
+  content: ""; position: absolute; left: -1px; top: -11px; width: 40%; height: 12px;
+  border-radius: 10px 12px 0 0; background: var(--esc-brillo);
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover { transform: translateY(-3px); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card__icono {
+  width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: var(--esc-sombra-chica);
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card__icono svg { width: 40px; height: 40px; }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card .asignatura-card__titulo,
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover .asignatura-card__titulo {
+  color: var(--esc-texto); font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em;
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card :is(.asignatura-card__descripcion, .asignatura-card__meta, .asignatura-card__numero) { color: var(--esc-dim); -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover { transform: none; }
+}
+
+/* «Esta semana» en el escritorio (la pinta js/main.js con
+   data-solo-semana): debajo de la misión, en cristal. */
+.esc-col { display: grid; gap: 22px; min-width: 0; }
+.esc-semana { padding: 22px 26px 24px; min-width: 0; }
+.esc-semana[hidden] { display: none; }
+.esc-semana .seccion__titulo { margin: 0 0 14px; font: 500 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--esc-dim); }
+.esc-semana .vacio { margin: 10px 0 0; color: var(--esc-dim); }
