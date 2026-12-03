@@ -14,7 +14,10 @@
         Carles, 03/12/2026). Al lado, cómo puntúa: a tiempo hasta las
         23:59 del día; después, como mucho un 5 hasta el examen.
         Función sesiones_hechas() en supabase/07-panel.sql.
-     4. «Tu mes»: lunes a viernes, con las sesiones de sus asignaturas
+     4. «Tus notas»: cada actividad con la nota que ha ENVIADO el
+        profesor, sin medias. Al abrirla, su respuesta y el comentario
+        en cada pregunta (supabase/08-notas.sql).
+     5. «Tu mes»: lunes a viernes, con las sesiones de sus asignaturas
         (del calendario de la web, con su grupo), los exámenes y los
         avisos. Cada sesión abre sus apuntes.
 
@@ -148,7 +151,59 @@
     caja.appendChild(ul);
   }
 
-  /* ---------- 4. Tu mes ---------- */
+  /* ---------- 4. Tus notas ---------- */
+  async function pintarNotas() {
+    const caja = $('notas');
+    const sb = await campus.cliente();
+    const [n, c, r] = await Promise.all([
+      sb.from('notas').select('asignatura_id, sesion_id, nota, comentario, enviada_en').eq('correo', yo.correo).eq('enviada', true).order('enviada_en', { ascending: false }),
+      sb.from('comentarios').select('sesion_id, pregunta, texto').eq('correo', yo.correo),
+      sb.from('respuestas').select('sesion_id, pregunta, enunciado, texto').eq('correo', yo.correo)
+    ]);
+    caja.textContent = '';
+    if (n.error) { caja.appendChild(el('p', 'panel__vacio', 'Todavía no hay notas.')); return; }
+    if (!n.data.length) { caja.appendChild(el('p', 'panel__vacio', 'Todavía no te he enviado ninguna nota.')); return; }
+    const coms = {};
+    (c.data || []).forEach(x => { if (x.texto) coms[x.sesion_id + '|' + x.pregunta] = x.texto; });
+    const resp = {};
+    (r.data || []).forEach(x => { (resp[x.sesion_id] = resp[x.sesion_id] || []).push(x); });
+    const semana = Date.now() - 7 * 86400000;
+    const lista = el('div', 'panel-notas');
+    n.data.forEach(x => {
+      const info = sesionInfo(x.asignatura_id, x.sesion_id);
+      const det = el('details', 'panel-nota');
+      const sum = el('summary', 'panel-nota__fila');
+      const txt = el('span', 'panel-nota__texto');
+      const t = el('span', 'panel-nota__titulo', info ? info.titulo : x.sesion_id);
+      if (x.enviada_en && new Date(x.enviada_en).getTime() > semana) t.appendChild(el('span', 'panel-nota__nueva', 'Nueva'));
+      txt.appendChild(t);
+      txt.appendChild(el('span', 'panel-nota__meta', nombreCorto(x.asignatura_id)));
+      if (x.comentario) txt.appendChild(el('span', 'panel-nota__coment', x.comentario));
+      sum.appendChild(txt);
+      sum.appendChild(el('span', 'panel-nota__sello', String(x.nota).replace('.', ',')));
+      det.appendChild(sum);
+      const filas = (resp[x.sesion_id] || []).sort((p, q) => String(p.pregunta).localeCompare(String(q.pregunta), 'es', { numeric: true }));
+      const cuerpo = el('div', 'panel-nota__cuerpo');
+      if (!filas.length) cuerpo.appendChild(el('p', 'panel__vacio', 'Esta la hiciste en papel.'));
+      filas.forEach(f => {
+        const b = el('div', 'panel-nota__preg');
+        b.appendChild(el('p', 'panel-nota__enun', f.pregunta + '. ' + f.enunciado));
+        b.appendChild(el('p', 'panel-nota__resp', f.texto || '(vacía)'));
+        const cm = coms[x.sesion_id + '|' + f.pregunta];
+        if (cm) b.appendChild(el('p', 'panel-nota__coment', cm));
+        cuerpo.appendChild(b);
+      });
+      const ir = el('a', 'panel-nota__ir', 'Abrir la sesión →');
+      ir.href = enlace(x.asignatura_id, x.sesion_id);
+      cuerpo.appendChild(ir);
+      det.appendChild(cuerpo);
+      lista.appendChild(det);
+    });
+    caja.appendChild(lista);
+    retraducir();
+  }
+
+  /* ---------- 5. Tu mes ---------- */
   let avisos = [];
   let mesVisto = (() => { const p = partes(HOY); return { a: p.a, m: p.m }; })();
 
@@ -244,6 +299,11 @@
     .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia').order('dia'))
     .then(r => { if (r && !r.error) { avisos = r.data; pintarMes(); } })
     .catch(() => {});
+  pintarNotas().catch(err => {
+    console.warn('[campus panel]', err);
+    $('notas').textContent = '';
+    $('notas').appendChild(el('p', 'panel__vacio', 'No se han podido mirar las notas. Prueba a recargar.'));
+  });
   pintarPendientes().catch(err => {
     console.warn('[campus panel]', err);
     $('pendientes').textContent = '';

@@ -46,6 +46,13 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - `panel.html` («Tu panel» en la barra del alumno): avisos en pequeño, «Sigue donde lo dejaste», «Te falta entregar» (a tiempo / tarde, como mucho un 5 / pasado el examen, 0) y «Tu mes» con sesiones, exámenes, avisos y festivos.
 - Grupo: el del campus se traduce al del calendario por el número (`fpb2` → `2n`). Si los grupos de Supabase no llevan número, usa el que el alumno eligió en el selector.
 
+## Notas por actividad (03/12/2026)
+
+- Ejecutar `08-notas.sql` una vez. Crea `notas` (nota 0–10, comentario general, enviada) y `comentarios` (uno por pregunta).
+- Se corrige en «Respuestas» → una sesión: nota, comentario general, comentario en cada pregunta y botón «Sin enviar / Enviada». «Enviar todas las que tienen nota» las envía de golpe. Se guarda solo al salir de cada casilla.
+- El alumno solo ve las enviadas, en «Tu panel» → «Tus notas», sin medias; al abrir una, su respuesta y tu comentario en cada pregunta.
+- Copia semanal: `TABLAS` incluye `notas` y `comentarios`.
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.

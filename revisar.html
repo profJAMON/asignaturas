@@ -132,7 +132,7 @@
 
     const sb = await campus.cliente();
     const [r, e] = await Promise.all([
-      sb.from('respuestas').select('correo, pregunta, enunciado, texto, intentos_pegar, cambios_pestana, segundos, actualizada, lista_clase(nombre)').eq('sesion_id', id),
+      sb.from('respuestas').select('correo, asignatura_id, pregunta, enunciado, texto, intentos_pegar, cambios_pestana, segundos, actualizada, lista_clase(nombre)').eq('sesion_id', id),
       sb.from('entregas').select('correo, entregada').eq('sesion_id', id)
     ]);
     if (r.error) throw r.error;
@@ -142,6 +142,62 @@
 
     const entregas = {};
     e.data.forEach(x => { entregas[x.correo] = x.entregada; });
+
+    /* Notas y comentarios (supabase/08-notas.sql). Sin esas tablas, se
+       ven las respuestas igual, sin la parte de corregir. */
+    const [n, c] = await Promise.all([
+      sb.from('notas').select('correo, nota, comentario, enviada').eq('sesion_id', id),
+      sb.from('comentarios').select('correo, pregunta, texto').eq('sesion_id', id)
+    ]);
+    const corregir = !n.error && !c.error;
+    const notas = {}, coments = {};
+    if (corregir) {
+      n.data.forEach(x => { notas[x.correo] = x; });
+      c.data.forEach(x => { coments[x.correo + '|' + x.pregunta] = x.texto; });
+    } else {
+      avisar('Para poner notas, falta ejecutar supabase/08-notas.sql.');
+    }
+    const asignatura = r.data[0].asignatura_id;
+    const interruptores = [];
+
+    function leerNota(txt) {
+      const t = String(txt).trim().replace(',', '.');
+      if (!t) return null;
+      const v = Number(t);
+      return Number.isFinite(v) && v >= 0 && v <= 10 ? Math.round(v * 100) / 100 : NaN;
+    }
+    async function guardarNota(correo, campos, estado) {
+      const fila = Object.assign({ correo, asignatura_id: asignatura, sesion_id: id }, campos);
+      const { error } = await sb.from('notas').upsert(fila);
+      if (estado) { estado.textContent = error ? 'No se ha guardado' : 'Guardado'; estado.dataset.tipo = error ? 'error' : 'ok'; }
+      if (!error) notas[correo] = Object.assign(notas[correo] || {}, campos);
+      return !error;
+    }
+    function pintarInterruptor(b, enviada) {
+      b.setAttribute('aria-checked', enviada ? 'true' : 'false');
+      b.textContent = enviada ? 'Enviada ✓' : 'Sin enviar';
+    }
+
+    if (corregir) {
+      const barra = el('div', 'campus-notas__barra');
+      const todas = el('button', 'boton', 'Enviar todas las que tienen nota');
+      todas.type = 'button';
+      const info = el('span', 'campus-alumno__estado');
+      todas.addEventListener('click', async () => {
+        todas.disabled = true;
+        let cuantas = 0;
+        for (const it of interruptores) {
+          const x = notas[it.correo];
+          if (x && x.nota !== null && x.nota !== undefined && !x.enviada) {
+            if (await guardarNota(it.correo, { enviada: true })) { notas[it.correo].enviada = true; pintarInterruptor(it.boton, true); cuantas++; }
+          }
+        }
+        info.textContent = cuantas ? `Enviadas ${cuantas}.` : 'No había ninguna con nota sin enviar.';
+        todas.disabled = false;
+      });
+      barra.append(todas, info);
+      contenido.append(barra);
+    }
 
     const alumnos = {};
     r.data.forEach(x => {
@@ -186,8 +242,59 @@
         partes.push(pegar, pest, el('span', '', `${f.texto.length} caracteres en ${f.segundos} s`), el('span', '', fecha(f.actualizada)));
         partes.forEach((p, i) => { if (i) ind.append(' · '); ind.append(p); });
         bloque.append(ind);
+        if (corregir) {
+          const com = el('textarea', 'campus-notas__com');
+          com.rows = 1;
+          com.maxLength = 1000;
+          com.placeholder = 'Tu comentario en esta pregunta';
+          com.setAttribute('aria-label', `Comentario a ${a.nombre}, pregunta ${f.pregunta}`);
+          com.value = coments[a.correo + '|' + f.pregunta] || '';
+          com.addEventListener('change', async () => {
+            const { error } = await sb.from('comentarios').upsert({ correo: a.correo, sesion_id: id, pregunta: f.pregunta, texto: com.value.trim(), cambiado: new Date().toISOString() });
+            com.dataset.tipo = error ? 'error' : 'ok';
+          });
+          bloque.append(com);
+        }
         tarjeta.append(bloque);
       });
+
+      if (corregir) {
+        const x = notas[a.correo] || {};
+        const pie = el('div', 'campus-notas');
+        const lNota = el('label', 'campus-notas__nota', 'Nota ');
+        const nota = el('input');
+        nota.inputMode = 'decimal';
+        nota.size = 4;
+        nota.value = x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',');
+        lNota.append(nota, ' / 10');
+        const lCom = el('label', 'campus-notas__general', 'Comentario general');
+        const general = el('textarea');
+        general.rows = 2;
+        general.maxLength = 1000;
+        general.value = x.comentario || '';
+        lCom.append(general);
+        const enviar = el('button', 'campus-notas__enviar');
+        enviar.type = 'button';
+        enviar.setAttribute('role', 'switch');
+        enviar.setAttribute('aria-label', `Enviar la nota a ${a.nombre}`);
+        pintarInterruptor(enviar, !!x.enviada);
+        const estado = el('span', 'campus-alumno__estado');
+        nota.addEventListener('change', () => {
+          const v = leerNota(nota.value);
+          if (Number.isNaN(v)) { estado.textContent = 'La nota va de 0 a 10'; estado.dataset.tipo = 'error'; return; }
+          guardarNota(a.correo, { nota: v }, estado);
+        });
+        general.addEventListener('change', () => guardarNota(a.correo, { comentario: general.value.trim() }, estado));
+        enviar.addEventListener('click', async () => {
+          const cur = notas[a.correo] || {};
+          const quiere = !cur.enviada;
+          if (quiere && (cur.nota === null || cur.nota === undefined)) { estado.textContent = 'Pon la nota antes de enviarla'; estado.dataset.tipo = 'error'; return; }
+          if (await guardarNota(a.correo, { enviada: quiere }, estado)) pintarInterruptor(enviar, quiere);
+        });
+        interruptores.push({ correo: a.correo, boton: enviar });
+        pie.append(lNota, lCom, enviar, estado);
+        tarjeta.append(pie);
+      }
       contenido.append(tarjeta);
     });
   }

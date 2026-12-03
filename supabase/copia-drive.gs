@@ -10,7 +10,7 @@
  * Pasos: ver supabase/LEEME.md («Copia de seguridad semanal»).
  */
 
-const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos'];
+const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos', 'notas', 'comentarios'];
 const COPIAS_A_CONSERVAR = 12; // unas 12 semanas
 const POR_PAGINA = 1000;
 

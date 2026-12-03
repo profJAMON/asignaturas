@@ -9512,6 +9512,28 @@ a.panel-chip:hover { text-decoration: underline; }
 .panel-chip--aviso { background: var(--postit-2); color: var(--postit-2-tinta); font-family: var(--font-mano); font-size: 0.98rem; }
 .panel-mes__ley i.panel-chip--examen { outline: 1px solid var(--postit-tinta); }
 
+/* Tus notas: el sello y el comentario, en tinta roja de corregir
+   (--accent-warm = preguntas a mano y aviso). */
+.panel-notas { display: grid; gap: 0.6rem; }
+.panel-nota { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.panel-nota__fila { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem; cursor: pointer; list-style: none; }
+.panel-nota__fila::-webkit-details-marker { display: none; }
+.panel-nota__texto { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.panel-nota__titulo { font-weight: 600; overflow-wrap: anywhere; }
+.panel-nota__meta { color: var(--text-dim); font-size: 0.9rem; }
+.panel-nota__nueva { margin-left: 0.5rem; padding: 1px 8px; border-radius: 999px; font: 600 0.7rem var(--font-mono); text-transform: uppercase; vertical-align: 2px; background: var(--accent-warm); color: var(--bg); }
+.panel-nota__coment { font-family: var(--font-mano); font-size: 1.15rem; line-height: 1.2; color: var(--accent-warm); margin: 0.2rem 0 0; }
+.panel-nota__sello {
+  flex: none; min-width: 58px; height: 52px; padding: 0 6px; display: grid; place-items: center;
+  font: 1.9rem/1 var(--font-mano); color: var(--accent-warm); border: 2.5px solid var(--accent-warm);
+  border-radius: 50% 46% 52% 44%; transform: rotate(-6deg); font-variant-numeric: tabular-nums;
+}
+.panel-nota__cuerpo { padding: 0 0.9rem 0.9rem; display: grid; gap: 0.7rem; }
+.panel-nota__preg { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.panel-nota__enun { margin: 0 0 0.3rem; color: var(--text-dim); font-size: 0.92rem; }
+.panel-nota__resp { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.panel-nota__ir { justify-self: start; font-weight: 600; }
+
 /* Móvil: el mes pasa a lista, solo los días con algo. */
 @media (max-width: 640px) {
   .panel-mes { grid-template-columns: minmax(0, 1fr); }
@@ -9520,3 +9542,21 @@ a.panel-chip:hover { text-decoration: underline; }
   .panel-mes__ds { display: inline; }
   .panel-mes__flechas { margin-left: 0; }
 }
+
+/* ---------- Corregir y enviar notas (revisar.html, 03/12/2026) ---------- */
+.campus-notas__barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 0 0 1.2rem; }
+.campus-notas__com, .campus-notas__general textarea {
+  width: 100%; margin-top: 0.4rem; padding: 0.45rem 0.6rem; border-radius: 8px; resize: vertical;
+  border: 1px dashed var(--accent-warm); background: var(--bg); color: var(--text); font: inherit; font-size: 0.92rem;
+}
+.campus-notas__com[data-tipo="ok"] { border-style: solid; }
+.campus-notas__com[data-tipo="error"] { border-color: var(--error); }
+.campus-notas { display: flex; flex-wrap: wrap; align-items: end; gap: 0.8rem 1.2rem; border-top: 1px solid var(--border); padding-top: 0.9rem; margin-top: 0.4rem; }
+.campus-notas__nota { font-weight: 600; white-space: nowrap; }
+.campus-notas__nota input { width: 4.2em; min-height: 44px; padding: 0.3rem 0.5rem; margin: 0 0.3rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 600 1.1rem var(--font-mono); text-align: center; }
+.campus-notas__general { flex: 1 1 260px; display: grid; font-weight: 600; }
+.campus-notas__enviar {
+  min-height: 44px; padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer; font: 600 0.92rem var(--font-body, inherit);
+  border: 1px solid var(--border); background: transparent; color: var(--text-dim);
+}
+.campus-notas__enviar[aria-checked="true"] { background: var(--ok); border-color: var(--ok); color: var(--bg); }
