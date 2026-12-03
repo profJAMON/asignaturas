@@ -9534,6 +9534,14 @@ a.panel-chip:hover { text-decoration: underline; }
 .panel-nota__resp { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .panel-nota__ir { justify-self: start; font-weight: 600; }
 
+/* Tus unidades */
+.panel-unis { display: grid; gap: 0.6rem; }
+.panel-uni { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.panel-uni__texto { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.panel-uni__titulo { font-weight: 600; overflow-wrap: anywhere; }
+.panel-uni__pista { margin-top: 0.3rem; color: var(--text-dim); font-size: 0.92rem; }
+.panel-uni__nec { margin: 0.1rem 0 0; padding-left: 1.2rem; font-weight: 600; }
+
 /* Móvil: el mes pasa a lista, solo los días con algo. */
 @media (max-width: 640px) {
   .panel-mes { grid-template-columns: minmax(0, 1fr); }
@@ -9560,3 +9568,55 @@ a.panel-chip:hover { text-decoration: underline; }
   border: 1px solid var(--border); background: transparent; color: var(--text-dim);
 }
 .campus-notas__enviar[aria-checked="true"] { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+
+/* ============================================================
+   Campus: cuaderno de notas (cuaderno.html, 03/12/2026)
+   Estados de cada entrega con los acentos de siempre: verde = bien,
+   rosa = tarde, rojo de error = 0; la columna GestIB en azul.
+   ============================================================ */
+.cuaderno .card { margin-bottom: 1.4rem; }
+.cuaderno__elegir { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin-bottom: 1.2rem; }
+.cuaderno__elegir label, .cuaderno__elegir-u, .cuaderno__nuevo label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-weight: 600; max-width: 100%; }
+.cuaderno select, .cuaderno input[type="date"], .cuaderno input[type="number"] {
+  min-height: 44px; padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.cuaderno input[type="number"] { width: 5em; }
+.cuaderno select { max-width: 100%; }
+.cuaderno__elegir-u { max-width: 100%; }
+.cuaderno__dos { display: grid; gap: 0 1.4rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .cuaderno__dos { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.cuaderno__regla { line-height: 1.5; }
+.cuaderno__nota { margin: 0.4rem 0; color: var(--text-dim); font-size: 0.92rem; }
+.cuaderno__otra td { color: var(--text-faint); }
+.cuaderno__examenes { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.cuaderno__examenes li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; }
+.cuaderno__borrar { min-height: 36px; padding: 0.2rem 0.8rem; border-radius: 999px; border: 1px solid var(--error); color: var(--error); background: transparent; cursor: pointer; font: inherit; font-size: 0.88rem; }
+.cuaderno__nuevo { display: grid; gap: 0.7rem; justify-items: start; }
+.cuaderno__nuevo h3 { margin: 0; }
+.cuaderno__nuevo fieldset { border: 0; padding: 0; margin: 0; }
+.cuaderno__nuevo legend { font-weight: 600; margin-bottom: 0.3rem; }
+.cuaderno__nuevo #nuevo-unidades { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.cuaderno__nuevo #nuevo-unidades label, .cuaderno__check { display: inline-flex !important; align-items: center; gap: 0.35rem; font-weight: 500 !important; }
+.cuaderno input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.cuaderno__hoja th, .cuaderno__hoja td, .cuaderno__sesiones th, .cuaderno__sesiones td { text-align: center; white-space: nowrap; }
+.cuaderno__hoja tbody th, .cuaderno__sesiones tbody th { text-align: left; font-weight: 600; }
+.cuaderno__u { border-left: 2px solid var(--border); }
+.cuaderno__num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.cuaderno__unidad { font-weight: 700; }
+.cuaderno__parcial { color: var(--text-faint); font-style: italic; }
+.cuaderno__gestib { color: var(--accent); font-weight: 700; }
+.cuaderno__ex { width: 4em; min-height: 38px; padding: 0.2rem 0.3rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 600 1rem var(--font-mono); text-align: center; }
+.cuaderno__ex[aria-invalid="true"] { border-color: var(--error); }
+.cuaderno__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0; }
+.cuaderno__pub { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0.5rem 0; }
+.cuaderno__sesiones small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--text-dim); }
+.cuaderno__nocuenta { color: var(--text-faint); }
+.cuaderno__s { font-family: var(--font-mono); font-weight: 600; }
+.cuaderno__s--ok { color: var(--ok); }
+.cuaderno__s--tarde { color: var(--accent-warm); }
+.cuaderno__s--fuera, .cuaderno__s--falta { color: var(--error); }
+.cuaderno__s--sincorregir { color: var(--text-dim); }
+.cuaderno__ley span { margin-right: 0.8rem; font-family: var(--font-mono); font-size: 0.85rem; }
+.cuaderno .campus-tabla tbody th { font-family: var(--font-body); font-size: 0.95rem; color: var(--text); }
+.cuaderno__unidades td:last-child { white-space: nowrap; }

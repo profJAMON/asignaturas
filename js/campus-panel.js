@@ -203,6 +203,44 @@
     retraducir();
   }
 
+  /* ---------- 4 bis. Tus unidades ----------
+     Lo que el profesor ha publicado en el cuaderno (unidad_alumno,
+     supabase/09-cuaderno.sql): la nota de la unidad cerrada o, antes
+     del examen, qué nota necesita para 5, 7 y 9. Nunca la de evaluación. */
+  async function pintarUnidades() {
+    const sb = await campus.cliente();
+    const r = await sb.from('unidad_alumno').select('asignatura_id, unidad_id, trabajos, peso_examen, nota').eq('correo', yo.correo);
+    if (r.error || !r.data.length) return;
+    const caja = $('unidades');
+    caja.textContent = '';
+    const lista = el('div', 'panel-unis');
+    r.data.forEach(x => {
+      const d = cal && cal.datos(x.asignatura_id);
+      const u = d && (d.unidades || []).find(y => y.id === x.unidad_id);
+      const f = el('div', 'panel-uni');
+      const txt = el('div', 'panel-uni__texto');
+      txt.appendChild(el('span', 'panel-uni__titulo', u ? u.titulo : x.unidad_id));
+      txt.appendChild(el('span', 'panel-nota__meta', nombreCorto(x.asignatura_id)));
+      f.appendChild(txt);
+      if (x.nota !== null) {
+        f.appendChild(el('span', 'panel-nota__sello', String(Number(x.nota)).replace('.', ',')));
+      } else if (x.trabajos !== null && x.peso_examen > 0) {
+        const p = x.peso_examen / 100, tr = Number(x.trabajos);
+        const nec = el('ul', 'panel-uni__nec');
+        [[5, 'Aprobar'], [7, 'Notable'], [9, 'Sobresaliente']].forEach(([meta, nom]) => {
+          const n = Math.max(0, Math.ceil(((meta - (1 - p) * tr) / p) * 10) / 10);
+          nec.appendChild(el('li', '', nom + ': ' + (n > 10 ? 'no llega con el examen' : n === 0 ? 'ya lo tienes' : 'un ' + String(n).replace('.', ',') + ' en el examen')));
+        });
+        txt.appendChild(el('span', 'panel-uni__pista', 'Con tus trabajos (' + String(tr).replace('.', ',') + '), necesitas:'));
+        txt.appendChild(nec);
+      }
+      lista.appendChild(f);
+    });
+    caja.appendChild(lista);
+    $('bloque-unidades').hidden = false;
+    retraducir();
+  }
+
   /* ---------- 5. Tu mes ---------- */
   let avisos = [];
   let mesVisto = (() => { const p = partes(HOY); return { a: p.a, m: p.m }; })();
@@ -299,6 +337,7 @@
     .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia').order('dia'))
     .then(r => { if (r && !r.error) { avisos = r.data; pintarMes(); } })
     .catch(() => {});
+  pintarUnidades().catch(() => {});
   pintarNotas().catch(err => {
     console.warn('[campus panel]', err);
     $('notas').textContent = '';

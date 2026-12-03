@@ -144,12 +144,13 @@
     }
 
     /* 4. Campus (js/campus.js): Entrar o Salir (y, dentro, «Tu imagen»;
-          el profesor, «Respuestas», «Avisos» e «Imágenes»). Solo si el campus está
+          el profesor, «Respuestas», «Avisos», «Cuaderno» e «Imágenes»; el alumno, «Tu panel»). Solo si el campus está
           configurado; si no, la barra queda como siempre. */
     if (window.campus && window.campus.activo) {
       const dentro = window.campus.sesion();
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Respuestas', 'revisar.html', false));
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Avisos', 'avisos.html', pagina === 'avisos.html'));
+      if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Cuaderno', 'cuaderno.html', false));
       if (dentro && dentro.rol !== 'profesor') nav.appendChild(crearEnlace('Tu panel', 'panel.html', pagina === 'panel.html'));
       if (dentro) nav.appendChild(crearEnlace(dentro.rol === 'profesor' ? 'Imágenes' : 'Tu imagen', 'imagen.html', false));
       nav.appendChild(dentro
