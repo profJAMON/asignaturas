@@ -40,6 +40,24 @@
   }
   function guardar(datos) {
     try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* sin memoria: da igual */ }
+    recordar(datos);
+  }
+
+  /* «Te recuerda» (entrar.html, 03/12/2026): quién entró por última
+     vez en este navegador, para saludarle con su nombre aunque haya
+     salido o le haya caducado la sesión. Solo nombre de pila y
+     correo, y solo en este ordenador. Se borra con «No soy yo». */
+  const CLAVE_RECUERDO = 'ob-campus-recuerdo';
+  function recordar(datos) {
+    if (!datos || !datos.correo) return;
+    const nombre = String(datos.nombre || '').trim().split(/\s+/)[0] || '';
+    try { localStorage.setItem(CLAVE_RECUERDO, JSON.stringify({ correo: datos.correo, nombre })); } catch (e) { /* da igual */ }
+  }
+  function recuerdo() {
+    try { return JSON.parse(localStorage.getItem(CLAVE_RECUERDO) || 'null'); } catch (e) { return null; }
+  }
+  function olvidar() {
+    try { localStorage.removeItem(CLAVE_RECUERDO); } catch (e) { /* da igual */ }
   }
   function borrar() {
     try { localStorage.removeItem(CLAVE); } catch (e) { /* idem */ }
@@ -124,8 +142,13 @@
     cliente,
     datosDeSesion,
     guardar,
-    salir
+    salir,
+    recuerdo,
+    olvidar
   };
+
+  /* Quien ya estaba dentro antes de existir «Te recuerda». */
+  if (activo && leer() && !recuerdo()) recordar(leer());
 
   if (activo && leer()) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisar);

@@ -1,77 +1,87 @@
 <!DOCTYPE html>
-<html lang="es" data-pagina="portada">
+<html lang="es" class="pasarela">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entrar · Material de clase</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/entrar.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
-<script src="js/aspecto.js"></script>
 </head>
 <body>
 
-<header class="barra">
-  <a class="barra__marca" href="index.html" translate="no">
-    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
-  </a>
-  <nav class="barra__nav" aria-label="Secciones del sitio">
-    <a class="barra__enlace" href="index.html">Asignaturas</a>
-  </nav>
-  <div class="selector-aspecto" id="selector-aspecto"></div>
-</header>
+<!-- Entrada del campus, diseño «H · Neón» (elegido por Carles el
+     03/12/2026). El aspecto está aquí, en css/entrar.css y en
+     js/entrar-aspecto.js (saludo, fondo y «Ver sin entrar").
+     La lógica de entrar está en js/campus-entrar.js y solo depende
+     de los id de los formularios: no cambiarlos. -->
 
-<main class="main-content campus-entrar">
-  <header class="card">
-    <span class="badge">Aviso importante</span>
-    <h1>Llorado se viene de casa.</h1>
-    <p>Entra con el correo del centro (el mismo de Classroom) y tu contraseña. La primera vez, o si no te acuerdas de ella, te mando un código al correo.</p>
-  </header>
+<canvas class="pas__fondo" id="fondo" aria-hidden="true"></canvas>
 
-  <!-- La lógica está en js/campus-entrar.js y solo depende de los id
-       de estos formularios: el aspecto se puede cambiar sin tocarla. -->
+<main class="pas">
+  <header class="pas__cab"><span class="pas__led" aria-hidden="true"></span>IES Ramon Llull · Campus virtual</header>
 
-  <!-- Paso 1: correo y contraseña -->
-  <form class="card campus-form" id="form-entrar" novalidate>
-    <label for="correo">Correo del centro</label>
-    <input id="correo" name="correo" type="email" autocomplete="username" inputmode="email" required>
-    <label for="clave">Contraseña</label>
-    <input id="clave" name="clave" type="password" autocomplete="current-password" required>
-    <div class="campus-form__botones">
-      <button class="boton" type="submit">Entrar</button>
-      <button class="campus-form__secundario" type="button" id="pedir-codigo">Primera vez o no me acuerdo: envíame un código</button>
+  <div class="pas__cuerpo">
+    <h1 class="pas__titulo" id="titulo">Entrar</h1>
+
+    <div class="pas__quien" id="quien" hidden>
+      <div class="pas__av" id="avatar" aria-hidden="true"></div>
+      <p class="pas__hola">Hola de nuevo, <span id="nombre"></span></p>
     </div>
-  </form>
 
-  <!-- Paso 2: el código del correo -->
-  <form class="card campus-form" id="form-codigo" novalidate hidden>
-    <p class="campus-form__ayuda">Te he escrito a <strong id="correo-enviado"></strong>. Escribe aquí el código del correo (o pulsa su enlace).</p>
-    <label for="codigo">Código</label>
-    <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
-    <div class="campus-form__botones">
-      <button class="boton" type="submit">Seguir</button>
-      <button class="campus-form__secundario" type="button" id="otro-correo">Usar otro correo</button>
-    </div>
-  </form>
+    <!-- Paso 1: correo y contraseña -->
+    <form class="pas__form" id="form-entrar" novalidate>
+      <div class="pas__campo" id="campo-correo">
+        <label for="correo">Correo del instituto</label>
+        <input id="correo" name="correo" type="email" autocomplete="username" inputmode="email" placeholder="el mismo de Classroom" required>
+      </div>
+      <div class="pas__campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="pas__boton" type="submit">Entrar</button>
+      <div class="pas__enlaces">
+        <button type="button" id="pedir-codigo">¿Primera vez? Envíame un código</button>
+        <button type="button" id="no-soy" hidden>No soy yo</button>
+      </div>
+    </form>
 
-  <!-- Paso 3: crear (o cambiar) la contraseña, después del código -->
-  <form class="card campus-form" id="form-clave" novalidate hidden>
-    <p class="campus-form__ayuda">Ahora crea tu contraseña. Desde mañana entrarás con ella, sin esperar ningún correo.</p>
-    <input type="email" id="correo-clave" autocomplete="username" hidden>
-    <label for="clave-nueva">Contraseña nueva (6 letras o números, como mínimo)</label>
-    <input id="clave-nueva" name="clave-nueva" type="password" autocomplete="new-password" minlength="6" required>
-    <label class="campus-form__ver"><input type="checkbox" id="ver-clave"> Ver la contraseña</label>
-    <button class="boton" type="submit">Guardar y entrar</button>
-  </form>
+    <!-- Paso 2: el código del correo -->
+    <form class="pas__form" id="form-codigo" novalidate hidden>
+      <p class="pas__ayuda">Te he escrito a <strong id="correo-enviado"></strong>. Escribe el código del correo (míralo también en spam).</p>
+      <div class="pas__campo">
+        <label for="codigo">Código</label>
+        <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+      </div>
+      <button class="pas__boton" type="submit">Seguir</button>
+      <div class="pas__enlaces"><button type="button" id="otro-correo">Usar otro correo</button></div>
+    </form>
 
-  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite"></p>
+    <!-- Paso 3: crear (o cambiar) la contraseña, después del código -->
+    <form class="pas__form" id="form-clave" novalidate hidden>
+      <p class="pas__ayuda">Ahora crea tu contraseña. Desde mañana entrarás con ella, sin esperar ningún correo. Apúntala en tu agenda.</p>
+      <input type="email" id="correo-clave" autocomplete="username" hidden>
+      <div class="pas__campo">
+        <label for="clave-nueva">Contraseña nueva (6 letras o números, como mínimo)</label>
+        <input id="clave-nueva" name="clave-nueva" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <label class="pas__ver-clave"><input type="checkbox" id="ver-clave"> Ver la contraseña</label>
+      <button class="pas__boton" type="submit">Guardar y entrar</button>
+    </form>
 
-  <footer class="pie">Solo cuentas de la lista de clase. Sin matrícula no se entra, ni con ensaimadas.</footer>
+    <p class="pas__msg" id="mensaje" role="status" aria-live="polite"></p>
+    <a class="pas__dentro" id="ir-dentro" href="index.html" hidden>Ir a mis asignaturas →</a>
+
+    <a class="pas__sin" id="ver-sin-entrar" href="index.html">Ver los apuntes sin entrar</a>
+  </div>
+
+  <footer class="pas__pie">Solo cuentas de la lista de clase. Sin matrícula no se entra, ni con ensaimadas.</footer>
 </main>
 
 <script src="js/campus-config.js"></script>
 <script src="js/campus.js"></script>
+<script src="js/entrar-aspecto.js"></script>
 <script src="js/campus-entrar.js"></script>
 </body>
 </html>

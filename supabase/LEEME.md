@@ -25,6 +25,13 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - En Supabase no hay que activar nada más: el proveedor Email ya acepta contraseña. Mínimo de 6 caracteres (Authentication → Providers → Email → Minimum password length; la web pide lo mismo).
 - El profesor también entra así. Si un alumno no recibe el correo, desde el panel (Authentication → Users → el usuario → Send password recovery / o borrar y que lo vuelva a pedir).
 
+## Entrada nueva: «H · Neón» (03/12/2026)
+
+- **La entrada es la portada:** sin nadie dentro, `index.html` (sin `?a=`) lleva a `entrar.html` (`js/campus-pasarela.js`, en el `<head>`). «Ver los apuntes sin entrar» deja ver la web el resto de la visita (`sessionStorage` `ob-campus-invitado`). Los enlaces directos a una asignatura o sesión no pasan por la entrada.
+- **Te recuerda:** el navegador guarda el nombre de pila y el correo del último que entró (`localStorage` `ob-campus-recuerdo`, lo escribe `campus.guardar`). Al volver sale «Hola de nuevo, Nombre» y solo pide la contraseña. «No soy Nombre» lo borra.
+- **Fondo:** lo elige el profesor en la tabla `ajustes` (`fondo_entrada` = `auto`, `red`, `navidad` o `liso`). **Hay que ejecutar `04-ajustes.sql` una vez.** Sin la tabla, `auto` (Navidad del 15/12 al 06/01). Para ver uno: `entrar.html?fondo=navidad`.
+- **Imagen propia del alumno:** todavía no. Necesita Storage y consultarlo antes con protección de datos. Mientras, sale su inicial.
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.
