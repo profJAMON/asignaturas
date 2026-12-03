@@ -42,13 +42,14 @@
     <div class="cuaderno__elegir">
       <label>Asignatura<select id="asig"></select></label>
       <label>Grupo<select id="grupo"></select></label>
+      <label id="caja-grupo-cal" hidden>En el calendario es<select id="grupo-cal"><option value="">¿Cuál?</option></select></label>
       <label>Evaluación<select id="ev"><option value="1">1.ª evaluación</option><option value="2">2.ª evaluación</option><option value="3">3.ª evaluación</option></select></label>
     </div>
 
     <div class="cuaderno__dos">
       <section class="card">
         <h2>Cómo se calcula</h2>
-        <p class="cuaderno__regla"><b>Nota de unidad</b> = examen <input id="peso-examen" type="number" min="0" max="100" aria-label="Peso del examen"> % + trabajos <span id="peso-trabajos">40</span> %</p>
+        <p class="cuaderno__regla"><b>Nota de unidad</b> = examen <input id="peso-examen" type="number" min="0" max="100" aria-label="Peso del examen"> % + trabajos <input id="peso-trabajos" type="number" min="0" max="100" aria-label="Peso de los trabajos"> % (si cambias uno, el otro se ajusta para sumar 100)</p>
         <p class="cuaderno__regla"><b>Trabajos</b> = media de las sesiones de la unidad, todas con el mismo peso. A tiempo (hasta las 23:59 del día): su nota. Tarde, hasta la hora del examen: como mucho un 5. Después del examen o sin entregar: 0. Si nadie del grupo entrega una sesión, no cuenta.</p>
         <p class="cuaderno__regla"><b>GestIB</b> = la de evaluación redondeada de 0,5 hacia arriba, como mínimo 1.</p>
         <p class="cuaderno__regla"><b>Evaluación de cada unidad</b> = la de su examen. Sin examen todavía, la de su última sesión (provisional). Notas de la 1.ª hasta el <input id="fin1" type="date" aria-label="Último día de la 1.ª evaluación">; de la 2.ª hasta el <input id="fin2" type="date" aria-label="Último día de la 2.ª evaluación">. Peso vacío = a partes iguales.</p>
@@ -92,7 +93,7 @@
       <label class="cuaderno__elegir-u">Unidad <select id="ver-unidad"></select></label>
       <p class="cuaderno__nota" id="sesiones-nota"></p>
       <div class="campus-tabla-caja"><table class="campus-tabla cuaderno__sesiones" id="sesiones"></table></div>
-      <p class="cuaderno__nota cuaderno__ley"><span class="cuaderno__s--ok">a tiempo</span> <span class="cuaderno__s--tarde">tarde (máx. 5)</span> <span class="cuaderno__s--fuera">tras el examen: 0</span> <span class="cuaderno__s--falta">sin entregar: 0</span> <span class="cuaderno__s--sincorregir">? sin corregir</span></p>
+      <p class="cuaderno__nota cuaderno__ley"><span class="cuaderno__s--ok">a tiempo</span> <span class="cuaderno__s--tarde">tarde (máx. 5)</span> <span class="cuaderno__s--fuera">tras el examen: 0</span> <span class="cuaderno__s--falta">sin entregar: 0</span> <span class="cuaderno__s--sincorregir">? sin corregir</span> <span class="cuaderno__s--papel">nota a mano (papel)</span></p>
     </section>
   </div>
 </main>

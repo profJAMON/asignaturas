@@ -179,6 +179,44 @@
       b.textContent = enviada ? 'Enviada ✓' : 'Sin enviar';
     }
 
+    function pieNota(a) {
+      const x = notas[a.correo] || {};
+      const pie = el('div', 'campus-notas');
+      const lNota = el('label', 'campus-notas__nota', 'Nota ');
+      const nota = el('input');
+      nota.inputMode = 'decimal';
+      nota.size = 4;
+      nota.value = x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',');
+      lNota.append(nota, ' / 10');
+      const lCom = el('label', 'campus-notas__general', 'Comentario general');
+      const general = el('textarea');
+      general.rows = 2;
+      general.maxLength = 1000;
+      general.value = x.comentario || '';
+      lCom.append(general);
+      const enviar = el('button', 'campus-notas__enviar');
+      enviar.type = 'button';
+      enviar.setAttribute('role', 'switch');
+      enviar.setAttribute('aria-label', `Enviar la nota a ${a.nombre}`);
+      pintarInterruptor(enviar, !!x.enviada);
+      const estado = el('span', 'campus-alumno__estado');
+      nota.addEventListener('change', () => {
+        const v = leerNota(nota.value);
+        if (Number.isNaN(v)) { estado.textContent = 'La nota va de 0 a 10'; estado.dataset.tipo = 'error'; return; }
+        guardarNota(a.correo, { nota: v }, estado);
+      });
+      general.addEventListener('change', () => guardarNota(a.correo, { comentario: general.value.trim() }, estado));
+      enviar.addEventListener('click', async () => {
+        const cur = notas[a.correo] || {};
+        const quiere = !cur.enviada;
+        if (quiere && (cur.nota === null || cur.nota === undefined)) { estado.textContent = 'Pon la nota antes de enviarla'; estado.dataset.tipo = 'error'; return; }
+        if (await guardarNota(a.correo, { enviada: quiere }, estado)) pintarInterruptor(enviar, quiere);
+      });
+      interruptores.push({ correo: a.correo, boton: enviar });
+      pie.append(lNota, lCom, enviar, estado);
+      return pie;
+    }
+
     if (corregir) {
       const barra = el('div', 'campus-notas__barra');
       const todas = el('button', 'boton', 'Enviar todas las que tienen nota');
@@ -259,45 +297,33 @@
         tarjeta.append(bloque);
       });
 
-      if (corregir) {
-        const x = notas[a.correo] || {};
-        const pie = el('div', 'campus-notas');
-        const lNota = el('label', 'campus-notas__nota', 'Nota ');
-        const nota = el('input');
-        nota.inputMode = 'decimal';
-        nota.size = 4;
-        nota.value = x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',');
-        lNota.append(nota, ' / 10');
-        const lCom = el('label', 'campus-notas__general', 'Comentario general');
-        const general = el('textarea');
-        general.rows = 2;
-        general.maxLength = 1000;
-        general.value = x.comentario || '';
-        lCom.append(general);
-        const enviar = el('button', 'campus-notas__enviar');
-        enviar.type = 'button';
-        enviar.setAttribute('role', 'switch');
-        enviar.setAttribute('aria-label', `Enviar la nota a ${a.nombre}`);
-        pintarInterruptor(enviar, !!x.enviada);
-        const estado = el('span', 'campus-alumno__estado');
-        nota.addEventListener('change', () => {
-          const v = leerNota(nota.value);
-          if (Number.isNaN(v)) { estado.textContent = 'La nota va de 0 a 10'; estado.dataset.tipo = 'error'; return; }
-          guardarNota(a.correo, { nota: v }, estado);
-        });
-        general.addEventListener('change', () => guardarNota(a.correo, { comentario: general.value.trim() }, estado));
-        enviar.addEventListener('click', async () => {
-          const cur = notas[a.correo] || {};
-          const quiere = !cur.enviada;
-          if (quiere && (cur.nota === null || cur.nota === undefined)) { estado.textContent = 'Pon la nota antes de enviarla'; estado.dataset.tipo = 'error'; return; }
-          if (await guardarNota(a.correo, { enviada: quiere }, estado)) pintarInterruptor(enviar, quiere);
-        });
-        interruptores.push({ correo: a.correo, boton: enviar });
-        pie.append(lNota, lCom, enviar, estado);
-        tarjeta.append(pie);
-      }
+      if (corregir) tarjeta.append(pieNota(a));
       contenido.append(tarjeta);
     });
+
+    /* Los matriculados que no han respondido nada en la web (la hicieron
+       en papel, o no la hicieron): también se les puede poner nota. */
+    if (corregir) {
+      const [m, l] = await Promise.all([
+        sb.from('matriculas').select('correo').eq('asignatura_id', asignatura),
+        sb.from('lista_clase').select('correo, nombre, rol')
+      ]);
+      if (!m.error && !l.error) {
+        const mat = new Set(m.data.map(x => x.correo));
+        const resto = l.data.filter(x => x.rol === 'alumno' && mat.has(x.correo) && !alumnos[x.correo])
+          .sort((x, y) => x.nombre.localeCompare(y.nombre, 'es'));
+        if (resto.length) {
+          contenido.append(el('h2', 'campus-notas__sin', 'Sin respuestas en la web'));
+          resto.forEach(x => {
+            const tarjeta = el('section', 'card campus-alumno');
+            const cab = el('div', 'campus-alumno__cab');
+            cab.append(el('h2', null, x.nombre), el('p', 'campus-alumno__estado', entregas[x.correo] ? 'Entregada sin respuestas' : 'No ha respondido nada aquí'));
+            tarjeta.append(cab, pieNota({ correo: x.correo, nombre: x.nombre }));
+            contenido.append(tarjeta);
+          });
+        }
+      }
+    }
   }
 })();
 </script>

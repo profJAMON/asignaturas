@@ -84,9 +84,17 @@
     const c = cal && cal.datos(asig);
     return c ? (c.unidades || []).filter(u => (u.sesiones || []).length) : [];
   }
+  /* Grupo del campus → grupo del calendario («2n»): por el id, por el
+     nombre o, si no, el que el profesor elija aquí (se guarda en la
+     tabla ajustes, clave grupos_calendario, y lo usa también el panel
+     del alumno). */
+  let mapaGrupos = {};
   function grupoCal(asig, grupoCampus) {
     if (!cal || !cal.tieneGrupos(asig)) return null;
-    return campus.grupoWeb(grupoCampus, cal.datos(asig).grupos.map(g => g.id));
+    const ids = cal.datos(asig).grupos.map(g => g.id);
+    const g = base.grupos.find(x => x.id === grupoCampus);
+    return campus.grupoWeb(grupoCampus, ids) || (g && campus.grupoWeb(g.nombre, ids)) ||
+      (ids.includes(mapaGrupos[grupoCampus]) ? mapaGrupos[grupoCampus] : null);
   }
   /* ¿En qué evaluación cuenta una unidad? (Carles, 03/12/2026) En la
      que cae su EXAMEN, aunque alguna sesión sea de antes. Sin examen
@@ -131,6 +139,10 @@
       sb.from('matriculas').select('correo, asignatura_id')
     ]);
     [as, gr, li, ma].forEach(r => { if (r.error) throw r.error; });
+    try {
+      const m = await sb.from('ajustes').select('valor').eq('clave', 'grupos_calendario').maybeSingle();
+      if (!m.error && m.data) mapaGrupos = JSON.parse(m.data.valor) || {};
+    } catch (e) { /* sin mapa */ }
     base.alumnos = li.data.filter(x => x.rol === 'alumno');
     base.matriculas = ma.data;
     base.grupos = gr.data;
@@ -147,6 +159,13 @@
     try { localStorage.setItem('ob-cuaderno', JSON.stringify({ asig, grupo, ev: $('ev').value })); } catch (e) { /* da igual */ }
     avisar('Cargando…');
     const gcal = grupoCal(asig, grupo);
+    const conGrupos = cal.tieneGrupos(asig);
+    const campoG = $('grupo-cal');
+    campoG.textContent = '';
+    campoG.appendChild(Object.assign(el('option', '', '¿Cuál?'), { value: '' }));
+    if (conGrupos) cal.datos(asig).grupos.forEach(g => campoG.appendChild(Object.assign(el('option', '', g.nombre), { value: g.id })));
+    campoG.value = gcal || '';
+    $('caja-grupo-cal').hidden = !conGrupos;
     const alumnos = base.alumnos
       .filter(a => a.grupo_id === grupo && base.matriculas.some(m => m.correo === a.correo && m.asignatura_id === asig))
       .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
@@ -175,7 +194,9 @@
     exNotas.forEach(n => { if (n.nota !== null) notaEx[n.examen_id + '|' + n.correo] = Number(n.nota); });
     ua.data.forEach(u => { if (!publicadas[u.unidad_id] || u.publicada_en > publicadas[u.unidad_id]) publicadas[u.unidad_id] = u.publicada_en; });
     d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas, notaEx, publicadas };
-    avisar(alumnos.length ? '' : 'No hay alumnos de este grupo matriculados en esta asignatura.');
+    if (!alumnos.length) avisar('No hay alumnos de este grupo matriculados en esta asignatura.');
+    else if (cal.tieneGrupos(asig) && !gcal) avisar('Elige en «En el calendario es» qué grupo de la web es este: sin eso no hay fechas de sesión ni de examen.', 'error');
+    else avisar('');
     pintarTodo();
   }
 
@@ -201,13 +222,18 @@
     if (!dia) return null;
     return dia + ' ' + (e && e.hora ? String(e.hora).slice(0, 5) : '23:59');
   }
-  function sesionCuenta(sid) { return d.alumnos.some(a => d.entregas[a.correo + '|' + sid]); }
+  /* Cuenta si alguien del grupo la entregó en la web o tiene nota en ella
+     (hecha en papel y puntuada a mano en «Respuestas»). */
+  function sesionCuenta(sid) { return d.alumnos.some(a => d.entregas[a.correo + '|' + sid] || d.notas[a.correo + '|' + sid] !== undefined); }
 
-  /* { v, estado } de un alumno en una sesión. estado: ok | tarde | fuera | falta | sincorregir */
+  /* { v, estado } de un alumno en una sesión. estado: ok | tarde | fuera | falta | sincorregir | papel */
   function valorSesion(correo, sid, uid) {
     const ent = d.entregas[correo + '|' + sid];
     const dia = cal.fechaSesion(d.asig, sid, d.gcal);
     const lim = limiteExamen(uid);
+    /* Sin entrega en la web pero con nota: la hizo en papel y la nota ya
+       la ha puesto el profesor tal cual. */
+    if (!ent && d.notas[correo + '|' + sid] !== undefined) return { v: d.notas[correo + '|' + sid], estado: 'papel' };
     if (!ent) return { v: 0, estado: lim && momentoLocal(Date.now()) >= lim ? 'fuera' : 'falta' };
     const cuando = diaLocal(ent);
     if (lim && momentoLocal(ent) >= lim) return { v: 0, estado: 'fuera' };
@@ -264,7 +290,7 @@
 
   function pintarAjustes() {
     $('peso-examen').value = ajustes.examen;
-    $('peso-trabajos').textContent = 100 - ajustes.examen;
+    $('peso-trabajos').value = 100 - ajustes.examen;
     $('fin1').value = ajustes.fin1 || FIN_POR_DEFECTO.fin1;
     $('fin2').value = ajustes.fin2 || FIN_POR_DEFECTO.fin2;
     const tb = $('tabla-unidades');
@@ -320,9 +346,25 @@
   }));
   $('peso-examen').addEventListener('change', () => {
     ajustes.examen = Math.max(0, Math.min(100, Number($('peso-examen').value) || 0));
-    $('peso-trabajos').textContent = 100 - ajustes.examen;
+    $('peso-examen').value = ajustes.examen;
+    $('peso-trabajos').value = 100 - ajustes.examen;
     guardarAjustes();
     pintarHoja();
+  });
+  $('peso-trabajos').addEventListener('change', () => {
+    const t = Math.max(0, Math.min(100, Number($('peso-trabajos').value) || 0));
+    ajustes.examen = 100 - t;
+    $('peso-trabajos').value = t;
+    $('peso-examen').value = ajustes.examen;
+    guardarAjustes();
+    pintarHoja();
+  });
+  $('grupo-cal').addEventListener('change', async () => {
+    const v = $('grupo-cal').value;
+    if (v) mapaGrupos[$('grupo').value] = v; else delete mapaGrupos[$('grupo').value];
+    const r = await sb.from('ajustes').upsert({ clave: 'grupos_calendario', valor: JSON.stringify(mapaGrupos), cambiado: new Date().toISOString() });
+    if (r.error) avisar('No se ha guardado el grupo: ' + r.error.message, 'error');
+    await cargar();
   });
 
   function pintarExamenes() {
@@ -494,7 +536,7 @@
   }
 
   /* Detalle: las sesiones de una unidad, alumno por alumno. */
-  const TXT = { ok: 'a tiempo', tarde: 'tarde (máx. 5)', fuera: 'tras el examen', falta: 'sin entregar', sincorregir: 'sin corregir' };
+  const TXT = { papel: 'nota puesta a mano (papel)', ok: 'a tiempo', tarde: 'tarde (máx. 5)', fuera: 'tras el examen', falta: 'sin entregar', sincorregir: 'sin corregir' };
   function pintarSesiones() {
     const sel = $('ver-unidad');
     const antes = sel.value;

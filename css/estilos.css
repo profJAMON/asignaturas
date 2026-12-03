@@ -9625,3 +9625,5 @@ a.panel-chip:hover { text-decoration: underline; }
 .cuaderno__como { display: block; margin-top: 0.25rem; color: var(--text-dim); font-size: 0.78rem; }
 .cuaderno__como--prov { color: var(--accent-warm); }
 .cuaderno__unidades input[type="number"] { width: 4.5em; }
+.cuaderno__s--papel { color: var(--accent); }
+.campus-notas__sin { margin: 1.6rem 0 0.8rem; }

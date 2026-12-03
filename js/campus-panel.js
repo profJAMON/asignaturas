@@ -63,10 +63,15 @@
   const misAsignaturas = (yo.rol === 'profesor' ? ASIGNATURAS.map(a => a.id) : (yo.asignaturas || []))
     .filter(id => asignaturaPorId(id));
 
+  /* Su grupo en el calendario: por el id o el nombre del grupo del
+     campus, o por lo que el profesor eligió en el cuaderno (ajustes,
+     grupos_calendario). Si no, el que él eligió en el selector. */
+  let nombreGrupo = null, mapaGrupos = {};
   function grupoDe(asig) {
     if (!cal || !cal.tieneGrupos(asig)) return null;
     const ids = cal.datos(asig).grupos.map(g => g.id);
-    return campus.grupoWeb(yo.grupo, ids) || cal.grupoElegido(asig);
+    return campus.grupoWeb(yo.grupo, ids) || campus.grupoWeb(nombreGrupo, ids) ||
+      (ids.includes(mapaGrupos[yo.grupo]) ? mapaGrupos[yo.grupo] : null) || cal.grupoElegido(asig);
   }
   function fechaDe(asig, sesionId) {
     if (!cal || !cal.datos(asig)) return null;
@@ -349,6 +354,15 @@
   pintarSeguir();
   pintarMes();
   avisar('');
+  const listoGrupo = campus.cliente().then(async sb => {
+    const [g, m] = await Promise.all([
+      yo.grupo ? sb.from('grupos').select('nombre').eq('id', yo.grupo).maybeSingle() : Promise.resolve({}),
+      sb.from('ajustes').select('valor').eq('clave', 'grupos_calendario').maybeSingle()
+    ]);
+    if (g && g.data) nombreGrupo = g.data.nombre;
+    try { if (m && m.data) mapaGrupos = JSON.parse(m.data.valor) || {}; } catch (e) { /* sin mapa */ }
+    pintarMes();
+  }).catch(() => {});
   campus.cliente()
     .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia').order('dia'))
     .then(r => { if (r && !r.error) { avisos = r.data; pintarMes(); } })
@@ -359,7 +373,7 @@
     $('notas').textContent = '';
     $('notas').appendChild(el('p', 'panel__vacio', 'No se han podido mirar las notas. Prueba a recargar.'));
   });
-  pintarPendientes().catch(err => {
+  listoGrupo.then(pintarPendientes).catch(err => {
     console.warn('[campus panel]', err);
     $('pendientes').textContent = '';
     $('pendientes').appendChild(el('p', 'panel__vacio', 'No se ha podido mirar lo pendiente. Prueba a recargar.'));
