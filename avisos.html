@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avisos · Campus</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body>
+
+<!-- Avisos del campus (profesor, 03/12/2026). Lógica en
+     js/campus-avisos-profe.js; el post-it, en js/campus-avisos.js;
+     tablas en supabase/06-avisos.sql. -->
+
+<header class="barra">
+  <a class="barra__marca" href="index.html" translate="no">
+    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones del sitio">
+    <a class="barra__enlace" href="index.html">Asignaturas</a>
+    <a class="barra__enlace" href="revisar.html">Respuestas</a>
+    <a class="barra__enlace" href="avisos.html" aria-current="page">Avisos</a>
+    <a class="barra__enlace" href="imagen.html">Imágenes</a>
+    <a class="barra__enlace" href="entrar.html?salir=1">Salir</a>
+  </nav>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+</header>
+
+<main class="main-content">
+  <header class="card">
+    <span class="badge">Campus · profesor</span>
+    <h1>Avisos</h1>
+    <p>Al alumno le sale como un post-it que tapa la pantalla hasta que pulsa «Vale». Después sigue pegado en pequeño en su portada hasta que pasa el día.</p>
+  </header>
+  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+
+  <div class="campus-avisos" id="contenido" hidden>
+    <section class="card">
+      <h2>Poner un aviso</h2>
+      <form class="campus-form" id="form-aviso" novalidate>
+        <fieldset class="campus-avisos__tipo">
+          <legend>Tipo</legend>
+          <label><input type="radio" name="tipo" value="examen" checked> Examen</label>
+          <label><input type="radio" name="tipo" value="aviso"> Aviso</label>
+        </fieldset>
+        <div class="campus-avisos__dos">
+          <label>Asignatura<select id="asignatura"><option value="">Todas</option></select></label>
+          <label>Grupo<select id="grupo"><option value="">Todos</option></select></label>
+        </div>
+        <div class="campus-avisos__dos">
+          <label><span id="etq-dia">Día del examen</span><input id="dia" type="date" required></label>
+          <label>Sale a partir del<input id="desde" type="date" required></label>
+        </div>
+        <label for="titulo" id="etq-titulo">Qué entra</label>
+        <input id="titulo" maxlength="120" required placeholder="Unidad 4: dispositivos de red">
+        <label for="texto">Más detalles (si hace falta)</label>
+        <textarea id="texto" maxlength="600" placeholder="Trae calculadora."></textarea>
+        <p class="campus-form__ayuda">Así lo verá en su portada:</p>
+        <div id="vista-previa"></div>
+        <div class="campus-form__botones">
+          <button class="boton" type="submit" id="publicar">Publicar aviso</button>
+          <button class="campus-form__secundario" type="button" id="probar">Ver el post-it grande</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Avisos puestos</h2>
+      <ul class="campus-avisos__lista" id="lista"></ul>
+      <details class="campus-avisos__pasados" id="pasados" hidden>
+        <summary>Avisos que ya han pasado</summary>
+        <ul class="campus-avisos__lista" id="lista-pasados"></ul>
+      </details>
+    </section>
+  </div>
+</main>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/campus-avisos.js"></script>
+<script src="js/campus-avisos-profe.js"></script>
+</body>
+</html>

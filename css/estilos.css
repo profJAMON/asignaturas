@@ -207,6 +207,13 @@
   --hoja-linea: rgba(29, 79, 176, 0.20);
   --hoja-margen: rgba(200, 30, 80, 0.45);
   --hoja-fila: rgba(29, 79, 176, 0.05);
+  /* Post-it de avisos (campus, 03/12/2026): papel, igual en los dos temas. */
+  --postit: #fff2a8;
+  --postit-tinta: #3b3200;
+  --postit-2: #d6ecff;
+  --postit-2-tinta: #0b2a4a;
+  --postit-cinta: rgba(214, 204, 170, 0.8);
+  --postit-velo: rgba(10, 10, 14, 0.72);
   --cinta-actividad: rgba(74, 163, 255, 0.5);
   /* 06/10/2026: fondo del bloque de una actividad de la explicación. */
   --tarea-fondo: rgba(74, 163, 255, 0.07);
@@ -646,6 +653,13 @@
   --hoja-linea: rgba(29, 79, 176, 0.20);
   --hoja-margen: rgba(200, 30, 80, 0.45);
   --hoja-fila: rgba(29, 79, 176, 0.05);
+  /* Post-it de avisos (campus, 03/12/2026): papel, igual en los dos temas. */
+  --postit: #fff2a8;
+  --postit-tinta: #3b3200;
+  --postit-2: #d6ecff;
+  --postit-2-tinta: #0b2a4a;
+  --postit-cinta: rgba(214, 204, 170, 0.8);
+  --postit-velo: rgba(10, 10, 14, 0.72);
   --cinta-actividad: rgba(0, 98, 209, 0.3);
   --tarea-fondo: rgba(0, 98, 209, 0.05);
   --tarea-texto: #0b1220;
@@ -9332,3 +9346,106 @@ button.isim__trozo { cursor: pointer; }
 .campus-r__texto { margin: 0 0 0.4rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); line-height: 1.5; }
 .campus-r__ind { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint); }
 .campus-r__alerta { color: var(--accent-warm); font-weight: 600; }
+
+/* ============================================================
+   Campus: avisos en post-it (js/campus-avisos.js, 03/12/2026)
+   Al alumno le tapa la pantalla hasta que pulsa «Vale». Después
+   sigue pegado en pequeño en la portada hasta que pasa el día.
+   Papel amarillo = examen; azul = aviso. Colores --postit-*,
+   iguales en los dos temas (como las hojas de cuaderno).
+   ============================================================ */
+.postit-capa {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; overflow-y: auto;
+  padding: 40px 16px; background: var(--postit-velo);
+}
+.postit-capa[hidden] { display: none; }
+.postit-capa__lista { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: start; }
+.postit {
+  position: relative; width: min(400px, 100%);
+  padding: 34px 28px 24px;
+  background: var(--postit); color: var(--postit-tinta);
+  font-family: var(--font-mano);
+  transform: rotate(-2.5deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  animation: postit-pegar 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.postit::before {
+  content: ""; position: absolute; top: -14px; left: 50%;
+  width: 130px; height: 32px; background: var(--postit-cinta);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.postit--aviso { background: var(--postit-2); color: var(--postit-2-tinta); transform: rotate(2deg); animation-name: postit-pegar-2; }
+.postit__tipo { font: 700 0.8rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.postit__grande { margin: 4px 0 8px; font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 0.95; text-transform: uppercase; overflow-wrap: anywhere; }
+.postit--aviso .postit__grande { font-size: clamp(2rem, 5.5vw, 2.6rem); }
+.postit__cuando { font-size: 1.9rem; line-height: 1.05; }
+.postit__que { margin-top: 10px; font-size: 1.4rem; line-height: 1.2; overflow-wrap: anywhere; }
+.postit__texto { margin-top: 6px; font-size: 1.25rem; line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; }
+.postit__faltan {
+  display: inline-block; margin-top: 14px; padding: 5px 12px; border-radius: 999px;
+  font: 700 1rem var(--font-mono);
+  background: currentColor;
+}
+.postit__faltan span { color: var(--postit); }
+.postit--aviso .postit__faltan span { color: var(--postit-2); }
+.postit__vale {
+  display: block; width: 100%; margin-top: 20px; padding: 10px; min-height: 48px;
+  border: 2px solid currentColor; border-radius: 999px; background: transparent; color: inherit;
+  font: 1.45rem var(--font-mano); cursor: pointer;
+}
+.postit__vale:hover { background: rgba(0, 0, 0, 0.06); }
+.postit__vale:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@keyframes postit-pegar { from { transform: translateY(-40px) rotate(-8deg) scale(1.05); opacity: 0; } }
+@keyframes postit-pegar-2 { from { transform: translateY(-40px) rotate(8deg) scale(1.05); opacity: 0; } }
+
+/* En pequeño, en la portada */
+.postit-minis { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 1.6rem; padding-top: 10px; }
+.postit-minis[hidden] { display: none; }
+.postit-mini {
+  position: relative; width: min(240px, 100%); padding: 14px 16px 12px;
+  background: var(--postit); color: var(--postit-tinta);
+  font-family: var(--font-mano); transform: rotate(1.5deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+.postit-mini:nth-child(even) { transform: rotate(-1.5deg); }
+.postit-mini::before {
+  content: ""; position: absolute; top: -9px; left: 50%;
+  width: 70px; height: 20px; background: var(--postit-cinta);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.postit-mini--aviso { background: var(--postit-2); color: var(--postit-2-tinta); }
+.postit-mini b { display: block; font-size: 1.35rem; line-height: 1.1; font-weight: 400; overflow-wrap: anywhere; }
+.postit-mini span { display: block; font-size: 1.1rem; line-height: 1.2; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .postit { animation: none; }
+}
+
+/* ---------- avisos.html (profesor) ---------- */
+.campus-avisos { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr); }
+.campus-avisos .campus-form select,
+.campus-avisos .campus-form textarea {
+  width: 100%; min-height: 44px; padding: 0.55rem 0.7rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit;
+}
+.campus-avisos .campus-form textarea { min-height: 80px; resize: vertical; }
+.campus-avisos__dos { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.campus-avisos__dos label { display: grid; gap: 0.3rem; min-width: 0; }
+.campus-avisos .campus-avisos__dos input { width: 100%; min-width: 0; }
+.campus-avisos__tipo { display: flex; flex-direction: row; gap: 0.5rem; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.campus-avisos__tipo legend { font-weight: 600; margin-bottom: 0.3rem; }
+.campus-avisos__tipo label { display: inline-flex; gap: 0.4rem; align-items: center; font-weight: 500; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.campus-avisos__tipo label:has(input:checked) { border-color: var(--accent-warm); color: var(--accent-warm); }
+.campus-avisos .campus-avisos__tipo input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent-warm); }
+.campus-avisos__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+.campus-avisos__item { display: grid; gap: 0.5rem; padding-top: 10px; }
+.campus-avisos__item .postit-mini { transform: rotate(-1deg); width: 100%; max-width: 320px; }
+.campus-avisos__visto { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+.campus-avisos__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.campus-avisos__acciones button {
+  min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.92rem;
+  background: transparent; color: var(--text-dim); border: 1px solid var(--border);
+}
+.campus-avisos__acciones button.borrar { color: var(--error); border-color: var(--error); }
+.campus-avisos__pasados { color: var(--text-dim); }
