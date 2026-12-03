@@ -1,0 +1,20 @@
+body {
+    background-color: #1b1b3a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.objeto {
+    background-color: #4e342e;
+    border: 2px solid #a1887f;
+    padding: 12px;
+}
+
+.inventario {
+    background-color: #2a2a55;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}

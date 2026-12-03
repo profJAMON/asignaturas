@@ -1,4 +1,4 @@
-<div class="nota">Hoy, <strong>cada uno en su ordenador</strong>: formularios, y un último ejercicio que repasa todo el HTML. La semana que viene empezáis a montar vuestra web en pareja con todo lo que habéis practicado.</div>
+<div class="nota">Hoy, <strong>cada uno en su ordenador</strong>: formularios, y un último ejercicio que repasa todo el HTML. La semana que viene empezáis a montar vuestra web en pareja con todo lo que habéis practicado. Al acabar los ejercicios, el <strong>«Arregla»</strong>: una página con fallos que arreglas tú.</div>
 
 <div class="palabras">
 <p><strong>📖 Palabras de hoy</strong></p>
@@ -110,13 +110,6 @@
 <p>Un <code>&lt;select&gt;</code> con tres <code>&lt;option&gt;</code>.</p>
 </details>
 
-<p>Reto rápido: ¿qué caja es?</p>
-<div data-actividad="reto-formularios"></div>
-
-<h3>Simulación: Arregla el formulario</h3>
-<p>Un formulario con tres fallos. Pruébalo en el resultado: pulsa los textos, escribe en las cajas y abre el desplegable. No se entrega: es para que veas cómo se hace antes de hacerlo en VS Code.</p>
-<div class="lab" data-lab="simulacion" data-sim="formulario-roto" aria-label="Arregla el formulario"></div>
-
 <h3>Ejercicio 2 — Reservar una pista</h3>
 <p>Crea <code>s05-ej2.html</code> y haz que se vea como en la imagen.</p>
 <figure class="captura"><a href="data/proyecto/proy-html/img/proy-s05/ej2.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s05/ej2.webp" alt="Página Reservar pista de pádel con un formulario de cuatro preguntas, cada una en su línea: 1, Tu alias con una caja de texto; 2, Día con una caja de fecha; 3, Jugadores con una caja de número; 4, Pista con un desplegable. Debajo, el botón Reservar. Notas: 5, en Jugadores solo se puede poner de 2 a 4; 6, cada label tiene un for igual al id de su caja." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
@@ -168,6 +161,28 @@
 <p>Cada parte ya la has hecho en otro ejercicio. Si te atascas, abre ese ejercicio en VS Code y mira cómo lo hiciste: menú (sesión 4, ejercicio 2), tabla (sesión 4, ejercicio 3), formulario (ejercicio 2 de hoy).</p>
 </details>
 <p>Si lo has hecho bien: al pulsar <strong>Mayús + Alt + F</strong> el código queda ordenado, y todas las partes salen en el mismo orden que en la imagen.</p>
+
+<h2>Arregla: el formulario del servidor</h2>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-html/descargas/s05-arregla.zip" download>📥 Descargar s05-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s05/arregla.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s05/arregla.webp" alt="Formulario Únete al servidor de BloqueCraft. 1, la caja del alias. 2, la caja de la edad. 3, el desplegable del modo de juego, con Supervivencia. Notas: 4, al pulsar Tu alias el cursor salta a su caja; 5, en la edad solo se pueden escribir números; 6, el desplegable tiene Supervivencia y Creativo." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s05-arregla.html</code> <strong>suelto</strong> a tu carpeta de ejercicios.</li>
+<li>Ábrelo y pulsa <strong>Go Live</strong>. Compáralo con la captura.<span class="mira">Parece bien, pero hay tres fallos. Pruébalo: pulsa los textos, escribe y abre el desplegable.</span></li>
+<li>① Pulsa el texto «Tu alias:».<span class="mira">El cursor no salta a su caja. Arréglalo hasta que salte.</span></li>
+<li>② Escribe letras en la edad.<span class="mira">Se puede. Arréglalo para que solo deje escribir números.</span></li>
+<li>③ Abre el desplegable.<span class="mira">Está vacío. Arréglalo hasta que salgan Supervivencia y Creativo.</span></li>
+</ol>
+<details><summary>Pista 1: el cursor no salta</summary>
+<p>El <code>for</code> del <code>label</code> y el <code>id</code> de su caja tienen que ser iguales.</p>
+</details>
+<details><summary>Pista 2: la edad deja escribir letras</summary>
+<p>¿Qué <code>type</code> tiene una caja de números? Mira la tabla de «Más tipos de caja».</p>
+</details>
+<details><summary>Pista 3: el desplegable vacío</summary>
+<p>Dentro de un <code>&lt;select&gt;</code>, cada opción va en un <code>&lt;option&gt;</code>. Mira qué etiqueta tienen.</p>
+</details>
+<p>Si lo has hecho bien: pulsas cada texto y el cursor va a su caja, en la edad solo entran números y el desplegable tiene sus dos opciones.</p>
 
 <h2>Antes de irte</h2>
 <ul class="checklist">

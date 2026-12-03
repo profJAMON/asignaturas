@@ -1,0 +1,25 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    background-color: #33691e;
+}
+
+nav a {
+    padding: 8px;
+    color: white;
+}
+
+.tarjetas {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.tarjeta {
+    border: 2px solid #795548;
+    padding: 10px;
+    width: 100px;
+}

@@ -9,13 +9,5 @@
       "titulo": "MDN: El modelo de caja",
       "url": "https://developer.mozilla.org/es/docs/Learn/CSS/Building_blocks/The_box_model"
     }
-  ],
-  "actividades": [
-    {
-      "id": "reto-caja",
-      "tipo": "reto-web",
-      "titulo": "Relleno, borde y margen",
-      "banco": "caja"
-    }
   ]
 }

@@ -1,4 +1,4 @@
-<div class="nota">Hoy: haces que JavaScript <strong>cambie los textos</strong> de la página y que un <strong>botón haga algo</strong> al pulsarlo. Trabajas <strong>solo</strong>, en tu carpeta de ejercicios.</div>
+<div class="nota">Hoy: haces que JavaScript <strong>cambie los textos</strong> de la página y que un <strong>botón haga algo</strong> al pulsarlo. Trabajas <strong>solo</strong>, en tu carpeta de ejercicios. Al acabar los ejercicios, el <strong>«Arregla»</strong>: una página con fallos que arreglas tú.</div>
 
 <div class="nota" id="descarga-s13">
 <p><strong>📥 Lo primero de todo: descarga el HTML de hoy</strong></p>
@@ -113,9 +113,6 @@ boton.addEventListener("click", function () {
 <p>Cada vez que se pulsa el botón. Al cargar la página no sale nada.</p>
 </details>
 
-<p>Reto rápido de botones:</p>
-<div data-actividad="reto-js-eventos"></div>
-
 <h3>Ejercicio 2 — El chiste del día</h3>
 <p>Abre <code>s13-ej2.html</code> y crea <code>s13-ej2.js</code> al lado. Al pulsar el botón, aparece un chiste en el párrafo vacío.</p>
 <figure class="captura"><a href="data/proyecto/proy-javascript/img/proy-s13/ej2-antes.webp" target="_blank"><img src="data/proyecto/proy-javascript/img/proy-s13/ej2-antes.webp" alt="Antes de pulsar: página El chiste del día con el botón Ver el chiste (1). Nota 2: debajo del botón hay un párrafo con id chiste vacío, que todavía no se ve." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
@@ -183,10 +180,6 @@ boton.addEventListener("click", function () {
 </details>
 <div class="nota">💡 <strong>Truco de VS Code</strong>: en el <code>.js</code>, escribe <code>boton.addE</code>. VS Code te sugiere <code>addEventListener</code>: pulsa <strong>Tab</strong> y lo escribe entero, sin faltas. Si la lista no sale, pulsa <strong>Ctrl + Espacio</strong>. Funciona igual con <code>textContent</code> y <code>querySelector</code>.</div>
 
-<h3>Simulación: El botón no hace nada</h3>
-<p>Un botón que tendría que contar un chiste y no hace nada. Tiene tres fallos: los dos primeros salen en la consola y el tercero no. No se entrega: es para que veas cómo se arregla antes de hacerlo en VS Code.</p>
-<div class="lab" data-lab="simulacion" data-sim="boton-muerto" aria-label="El botón no hace nada"></div>
-
 <h3>Ejercicio 4 — El tiempo en Villapíxel</h3>
 <p>El ejercicio más largo de hoy: junta todo. Abre <code>s13-ej4.html</code> y crea <code>s13-ej4.js</code> al lado. Hay <strong>dos botones</strong>, y cada uno tiene su propio <code>addEventListener</code>. Además, cada botón escribe en la consola cuál se ha pulsado.</p>
 <figure class="captura"><a href="data/proyecto/proy-javascript/img/proy-s13/ej4-antes.webp" target="_blank"><img src="data/proyecto/proy-javascript/img/proy-s13/ej4-antes.webp" alt="Antes de pulsar: página El tiempo en Villapíxel con los botones Hoy y Mañana (1) y el párrafo Elige un día. (2). La consola está vacía." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
@@ -208,6 +201,28 @@ boton.addEventListener("click", function () {
 <p>Si lo has hecho bien: pulsas "Hoy", "Mañana", "Hoy"… y el texto cambia cada vez, sin errores en la consola.</p>
 
 <p>Si algo no funciona y no sabes por qué: <a href="tema.html?id=proy-cuando-falla">Cuando algo no funciona</a>.</p>
+
+<h2>Arregla: el botón no hace nada</h2>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-javascript/descargas/s13-arregla.zip" download>📥 Descargar s13-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-javascript/img/proy-s13/arregla.webp" target="_blank"><img src="data/proyecto/proy-javascript/img/proy-s13/arregla.webp" alt="Página El chiste del día con el botón Cuéntame uno. 1, debajo, el chiste: ¿Por qué el creeper no tiene amigos? Porque explota con todos. Nota 2: en la consola no sale nada en rojo." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s13-arregla.html</code> y <code>s13-arregla.js</code> <strong>sueltos</strong> a tu carpeta de ejercicios.</li>
+<li>Abre <code>s13-arregla.html</code>, pulsa <strong>Go Live</strong>, abre la consola (F12) y pulsa el botón.<span class="mira">No pasa nada, y en la consola hay un error rojo con <code>null</code>.</span></li>
+<li>① Pon el <code>&lt;script&gt;</code> donde toca.<span class="mira">Sigue el error con <code>null</code>: el JS aún no encuentra el botón.</span></li>
+<li>① Haz que el JS encuentre el botón.<span class="mira">Ya no hay error rojo, pero al pulsar sigue sin salir el chiste.</span></li>
+<li>① Arregla lo que falta para que salga el chiste.<span class="mira">Pulsas y sale el chiste.</span></li>
+</ol>
+<details><summary>Pista 1: dónde va el <code>&lt;script&gt;</code></summary>
+<p>Al final del <code>&lt;body&gt;</code>, después de todo lo que el JS tiene que buscar.</p>
+</details>
+<details><summary>Pista 2: sigue el <code>null</code></summary>
+<p>Compara el id del <code>querySelector</code> con el id del botón en el HTML.</p>
+</details>
+<details><summary>Pista 3: no hay error, pero no sale</summary>
+<p>Algo está mal escrito y JavaScript no avisa. Mayúsculas y minúsculas cuentan.</p>
+</details>
+<p>Si lo has hecho bien: pulsas el botón, sale el chiste y la consola está sin rojo.</p>
 
 <h2>Antes de irte</h2>
 <ul class="checklist">

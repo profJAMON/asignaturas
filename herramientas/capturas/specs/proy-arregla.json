@@ -1,0 +1,291 @@
+[
+ {
+  "solucion": "soluciones/proy-s03/s03-arregla.html",
+  "salida": "../../data/proyecto/proy-html/img/proy-s03/arregla.webp",
+  "url": "127.0.0.1:5500/s03-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "img:nth-of-type(1)",
+    "n": 1
+   },
+   {
+    "sel": "img:nth-of-type(2)",
+    "n": 2
+   },
+   {
+    "sel": "ul",
+    "n": 3
+   }
+  ],
+  "notas": [
+   {
+    "n": 4,
+    "texto": "El alt de Marte dice lo que se ve en la foto, como el del Sol."
+   },
+   {
+    "n": 5,
+    "texto": "Las dos imágenes están en la carpeta img, con el nombre en minúsculas y sin espacios."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s04/s04-arregla.html",
+  "salida": "../../data/proyecto/proy-html/img/proy-s04/arregla.webp",
+  "url": "127.0.0.1:5500/s04-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "nav",
+    "n": 1
+   },
+   {
+    "sel": "a[target]",
+    "n": 2
+   }
+  ],
+  "notas": [
+   {
+    "n": 3,
+    "texto": "El menú es el mismo en las tres páginas, y sus tres enlaces llevan a una página que existe."
+   },
+   {
+    "n": 4,
+    "texto": "La wiki de Minecraft se abre en una pestaña nueva."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s05/s05-arregla.html",
+  "salida": "../../data/proyecto/proy-html/img/proy-s05/arregla.webp",
+  "url": "127.0.0.1:5500/s05-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "#alias",
+    "n": 1
+   },
+   {
+    "sel": "#edad",
+    "n": 2
+   },
+   {
+    "sel": "select",
+    "n": 3
+   }
+  ],
+  "notas": [
+   {
+    "n": 4,
+    "texto": "Al pulsar «Tu alias:», el cursor salta a su caja."
+   },
+   {
+    "n": 5,
+    "texto": "En la edad solo se pueden escribir números."
+   },
+   {
+    "n": 6,
+    "texto": "El desplegable tiene dos opciones: Supervivencia y Creativo."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s08/s08-arregla.html",
+  "salida": "../../data/proyecto/proy-css/img/proy-s08/arregla.webp",
+  "url": "127.0.0.1:5500/s08-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "h1",
+    "n": 1
+   },
+   {
+    "sel": ".peligro",
+    "n": 2
+   }
+  ],
+  "notas": [
+   {
+    "n": 3,
+    "texto": "El fondo oscuro sale porque la página coge su CSS."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s09/s09a-arregla.html",
+  "salida": "../../data/proyecto/proy-css/img/proy-s09/arregla-a.webp",
+  "url": "127.0.0.1:5500/s09a-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": ".tarjeta",
+    "n": 1
+   }
+  ],
+  "notas": [
+   {
+    "n": 2,
+    "texto": "La tarjeta mide 250px de ancho y está centrada: si cambias el ancho de la ventana, sigue en el centro."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s09/s09b-arregla.html",
+  "salida": "../../data/proyecto/proy-css/img/proy-s09/arregla-b.webp",
+  "url": "127.0.0.1:5500/s09b-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": ".tarjeta",
+    "n": 1
+   },
+   {
+    "sel": ".boton",
+    "n": 2
+   },
+   {
+    "sel": "table",
+    "n": 3
+   }
+  ],
+  "notas": [
+   {
+    "n": 4,
+    "texto": "Al pasar el ratón por un botón, se vuelve verde oscuro."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s10/s10a-arregla.html",
+  "salida": "../../data/proyecto/proy-css/img/proy-s10/arregla-a.webp",
+  "url": "127.0.0.1:5500/s10a-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": ".inventario",
+    "n": 1
+   }
+  ],
+  "notas": [
+   {
+    "n": 2,
+    "texto": "Si estrechas la ventana, los objetos que no caben bajan a la línea de abajo."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s10/s10b-arregla.html",
+  "salida": "../../data/proyecto/proy-css/img/proy-s10/arregla-b.webp",
+  "url": "127.0.0.1:5500/s10b-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "nav",
+    "n": 1
+   },
+   {
+    "sel": ".tarjetas",
+    "n": 2
+   }
+  ],
+  "notas": []
+ },
+ {
+  "solucion": "soluciones/proy-s12/s12-arregla-cap.html",
+  "salida": "../../data/proyecto/proy-javascript/img/proy-s12/arregla.webp",
+  "url": "127.0.0.1:5500/s12-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "#cap-consola .msg:nth-child(1)",
+    "n": 1
+   },
+   {
+    "sel": "#cap-consola .msg:nth-child(2)",
+    "n": 2
+   },
+   {
+    "sel": "#cap-consola .msg:nth-child(3)",
+    "n": 3
+   }
+  ],
+  "notas": [
+   {
+    "n": 4,
+    "texto": "En la consola no sale nada en rojo."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s13/s13-arregla-cap.html",
+  "salida": "../../data/proyecto/proy-javascript/img/proy-s13/arregla.webp",
+  "url": "127.0.0.1:5500/s13-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "#chiste",
+    "n": 1
+   }
+  ],
+  "notas": [
+   {
+    "n": 2,
+    "texto": "En la consola no sale nada en rojo."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s14/s14-arregla-cap.html",
+  "salida": "../../data/proyecto/proy-javascript/img/proy-s14/arregla.webp",
+  "url": "127.0.0.1:5500/s14-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "#resultado",
+    "n": 1
+   }
+  ],
+  "notas": [
+   {
+    "n": 2,
+    "texto": "Con 2 y 3 sale «Tienes 5 esmeraldas.», con un espacio a cada lado del número."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s15/s15-arregla-cap.html",
+  "salida": "../../data/proyecto/proy-javascript/img/proy-s15/arregla.webp",
+  "url": "127.0.0.1:5500/s15-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "#mensaje",
+    "n": 1
+   }
+  ],
+  "notas": [
+   {
+    "n": 2,
+    "texto": "Con 30 o más: «🌟 ¡Encantamiento máximo!». De 10 a 29: «✨ Encantamiento normal». Con menos de 10: «Te faltan niveles.»."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-s16/s16-arregla-cap.html",
+  "salida": "../../data/proyecto/proy-javascript/img/proy-s16/arregla.webp",
+  "url": "127.0.0.1:5500/s16-arregla.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "h1",
+    "n": 1
+   }
+  ],
+  "notas": [
+   {
+    "n": 2,
+    "texto": "Al volver a pulsar el botón, la página vuelve a ser blanca."
+   }
+  ]
+ }
+]

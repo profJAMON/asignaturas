@@ -1,0 +1,10 @@
+body {
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+.modo-oscuro body {
+    background-color: #1b1b3a;
+    color: white;
+}

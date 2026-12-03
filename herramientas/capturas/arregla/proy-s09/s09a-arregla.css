@@ -1,0 +1,12 @@
+body {
+    background-color: #1b1b3a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.targeta {
+    background-color: #2a2a55;
+    border: 2px solid #b388ff;
+    border-radius: 10px;
+    margin: 20px auto;
+}
