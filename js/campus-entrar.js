@@ -52,12 +52,12 @@
     return true;
   }
 
-  /* Dentro: guardar quién es y a la portada. */
+  /* Dentro: guardar quién es y a su escritorio (panel.html; Carles, 03/12/2026). */
   async function terminar() {
     const datos = await campus.datosDeSesion();
     if (!datos) throw new Error('sin ficha');
     campus.guardar(datos);
-    location.replace('index.html');
+    location.replace('panel.html');
   }
 
   /* Con la sesión del código o del enlace: a crear la contraseña. */

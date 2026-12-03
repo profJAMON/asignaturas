@@ -43,7 +43,7 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 ## Panel del alumno (03/12/2026)
 
 - Ejecutar `07-panel.sql` una vez (después de `06-avisos.sql`). Crea `sesiones_hechas(asig)`: qué sesiones ha entregado alguien del grupo, sin decir quién.
-- `panel.html` («Tu escritorio» en la barra; desde el 03/12/2026, un escritorio con carpetas, «Tu misión de hoy», dock y ventanas): avisos en pequeño, «Sigue donde lo dejaste», «Te falta entregar» (a tiempo / tarde, como mucho un 5 / pasado el examen, 0) y «Tu mes» con sesiones, exámenes, avisos y festivos.
+- `panel.html` («Tu escritorio» en la barra; es adonde se llega al entrar; desde el 03/12/2026, un escritorio con carpetas, «Tu misión de hoy», dock y ventanas): avisos en pequeño, «Sigue donde lo dejaste», «Te falta entregar» (a tiempo / tarde, como mucho un 5 / pasado el examen, 0) y «Tu mes» con sesiones, exámenes, avisos y festivos.
 - Grupo: el del campus se traduce al del calendario por el número (`fpb2` → `2n`). Si los grupos de Supabase no llevan número, usa el que el alumno eligió en el selector.
 
 ## Notas por actividad (03/12/2026)
