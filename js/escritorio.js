@@ -7,6 +7,7 @@
 
    · Cada botón del dock con data-ventana="id" abre o trae delante
      esa ventana; × o Escape la cierran y el foco vuelve al dock.
+   · El calendario (.esc-ventana--llena) ocupa toda la pantalla.
    · En pantalla ancha se arrastran por su barra y se apilan (la
      última tocada, delante). En el móvil salen a lo ancho, encima
      del dock, y no se arrastran.
@@ -26,6 +27,36 @@
   }
   hora(); setInterval(hora, 15000);
 
+  /* Barra de arriba fina (Carles, 03/12/2026: «la barra de arriba no
+     tiene sentido, ya tenemos la de abajo»): «Campus FP · dónde estás»,
+     idioma, aspecto, tu modo, tu nombre de pila, Salir y la hora. La
+     navegación va en el dock; la marca y la barra__nav de siempre se
+     quedan en el HTML (js/barra.js las pinta), pero ocultas por CSS. */
+  (function barraFina() {
+    const cab = document.querySelector('header.barra');
+    const c = window.campus;
+    const yo = c && c.activo ? c.sesion() : null;
+    if (!cab || cab.querySelector('.esc-titulo')) return;
+    const mk = (tag, cls, txt) => { const n = document.createElement(tag); n.className = cls; if (txt) n.textContent = txt; return n; };
+    const actual = document.querySelector('.esc-dock [aria-current="page"] span:not([aria-hidden])');
+    const profe = yo && yo.rol === 'profesor';
+    const donde = actual ? actual.textContent : (profe ? 'Modo profesor' : 'Escritorio');
+    const t = mk('a', 'esc-titulo');
+    t.href = 'panel.html';
+    t.setAttribute('translate', 'no');
+    t.append('Campus FP', mk('span', 'esc-titulo__sep', ' · '), mk('b', '', donde));
+    cab.insertBefore(t, cab.firstChild);
+    if (!yo) return;
+    const antes = reloj || null;
+    const rol = mk('span', 'esc-rol' + (profe ? ' esc-rol--profe' : ''), profe ? 'Profesor' : 'Alumno');
+    const nombre = String(yo.nombre || '').trim().split(/\s+/)[0];
+    const quien = mk('span', 'esc-yo', nombre);
+    const salir = mk('a', 'esc-salir', 'Salir');
+    salir.href = 'entrar.html?salir=1';
+    [rol, quien, salir].forEach(n => cab.insertBefore(n, antes));
+    if (!nombre) quien.remove();
+  })();
+
   /* Lo demás, solo en el escritorio (panel.html); en Respuestas,
      Avisos y Cuaderno el dock son enlaces y basta el reloj. */
   const esc = $('esc'), dock = $('dock');
@@ -36,7 +67,7 @@
   function boton(id) { return dock.querySelector('[data-ventana="' + id + '"]'); }
 
   function colocar(v) {
-    if (!ancho.matches) { v.style.left = v.style.top = ''; return; }
+    if (!ancho.matches || v.classList.contains('esc-ventana--llena')) { v.style.left = v.style.top = ''; return; }
     if (v.dataset.colocada) return;
     const w = esc.clientWidth, vw = Math.min(v.offsetWidth || 560, w - 24);
     const izq = Math.max(12, Math.min(w - vw - 12, Math.round(w / 2 - vw / 2 + 40 + abiertas * 32)));
@@ -78,7 +109,7 @@
     v.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); cerrar(v); } });
     const barra = v.querySelector('.esc-vbarra');
     barra.addEventListener('pointerdown', (e) => {
-      if (!ancho.matches || e.button !== 0 || e.target.closest('button, a, input, select')) return;
+      if (!ancho.matches || v.classList.contains('esc-ventana--llena') || e.button !== 0 || e.target.closest('button, a, input, select')) return;
       const r = esc.getBoundingClientRect(), x0 = e.clientX - v.offsetLeft, y0 = e.clientY - v.offsetTop;
       barra.setPointerCapture(e.pointerId);
       barra.classList.add('arrastrando');

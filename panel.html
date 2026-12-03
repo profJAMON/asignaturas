@@ -21,7 +21,8 @@
        en los mismos id de siempre: #notas, #pendientes, #mes…).
      · Lo del profesor: js/campus-escritorio-profe.js.
      · Post-its grandes al entrar: js/campus-avisos.js.
-     La barra de arriba la pinta js/barra.js, como en el resto de la web. -->
+     La barra de arriba es la fina de js/escritorio.js (la de js/barra.js
+     sigue en el HTML, oculta). -->
 
 <header class="barra">
   <a class="barra__marca" id="barra-marca" href="index.html" translate="no">
@@ -61,7 +62,6 @@
     <nav class="esc-carpetas" id="carpetas-profe" aria-label="Asignaturas"></nav>
     <div class="esc-col">
     <section class="esc-mision esc-cristal" aria-labelledby="actividad-titulo">
-      <span class="esc-profe" id="modo-profe">Modo profesor</span>
       <p class="esc-etq" id="actividad-cuando">Hoy</p>
       <h1 class="esc-mision__titulo" id="actividad-titulo">Actividad de clase</h1>
       <div class="esc-cifras" id="cifras"></div>
@@ -82,7 +82,6 @@
     <a class="esc-app" href="revisar.html" data-rol="profesor"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span><span class="esc-badge" id="badge-corregir" hidden></span></a>
     <a class="esc-app" href="cuaderno.html" data-rol="profesor"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
     <a class="esc-app" href="avisos.html" data-rol="profesor"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
-    <a class="esc-app" href="imagen.html" data-rol="profesor"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">👥</span><span>Imágenes</span></a>
     <button type="button" class="esc-app" data-ventana="v-fondo" data-rol="profesor"><span class="esc-app__ic esc-ic--fondo" aria-hidden="true">🎨</span><span>Fondo</span></button>
   </nav>
 
@@ -106,7 +105,7 @@
     </div>
   </section>
 
-  <section class="esc-ventana esc-ventana--ancha esc-cristal" id="v-mes" role="dialog" aria-labelledby="mes-titulo" hidden>
+  <section class="esc-ventana esc-ventana--ancha esc-ventana--llena esc-cristal" id="v-mes" role="dialog" aria-labelledby="mes-titulo" hidden>
     <div class="esc-vbarra"><h2 id="mes-titulo">Tu mes</h2>
       <div class="panel-mes__flechas">
         <button type="button" id="mes-antes" aria-label="Mes anterior">‹</button>
@@ -127,7 +126,6 @@
   <section class="esc-ventana esc-cristal" id="v-ajustes" role="dialog" aria-labelledby="t-ajustes" hidden>
     <div class="esc-vbarra"><h2 id="t-ajustes">Ajustes</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Ajustes»">×</button></div>
     <div class="esc-vcuerpo">
-      <a class="esc-fila" href="imagen.html"><span><b>Tu imagen</b><span>Un dibujo, tu personaje… nada de fotos de personas.</span></span><span aria-hidden="true">→</span></a>
       <a class="esc-fila" href="entrar.html?salir=1"><span><b>Tu contraseña</b><span>Sal y, en la entrada, pulsa «He olvidado la contraseña»: te llega un código y pones otra.</span></span><span aria-hidden="true">→</span></a>
       <div class="esc-fila"><span><b>Aspecto e idioma</b><span>Arriba: ☾ oscuro o ☀ cuaderno, y el idioma.</span></span></div>
       <a class="esc-fila" href="entrar.html?salir=1"><span><b>Salir</b><span>Si usas un ordenador del instituto, sal siempre.</span></span><span aria-hidden="true">→</span></a>

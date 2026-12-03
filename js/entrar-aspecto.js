@@ -7,7 +7,7 @@
 
    1. «Te recuerda»: si en este navegador ya entró alguien
       (campus.recuerdo(), clave ob-campus-recuerdo), sale
-      «Hola de nuevo, Nombre» con su imagen (o su inicial), el correo ya puesto
+      «Hola de nuevo, Nombre» con su inicial, el correo ya puesto
       (escondido) y solo pide la contraseña. «No soy Nombre» lo olvida.
    2. Fondo que elige el profesor: tabla `ajustes` de Supabase
       (clave fondo_entrada: auto | red | navidad | liso; ver
@@ -38,8 +38,7 @@
   if (r && r.correo) {
     const nombre = r.nombre || r.correo.split('@')[0];
     $('nombre').textContent = nombre;
-    if (r.imagen) $('avatar').style.backgroundImage = 'url("' + String(r.imagen).replace(/["\\]/g, '') + '")';
-    else $('avatar').textContent = nombre.charAt(0).toUpperCase();
+    $('avatar').textContent = nombre.charAt(0).toUpperCase();
     noSoy.textContent = 'No soy ' + nombre;
     $('correo').value = r.correo;
     modoRecuerdo(true);

@@ -36,14 +36,12 @@
   --esc-azul: #4b8ef0;
   --esc-azul-texto: #ffffff;
   --esc-lima: #b5d98a;
+  --esc-cian: #7dd3e0;
+  --esc-ventana-llena: rgba(30, 31, 37, 0.94);
   --esc-globo: #c86aa8;          /* magenta apagado: los globos son avisos */
   --esc-globo-texto: #ffffff;
   --esc-anillo-fondo: rgba(127, 127, 140, 0.22);
   --esc-velo-capa: rgba(10, 10, 14, 0.35);
-  /* Colores de las asignaturas, apagados (solo icono y anillo). */
-  --esc-op: #7d6ccf;
-  --esc-inst: #b2506a;
-  --esc-proy: #3a9aae;
   /* Iconos del dock */
   --esc-ic-notas: #7c3aed;
   --esc-ic-avisos: #d97706;
@@ -72,13 +70,12 @@
   --esc-azul: #2f6fd6;
   --esc-azul-texto: #ffffff;
   --esc-lima: #4d6b1f;
+  --esc-cian: #0e6f80;
+  --esc-ventana-llena: rgba(252, 251, 248, 0.96);
   --esc-globo: #a8558f;
   --esc-globo-texto: #ffffff;
   --esc-anillo-fondo: rgba(60, 50, 30, 0.12);
   --esc-velo-capa: rgba(248, 247, 244, 0.35);
-  --esc-op: #7565c9;
-  --esc-inst: #b4506b;
-  --esc-proy: #2f8ea2;
   --esc-ic-notas: #7c3aed;
   --esc-ic-avisos: #d97706;
   --esc-ic-cal: #0891b2;
@@ -150,37 +147,38 @@
 /* ---------- Carpetas ---------- */
 .esc-carpetas { display: grid; gap: 26px; padding-top: 10px; }
 .esc-carpeta {
-  --c: var(--esc-op);
+  /* Cada asignatura en su degradado de siempre (--asig-*, css/estilos.css),
+     con texto blanco: lo pidió Carles el 03/12/2026 («vuelve a poner
+     los colores»). */
+  --c: var(--asig-op-1); --c2: var(--asig-op-2);
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
   min-height: 100px; padding: 18px 16px;
   border-radius: 6px 18px 18px 18px;
-  color: var(--esc-texto); text-decoration: none;
-  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
-  border: 1px solid var(--esc-borde);
+  color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, var(--c), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: var(--esc-sombra);
-  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   transition: transform 0.15s ease;
 }
 .esc-carpeta::before {
   content: ""; position: absolute; left: -1px; top: -10px; width: 40%; height: 11px;
-  border-radius: 10px 12px 0 0; background: var(--esc-brillo);
+  border-radius: 10px 12px 0 0; background: var(--c);
 }
 .esc-carpeta:hover { transform: translateY(-2px); }
-.esc-carpeta.panel-asig--op { --c: var(--esc-op); }
-.esc-carpeta.panel-asig--inst { --c: var(--esc-inst); }
-.esc-carpeta.panel-asig--proy { --c: var(--esc-proy); }
+.esc-carpeta.panel-asig--op { --c: var(--asig-op-1); --c2: var(--asig-op-2); }
+.esc-carpeta.panel-asig--inst { --c: var(--asig-inst-1); --c2: var(--asig-inst-2); }
+.esc-carpeta.panel-asig--proy { --c: var(--asig-proy-1); --c2: var(--asig-proy-2); }
 .esc-carpeta__ic {
   width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center;
-  color: #fff; background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #000));
-  box-shadow: var(--esc-sombra-chica);
+  color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25);
 }
 .esc-carpeta__ic svg { width: 30px; height: 30px; }
 .esc-carpeta__t { font-weight: 500; font-size: 1.08rem; line-height: 1.2; overflow-wrap: break-word; min-width: 0; }
 .esc-anillo { width: 64px; height: 64px; }
 .esc-anillo circle { fill: none; stroke-width: 6; }
-.esc-anillo .fondo { stroke: var(--esc-anillo-fondo); }
-.esc-anillo .valor { stroke: var(--c); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
-.esc-anillo text { fill: var(--esc-texto); font: 500 12.5px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.esc-anillo .fondo { stroke: rgba(255, 255, 255, 0.28); }
+.esc-anillo .valor { stroke: #fff; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.esc-anillo text { fill: #fff; font: 500 12.5px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
 
 /* ---------- Tu misión de hoy / Actividad de clase ---------- */
 .esc-mision { padding: 30px 32px; display: grid; gap: 14px; justify-items: start; }
@@ -256,6 +254,17 @@ a.esc-cifra:hover { background: var(--esc-brillo); }
   display: grid; grid-template-rows: auto minmax(0, 1fr);
 }
 .esc-ventana--ancha { width: min(900px, calc(100% - 24px)); }
+/* El calendario, a toda la pantalla entre la barra y el dock (Carles,
+   03/12/2026). No se arrastra. */
+@media (min-width: 900px) {
+  .esc-ventana--llena {
+    position: fixed; left: 24px !important; right: 24px; top: calc(var(--alto-barra, 44px) + 14px) !important; bottom: 130px;
+    width: auto; max-height: none;
+    background: var(--esc-ventana-llena);
+  }
+  .esc-ventana--llena .esc-vbarra { cursor: default; }
+  .esc-ventana--llena .panel-mes__dia { min-height: max(92px, calc((100vh - 360px) / 5)); }
+}
 .esc-ventana[hidden] { display: none; }
 .esc-vbarra { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px 22px; cursor: grab; user-select: none; touch-action: none; }
 .esc-vbarra.arrastrando { cursor: grabbing; }
@@ -362,8 +371,29 @@ a.esc-fila:hover { background: var(--esc-brillo); }
   .esc-carpeta:hover { transform: none; }
 }
 
-/* En las páginas sin selector de idioma, el aspecto y el reloj van a la derecha. */
-:root[data-escritorio] .barra__nav + .selector-aspecto { margin-left: auto; }
+/* ---------- Barra de arriba fina (03/12/2026) ----------
+   La navegación va en el dock: arriba solo «Campus FP · dónde estás»,
+   idioma, aspecto, modo, nombre, Salir y la hora (js/escritorio.js). */
+:root[data-escritorio] .barra { min-height: 44px; gap: 14px; padding: 0 18px; }
+:root[data-escritorio] { --alto-barra: 44px; }
+:root[data-escritorio] .barra :is(.barra__marca, .barra__nav) { display: none; }
+.esc-titulo { margin-right: auto; color: var(--esc-dim); text-decoration: none; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.esc-titulo b { color: var(--esc-texto); font-weight: 600; }
+.esc-titulo:hover b { text-decoration: underline; }
+.esc-rol {
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--esc-cian); background: color-mix(in srgb, var(--esc-cian) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--esc-cian) 40%, transparent);
+}
+.esc-rol--profe { color: var(--esc-lima); background: color-mix(in srgb, var(--esc-lima) 16%, transparent); border-color: color-mix(in srgb, var(--esc-lima) 40%, transparent); }
+.esc-yo { font-size: 0.92rem; color: var(--esc-texto); white-space: nowrap; }
+.esc-salir { font-size: 0.88rem; color: var(--esc-dim); text-decoration: none; white-space: nowrap; }
+.esc-salir:hover { color: var(--esc-texto); text-decoration: underline; }
+@media (max-width: 599px) {
+  :root[data-escritorio] .barra { gap: 8px; padding: 0 10px; flex-wrap: nowrap; }
+  .esc-titulo__sep, .esc-titulo b, .esc-yo, .esc-rol { display: none; }
+}
 
 
 /* ============================================================
@@ -403,35 +433,33 @@ a.esc-fila:hover { background: var(--esc-brillo); }
 :root[data-escritorio-web][data-pagina="portada"] .main-content > .card h1 { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.02em; }
 
 /* Las tarjetas de asignatura, como carpetas de cristal. */
-:root[data-escritorio-web][data-pagina="portada"] .asignatura-card { --c: var(--esc-op); }
-:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="1"] { --c: var(--esc-inst); }
-:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="2"] { --c: var(--esc-proy); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card { --c: var(--asig-op-1); --c2: var(--asig-op-2); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="1"] { --c: var(--asig-inst-1); --c2: var(--asig-inst-2); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="2"] { --c: var(--asig-proy-1); --c2: var(--asig-proy-2); }
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card,
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover {
-  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
-  border: 1px solid var(--esc-borde);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, var(--c), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 6px 20px 20px 20px;
   box-shadow: var(--esc-sombra);
-  color: var(--esc-texto);
-  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+  color: #fff;
   margin-top: 12px;
 }
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card::after {
   content: ""; position: absolute; left: -1px; top: -11px; width: 40%; height: 12px;
-  border-radius: 10px 12px 0 0; background: var(--esc-brillo);
+  border-radius: 10px 12px 0 0; background: var(--c);
 }
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover { transform: translateY(-3px); }
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card__icono {
   width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; color: #fff;
-  background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #000));
-  box-shadow: var(--esc-sombra-chica);
+  background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25);
 }
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card__icono svg { width: 40px; height: 40px; }
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card .asignatura-card__titulo,
 :root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover .asignatura-card__titulo {
-  color: var(--esc-texto); font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em;
+  color: #fff; font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em;
 }
-:root[data-escritorio-web][data-pagina="portada"] .asignatura-card :is(.asignatura-card__descripcion, .asignatura-card__meta, .asignatura-card__numero) { color: var(--esc-dim); -webkit-text-stroke: 0; }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card :is(.asignatura-card__descripcion, .asignatura-card__meta, .asignatura-card__numero) { color: rgba(255, 255, 255, 0.88); -webkit-text-stroke: 0; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover { transform: none; }
 }

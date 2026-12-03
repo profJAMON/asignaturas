@@ -8,7 +8,7 @@
        enviar y quién ha visto el próximo aviso. No hay «conectados»:
        el campus no lo apunta (decidido con Carles, 03/12/2026).
      · Dock: Poner notas (revisar.html, con el globo de sin corregir),
-       Cuaderno, Avisos, Imágenes y Fondo (ventana para elegir el fondo
+       Cuaderno, Avisos y Fondo (ventana para elegir el fondo
        de la entrada: tabla ajustes, clave fondo_entrada,
        supabase/04-ajustes.sql; lo lee js/entrar-aspecto.js).
    Todo lo que viene de la base de datos se pinta con textContent.
