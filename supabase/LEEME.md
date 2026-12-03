@@ -19,6 +19,12 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 6. **Encender el campus en la web.** En Project Settings → API, copia la URL y la clave anon/publishable en `js/campus-config.js`.
 7. **Que no se duerma.** En GitHub → Settings → Secrets and variables → Actions, crea `SUPABASE_URL` y `SUPABASE_ANON_KEY` con esos mismos dos valores. La Action `Supabase despierto` hace una consulta los lunes y los viernes. Para probarla: pestaña Actions → Supabase despierto → Run workflow.
 
+## Contraseña (03/12/2026)
+
+- Lo normal: **correo + contraseña**. La primera vez, o si se olvida, «envíame un código»: llega el código (o el enlace) al correo, entra con él y crea su contraseña en ese momento. La lógica está en `js/campus-entrar.js`; `entrar.html` solo pone el aspecto.
+- En Supabase no hay que activar nada más: el proveedor Email ya acepta contraseña. Mínimo de 6 caracteres (Authentication → Providers → Email → Minimum password length; la web pide lo mismo).
+- El profesor también entra así. Si un alumno no recibe el correo, desde el panel (Authentication → Users → el usuario → Send password recovery / o borrar y que lo vuelva a pedir).
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.
