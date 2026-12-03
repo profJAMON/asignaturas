@@ -298,6 +298,7 @@ a.esc-fila:hover { background: var(--esc-brillo); }
   --text: var(--esc-texto);
   --text-dim: var(--esc-dim);
   --accent: var(--esc-azul);
+  display: block;   /* la portada usa rejilla de 2 columnas; aquí no */
   max-width: 1180px;
   margin: 26px auto 150px;
   padding: 30px 34px;
