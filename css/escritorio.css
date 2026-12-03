@@ -471,3 +471,17 @@ a.esc-fila:hover { background: var(--esc-brillo); }
 .esc-semana[hidden] { display: none; }
 .esc-semana .seccion__titulo { margin: 0 0 14px; font: 500 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--esc-dim); }
 .esc-semana .vacio { margin: 10px 0 0; color: var(--esc-dim); }
+
+/* ---------- Pantallas grandes (Carles, 32", 03/12/2026) ----------
+   El escritorio usa todo el ancho: carpetas y misión arriba y «Esta
+   semana» debajo, a lo ancho de las dos columnas, con columnas anchas. */
+.esc-semana .semana__titulo { line-height: 1.35; }
+@media (min-width: 1400px) {
+  .esc-zona {
+    grid-template-columns: 360px minmax(0, 1fr);
+    width: min(100%, 2000px); margin-inline: auto; justify-content: stretch;
+  }
+  .esc-col { display: contents; }
+  .esc-semana { grid-column: 1 / -1; padding: 26px 34px 30px; }
+  .esc-semana .semana__titulo { font-size: 1.05rem; }
+}
