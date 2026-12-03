@@ -265,6 +265,10 @@ function pintarComoTrabajar(raiz) {
    preguntas a mano «(Actividad 2)» lleva a él. Sin tocar el HTML de
    ninguna sesión. */
 const _TAREA = /^(Actividad|Reto|Ejercicio)\s+(\d+)\b/i;
+/* 03/12/2026 (Carles): los juegos («Juego: Flexbox Froggy») y los
+   «Arregla» de Proyecto no llevan número, pero también son actividad:
+   sin el bloque cian, los alumnos no los hacían. */
+const _TAREA_SIN_NUM = /^(Juego|Arregla)\b/i;
 
 /* ============================================================
    Preguntas por el camino (02/11/2026)
@@ -314,13 +318,16 @@ function pintarPreguntas(raiz) {
 function marcarTareas(raiz) {
   const destinos = {};
   raiz.querySelectorAll('h3').forEach(h => {
-    const m = h.textContent.trim().match(_TAREA);
-    if (!m) return;
-    const clave = `${m[1].toLowerCase()}-${m[2]}`;
+    const texto = h.textContent.trim();
+    const m = texto.match(_TAREA);
+    if (!m && !_TAREA_SIN_NUM.test(texto)) return;
     h.classList.add('h3--tarea');
     if (h.parentElement.classList.contains('subseccion')) h.parentElement.classList.add('subseccion--tarea');
-    if (!h.id) h.id = clave;
-    if (!destinos[clave]) destinos[clave] = h.id;
+    if (m) {
+      const clave = `${m[1].toLowerCase()}-${m[2]}`;
+      if (!h.id) h.id = clave;
+      if (!destinos[clave]) destinos[clave] = h.id;
+    }
     /* Si la actividad se hace en una simulación (o en un laboratorio) de
        la propia página, se dice debajo del título: los pasos son para
        la pantalla de mentira, no para su ordenador (16/11/2026). */
