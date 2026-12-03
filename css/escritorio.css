@@ -484,4 +484,12 @@ a.esc-fila:hover { background: var(--esc-brillo); }
   .esc-col { display: contents; }
   .esc-semana { grid-column: 1 / -1; padding: 26px 34px 30px; }
   .esc-semana .semana__titulo { font-size: 1.05rem; }
+  /* La misión / Actividad, a la altura de las carpetas y sin huecos:
+     las cifras se reparten a lo ancho, en grande. */
+  .esc-mision { align-self: stretch; align-content: center; padding: 34px 40px; }
+  .esc-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; justify-self: stretch; }
+  .esc-cifra { padding: 22px 26px; gap: 8px; }
+  .esc-cifra b { font-size: 3rem; }
+  .esc-cifra span { font-size: 1.05rem; }
+  .esc-mision__titulo { font-size: 2.4rem; }
 }
