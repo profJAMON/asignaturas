@@ -3,7 +3,8 @@
    ============================================================
 
    Decisión de Carles: al abrir la web sale primero la pantalla de
-   entrar (entrar.html) y, una vez dentro, las asignaturas. Los
+   entrar (entrar.html) y, una vez dentro, su escritorio (panel.html;
+   03/12/2026). Las asignaturas, con «Asignaturas» en la barra. Los
    apuntes siguen siendo públicos: en la entrada hay un enlace
    «Ver los apuntes sin entrar», que deja ver la web el resto de la
    visita (sessionStorage: al cerrar el navegador, otra vez la entrada).
@@ -21,7 +22,15 @@
   if (!(c.url && c.claveAnon)) return;                       // campus apagado
   if (new URLSearchParams(location.search).has('a')) return;  // portada de una asignatura
   try {
-    if (localStorage.getItem('ob-campus')) return;            // ya ha entrado
+    /* Ya ha entrado: al llegar a la portada desde fuera (escribiendo la
+       dirección, un marcador…), a su escritorio (Carles, 03/12/2026).
+       Desde dentro de la web («Asignaturas» en la barra), la portada. */
+    if (localStorage.getItem('ob-campus')) {
+      let deFuera = true;
+      try { deFuera = !document.referrer || new URL(document.referrer).origin !== location.origin; } catch (e) { /* referrer raro: de fuera */ }
+      if (deFuera) location.replace('panel.html');
+      return;
+    }
     if (sessionStorage.getItem('ob-campus-invitado')) return; // «Ver sin entrar»
   } catch (e) { return; }                                     // sin almacenamiento: la web de siempre
   location.replace('entrar.html');
