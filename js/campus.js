@@ -124,6 +124,17 @@
     return config.url.replace(/\/$/, '') + '/storage/v1/object/public/imagenes/' + ruta + '?v=' + encodeURIComponent(new Date(cambiado || Date.now()).getTime());
   }
 
+  /* El grupo del campus (lista_clase.grupo_id, p. ej. «fpb2») en el
+     calendario de la web («2n»). Vale si es el mismo id o si coincide
+     el primer número («fpb2» → «2n»). Sin coincidencia, null. */
+  function grupoWeb(grupoCampus, idsCalendario) {
+    if (!grupoCampus || !idsCalendario || !idsCalendario.length) return null;
+    const g = String(grupoCampus).toLowerCase();
+    if (idsCalendario.includes(g)) return g;
+    const n = (g.match(/\d/) || [])[0];
+    return n ? idsCalendario.find(id => (String(id).match(/\d/) || [])[0] === n) || null : null;
+  }
+
   async function salir() {
     borrar();
     if (!activo) return;
@@ -162,7 +173,8 @@
     salir,
     recuerdo,
     olvidar,
-    urlImagen
+    urlImagen,
+    grupoWeb
   };
 
   /* Quien ya estaba dentro antes de existir «Te recuerda». */

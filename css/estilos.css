@@ -9424,6 +9424,7 @@ button.isim__trozo { cursor: pointer; }
 
 /* ---------- avisos.html (profesor) ---------- */
 .campus-avisos { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .campus-avisos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 .campus-avisos .campus-form select,
 .campus-avisos .campus-form textarea {
   width: 100%; min-height: 44px; padding: 0.55rem 0.7rem; border-radius: 8px;
@@ -9449,3 +9450,73 @@ button.isim__trozo { cursor: pointer; }
 }
 .campus-avisos__acciones button.borrar { color: var(--error); border-color: var(--error); }
 .campus-avisos__pasados { color: var(--text-dim); }
+
+/* ============================================================
+   Campus: panel del alumno (panel.html, js/campus-panel.js, 03/12/2026)
+   Las sesiones llevan el color de su asignatura (--asig-*-1, los
+   mismos en los dos temas, con texto blanco); el examen, el papel
+   amarillo del post-it; el aviso, el azul.
+   ============================================================ */
+:root[data-pagina="portada"] .main-content.campus-pagina { display: block; }
+:root[data-pagina="portada"] .main-content > .postit-minis { grid-column: 1 / -1; }
+.postit-minis { align-items: flex-start; }
+.panel__bloque h2 { margin-bottom: 0.8rem; }
+.panel__vacio { margin: 0; color: var(--text-dim); }
+.panel-seguirs { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.panel-seguir {
+  display: grid; gap: 0.25rem; padding: 0.9rem 1.1rem; border-radius: 12px; text-decoration: none;
+  background: linear-gradient(135deg, var(--panel-c1), var(--panel-c2)); color: var(--asig-texto);
+}
+.panel-seguir:hover { filter: brightness(1.08); }
+.panel-seguir__asig { font: 600 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--asig-texto-suave); }
+.panel-seguir__titulo { font-weight: 600; line-height: 1.3; }
+.panel-seguir__ir { font-weight: 600; justify-self: end; }
+.panel-asig--op { --panel-c1: var(--asig-op-1); --panel-c2: var(--asig-op-2); }
+.panel-asig--inst { --panel-c1: var(--asig-inst-1); --panel-c2: var(--asig-inst-2); }
+.panel-asig--proy { --panel-c1: var(--asig-proy-1); --panel-c2: var(--asig-proy-2); }
+
+.panel-pend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.panel-pend__item { display: grid; gap: 0.2rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-left: 4px solid var(--accent-warm); border-radius: 10px; background: var(--surface); }
+.panel-pend__titulo { font-weight: 600; color: var(--text); }
+.panel-pend__meta { color: var(--text-dim); font-size: 0.92rem; }
+.panel-pend__estado { font: 600 0.85rem var(--font-mono); }
+.panel-pend__estado--ok { color: var(--ok); }
+.panel-pend__estado--tarde { color: var(--accent-warm); }
+.panel-pend__estado--cero { color: var(--error); }
+
+.panel-mes__cab { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-bottom: 0.8rem; }
+.panel-mes__cab h2 { margin: 0; }
+.panel-mes__leyenda { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.88rem; color: var(--text-dim); }
+.panel-mes__ley { display: inline-flex; align-items: center; gap: 0.35rem; }
+.panel-mes__ley i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.panel-mes__flechas { margin-left: auto; display: flex; gap: 0.4rem; }
+.panel-mes__flechas button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; }
+.panel-mes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.panel-mes__dsem { font: 600 0.78rem var(--font-mono); text-transform: uppercase; color: var(--text-dim); padding: 0 4px; }
+.panel-mes__dia { min-height: 92px; padding: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.panel-mes__dia--pasado { opacity: 0.6; }
+.panel-mes__dia--hoy { border: 2px solid var(--accent); opacity: 1; }
+.panel-mes__dia--libre { background: var(--surface-2); }
+.panel-mes__num { font: 600 0.85rem var(--font-mono); color: var(--text-dim); }
+.panel-mes__ds { display: none; }
+.panel-mes__libre { font-size: 0.8rem; color: var(--text-dim); line-height: 1.2; }
+.panel-chip {
+  display: block; padding: 2px 6px; border-radius: 6px; font-size: 0.8rem; line-height: 1.25;
+  text-decoration: none; overflow-wrap: anywhere; color: var(--asig-texto);
+}
+a.panel-chip:hover { text-decoration: underline; }
+.panel-chip--op { background: var(--asig-op-1); color: var(--asig-texto); }
+.panel-chip--inst { background: var(--asig-inst-1); color: var(--asig-texto); }
+.panel-chip--proy { background: var(--asig-proy-1); color: var(--asig-texto); }
+.panel-chip--examen { background: var(--postit); color: var(--postit-tinta); font-family: var(--font-mano); font-size: 0.98rem; }
+.panel-chip--aviso { background: var(--postit-2); color: var(--postit-2-tinta); font-family: var(--font-mano); font-size: 0.98rem; }
+.panel-mes__ley i.panel-chip--examen { outline: 1px solid var(--postit-tinta); }
+
+/* Móvil: el mes pasa a lista, solo los días con algo. */
+@media (max-width: 640px) {
+  .panel-mes { grid-template-columns: minmax(0, 1fr); }
+  .panel-mes__dsem, .panel-mes__dia--vacio { display: none; }
+  .panel-mes__dia { min-height: 0; grid-column-start: auto !important; }
+  .panel-mes__ds { display: inline; }
+  .panel-mes__flechas { margin-left: 0; }
+}

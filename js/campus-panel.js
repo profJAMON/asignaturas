@@ -1,0 +1,253 @@
+/* ============================================================
+   Campus — el panel del alumno (panel.html, 03/12/2026)
+   ============================================================
+
+   Lo que ve el alumno que ha entrado, de arriba abajo:
+     1. Sus avisos en pequeño (js/campus-avisos.js los pinta en
+        #avisos-mini; el grande le sale igual que en la portada).
+     2. «Sigue donde lo dejaste»: la última sesión que abrió de cada
+        asignatura (ob-ultimas-sesiones, en SU navegador; ver
+        js/asignaturas.js).
+     3. «Te falta entregar»: sesiones que alguien de su grupo ya ha
+        entregado (o que él empezó a contestar) y él no. Una sesión que
+        no ha entregado nadie es que no se hizo, y no sale (regla de
+        Carles, 03/12/2026). Al lado, cómo puntúa: a tiempo hasta las
+        23:59 del día; después, como mucho un 5 hasta el examen.
+        Función sesiones_hechas() en supabase/07-panel.sql.
+     4. «Tu mes»: lunes a viernes, con las sesiones de sus asignaturas
+        (del calendario de la web, con su grupo), los exámenes y los
+        avisos. Cada sesión abre sus apuntes.
+
+   Grupo: el del campus (lista_clase.grupo_id, p. ej. «fpb2») se
+   traduce al del calendario («2n») con campus.grupoWeb(). Si no se
+   puede, se usa el que eligió en el selector de grupo.
+
+   Todo lo que viene de la base de datos se pinta con textContent.
+   ============================================================ */
+
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const campus = window.campus;
+  const cal = window.calendarioRitmo;
+
+  const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+  const DIAS_CORTO = ['lun', 'mar', 'mié', 'jue', 'vie'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const CLASE_ASIG = { operaciones: 'op', instalaciones: 'inst', proyecto: 'proy' };
+
+  function el(tag, clase, texto) {
+    const n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto !== undefined && texto !== null) n.textContent = texto;
+    return n;
+  }
+  function iso(a, m, d) { return a + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+  const HOY = (() => { const d = new Date(); return iso(d.getFullYear(), d.getMonth(), d.getDate()); })();
+  function partes(f) { const [a, m, d] = f.split('-').map(Number); return { a, m: m - 1, d }; }
+  function diaSemana(f) { const p = partes(f); return (new Date(p.a, p.m, p.d).getDay() + 6) % 7; }
+  function largo(f) { const p = partes(f); return DIAS[diaSemana(f)] + ' ' + p.d + ' de ' + MESES[p.m]; }
+  function retraducir() { if (typeof window.retraducir === 'function') window.retraducir(); }
+  function avisar(t, tipo) { $('mensaje').textContent = t; $('mensaje').dataset.tipo = tipo || ''; }
+
+  const yo = campus && campus.activo ? campus.sesion() : null;
+  if (!campus || !campus.activo) { avisar('El campus no está configurado.', 'error'); return; }
+  if (!yo) { location.replace('entrar.html'); return; }
+  if (yo.rol === 'profesor') { avisar('Este es el panel de los alumnos. El tuyo está en «Avisos» y «Respuestas».'); }
+
+  const nombre = String(yo.nombre || '').trim().split(/\s+/)[0];
+  $('hola').textContent = nombre ? 'Hola, ' + nombre : 'Tu panel';
+  const misAsignaturas = (yo.rol === 'profesor' ? ASIGNATURAS.map(a => a.id) : (yo.asignaturas || []))
+    .filter(id => asignaturaPorId(id));
+
+  function grupoDe(asig) {
+    if (!cal || !cal.tieneGrupos(asig)) return null;
+    const ids = cal.datos(asig).grupos.map(g => g.id);
+    return campus.grupoWeb(yo.grupo, ids) || cal.grupoElegido(asig);
+  }
+  function fechaDe(asig, sesionId) {
+    if (!cal || !cal.datos(asig)) return null;
+    return cal.fechaSesion(asig, sesionId, grupoDe(asig));
+  }
+  function sesionInfo(asig, sesionId) {
+    const d = cal && cal.datos(asig);
+    return d && d.sesiones ? d.sesiones[sesionId] || null : null;
+  }
+  function examenDe(asig, sesionId) {
+    const s = sesionInfo(asig, sesionId);
+    if (!s || !s.unidad) return null;
+    return cal.fechaExamen(asig, s.unidad, grupoDe(asig));
+  }
+  function enlace(asig, sesionId) { return urlSesion(sesionId) + '&a=' + encodeURIComponent(asig); }
+  function nombreCorto(asig) { const a = asignaturaPorId(asig); return a ? (a.corto || a.nombre) : asig; }
+
+  /* ---------- 2. Sigue donde lo dejaste ---------- */
+  function pintarSeguir() {
+    const lista = $('seguir');
+    lista.textContent = '';
+    const ultimas = leerUltimasSesiones().filter(u => misAsignaturas.includes(u.asignatura));
+    if (!ultimas.length) {
+      lista.appendChild(el('p', 'panel__vacio', 'Todavía no has abierto ninguna sesión. Empieza por tus asignaturas.'));
+      return;
+    }
+    ultimas.forEach(u => {
+      const a = el('a', 'panel-seguir panel-asig--' + (CLASE_ASIG[u.asignatura] || 'op'));
+      a.href = urlUltimaSesion(u);
+      a.appendChild(el('span', 'panel-seguir__asig', nombreCorto(u.asignatura)));
+      a.appendChild(el('span', 'panel-seguir__titulo', u.titulo));
+      a.appendChild(el('span', 'panel-seguir__ir', 'Seguir →'));
+      lista.appendChild(a);
+    });
+  }
+
+  /* ---------- 3. Te falta entregar ---------- */
+  async function pintarPendientes() {
+    const caja = $('pendientes');
+    const sb = await campus.cliente();
+    const [mias, resp] = await Promise.all([
+      sb.from('entregas').select('sesion_id').eq('correo', yo.correo),
+      sb.from('respuestas').select('sesion_id, asignatura_id').eq('correo', yo.correo)
+    ]);
+    if (mias.error) throw mias.error;
+    const entregadas = new Set(mias.data.map(e => e.sesion_id));
+    const pendientes = new Map();   // sesion_id → asignatura
+    (resp.data || []).forEach(r => pendientes.set(r.sesion_id, r.asignatura_id));
+    let sinFuncion = false;
+    for (const asig of misAsignaturas) {
+      const r = await sb.rpc('sesiones_hechas', { asig });
+      if (r.error) { sinFuncion = true; continue; }
+      r.data.forEach(s => pendientes.set(s.sesion_id, asig));
+    }
+    const lista = [...pendientes].filter(([id]) => !entregadas.has(id))
+      .map(([id, asig]) => ({ id, asig, fecha: fechaDe(asig, id), examen: examenDe(asig, id), info: sesionInfo(asig, id) }))
+      .sort((x, y) => (x.fecha || '9').localeCompare(y.fecha || '9'));
+
+    caja.textContent = '';
+    if (!lista.length) {
+      caja.appendChild(el('p', 'panel__vacio', sinFuncion
+        ? 'Nada pendiente de lo que has empezado.'
+        : '¡Nada pendiente! Lo tienes todo entregado.'));
+      return;
+    }
+    const ul = el('ul', 'panel-pend');
+    lista.forEach(p => {
+      const li = el('li', 'panel-pend__item');
+      const a = el('a', 'panel-pend__titulo', p.info ? p.info.titulo : p.id);
+      a.href = enlace(p.asig, p.id);
+      li.appendChild(a);
+      const meta = [nombreCorto(p.asig)];
+      if (p.fecha) meta.push((p.fecha < HOY ? 'era el ' : 'es el ') + largo(p.fecha));
+      li.appendChild(el('span', 'panel-pend__meta', meta.join(' · ')));
+      let estado, tipo;
+      if (p.examen && HOY > p.examen) { estado = 'Pasado el examen: ya cuenta como 0'; tipo = 'cero'; }
+      else if (!p.fecha || HOY <= p.fecha) { estado = 'A tiempo: hasta hoy a las 23:59'; tipo = 'ok'; }
+      else { estado = 'Tarde: como mucho un 5' + (p.examen ? ', hasta el examen del ' + largo(p.examen) : ''); tipo = 'tarde'; }
+      li.appendChild(el('span', 'panel-pend__estado panel-pend__estado--' + tipo, estado));
+      ul.appendChild(li);
+    });
+    caja.appendChild(ul);
+  }
+
+  /* ---------- 4. Tu mes ---------- */
+  let avisos = [];
+  let mesVisto = (() => { const p = partes(HOY); return { a: p.a, m: p.m }; })();
+
+  function eventos() {
+    const mapa = {};
+    const poner = (f, ev) => { (mapa[f] = mapa[f] || []).push(ev); };
+    misAsignaturas.forEach(asig => {
+      const d = cal && cal.datos(asig);
+      if (!d) return;
+      const g = grupoDe(asig);
+      if (cal.tieneGrupos(asig) && !g) return;
+      Object.keys(d.sesiones || {}).forEach(id => {
+        const f = cal.fechaSesion(asig, id, g);
+        if (f) poner(f, { tipo: 'sesion', asig, id, texto: etiquetaSesion(asig, id, d.sesiones[id]) });
+      });
+      (d.unidades || []).forEach(u => {
+        const f = cal.fechaExamen(asig, u.id, g);
+        if (f) poner(f, { tipo: 'examen', asig, texto: 'Examen ' + nombreCorto(asig) });
+      });
+    });
+    avisos.forEach(a => poner(a.dia, { tipo: a.tipo === 'examen' ? 'examen' : 'aviso', asig: a.asignatura_id, texto: a.tipo === 'examen' ? 'Examen' + (a.asignatura_id ? ' ' + nombreCorto(a.asignatura_id) : '') : a.titulo }));
+    return mapa;
+  }
+  /* «U4 S3» si se puede sacar del título; si no, el título corto. */
+  function etiquetaSesion(asig, id, s) {
+    const d = cal.datos(asig);
+    const u = (d.unidades || []).find(x => x.id === s.unidad);
+    const nU = u && (u.titulo.match(/(?:Unidad|Bloque)\s+(\d+)/i) || [])[1];
+    const nS = (s.titulo.match(/Sesi[oó]n\s+(\d+[a-z]?)/i) || [])[1];
+    const pre = nombreCorto(asig).slice(0, 4) + ' ';
+    if (nU && nS) return pre + 'U' + nU + ' S' + nS;
+    if (nS) return pre + 'S' + nS;
+    return pre + s.titulo.replace(/^Sesi[oó]n\s+\d+\s+[—-]\s+/, '');
+  }
+  function noLectivo(f) {
+    if (typeof NO_LECTIVO === 'undefined') return null;
+    return NO_LECTIVO.find(n => n.desde <= f && f <= n.hasta) || null;
+  }
+
+  function pintarMes() {
+    const { a, m } = mesVisto;
+    $('mes-titulo').textContent = MESES[m].charAt(0).toUpperCase() + MESES[m].slice(1) + ' ' + a;
+    const mapa = eventos();
+    const rej = $('mes');
+    rej.textContent = '';
+    DIAS_CORTO.forEach(d => rej.appendChild(el('div', 'panel-mes__dsem', d)));
+    const total = new Date(a, m + 1, 0).getDate();
+    let primero = true;
+    for (let d = 1; d <= total; d++) {
+      const f = iso(a, m, d);
+      const ds = diaSemana(f);
+      if (ds > 4) continue;
+      const celda = el('div', 'panel-mes__dia');
+      if (primero) { celda.style.gridColumnStart = ds + 1; primero = false; }
+      if (f === HOY) { celda.classList.add('panel-mes__dia--hoy'); celda.setAttribute('aria-current', 'date'); }
+      if (f < HOY) celda.classList.add('panel-mes__dia--pasado');
+      const num = el('span', 'panel-mes__num', String(d));
+      num.appendChild(el('span', 'panel-mes__ds', ' ' + DIAS[ds]));
+      celda.appendChild(num);
+      const nl = noLectivo(f);
+      if (nl) { celda.classList.add('panel-mes__dia--libre'); celda.appendChild(el('span', 'panel-mes__libre', nl.titulo)); }
+      (mapa[f] || []).forEach(ev => {
+        let chip;
+        if (ev.tipo === 'sesion') {
+          chip = el('a', 'panel-chip panel-chip--' + (CLASE_ASIG[ev.asig] || 'op'), ev.texto);
+          chip.href = enlace(ev.asig, ev.id);
+        } else {
+          chip = el('span', 'panel-chip panel-chip--' + ev.tipo, ev.texto);
+        }
+        celda.appendChild(chip);
+      });
+      if (!nl && !(mapa[f] || []).length) celda.classList.add('panel-mes__dia--vacio');
+      rej.appendChild(celda);
+    }
+    retraducir();
+  }
+  $('mes-antes').addEventListener('click', () => { mesVisto.m--; if (mesVisto.m < 0) { mesVisto.m = 11; mesVisto.a--; } pintarMes(); });
+  $('mes-despues').addEventListener('click', () => { mesVisto.m++; if (mesVisto.m > 11) { mesVisto.m = 0; mesVisto.a++; } pintarMes(); });
+
+  /* Leyenda: solo sus asignaturas. */
+  misAsignaturas.forEach(asig => {
+    const s = el('span', 'panel-mes__ley');
+    s.appendChild(el('i', 'panel-chip--' + (CLASE_ASIG[asig] || 'op')));
+    s.appendChild(document.createTextNode(nombreCorto(asig)));
+    $('leyenda').appendChild(s);
+  });
+
+  /* ---------- Arranque ---------- */
+  pintarSeguir();
+  pintarMes();
+  avisar('');
+  campus.cliente()
+    .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia').order('dia'))
+    .then(r => { if (r && !r.error) { avisos = r.data; pintarMes(); } })
+    .catch(() => {});
+  pintarPendientes().catch(err => {
+    console.warn('[campus panel]', err);
+    $('pendientes').textContent = '';
+    $('pendientes').appendChild(el('p', 'panel__vacio', 'No se ha podido mirar lo pendiente. Prueba a recargar.'));
+  });
+  retraducir();
+})();

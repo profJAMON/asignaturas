@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu panel · Material de clase</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body>
+
+<!-- Panel del alumno (campus, 03/12/2026). Lógica en js/campus-panel.js;
+     avisos en js/campus-avisos.js; «Te falta entregar» usa
+     supabase/07-panel.sql. La barra la pinta js/barra.js. -->
+
+<header class="barra">
+  <a class="barra__marca" id="barra-marca" href="index.html" translate="no">
+    <span class="barra__prompt">~/</span><span id="barra-marca-texto">asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" id="barra-nav" aria-label="Secciones del sitio"></nav>
+  <div class="selector-idioma" id="selector-idioma" translate="no"></div>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+</header>
+
+<main class="main-content campus-pagina panel">
+  <header class="card">
+    <span class="badge">Tu panel</span>
+    <h1 id="hola">Tu panel</h1>
+    <p>Lo que tienes pendiente y lo que viene.</p>
+  </header>
+  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+
+  <section class="postit-minis" id="avisos-mini" aria-label="Avisos" hidden></section>
+
+  <section class="seccion panel__bloque" aria-labelledby="t-seguir">
+    <h2 id="t-seguir">Sigue donde lo dejaste</h2>
+    <div class="panel-seguirs" id="seguir"></div>
+  </section>
+
+  <section class="seccion panel__bloque" aria-labelledby="t-pend">
+    <h2 id="t-pend">Te falta entregar</h2>
+    <div id="pendientes"><p class="panel__vacio">Mirando…</p></div>
+  </section>
+
+  <section class="seccion panel__bloque" aria-labelledby="mes-titulo">
+    <div class="panel-mes__cab">
+      <h2 id="mes-titulo">Tu mes</h2>
+      <div class="panel-mes__leyenda" id="leyenda"><span class="panel-mes__ley"><i class="panel-chip--examen"></i>Examen</span><span class="panel-mes__ley"><i class="panel-chip--aviso"></i>Aviso</span></div>
+      <div class="panel-mes__flechas">
+        <button type="button" id="mes-antes" aria-label="Mes anterior">‹</button>
+        <button type="button" id="mes-despues" aria-label="Mes siguiente">›</button>
+      </div>
+    </div>
+    <div class="panel-mes" id="mes"></div>
+  </section>
+</main>
+
+<script src="js/campus-config.js"></script>
+<script src="js/idioma.js"></script>
+<script src="js/asignaturas.js"></script>
+<script src="data/calendario-operaciones.js"></script>
+<script src="data/calendario-instalaciones.js"></script>
+<script src="data/calendario-proyecto.js"></script>
+<script src="data/no-lectivo.js"></script>
+<script src="js/calendario.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/campus-avisos.js"></script>
+<script src="js/barra.js"></script>
+<script src="js/campus-panel.js"></script>
+</body>
+</html>

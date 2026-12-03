@@ -40,6 +40,12 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - Al alumno le tapa la pantalla (portada, sesiones y calendario) hasta que pulsa «Vale»; después sigue en pequeño en la portada hasta que pasa el día. El profesor ve «lo han visto 7 de 9» y quién falta.
 - Copia semanal: `copia-drive.gs` ya incluye las dos tablas; en el proyecto de Apps Script hay que cambiar la línea `TABLAS` igual.
 
+## Panel del alumno (03/12/2026)
+
+- Ejecutar `07-panel.sql` una vez (después de `06-avisos.sql`). Crea `sesiones_hechas(asig)`: qué sesiones ha entregado alguien del grupo, sin decir quién.
+- `panel.html` («Tu panel» en la barra del alumno): avisos en pequeño, «Sigue donde lo dejaste», «Te falta entregar» (a tiempo / tarde, como mucho un 5 / pasado el examen, 0) y «Tu mes» con sesiones, exámenes, avisos y festivos.
+- Grupo: el del campus se traduce al del calendario por el número (`fpb2` → `2n`). Si los grupos de Supabase no llevan número, usa el que el alumno eligió en el selector.
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.

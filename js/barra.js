@@ -150,6 +150,7 @@
       const dentro = window.campus.sesion();
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Respuestas', 'revisar.html', false));
       if (dentro && dentro.rol === 'profesor') nav.appendChild(crearEnlace('Avisos', 'avisos.html', pagina === 'avisos.html'));
+      if (dentro && dentro.rol !== 'profesor') nav.appendChild(crearEnlace('Tu panel', 'panel.html', pagina === 'panel.html'));
       if (dentro) nav.appendChild(crearEnlace(dentro.rol === 'profesor' ? 'Imágenes' : 'Tu imagen', 'imagen.html', false));
       nav.appendChild(dentro
         ? crearEnlace('Salir', 'entrar.html?salir=1', false)
