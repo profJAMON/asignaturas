@@ -189,17 +189,17 @@
 
     /* ---------- Propuesta de la IA (supabase/correccion-ia.gs) ----------
        nota de la IA = suma de (valor de la pregunta × puntos / 10), máx. 10.
-       Con «⚠ parece IA» aplicado, esa respuesta cuenta como mucho 5 de 10.
+       Con «⚠ parece IA» aplicado, esa respuesta vale la mitad de lo que sacó.
        La «nota» (la que se envía) = nota de la IA + tus puntos del
        cuaderno, mientras no la cambies a mano. */
-    const MITAD = 5;
+    const MITAD = 0.5;
     const dosDec = v => Math.round(v * 100) / 100;
     const coma = v => (v === null || v === undefined || v === '') ? '' : String(dosDec(Number(v))).replace('.', ',');
     function notaIaDe(correo) {
       const filas = Object.values(propuesta[correo] || {});
       if (!filas.length) return null;
       let s = 0;
-      filas.forEach(f => { s += Number(f.valor) * (f.mitad ? Math.min(Number(f.puntos), MITAD) : Number(f.puntos)) / 10; });
+      filas.forEach(f => { s += Number(f.valor) * (f.mitad ? Number(f.puntos) * MITAD : Number(f.puntos)) / 10; });
       return Math.min(10, dosDec(s));
     }
     function automatica(x) {
@@ -334,7 +334,7 @@
       const caja = el('div', 'campus-ia');
       const linea = el('p', 'campus-ia__puntos');
       function pintar() {
-        const ef = pr.mitad ? Math.min(Number(pr.puntos), MITAD) : Number(pr.puntos);
+        const ef = pr.mitad ? Number(pr.puntos) * MITAD : Number(pr.puntos);
         linea.textContent = `🤖 IA: ${coma(ef)} / 10` + (pr.mitad && ef < Number(pr.puntos) ? ` (eran ${coma(pr.puntos)})` : '') + (pr.extra ? ' · Sube nota' : '') + ` · vale ${coma(pr.valor)} de la nota`;
       }
       pintar();
@@ -345,7 +345,7 @@
         const b = el('button', 'campus-ia__aplicar');
         b.type = 'button';
         b.setAttribute('aria-pressed', pr.mitad ? 'true' : 'false');
-        const textoBoton = () => { b.textContent = pr.mitad ? 'Aplicado: cuenta como mucho la mitad · Quitar' : 'Aplicar: que cuente como mucho la mitad'; };
+        const textoBoton = () => { b.textContent = pr.mitad ? 'Aplicado: vale la mitad · Quitar' : 'Aplicar: que valga la mitad'; };
         textoBoton();
         b.addEventListener('click', async () => {
           b.disabled = true;

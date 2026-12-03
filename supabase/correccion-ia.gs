@@ -46,7 +46,7 @@ const IA = {
   ESPERA_ENTRE_PETICIONES: 13000, // ms: el gratuito da ~5 peticiones/minuto
   TIEMPO_MAXIMO: 270000,         // ms: Apps Script corta a los 6 min; lo que falte, mañana
   REFERENCIA_MAX: 14000,         // caracteres del texto de la sesión
-  MITAD: 5                       // «parece IA» aplicado: como mucho 5 de 10 en esa respuesta
+  MITAD: 0.5                     // «parece IA» aplicado: esa respuesta vale la mitad de lo que sacó (Carles, 03/12/2026)
 };
 
 /* ================================================================
@@ -635,11 +635,11 @@ function combinar_(a, resultado, est) {
 }
 
 /* nota de la IA = suma de (valor × puntos / 10), como mucho 10.
-   Con «parece IA» aplicado (mitad), esa respuesta cuenta como mucho 5. */
+   Con «parece IA» aplicado (mitad), esa respuesta vale la mitad de lo que sacó. */
 function notaDe_(filas) {
   let s = 0;
   filas.forEach(function (f) {
-    const p = f.mitad ? Math.min(Number(f.puntos), IA.MITAD) : Number(f.puntos);
+    const p = f.mitad ? Number(f.puntos) * IA.MITAD : Number(f.puntos);
     s += Number(f.valor) * p / 10;
   });
   return Math.min(10, Math.round(s * 100) / 100);

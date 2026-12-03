@@ -12,7 +12,7 @@
 --    valor = cuánto vale esa pregunta en la nota de la sesión
 --    (10 / número de preguntas obligatorias, cuaderno incluido).
 --    mitad = el profesor ha pulsado «Aplicar» en «⚠ parece IA»:
---    esa respuesta cuenta como mucho la mitad (5 de 10).
+--    esa respuesta vale la mitad de lo que sacó (un 9 pasa a 4,5).
 --  · notas: tres columnas nuevas.
 --      nota_ia          lo que suma la IA (solo lo tecleado).
 --      puntos_profesor  los puntos que añade el profesor (cuaderno).
