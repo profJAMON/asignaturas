@@ -30,7 +30,8 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - **La entrada es la portada:** sin nadie dentro, `index.html` (sin `?a=`) lleva a `entrar.html` (`js/campus-pasarela.js`, en el `<head>`). «Ver los apuntes sin entrar» deja ver la web el resto de la visita (`sessionStorage` `ob-campus-invitado`). Los enlaces directos a una asignatura o sesión no pasan por la entrada.
 - **Te recuerda:** el navegador guarda el nombre de pila y el correo del último que entró (`localStorage` `ob-campus-recuerdo`, lo escribe `campus.guardar`). Al volver sale «Hola de nuevo, Nombre» y solo pide la contraseña. «No soy Nombre» lo borra.
 - **Fondo:** lo elige el profesor en la tabla `ajustes` (`fondo_entrada` = `auto`, `red`, `navidad` o `liso`). **Hay que ejecutar `04-ajustes.sql` una vez.** Sin la tabla, `auto` (Navidad del 15/12 al 06/01). Para ver uno: `entrar.html?fondo=navidad`.
-- **Imagen propia del alumno:** todavía no. Necesita Storage y consultarlo antes con protección de datos. Mientras, sale su inicial.
+- **Imagen propia del alumno (03/12/2026, visto bueno de protección de datos según Carles):** **hay que ejecutar `05-imagenes.sql` una vez** (crea el cubo de Storage `imagenes`, público, máximo 1 MB, JPG/PNG/WebP, y la tabla `imagenes`). La página es `imagen.html` («Tu imagen» en la barra; el profesor ve «Imágenes», con todas y un botón Borrar). La web la recorta y la reduce a 256 × 256 antes de subirla. La ruta es `<id de usuario>/imagen.jpg`: sin correo ni nombre en la dirección. Norma: nada de fotos de personas. Sin el SQL, la entrada saca la inicial y la página avisa de que no está activado.
+- La copia semanal a Drive no guarda las imágenes (solo las tablas).
 
 ## Fase 2: responder en la web
 

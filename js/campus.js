@@ -45,13 +45,14 @@
 
   /* «Te recuerda» (entrar.html, 03/12/2026): quién entró por última
      vez en este navegador, para saludarle con su nombre aunque haya
-     salido o le haya caducado la sesión. Solo nombre de pila y
-     correo, y solo en este ordenador. Se borra con «No soy yo». */
+     salido o le haya caducado la sesión. Solo nombre de pila, correo
+     y la dirección de su imagen, y solo en este ordenador. Se borra
+     con «No soy yo». */
   const CLAVE_RECUERDO = 'ob-campus-recuerdo';
   function recordar(datos) {
     if (!datos || !datos.correo) return;
     const nombre = String(datos.nombre || '').trim().split(/\s+/)[0] || '';
-    try { localStorage.setItem(CLAVE_RECUERDO, JSON.stringify({ correo: datos.correo, nombre })); } catch (e) { /* da igual */ }
+    try { localStorage.setItem(CLAVE_RECUERDO, JSON.stringify({ correo: datos.correo, nombre, imagen: datos.imagen || null })); } catch (e) { /* da igual */ }
   }
   function recuerdo() {
     try { return JSON.parse(localStorage.getItem(CLAVE_RECUERDO) || 'null'); } catch (e) { return null; }
@@ -98,13 +99,29 @@
     const mats = await sb.from('matriculas').select('asignatura_id').eq('correo', correo);
     if (mats.error) throw mats.error;
 
+    /* Su imagen (supabase/05-imagenes.sql). Si la tabla aún no existe
+       o falla, sin imagen: nunca debe impedir entrar. */
+    let imagen = null;
+    try {
+      const img = await sb.from('imagenes').select('ruta, cambiado').eq('correo', correo).maybeSingle();
+      if (!img.error && img.data) imagen = urlImagen(img.data.ruta, img.data.cambiado);
+    } catch (e) { /* sin imagen */ }
+
     return {
       correo,
       nombre: ficha.data.nombre,
       rol: ficha.data.rol,
       grupo: ficha.data.grupo_id,
-      asignaturas: mats.data.map(m => m.asignatura_id).sort()
+      asignaturas: mats.data.map(m => m.asignatura_id).sort(),
+      imagen
     };
+  }
+
+  /* Dirección pública de una imagen del cubo "imagenes". El ?v= cambia
+     con cada subida para que el navegador no enseñe la antigua. */
+  function urlImagen(ruta, cambiado) {
+    if (!ruta || !config.url) return null;
+    return config.url.replace(/\/$/, '') + '/storage/v1/object/public/imagenes/' + ruta + '?v=' + encodeURIComponent(new Date(cambiado || Date.now()).getTime());
   }
 
   async function salir() {
@@ -144,7 +161,8 @@
     guardar,
     salir,
     recuerdo,
-    olvidar
+    olvidar,
+    urlImagen
   };
 
   /* Quien ya estaba dentro antes de existir «Te recuerda». */

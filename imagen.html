@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" class="pasarela">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu imagen · Material de clase</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/entrar.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+</head>
+<body>
+
+<!-- Imagen de cada alumno (campus, 03/12/2026). Mismo aspecto que la
+     entrada (css/entrar.css). Lógica en js/campus-imagen.js; datos en
+     supabase/05-imagenes.sql. El profesor ve además todas las imágenes
+     y puede borrarlas. -->
+
+<main class="pas">
+  <header class="pas__cab"><span class="pas__led" aria-hidden="true"></span>IES Ramon Llull · Campus virtual</header>
+
+  <div class="pas__cuerpo img">
+    <h1 class="pas__titulo img__titulo">Tu imagen</h1>
+
+    <div class="pas__av" id="actual" aria-hidden="true"></div>
+    <p class="pas__ayuda">Sale en la entrada cuando vuelves. Puede ser un dibujo, tu personaje, tu mascota, un paisaje… <strong>Nada de fotos de personas</strong>, tampoco la tuya. Si no cumple la norma, la borro.</p>
+
+    <div class="img__botones" id="botones">
+      <label class="pas__boton img__elegir" for="archivo">Elegir imagen</label>
+      <input class="solo-lector" id="archivo" type="file" accept="image/jpeg,image/png,image/webp">
+      <button class="pas__boton" type="button" id="guardar" hidden>Guardar</button>
+      <div class="pas__enlaces"><button type="button" id="quitar" hidden>Quitar mi imagen</button></div>
+    </div>
+
+    <p class="pas__msg" id="mensaje" role="status" aria-live="polite"></p>
+    <a class="pas__sin" href="index.html">← Volver a mis asignaturas</a>
+  </div>
+
+  <!-- Solo para el profesor -->
+  <section class="img__todas" id="todas" hidden aria-labelledby="todas-titulo">
+    <h2 id="todas-titulo">Imágenes de la clase</h2>
+    <p class="pas__ayuda">Borra la que no cumpla la norma. El alumno puede subir otra.</p>
+    <ul class="img__lista" id="lista"></ul>
+  </section>
+
+  <footer class="pas__pie">Máximo 1 MB. Se guarda en pequeño (256 × 256).</footer>
+</main>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/campus-imagen.js"></script>
+</body>
+</html>
