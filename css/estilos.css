@@ -9665,3 +9665,17 @@ a.panel-chip:hover { text-decoration: underline; }
 @media print {
   .leccion .etq-obligatorio { background: none; color: inherit; border: 1px solid currentColor; }
 }
+
+/* ---- Campus: propuesta de la IA en «Respuestas» (revisar.html, 03/12/2026) ----
+   Lo de la IA en azul de actividad (--accent); «⚠ Parece IA» en el rosa
+   de aviso (--accent-warm). Solo lo ve el profesor. */
+.campus-ia { margin: 0.4rem 0; display: grid; gap: 0.35rem; }
+.campus-ia__puntos { margin: 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+.campus-ia__sospecha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.4rem 0.7rem; border-left: 4px solid var(--accent-warm); border-radius: 8px; background: color-mix(in srgb, var(--accent-warm) 10%, transparent); }
+.campus-ia__sospecha p { margin: 0; flex: 1 1 220px; color: var(--text); font-size: 0.9rem; overflow-wrap: anywhere; }
+.campus-ia__aplicar { min-height: 44px; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--accent-warm); background: transparent; color: var(--accent-warm); font: 600 0.88rem var(--font-body, inherit); cursor: pointer; }
+.campus-ia__aplicar[aria-pressed="true"] { background: var(--accent-warm); color: var(--bg); }
+.campus-ia__aviso { margin: 0 0 1rem; padding: 0.7rem 1rem; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+.campus-ia__pie { flex-basis: 100%; margin: 0; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+.campus-ia__pie[hidden] { display: none; }
+.campus-notas__nota[hidden] { display: none; }

@@ -155,15 +155,19 @@
 
     /* Notas y comentarios (supabase/08-notas.sql). Sin esas tablas, se
        ven las respuestas igual, sin la parte de corregir. */
-    const [n, c] = await Promise.all([
-      sb.from('notas').select('correo, nota, comentario, enviada').eq('sesion_id', id),
-      sb.from('comentarios').select('correo, pregunta, texto').eq('sesion_id', id)
+    let [n, c, ia] = await Promise.all([
+      sb.from('notas').select('correo, nota, comentario, enviada, nota_ia, puntos_profesor, ia_corregida, ia_modelo').eq('sesion_id', id),
+      sb.from('comentarios').select('correo, pregunta, texto').eq('sesion_id', id),
+      sb.from('correccion_ia').select('correo, pregunta, valor, puntos, comentario, parece_ia, motivo_ia, mitad, extra').eq('sesion_id', id)
     ]);
+    /* Sin 11-correccion-ia.sql: las notas de siempre, sin la parte de la IA. */
+    if (n.error) n = await sb.from('notas').select('correo, nota, comentario, enviada').eq('sesion_id', id);
     const corregir = !n.error && !c.error;
-    const notas = {}, coments = {};
+    const notas = {}, coments = {}, propuesta = {};
     if (corregir) {
       n.data.forEach(x => { notas[x.correo] = x; });
       c.data.forEach(x => { coments[x.correo + '|' + x.pregunta] = x.texto; });
+      if (!ia.error) ia.data.forEach(x => { (propuesta[x.correo] || (propuesta[x.correo] = {}))[x.pregunta] = x; });
     } else {
       avisar('Para poner notas, falta ejecutar supabase/08-notas.sql.');
     }
@@ -182,6 +186,29 @@
       }
     } catch (e) { /* sin saberlo, sin aviso */ }
     const interruptores = [];
+
+    /* ---------- Propuesta de la IA (supabase/correccion-ia.gs) ----------
+       nota de la IA = suma de (valor de la pregunta × puntos / 10), máx. 10.
+       Con «⚠ parece IA» aplicado, esa respuesta cuenta como mucho 5 de 10.
+       La «nota» (la que se envía) = nota de la IA + tus puntos del
+       cuaderno, mientras no la cambies a mano. */
+    const MITAD = 5;
+    const dosDec = v => Math.round(v * 100) / 100;
+    const coma = v => (v === null || v === undefined || v === '') ? '' : String(dosDec(Number(v))).replace('.', ',');
+    function notaIaDe(correo) {
+      const filas = Object.values(propuesta[correo] || {});
+      if (!filas.length) return null;
+      let s = 0;
+      filas.forEach(f => { s += Number(f.valor) * (f.mitad ? Math.min(Number(f.puntos), MITAD) : Number(f.puntos)) / 10; });
+      return Math.min(10, dosDec(s));
+    }
+    function automatica(x) {
+      if (!x || x.nota_ia === null || x.nota_ia === undefined) return null;
+      return Math.min(10, dosDec(Number(x.nota_ia) + (Number(x.puntos_profesor) || 0)));
+    }
+    /* Lo que hay que repintar en el pie de cada alumno cuando cambia la
+       propuesta (botón «parece IA» o tus puntos). */
+    const pies = {};
 
     function leerNota(txt) {
       const t = String(txt).trim().replace(',', '.');
@@ -211,6 +238,34 @@
       nota.value = x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',');
       lNota.append(nota, ' / 10');
       if (conCuaderno) lNota.firstChild.textContent = 'Nota total ';
+
+      /* La IA: su propuesta y, con cuaderno, tus puntos. */
+      const iaInfo = el('p', 'campus-ia__pie');
+      const lPuntos = el('label', 'campus-notas__nota', 'Tus puntos del cuaderno ');
+      const puntos = el('input');
+      puntos.inputMode = 'decimal';
+      puntos.size = 4;
+      puntos.value = coma(x.puntos_profesor);
+      lPuntos.append(puntos);
+      function pintarIa() {
+        const y = notas[a.correo] || {};
+        iaInfo.hidden = y.nota_ia === null || y.nota_ia === undefined;
+        iaInfo.textContent = iaInfo.hidden ? '' : `🤖 Propuesta de la IA: ${coma(y.nota_ia)}${conCuaderno ? ' (solo lo tecleado)' : ''} · sin enviar hasta que tú la envíes`;
+        lPuntos.hidden = !conCuaderno || iaInfo.hidden;
+        nota.value = y.nota === null || y.nota === undefined ? '' : coma(y.nota);
+      }
+      puntos.addEventListener('change', async () => {
+        const v = leerNota(puntos.value);
+        if (Number.isNaN(v)) { estado.textContent = 'Los puntos van de 0 a 10'; estado.dataset.tipo = 'error'; return; }
+        const y = notas[a.correo] || {};
+        const antes = automatica(y);
+        const campos = { puntos_profesor: v };
+        /* Si la nota era la automática (o estaba vacía), se recalcula. */
+        if (y.nota === null || y.nota === undefined || (antes !== null && Math.abs(Number(y.nota) - antes) < 0.005)) {
+          campos.nota = Math.min(10, dosDec((Number(y.nota_ia) || 0) + (v || 0)));
+        }
+        if (await guardarNota(a.correo, campos, estado)) pintarIa();
+      });
       const lCom = el('label', 'campus-notas__general', 'Comentario general');
       const general = el('textarea');
       general.rows = 2;
@@ -223,6 +278,7 @@
       enviar.setAttribute('aria-label', `Enviar la nota a ${a.nombre}`);
       pintarInterruptor(enviar, !!x.enviada);
       const estado = el('span', 'campus-alumno__estado');
+      pies[a.correo] = { pintarIa, estado };
       nota.addEventListener('change', () => {
         const v = leerNota(nota.value);
         if (Number.isNaN(v)) { estado.textContent = 'La nota va de 0 a 10'; estado.dataset.tipo = 'error'; return; }
@@ -236,13 +292,20 @@
         if (await guardarNota(a.correo, { enviada: quiere }, estado)) pintarInterruptor(enviar, quiere);
       });
       interruptores.push({ correo: a.correo, boton: enviar });
-      pie.append(lNota, lCom, enviar, estado);
+      pie.append(lPuntos, lNota, lCom, enviar, estado);
+      pie.prepend(iaInfo);
       if (conCuaderno) pie.prepend(el('p', 'campus-cuaderno-aviso campus-cuaderno-aviso--mini', '📒 Completa la nota: lo de la web + tus puntos del cuaderno.'));
+      pintarIa();
       return pie;
     }
 
     if (corregir && conCuaderno) {
       contenido.append(el('p', 'campus-cuaderno-aviso', '📒 Esta sesión tiene parte en el cuaderno (dibujo, esquema o tabla). Lo de la web es solo lo tecleado: antes de enviar, rectifica cada nota sumando tus puntos del cuaderno. Esa es la nota total de la sesión.'));
+    }
+    const conPropuesta = Object.keys(propuesta).length;
+    if (corregir && conPropuesta) {
+      const simulada = Object.values(notas).some(x => x.ia_modelo === 'simulado');
+      contenido.append(el('p', 'campus-ia__aviso', `🤖 La IA ha propuesto nota a ${conPropuesta} ${conPropuesta === 1 ? 'alumno' : 'alumnos'}. Nadie ve nada hasta que envíes. Revisa cada respuesta: los «⚠ Parece IA» no restan hasta que pulses «Aplicar».` + (simulada ? ' OJO: hay notas SIMULADAS (sin clave de Gemini): son de prueba.' : '')));
     }
     if (corregir) {
       const barra = el('div', 'campus-notas__barra');
@@ -263,6 +326,53 @@
       });
       barra.append(todas, info);
       contenido.append(barra);
+    }
+
+    /* Debajo de cada respuesta: los puntos que propone la IA y, si le
+       parece copiada de una IA, el motivo y el botón para aplicarlo. */
+    function bloqueIa(a, pr) {
+      const caja = el('div', 'campus-ia');
+      const linea = el('p', 'campus-ia__puntos');
+      function pintar() {
+        const ef = pr.mitad ? Math.min(Number(pr.puntos), MITAD) : Number(pr.puntos);
+        linea.textContent = `🤖 IA: ${coma(ef)} / 10` + (pr.mitad && ef < Number(pr.puntos) ? ` (eran ${coma(pr.puntos)})` : '') + (pr.extra ? ' · Sube nota' : '') + ` · vale ${coma(pr.valor)} de la nota`;
+      }
+      pintar();
+      caja.append(linea);
+      if (pr.parece_ia) {
+        const sosp = el('div', 'campus-ia__sospecha');
+        sosp.append(el('p', null, `⚠ Parece IA: ${pr.motivo_ia || 'sin motivo'}`));
+        const b = el('button', 'campus-ia__aplicar');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', pr.mitad ? 'true' : 'false');
+        const textoBoton = () => { b.textContent = pr.mitad ? 'Aplicado: cuenta como mucho la mitad · Quitar' : 'Aplicar: que cuente como mucho la mitad'; };
+        textoBoton();
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          const quiere = !pr.mitad;
+          const { error } = await sb.from('correccion_ia').update({ mitad: quiere }).eq('correo', a.correo).eq('sesion_id', id).eq('pregunta', pr.pregunta);
+          if (!error) {
+            const y = notas[a.correo] || {};
+            const antes = automatica(y);
+            pr.mitad = quiere;
+            const nueva = notaIaDe(a.correo);
+            const campos = { nota_ia: nueva };
+            if (y.nota === null || y.nota === undefined || (antes !== null && Math.abs(Number(y.nota) - antes) < 0.005)) {
+              campos.nota = Math.min(10, dosDec(nueva + (Number(y.puntos_profesor) || 0)));
+            }
+            const p = pies[a.correo];
+            await guardarNota(a.correo, campos, p && p.estado);
+            if (p) p.pintarIa();
+            pintar();
+            textoBoton();
+            b.setAttribute('aria-pressed', quiere ? 'true' : 'false');
+          }
+          b.disabled = false;
+        });
+        sosp.append(b);
+        caja.append(sosp);
+      }
+      return caja;
     }
 
     const alumnos = {};
@@ -308,6 +418,8 @@
         partes.push(pegar, pest, el('span', '', `${f.texto.length} caracteres en ${f.segundos} s`), el('span', '', fecha(f.actualizada)));
         partes.forEach((p, i) => { if (i) ind.append(' · '); ind.append(p); });
         bloque.append(ind);
+        const pr = (propuesta[a.correo] || {})[f.pregunta];
+        if (corregir && pr) bloque.append(bloqueIa(a, pr));
         if (corregir) {
           const com = el('textarea', 'campus-notas__com');
           com.rows = 1;

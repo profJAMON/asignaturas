@@ -10,7 +10,7 @@
  * Pasos: ver supabase/LEEME.md («Copia de seguridad semanal»).
  */
 
-const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos', 'notas', 'comentarios', 'cuaderno_ajustes', 'examenes', 'examen_notas', 'unidad_alumno'];
+const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos', 'notas', 'comentarios', 'cuaderno_ajustes', 'examenes', 'examen_notas', 'unidad_alumno', 'correccion_ia'];
 const COPIAS_A_CONSERVAR = 12; // unas 12 semanas
 const POR_PAGINA = 1000;
 
@@ -50,6 +50,8 @@ function leerTabla(url, cabeceras, tabla) {
       muteHttpExceptions: true,
     });
     const codigo = resp.getResponseCode();
+    /* Una tabla que aún no existe (su .sql sin ejecutar): se salta. */
+    if (codigo === 404 && desde === 0) { console.log('Sin la tabla «' + tabla + '»: no se copia.'); return filas; }
     if (codigo >= 300) {
       throw new Error('Error leyendo «' + tabla + '» (' + codigo + '): ' + resp.getContentText().slice(0, 300));
     }

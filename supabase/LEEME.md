@@ -63,6 +63,31 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 - Al alumno no se le publica ninguna media (fuera «Publicar Ux» y «Tus unidades», 03/12/2026).
 - Copia semanal: `TABLAS` incluye las cuatro tablas.
 
+## Corrección con Gemini (03/12/2026)
+
+Cada noche, hacia las 23:00, un Apps Script corrige con Gemini (plan gratuito) las entregas nuevas y deja en «Respuestas» una **nota propuesta** sobre 10 y un comentario en cada pregunta. **Nadie ve nada hasta que envías la nota.** El alumno nunca habla con Gemini.
+
+- **A Gemini va:** enunciado, respuesta (con el nombre del alumno cambiado por «[nombre]» si lo escribió), sus indicadores (caracteres, segundos, pegar, pestañas) y el texto de la sesión. **Nunca** nombres, correos ni ids: «Alumno 1, 2…».
+- **Criterio duro:** baja si falta un dato, sobra algo o está mal explicado; con sus palabras y correcto, 10.
+- **Peso:** cada pregunta obligatoria vale 10 / nº de obligatorias (las del cuaderno cuentan en el número). Las de «⭐ Sube nota» valen lo mismo y suman encima, hasta 10. En blanco = 0. Una entrega sin nada tecleado no se corrige (nota a mano).
+- **«⚠ Parece IA»:** Gemini no resta. Sale el motivo y el botón **Aplicar**: esa respuesta cuenta como mucho 5 de 10. Se puede quitar.
+- **Sesiones con cuaderno:** la IA puntúa lo tecleado; tú pones «Tus puntos del cuaderno» y la nota total se suma sola.
+- **No pisa lo tuyo:** si cambias la nota o un comentario a mano, la IA no los toca. Si reabres y el alumno vuelve a entregar, se corrige otra vez. Lo ya enviado no se corrige.
+- **Cupo gratuito** (lecturas del 21/10 y 15/11/2026; Google no publica las cifras, se ven en AI Studio → Rate limit): Flash ~5 por minuto y **~20 al día**; Flash-Lite ~15 por minuto y ~500 al día. Se reinicia a las 9:00 de Mallorca. Por eso cada petición lleva **hasta 6 entregas de la misma sesión**; el script espera 13 s entre peticiones, usa como mucho 15 al día del Flash, luego pasa al Flash-Lite, y lo que no quepa queda para la noche siguiente.
+
+### Puesta en marcha
+
+1. Supabase → SQL Editor: ejecuta `11-correccion-ia.sql`.
+2. **Clave de Gemini:** entra en https://aistudio.google.com/apikey → **Create API key** (en un proyecto nuevo) → copia la clave. Si la cuenta del instituto no deja entrar en AI Studio, hazlo con una cuenta personal de Gmail. **No actives la facturación**: así sigue gratis (si se acaba el cupo, da error y espera al día siguiente; nunca cobra).
+3. script.google.com → el proyecto **Copia campus** → **+** (Archivos) → **Script** → llámalo `correccion-ia` → pega `supabase/correccion-ia.gs` → Guardar. (Pega también la `copia-drive.gs` nueva: copia `correccion_ia`.)
+4. **Configuración del proyecto → Propiedades del script** → añade `GEMINI_API_KEY` con la clave. `SUPABASE_URL` y `SUPABASE_SECRET` ya están.
+5. En el editor, elige y **Ejecuta**, por orden:
+   - `verQueSeEnvia`: no llama a Gemini ni escribe; en el registro sale exactamente lo que se enviaría (comprueba que no hay nombres).
+   - `probarGemini`: debe decir «funciona». Si da 404, el modelo ha cambiado de nombre: pon la propiedad `MODELO` con el que salga en AI Studio.
+   - `programarCorreccionDiaria`: una sola vez. Desde entonces, cada noche.
+   - `corregirEntregas` corrige ya, si no quieres esperar.
+6. **Probar sin clave:** propiedad `SIMULAR` = `si` y ejecuta `corregirEntregas`: notas de mentira (comentarios con «(SIMULADO)»). Cuando pongas la clave, esas se corrigen de verdad. Quita `SIMULAR` después.
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.
@@ -86,5 +111,4 @@ El plan gratuito de Supabase no deja descargar copias, así que la copia la hace
 
 ## Pendiente
 
-- Corrección asistida por IA (propuesta de nota que el profesor revisa).
 - Proteger también los apuntes (middleware de Cloudflare), si se decide que no sean públicos.
