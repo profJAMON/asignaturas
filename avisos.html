@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" data-pagina="portada">
+<html lang="es" data-pagina="portada" data-escritorio>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avisos · Campus</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -30,13 +31,14 @@
     <a class="barra__enlace" href="entrar.html?salir=1">Salir</a>
   </nav>
   <div class="selector-aspecto" id="selector-aspecto"></div>
+  <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
 </header>
 
 <main class="main-content campus-pagina">
   <header class="card">
     <span class="badge">Campus · profesor</span>
     <h1>Avisos</h1>
-    <p>Al alumno le sale como un post-it que tapa la pantalla hasta que pulsa «Vale». Después sigue pegado en pequeño en su portada hasta que pasa el día.</p>
+    <p>Al alumno le sale como un post-it que tapa la pantalla hasta que pulsa su botón («Vale», «Que sí, pesado»…). Después sigue pegado en pequeño en «Avisos» de su escritorio y en la portada hasta que pasa el día.</p>
   </header>
   <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
 
@@ -81,9 +83,19 @@
   </div>
 </main>
 
+<!-- Dock del escritorio del profesor (css/escritorio.css, 03/12/2026) -->
+<nav class="esc-dock" aria-label="Aplicaciones">
+  <a class="esc-app" href="panel.html"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">🖥️</span><span>Escritorio</span></a>
+  <a class="esc-app" href="revisar.html"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span></a>
+  <a class="esc-app" href="cuaderno.html"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+  <a class="esc-app" href="avisos.html" aria-current="page"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
+  <a class="esc-app" href="imagen.html"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">👥</span><span>Imágenes</span></a>
+</nav>
+
 <script src="js/campus-config.js"></script>
 <script src="js/campus.js"></script>
 <script src="js/campus-avisos.js"></script>
 <script src="js/campus-avisos-profe.js"></script>
+<script src="js/escritorio.js"></script>
 </body>
 </html>

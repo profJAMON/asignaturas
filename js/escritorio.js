@@ -17,6 +17,17 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
+  /* Reloj de la barra (hora del ordenador). */
+  const reloj = $('reloj');
+  function hora() {
+    if (!reloj) return;
+    const d = new Date();
+    reloj.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  hora(); setInterval(hora, 15000);
+
+  /* Lo demás, solo en el escritorio (panel.html); en Respuestas,
+     Avisos y Cuaderno el dock son enlaces y basta el reloj. */
   const esc = $('esc'), dock = $('dock');
   if (!esc || !dock) return;
   const ancho = window.matchMedia('(min-width: 900px)');
@@ -88,14 +99,6 @@
   });
   ancho.addEventListener('change', () => esc.querySelectorAll('.esc-ventana').forEach(v => { delete v.dataset.colocada; if (!v.hidden) colocar(v); }));
 
-  /* Reloj de la barra (hora del ordenador). */
-  const reloj = $('reloj');
-  function hora() {
-    if (!reloj) return;
-    const d = new Date();
-    reloj.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
-  hora(); setInterval(hora, 15000);
 
   window.escritorio = {
     abrir,

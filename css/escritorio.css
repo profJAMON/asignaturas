@@ -17,7 +17,7 @@
    dos (guia-web.md §4).
    ============================================================ */
 
-:root[data-pagina="escritorio"] {
+:root[data-escritorio] {
   --esc-fondo: #16161a;
   --esc-fondo-a: #2b3447;
   --esc-fondo-b: #251f30;
@@ -53,7 +53,7 @@
   --esc-ic-cuaderno: #7c3aed;
   --esc-ic-fondo: #db2777;
 }
-:root[data-pagina="escritorio"][data-tema="claro"] {
+:root[data-escritorio][data-tema="claro"] {
   --esc-fondo: #f8f7f4;
   --esc-fondo-a: #ece6d8;
   --esc-fondo-b: #e8ecef;
@@ -89,7 +89,7 @@
 }
 
 /* Las variables de la web, pasadas a cristal dentro del escritorio. */
-:root[data-pagina="escritorio"] .esc {
+:root[data-escritorio] .esc {
   --surface: var(--esc-campo);
   --surface-2: var(--esc-campo);
   --border: transparent;
@@ -98,7 +98,7 @@
 }
 
 /* ---------- Página ---------- */
-:root[data-pagina="escritorio"] body {
+:root[data-escritorio] body {
   display: block;
   min-height: 100vh;
   background:
@@ -109,8 +109,8 @@
   color: var(--esc-texto);
   font-size: 18px;
 }
-:root[data-pagina="escritorio"] body::before { display: none; }
-:root[data-pagina="escritorio"] .barra {
+:root[data-escritorio] body::before { display: none; }
+:root[data-escritorio] .barra {
   background: var(--esc-barra);
   border-bottom-color: var(--esc-borde);
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
@@ -130,7 +130,12 @@
   padding: 26px 26px 140px;
 }
 .esc-mensaje:empty { display: none; }
-.esc-zona { display: grid; grid-template-columns: 310px minmax(0, 640px); gap: 34px; align-items: start; }
+.esc-zona {
+  display: grid; grid-template-columns: 310px minmax(0, 720px); gap: 40px; align-items: start;
+  /* Centrado en la pantalla, como en la maqueta (Carles, 03/12/2026). */
+  justify-content: center; align-content: center;
+  min-height: calc(100vh - var(--alto-barra, 56px) - 190px);
+}
 .esc-zona[hidden] { display: none; }
 
 /* ---------- Cristal ---------- */
@@ -281,15 +286,52 @@ a.esc-fila:hover { background: var(--esc-brillo); }
 .esc-fondos button[aria-checked="true"] { border-color: var(--esc-azul); }
 .esc-enlace { color: var(--esc-dim); }
 
+/* ---------- Respuestas, Avisos y Cuaderno: una ventana grande ----------
+   Las páginas del profesor (data-escritorio, data-pagina="portada")
+   llevan el mismo fondo, la barra de cristal y el dock; su contenido va
+   en una ventana centrada. Sus bloques (.card, tablas, formularios) son
+   los de siempre: aquí solo se pasan a cristal. */
+:root[data-escritorio][data-pagina="portada"] .main-content {
+  --surface: var(--esc-campo);
+  --surface-2: var(--esc-campo);
+  --border: var(--esc-borde);
+  --text: var(--esc-texto);
+  --text-dim: var(--esc-dim);
+  --accent: var(--esc-azul);
+  max-width: 1180px;
+  margin: 26px auto 150px;
+  padding: 30px 34px;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 22px;
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+}
+:root[data-escritorio][data-pagina="portada"] .main-content .card {
+  background: var(--esc-campo); border: 0; border-radius: 16px; box-shadow: none;
+}
+:root[data-escritorio][data-pagina="portada"] .main-content h1,
+:root[data-escritorio][data-pagina="portada"] .main-content h2 { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.01em; }
+:root[data-escritorio][data-pagina="portada"] .main-content .badge { font-weight: 500; }
+:root[data-escritorio][data-pagina="portada"] .main-content .boton {
+  border-radius: 999px; padding: 0.75rem 1.4rem; font: 500 1rem var(--font-body);
+  background: var(--esc-azul); color: var(--esc-azul-texto);
+}
+:root[data-escritorio][data-pagina="portada"] .main-content :is(input, select, textarea) { border-radius: 12px; }
+.esc-app[aria-current="page"]::after { content: ""; position: absolute; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--esc-texto); }
+.esc-dock:not([id]) { display: flex; }
+
 /* Foco bien visible sobre el cristal. */
 .esc :focus-visible, .barra :focus-visible { outline: 3px solid var(--esc-azul); outline-offset: 2px; }
 
 /* El post-it grande, encima del escritorio difuminado. */
-:root[data-pagina="escritorio"] .postit-capa { background: var(--esc-velo-capa); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+:root[data-escritorio] .postit-capa { background: var(--esc-velo-capa); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
 /* ---------- Pantalla estrecha ---------- */
 @media (max-width: 899px) {
+  :root[data-escritorio][data-pagina="portada"] .main-content { margin: 12px 8px 120px; width: auto; padding: 20px 16px; border-radius: 18px; }
   .esc { padding: 16px 14px 120px; }
+  .esc-zona { min-height: 0; align-content: start; }
   .esc-zona { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .esc-carpetas { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; order: 2; }
   .esc-carpeta { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; padding: 14px 12px; min-height: 0; }
@@ -318,3 +360,6 @@ a.esc-fila:hover { background: var(--esc-brillo); }
   .esc-carpeta { transition: none; }
   .esc-carpeta:hover { transform: none; }
 }
+
+/* En las páginas sin selector de idioma, el aspecto y el reloj van a la derecha. */
+:root[data-escritorio] .barra__nav + .selector-aspecto { margin-left: auto; }

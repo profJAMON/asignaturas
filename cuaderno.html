@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" data-pagina="portada">
+<html lang="es" data-pagina="portada" data-escritorio>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cuaderno de notas · Campus</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -29,6 +30,7 @@
     <a class="barra__enlace" href="entrar.html?salir=1">Salir</a>
   </nav>
   <div class="selector-aspecto" id="selector-aspecto"></div>
+  <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
 </header>
 
 <main class="main-content campus-pagina cuaderno">
@@ -99,6 +101,15 @@
   </div>
 </main>
 
+<!-- Dock del escritorio del profesor (css/escritorio.css, 03/12/2026) -->
+<nav class="esc-dock" aria-label="Aplicaciones">
+  <a class="esc-app" href="panel.html"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">🖥️</span><span>Escritorio</span></a>
+  <a class="esc-app" href="revisar.html"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span></a>
+  <a class="esc-app" href="cuaderno.html" aria-current="page"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+  <a class="esc-app" href="avisos.html"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
+  <a class="esc-app" href="imagen.html"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">👥</span><span>Imágenes</span></a>
+</nav>
+
 <script src="js/campus-config.js"></script>
 <script src="data/calendario-operaciones.js"></script>
 <script src="data/calendario-instalaciones.js"></script>
@@ -106,5 +117,6 @@
 <script src="js/calendario.js"></script>
 <script src="js/campus.js"></script>
 <script src="js/campus-cuaderno.js"></script>
+<script src="js/escritorio.js"></script>
 </body>
 </html>
