@@ -61,6 +61,26 @@ function verQueSeEnvia() {
   return ejecutarCorreccion_({ escribir: false, soloMostrar: true });
 }
 
+function continuarCorreccion() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'continuarCorreccion') ScriptApp.deleteTrigger(t);
+  });
+  return corregirEntregas();
+}
+
+function programarContinuacion_() {
+  const p = PropertiesService.getScriptProperties();
+  const k = 'seguir|' + diaCupo_();
+  const n = Number(p.getProperty(k)) || 0;
+  if (n >= 10) { console.log('Ya he seguido 10 veces hoy: lo que falta, mañana.'); return; }
+  p.setProperty(k, String(n + 1));
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'continuarCorreccion') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('continuarCorreccion').timeBased().after(60 * 1000).create();
+  console.log('Se ha acabado el tiempo de esta ejecución: sigo sola dentro de 1 minuto.');
+}
+
 function programarCorreccionDiaria() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'corregirEntregas') ScriptApp.deleteTrigger(t);
@@ -172,7 +192,7 @@ function ejecutarCorreccion_(op) {
         peticiones++;
         if (!r.ok) {
           parar = r.motivo;
-          console.log('· ' + sesionId + ': ' + r.motivo + ' → lo que falta se corrige otro día.');
+          if (r.motivo !== 'tiempo') console.log('· ' + sesionId + ': ' + r.motivo + ' → lo que falta se corrige otro día.');
           break;
         }
         resultado = r.datos;
@@ -192,6 +212,9 @@ function ejecutarCorreccion_(op) {
     (sinTexto ? ', entregadas sin nada tecleado (nota a mano): ' + sinTexto : '') +
     (peticiones ? ', peticiones a Gemini: ' + peticiones : '') + '.';
   console.log(resumen);
+  /* Apps Script corta a los 6 minutos: si ha faltado tiempo, sigue solo
+     dentro de un minuto (como mucho 10 veces al día). */
+  if (parar === 'tiempo' && quedan > 0 && op.escribir && !simulado) programarContinuacion_();
   return { corregidas: corregidas, pendientes: quedan, sinTexto: sinTexto, motivo: parar, peticiones: peticiones };
 }
 
@@ -529,30 +552,44 @@ const ESQUEMA_ = {
    si sigue, ese modelo queda «saturado» para el resto de esta noche y se
    pasa a la reserva. Si no queda tiempo, lo que falta se queda para
    la noche siguiente. */
-const saturados_ = {};
+/* Un modelo que no contesta (saturado o que tarda demasiado) se deja
+   de lado 2 horas: las continuaciones van directas a la reserva. */
+function saturado_(modelo) {
+  const t = Number(PropertiesService.getScriptProperties().getProperty('saturado|' + modelo)) || 0;
+  return Date.now() - t < 2 * 3600 * 1000;
+}
+function marcarSaturado_(modelo) {
+  PropertiesService.getScriptProperties().setProperty('saturado|' + modelo, String(Date.now()));
+  console.log('Dejo ' + modelo + ' de lado 2 horas: paso a la reserva.');
+}
 function pedirConCupo_(cfg, prompt, limite) {
   const queda = function (ms) { return !limite || Date.now() + ms < limite; };
   const modelos = [[cfg.modelo, cfg.maxDia], [cfg.reserva, cfg.maxReserva]];
   for (let i = 0; i < modelos.length; i++) {
     const modelo = modelos[i][0], max = modelos[i][1];
-    if (!modelo || saturados_[modelo] || agotadoHoy_(modelo) || usoHoy_(modelo) >= max) continue;
+    if (!modelo || saturado_(modelo) || agotadoHoy_(modelo) || usoHoy_(modelo) >= max) continue;
     for (let intento = 0; intento < 3; intento++) {
-      if (!queda(60000)) return { ok: false, motivo: 'sin tiempo esta noche' };
+      if (!queda(60000)) return { ok: false, motivo: 'tiempo' };
       sumarUso_(modelo);
+      const t0 = Date.now();
       const r = llamarGemini_(cfg, modelo, prompt, ESQUEMA_);
+      const seg = Math.round((Date.now() - t0) / 1000);
+      console.log('Gemini (' + modelo + '): ' + (r.ok ? 'ha contestado' : 'error ' + r.codigo) + ' en ' + seg + ' s.');
       if (r.ok) {
         try { return { ok: true, datos: JSON.parse(r.texto), modelo: modelo }; }
         catch (e) { console.log('JSON no válido de ' + modelo + '; reintento.'); continue; }
       }
       if (r.codigo === 429) {
         if (/per.?day|PerDay|daily/i.test(r.error)) { marcarAgotado_(modelo); break; }
-        if (intento === 2 || !queda(90000)) { saturados_[modelo] = true; break; }
+        if (intento === 2 || !queda(90000)) { marcarSaturado_(modelo); break; }
         Utilities.sleep(60000); // límite por minuto: esperar y repetir
         continue;
       }
       if (r.codigo >= 500 || r.codigo === 0) {
-        console.log('Gemini (' + modelo + ') saturado o sin respuesta (' + r.codigo + ').');
-        if (intento === 2 || !queda(15000 * (intento + 1) + 60000)) { saturados_[modelo] = true; console.log('Paso a la reserva.'); break; }
+        console.log('Gemini (' + modelo + ') saturado o sin respuesta: ' + String(r.error).slice(0, 200));
+        /* Si ha tardado más de un minuto en fallar (se ha quedado colgado),
+           no se reintenta: directo a la reserva. */
+        if (intento === 2 || seg > 60 || !queda(15000 * (intento + 1) + 60000)) { marcarSaturado_(modelo); break; }
         Utilities.sleep(15000 * (intento + 1));
         continue;
       }
@@ -573,6 +610,11 @@ function llamarGemini_(cfg, modelo, texto, esquema) {
     cuerpo.systemInstruction = { parts: [{ text: INSTRUCCIONES_ }] };
     cuerpo.generationConfig.responseMimeType = 'application/json';
     cuerpo.generationConfig.responseSchema = esquema;
+    /* Pensar poco: corrige igual de bien preguntas fáciles y contesta
+       mucho antes. Si el modelo no admite el ajuste, se quita. */
+    if (PropertiesService.getScriptProperties().getProperty('sin_thinking|' + modelo) !== '1') {
+      cuerpo.generationConfig.thinkingConfig = /gemini-2\./.test(modelo) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };
+    }
   }
   try {
     const resp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelo) + ':generateContent', {
@@ -584,6 +626,10 @@ function llamarGemini_(cfg, modelo, texto, esquema) {
     });
     const codigo = resp.getResponseCode();
     const txt = resp.getContentText();
+    if (codigo === 400 && cuerpo.generationConfig.thinkingConfig && /thinking/i.test(txt)) {
+      PropertiesService.getScriptProperties().setProperty('sin_thinking|' + modelo, '1');
+      return llamarGemini_(cfg, modelo, texto, esquema);
+    }
     if (codigo !== 200) return { ok: false, codigo: codigo, error: txt.slice(0, 600) };
     const j = JSON.parse(txt);
     const partes = (((j.candidates || [])[0] || {}).content || {}).parts || [];
@@ -605,7 +651,7 @@ function sumarUso_(modelo) {
   p.setProperty('uso|' + hoy + '|' + modelo, String(usoHoy_(modelo) + 1));
   /* Limpieza: fuera los contadores de otros días. */
   Object.keys(p.getProperties()).forEach(function (k) {
-    if ((k.indexOf('uso|') === 0 || k.indexOf('agotado|') === 0) && k.split('|')[1] !== hoy) p.deleteProperty(k);
+    if ((k.indexOf('uso|') === 0 || k.indexOf('agotado|') === 0 || k.indexOf('seguir|') === 0) && k.split('|')[1] !== hoy) p.deleteProperty(k);
   });
 }
 function agotadoHoy_(modelo) { return PropertiesService.getScriptProperties().getProperty('agotado|' + diaCupo_() + '|' + modelo) === '1'; }
