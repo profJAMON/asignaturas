@@ -198,10 +198,17 @@ function ejecutarCorreccion_(op) {
         resultado = r.datos;
         modelo = r.modelo;
       }
+      resultado.cuantos = conTexto.length;
+      resultado.orden = conTexto.map(function (a) { return a.num; });
+      let mostrado = false;
 
       conTexto.forEach(function (a) {
         const prop = combinar_(a, resultado, est);
-        if (!prop) { console.log('· ' + sesionId + ': la respuesta de la IA no cuadra para una entrega; se queda pendiente.'); return; }
+        if (!prop) {
+          console.log('· ' + sesionId + ': la respuesta de la IA no cuadra para una entrega (' + (a.motivo || '?') + '); se queda pendiente.');
+          if (!mostrado) { mostrado = true; console.log('Lo que ha devuelto la IA (principio): ' + JSON.stringify(resultado).slice(0, 1500)); }
+          return;
+        }
         if (op.escribir) guardarPropuesta_(db, a, prop, est, modelo, pend.notas[a.correo + '|' + sesionId], pend.coment, pend.ia);
         corregidas++; quedan--;
       });
@@ -604,7 +611,7 @@ function pedirConCupo_(cfg, prompt, limite) {
 function llamarGemini_(cfg, modelo, texto, esquema) {
   const cuerpo = {
     contents: [{ role: 'user', parts: [{ text: texto }] }],
-    generationConfig: { temperature: 0.2 }
+    generationConfig: { temperature: 0.2, maxOutputTokens: 16384 }
   };
   if (esquema) {
     cuerpo.systemInstruction = { parts: [{ text: INSTRUCCIONES_ }] };
@@ -690,17 +697,27 @@ function combinar_(a, resultado, est) {
   const porClave = {};
   est.preguntas.forEach(function (p) { porClave[p.clave] = p; });
   if (a.preguntas.length) {
-    const mio = (resultado.alumnos || []).filter(function (x) { return Number(x.alumno) === a.num; })[0];
-    if (!mio) return null;
+    /* Tolerante con el formato: «1», «Alumno 1», «[3]», «Pregunta 3»… */
+    const num = function (v) { const m = String(v === undefined || v === null ? '' : v).match(/\d+(?:\.\d+)?/); return m ? m[0] : ''; };
+    const lista = resultado.alumnos || [];
+    let mio = lista.filter(function (x) { return Number(num(x.alumno)) === a.num; })[0];
+    if (!mio && lista.length === resultado.cuantos) mio = lista[resultado.orden.indexOf(a.num)];
+    if (!mio) { a.motivo = 'falta el alumno ' + a.num + ' en lo que ha devuelto'; return null; }
     const dichas = {};
-    (mio.respuestas || []).forEach(function (r) { dichas[String(r.pregunta).replace(/[\[\]\s]/g, '')] = r; });
+    (mio.respuestas || []).forEach(function (r) { dichas[num(r.pregunta)] = r; });
+    /* Si no casan por número pero hay tantas como se pidieron, por orden. */
+    const casan = a.preguntas.filter(function (p) { return dichas[p.clave]; }).length;
+    const porOrden = casan < a.preguntas.length && (mio.respuestas || []).length === a.preguntas.length;
+    const faltan = [];
     for (let i = 0; i < a.preguntas.length; i++) {
       const clave = a.preguntas[i].clave;
-      const r = dichas[clave];
-      if (!r) return null;
+      const r = porOrden ? mio.respuestas[i] : dichas[clave];
+      if (!r) { faltan.push(clave); continue; }
       const puntos = Math.max(0, Math.min(10, Math.round(Number(r.puntos) || 0)));
-      filas.push({ pregunta: clave, puntos: puntos, comentario: String(r.comentario || '').slice(0, 1000), parece_ia: !!r.parece_ia, motivo_ia: r.parece_ia ? String(r.motivo_ia || '').slice(0, 500) : '' });
+      const sosp = r.parece_ia === true || r.parece_ia === 'true';
+      filas.push({ pregunta: clave, puntos: puntos, comentario: String(r.comentario || '').slice(0, 1000), parece_ia: sosp, motivo_ia: sosp ? String(r.motivo_ia || '').slice(0, 500) : '' });
     }
+    if (faltan.length) { a.motivo = 'no ha corregido las preguntas ' + faltan.join(', '); return null; }
   }
   a.vacias.forEach(function (clave) {
     filas.push({ pregunta: clave, puntos: 0, comentario: 'Sin responder.', parece_ia: false, motivo_ia: '' });
