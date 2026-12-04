@@ -493,3 +493,109 @@ a.esc-fila:hover { background: var(--esc-brillo); }
   .esc-cifra span { font-size: 1.05rem; }
   .esc-mision__titulo { font-size: 2.4rem; }
 }
+
+/* ============================================================
+   «Ventana sobre wallpaper» (04/12/2026, maqueta de Carles)
+   ============================================================
+   · Fondo de pantalla: malla de degradados suave (mesh gradient) con
+     una rejilla muy tenue, en todas las páginas del campus.
+   · Barra de arriba más translúcida; en el modo profesor, con el
+     estado del servidor y de la IA en vivo (js/escritorio.js).
+   · Escritorio del profesor: todo dentro de una ventana flotante con
+     bordes redondeados y desenfoque, como Poner notas.
+   · Asignaturas: fuera los degradados neón. Carpeta de cristal y el
+     color de la asignatura solo como indicador limpio (pestaña,
+     icono y anillo).
+   · Las cifras grandes, con más aire.
+   ============================================================ */
+:root[data-escritorio] {
+  --esc-malla-base: #0b1020;
+  --esc-malla-1: rgba(56, 97, 196, 0.45);
+  --esc-malla-2: rgba(22, 150, 140, 0.28);
+  --esc-malla-3: rgba(110, 72, 190, 0.30);
+  --esc-malla-4: rgba(30, 60, 120, 0.35);
+  --esc-malla-reja: rgba(140, 170, 255, 0.045);
+  --esc-barra: rgba(12, 16, 30, 0.42);
+  --esc-ok: #4fd17a;
+  --esc-mal: #ff6b6b;
+}
+:root[data-escritorio][data-tema="claro"] {
+  --esc-malla-base: #eef0f5;
+  --esc-malla-1: rgba(120, 160, 235, 0.35);
+  --esc-malla-2: rgba(110, 200, 190, 0.28);
+  --esc-malla-3: rgba(185, 160, 235, 0.30);
+  --esc-malla-4: rgba(235, 215, 180, 0.40);
+  --esc-malla-reja: rgba(40, 60, 120, 0.05);
+  --esc-barra: rgba(255, 255, 255, 0.5);
+  --esc-ok: #1a7f37;
+  --esc-mal: #c62828;
+}
+:root[data-escritorio] body {
+  background:
+    radial-gradient(900px 600px at 15% 10%, var(--esc-malla-1), transparent 70%),
+    radial-gradient(800px 600px at 85% 25%, var(--esc-malla-2), transparent 70%),
+    radial-gradient(900px 700px at 70% 95%, var(--esc-malla-3), transparent 70%),
+    radial-gradient(700px 500px at 5% 85%, var(--esc-malla-4), transparent 70%),
+    repeating-linear-gradient(0deg, var(--esc-malla-reja) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, var(--esc-malla-reja) 0 1px, transparent 1px 56px),
+    var(--esc-malla-base);
+  background-attachment: fixed;
+}
+:root[data-escritorio] .barra { backdrop-filter: blur(28px) saturate(1.3); -webkit-backdrop-filter: blur(28px) saturate(1.3); }
+
+/* Estado del servidor y de la IA, en la barra (solo profesor). */
+.esc-estado { display: inline-flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--esc-dim); white-space: nowrap; }
+.esc-estado__p { display: inline-flex; align-items: center; gap: 6px; }
+.esc-estado__punto { width: 8px; height: 8px; border-radius: 50%; background: var(--esc-dim); flex: none; }
+.esc-estado__p[data-tipo="ok"] .esc-estado__punto { background: var(--esc-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--esc-ok) 22%, transparent); }
+.esc-estado__p[data-tipo="mal"] .esc-estado__punto { background: var(--esc-mal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--esc-mal) 22%, transparent); }
+.esc-estado__p[data-tipo="mal"] { color: var(--esc-mal); }
+.esc-estado b { color: var(--esc-texto); font-weight: 600; }
+@media (max-width: 1100px) { .esc-estado__ia { display: none; } }
+@media (max-width: 599px) { .esc-estado__txt { display: none; } }
+
+/* El escritorio del profesor, en una ventana flotante. Dentro, los
+   bloques dejan de ser cristal sobre cristal: campos suaves. */
+#zona-profe {
+  width: min(calc(100% - 8px), 1800px); margin: 6px auto 0; padding: 34px;
+  min-height: 0; align-content: start;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde); border-radius: 24px; box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(34px) saturate(1.15); -webkit-backdrop-filter: blur(34px) saturate(1.15);
+}
+#zona-profe .esc-cristal {
+  background: var(--esc-campo); border: 1px solid var(--esc-borde); box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+
+/* Carpetas: cristal neutro; el color de la asignatura, solo en la
+   pestaña, el icono y el anillo. */
+.esc-carpeta {
+  color: var(--esc-texto);
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  box-shadow: var(--esc-sombra-chica);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+#zona-profe .esc-carpeta { background: var(--esc-campo); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.esc-carpeta::before { top: -7px; height: 7px; width: 34%; border-radius: 8px 10px 0 0; }
+.esc-carpeta:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+.esc-carpeta__ic { color: #fff; background: var(--c); border: 0; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 35%, transparent); }
+.esc-anillo .fondo { stroke: var(--esc-anillo-fondo); }
+.esc-anillo .valor { stroke: var(--c); }
+.esc-anillo text { fill: var(--esc-texto); }
+
+/* Cifras grandes con más aire. */
+.esc-cifras { gap: 16px; }
+.esc-cifra { padding: 24px 28px; gap: 10px; min-width: 170px; border: 1px solid var(--esc-borde); }
+.esc-cifra b { font-size: 2.6rem; letter-spacing: -0.02em; }
+@media (min-width: 1400px) {
+  .esc-cifra { padding: 30px 34px; gap: 12px; }
+  .esc-cifra b { font-size: 3.2rem; }
+}
+@media (max-width: 899px) {
+  #zona-profe { width: auto; margin: 0; padding: 18px 14px; border-radius: 18px; }
+  .esc-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; justify-self: stretch; }
+  .esc-cifra { padding: 18px 20px; min-width: 0; }
+  .esc-cifra b { font-size: 2.2rem; }
+}

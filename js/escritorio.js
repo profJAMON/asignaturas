@@ -55,7 +55,68 @@
     salir.href = 'entrar.html?salir=1';
     [rol, quien, salir].forEach(n => cab.insertBefore(n, antes));
     if (!nombre) quien.remove();
+    if (profe) estadoServidor(cab, rol, mk);
   })();
+
+  /* Estado del servidor y de la IA en la barra (solo profesor,
+     04/12/2026). Servidor: si Supabase contesta. IA: entregas que
+     esperan corrección (sin propuesta, o entregadas otra vez después)
+     y cuándo corrigió por última vez (supabase/correccion-ia.gs, cada
+     noche a las 23:00). Se mira al entrar y cada 2 minutos. */
+  function estadoServidor(cab, antesDe, mk) {
+    const c = window.campus;
+    if (!c || !c.cliente) return;
+    const caja = mk('span', 'esc-estado');
+    caja.setAttribute('role', 'status');
+    const srv = mk('span', 'esc-estado__p');
+    const ia = mk('span', 'esc-estado__p esc-estado__ia');
+    srv.append(mk('span', 'esc-estado__punto'), mk('span', 'esc-estado__txt', 'Servidor'));
+    ia.append(mk('span', 'esc-estado__punto'), mk('span', 'esc-estado__txt', 'IA…'));
+    caja.append(srv, ia);
+    cab.insertBefore(caja, antesDe);
+    const poner = (p, tipo, texto, titulo) => {
+      p.dataset.tipo = tipo;
+      p.querySelector('.esc-estado__txt').textContent = texto;
+      p.title = titulo || texto;
+    };
+    const corta = (iso) => {
+      const d = new Date(iso), hoy = new Date();
+      const h = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      if (d.toDateString() === hoy.toDateString()) return 'hoy ' + h;
+      const ayer = new Date(hoy); ayer.setDate(hoy.getDate() - 1);
+      if (d.toDateString() === ayer.toDateString()) return 'ayer ' + h;
+      return d.getDate() + '/' + (d.getMonth() + 1) + ' ' + h;
+    };
+    async function mirar() {
+      try {
+        const sb = await c.cliente();
+        const [e, n] = await Promise.all([
+          sb.from('entregas').select('correo, sesion_id, entregada'),
+          sb.from('notas').select('correo, sesion_id, enviada, ia_corregida')
+        ]);
+        if (e.error) throw e.error;
+        poner(srv, 'ok', 'Servidor', 'Servidor conectado');
+        if (n.error) { poner(ia, '', 'IA: sin datos'); return; }
+        const notas = {};
+        let ultima = '';
+        n.data.forEach(x => {
+          notas[x.correo + '|' + x.sesion_id] = x;
+          if (x.ia_corregida && x.ia_corregida > ultima) ultima = x.ia_corregida;
+        });
+        const cola = e.data.filter(x => {
+          const y = notas[x.correo + '|' + x.sesion_id];
+          return !(y && (y.enviada || (y.ia_corregida && y.ia_corregida >= x.entregada)));
+        }).length;
+        const txt = 'IA: ' + (cola ? cola + ' por corregir' : 'al día') + ' · ' + (ultima ? 'última ' + corta(ultima) : 'corrige a las 23:00');
+        poner(ia, cola ? '' : 'ok', txt, txt + ' (corrige cada noche a las 23:00)');
+      } catch (err) {
+        poner(srv, 'mal', 'Sin conexión', 'No contesta el servidor (Supabase)');
+        poner(ia, '', 'IA: ?');
+      }
+    }
+    mirar();
+    setInterval(mirar, 120000);
+  }
 
   /* Lo demás, solo en el escritorio (panel.html); en Respuestas,
      Avisos y Cuaderno el dock son enlaces y basta el reloj. */

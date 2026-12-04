@@ -9337,7 +9337,7 @@ button.isim__trozo { cursor: pointer; }
 
 /* ---- Campus: respuestas para el profesor (revisar.html) ---- */
 .campus-revisar { max-width: 1000px; margin-inline: auto; }
-.campus-tabla-caja { overflow-x: auto; }
+.campus-tabla-caja { overflow-x: auto; position: relative; }
 .campus-tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .campus-tabla th, .campus-tabla td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); }
 .campus-tabla th { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); font-weight: 600; }
@@ -9681,17 +9681,21 @@ a.panel-chip:hover { text-decoration: underline; }
 .campus-notas__nota[hidden] { display: none; }
 
 /* ============================================================
-   Campus: «Poner notas» por filas (revisar.html, 04/12/2026)
-   Carles: «que me salga el nombre del alumno y, si clico, lo que ha
-   contestado». Cada sesión y cada alumno es una fila; la del alumno es
-   un <details> (desplegable → lima, como las pistas). Chips: azul =
-   lo de la IA, rosa = aviso (parece IA, pegar), verde = enviada.
-   Sin colores nuevos: todo sale de las variables de los dos temas.
+   Campus: «Poner notas», tabla rápida + cajón lateral (revisar.html,
+   04/12/2026, maqueta de Carles inspirada en Notion/Airtable)
+   ------------------------------------------------------------
+   · Lista de sesiones: una fila-tarjeta por sesión.
+   · Una sesión: tabla densa (un alumno por fila: estado, nota IA,
+     alertas, nota editable y «Enviar»). Al pulsar la fila, un cajón
+     se desliza desde la derecha con sus respuestas, sin salir de la
+     tabla. Chips: azul = IA, rosa = aviso (parece IA, pegar, pestaña),
+     verde = enviada. Sin colores nuevos: todo sale de las variables
+     de los dos temas.
    ============================================================ */
 .campus-revisar .campus-mensaje[hidden] { display: none; }
 .campus-chip {
-  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.6rem; border-radius: 999px;
-  font: 600 0.78rem var(--font-mono); white-space: nowrap; line-height: 1.4;
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.16rem 0.55rem; border-radius: 999px;
+  font: 600 0.76rem var(--font-mono); white-space: nowrap; line-height: 1.4;
   border: 1px solid var(--border); color: var(--text-dim);
 }
 .campus-chip[data-tipo="ia"] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -9704,7 +9708,7 @@ a.panel-chip:hover { text-decoration: underline; }
 .campus-sesion {
   display: flex; align-items: center; gap: 0.6rem 1.2rem; padding: 0.9rem 1.1rem; border-radius: 14px;
   background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s;
 }
 .campus-sesion:hover { border-color: var(--accent); }
 .campus-sesion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -9715,82 +9719,141 @@ a.panel-chip:hover { text-decoration: underline; }
 .campus-sesion__ent { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text-dim); white-space: nowrap; }
 .campus-sesion__chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
 .campus-sesion__fecha { font: 0.78rem var(--font-mono); color: var(--text-dim); white-space: nowrap; }
+.campus-fila__flecha { flex: none; font-size: 1.5rem; line-height: 1; color: var(--text-dim); }
 .campus-progreso { display: inline-block; width: 64px; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
 .campus-progreso span { display: block; height: 100%; background: var(--ok); border-radius: inherit; }
 
 /* Resumen de la sesión */
 .campus-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
-.campus-resumen__dato { display: grid; gap: 0.1rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.campus-resumen__dato { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
 .campus-resumen__dato strong { font: 600 1.35rem var(--font-mono); color: var(--text); }
 .campus-resumen__dato span { font-size: 0.85rem; color: var(--text-dim); }
 .campus-ia__aviso--tenue { border-left-color: var(--border); background: var(--surface); color: var(--text-dim); }
+.campus-notas__barra .boton:disabled { opacity: 0.55; cursor: default; }
 
-/* Filas de alumnos */
-.campus-filas { display: grid; gap: 0.6rem; }
-.campus-fila { border-radius: 14px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
-.campus-fila[open] { border-color: var(--accent-lima); }
-.campus-fila__sum {
-  display: flex; align-items: center; gap: 0.5rem 0.9rem; flex-wrap: wrap; padding: 0.75rem 1rem;
-  cursor: pointer; list-style: none; min-height: 44px;
+/* La tabla */
+.campus-tabla-notas { font-size: 0.95rem; border-collapse: separate; border-spacing: 0 6px; margin-top: -6px; }
+.campus-tabla-notas th { padding: 0.4rem 0.7rem; border: 0; white-space: nowrap; }
+.campus-tabla-notas td {
+  padding: 0.45rem 0.7rem; vertical-align: middle; border: 0;
+  background: var(--surface); border-block: 1px solid var(--border);
 }
-.campus-fila__sum::-webkit-details-marker { display: none; }
-.campus-fila__sum:hover { background: color-mix(in srgb, var(--accent-lima) 7%, transparent); }
-.campus-fila__sum:focus-visible { outline: 2px solid var(--accent-lima); outline-offset: -2px; }
+.campus-tabla-notas td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; }
+.campus-tabla-notas td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
+.campus-tabla-notas tbody tr:not(.campus-tn__separador) { cursor: pointer; }
+.campus-tabla-notas tbody tr:not(.campus-tn__separador):hover td { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.campus-tabla-notas tr[aria-current] td { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: var(--accent); }
+.campus-tabla-notas tr[aria-current] td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.campus-tn__separador td { background: transparent; border: 0 !important; padding: 1rem 0.2rem 0.2rem; font: 500 1.05rem var(--font-body); color: var(--text); }
+.campus-alumno-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--text); font: 600 1rem var(--font-body); cursor: pointer; text-align: left; white-space: nowrap;
+}
+.campus-alumno-btn:hover .campus-alumno-btn__nombre { text-decoration: underline; }
+.campus-alumno-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .campus-fila__avatar {
-  flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  background: var(--surface-2); border: 1px solid var(--border); font: 600 1.05rem var(--font-body); color: var(--text);
+  flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--border); font: 600 1rem var(--font-body); color: var(--text);
 }
-.campus-fila__quien { flex: 1 1 200px; min-width: 0; display: grid; gap: 0.1rem; }
-.campus-fila__nombre { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
-.campus-fila__meta { font-size: 0.85rem; color: var(--text-dim); }
+.campus-tn__estado { white-space: nowrap; }
+.campus-fila__est { display: block; font-size: 0.9rem; }
 .campus-fila__est[data-tipo="ok"] { color: var(--ok); }
-.campus-fila__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.campus-fila__nota {
-  flex: none; min-width: 3.2rem; text-align: center; padding: 0.2rem 0.5rem; border-radius: 10px;
-  font: 600 1.25rem var(--font-mono); color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
+.campus-fila__est[data-tipo="tenue"] { color: var(--text-dim); }
+.campus-tn__sub { display: block; font-size: 0.78rem; color: var(--text-dim); }
+.campus-tn__alertas { min-width: 8rem; }
+.campus-tn__alertas .campus-chip { margin: 0.1rem 0.25rem 0.1rem 0; }
+.campus-tn__nada { color: var(--text-dim); }
+.campus-nota-input {
+  width: 4.2em; min-height: 40px; padding: 0.25rem 0.4rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: 600 1.05rem var(--font-mono); text-align: center;
 }
-.campus-fila__nota[data-vacia="si"] { color: var(--text-dim); font-weight: 400; }
-.campus-fila__flecha { flex: none; font-size: 1.5rem; line-height: 1; color: var(--text-dim); transition: transform 0.15s; }
-.campus-fila[open] .campus-fila__flecha { transform: rotate(90deg); color: var(--accent-lima); }
-.campus-fila__cuerpo { display: grid; gap: 0.9rem; padding: 0.4rem 1rem 1.1rem; border-top: 1px solid var(--border); }
-.campus-fila__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-top: 0.5rem; }
+.campus-nota-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.campus-tn__enviar { white-space: nowrap; }
+.campus-notas__enviar--corto { min-height: 40px; padding: 0.3rem 0.9rem; font-size: 0.85rem; }
+.campus-tabla-notas__estado:empty { display: none; }
+.campus-tabla-notas__estado { display: block; margin-top: 0.2rem; font-size: 0.72rem; }
+.campus-tn__flecha { width: 1.5rem; font-size: 1.4rem; color: var(--text-dim); text-align: center; }
+.campus-tabla-notas tr[aria-current] .campus-tn__flecha { color: var(--accent); }
 
-/* Cada respuesta dentro de la fila */
-.campus-fila .campus-r { border-top: 0; padding: 0.8rem 0 0; display: grid; gap: 0.45rem; }
-.campus-fila .campus-r + .campus-r { border-top: 1px solid var(--border); }
+/* El cajón lateral */
+.campus-cajon {
+  position: fixed; z-index: 80; top: calc(var(--alto-barra, 44px) + 10px); right: 10px; bottom: 10px;
+  width: min(560px, calc(100vw - 20px));
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  background: var(--esc-ventana-llena, var(--surface)); color: var(--text);
+  border: 1px solid var(--esc-borde, var(--border)); border-radius: 18px;
+  box-shadow: var(--esc-sombra, 0 18px 50px rgba(0, 0, 0, 0.28));
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+  transform: translateX(calc(100% + 20px)); transition: transform 0.22s ease;
+  --surface: var(--esc-campo, var(--surface)); --surface-2: var(--esc-campo, var(--surface-2));
+  --border: var(--esc-borde, var(--border)); --text: var(--esc-texto, var(--text)); --text-dim: var(--esc-dim, var(--text-dim));
+  --accent: var(--esc-azul, var(--accent));
+}
+.campus-cajon[hidden] { display: none; }
+.campus-cajon--dentro { transform: none; }
+.campus-cajon__cab { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 0.9rem 0.8rem 1.1rem; border-bottom: 1px solid var(--border); }
+.campus-cajon__quien { flex: 1; min-width: 0; }
+.campus-cajon__quien h2 { margin: 0; font: 600 1.15rem var(--font-body); overflow-wrap: anywhere; }
+.campus-cajon__quien h2:focus { outline: none; }
+.campus-cajon__meta { margin: 0; font-size: 0.85rem; color: var(--text-dim); }
+.campus-cajon__meta[data-tipo="ok"] { color: var(--ok); }
+.campus-cajon__btn {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.campus-cajon__btn:disabled { opacity: 0.35; cursor: default; }
+.campus-cajon__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.campus-cajon__cuerpo { overflow: auto; padding: 0.4rem 1.1rem 1.2rem; display: grid; gap: 0.9rem; align-content: start; overscroll-behavior: contain; }
+.campus-cajon__vacio { margin: 0.6rem 0 0; color: var(--text-dim); }
+.campus-fila__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-top: 0.5rem; }
+/* Con el cajón abierto, en pantalla ancha la ventana de la tabla se
+   aparta a la izquierda para que no la tape. */
+@media (min-width: 1200px) {
+  :root.campus-cajon-abierto[data-escritorio][data-pagina="portada"] .campus-revisar { margin-right: 590px; margin-left: 24px; max-width: none; width: auto; }
+}
+
+/* Cada respuesta dentro del cajón */
+.campus-cajon .campus-r { border-top: 0; padding: 0.8rem 0 0; display: grid; gap: 0.45rem; }
+.campus-cajon .campus-r + .campus-r { border-top: 1px solid var(--border); }
 .campus-r__cab { display: flex; gap: 0.6rem; align-items: flex-start; }
 .campus-r__num {
   flex: none; display: grid; place-items: center; min-width: 1.8rem; height: 1.8rem; padding: 0 0.3rem; border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font: 600 0.85rem var(--font-mono);
 }
-.campus-fila .campus-r__enunciado { margin: 0.15rem 0 0; color: var(--text-dim); }
-.campus-fila .campus-r__texto {
+.campus-cajon .campus-r__enunciado { margin: 0.15rem 0 0; color: var(--text-dim); }
+.campus-cajon .campus-r__texto {
   margin: 0; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
   color: var(--text); line-height: 1.55;
 }
-.campus-fila .campus-r__texto--vacia { color: var(--text-dim); font-style: italic; }
-.campus-fila .campus-ia, .campus-fila .campus-notas__com { margin: 0; }
+.campus-cajon .campus-r__texto--vacia { color: var(--text-dim); font-style: italic; }
+.campus-cajon .campus-ia, .campus-cajon .campus-notas__com { margin: 0; }
 .campus-ia__coment { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
-
-/* Pie: la nota */
-.campus-fila .campus-notas {
+.campus-cajon .campus-notas {
   display: grid; gap: 0.7rem; margin: 0.4rem 0 0; padding: 0.9rem 1rem; border-radius: 12px;
-  border: 1px solid var(--border); background: var(--surface-2);
+  border: 1px solid var(--border); background: var(--surface);
 }
 .campus-notas__titulo { margin: 0; font-size: 1.05rem; }
 .campus-notas__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
-.campus-fila .campus-ia__pie[data-tipo="tenue"] { color: var(--text-dim); font-weight: 400; }
+.campus-cajon .campus-ia__pie[data-tipo="tenue"] { color: var(--text-dim); font-weight: 400; }
 
-@media (max-width: 600px) {
+/* Pantalla estrecha: la tabla enseña solo lo esencial; el cajón, a lo ancho. */
+.campus-tabla-notas { position: relative; }
+@media (max-width: 960px) { .campus-tn__estado { display: none; } }
+@media (max-width: 760px) {
+  .campus-tn__alertas { display: none; }
   .campus-sesion { flex-wrap: wrap; }
   .campus-sesion__der { justify-content: flex-start; }
-  .campus-fila__sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "av quien nota fl" ". chips chips chips"; }
-  .campus-fila__avatar { grid-area: av; }
-  .campus-fila__quien { grid-area: quien; }
-  .campus-fila__chips { grid-area: chips; }
-  .campus-fila__nota { grid-area: nota; }
-  .campus-fila__flecha { grid-area: fl; }
+}
+@media (max-width: 480px) {
+  .campus-tn__ia { display: none; }
+  .campus-tabla-notas td, .campus-tabla-notas th { padding-inline: 0.45rem; }
+  .campus-alumno-btn { font-size: 0.92rem; white-space: normal; }
+  .campus-tn__flecha, .campus-tabla-notas .campus-fila__avatar { display: none; }
+  .campus-notas__enviar--corto { padding-inline: 0.6rem; }
+  .campus-cajon { left: 6px; right: 6px; width: auto; top: calc(var(--alto-barra, 44px) + 6px); bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .campus-sesion, .campus-fila__flecha { transition: none; }
+  .campus-sesion, .campus-cajon { transition: none; }
 }
+/* Título de la sesión más contenido: la tabla, más arriba (04/12/2026). */
+:root[data-escritorio] .campus-revisar h1#titulo { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.15; }
