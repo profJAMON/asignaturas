@@ -230,7 +230,8 @@ function pendientes_(db, simulado) {
   const respuestas = {}, coment = {}, ia = {};
   const ids = Object.keys(sesionesQueToca);
   if (ids.length) {
-    const filtro = 'sesion_id=in.(' + ids.map(function (x) { return '"' + x.replace(/"/g, '') + '"'; }).join(',') + ')';
+    /* UrlFetchApp no admite comillas ni paréntesis sin codificar en la URL. */
+    const filtro = 'sesion_id=' + urlSegura_('in.(' + ids.map(function (x) { return '"' + x.replace(/"/g, '') + '"'; }).join(',') + ')');
     db.leer('respuestas', 'correo,sesion_id,pregunta,enunciado,texto,intentos_pegar,cambios_pestana,segundos', filtro).forEach(function (r) {
       const k = r.correo + '|' + r.sesion_id;
       (respuestas[k] || (respuestas[k] = {}))[r.pregunta] = r;
@@ -707,6 +708,10 @@ function guardarPropuesta_(db, a, prop, est, modelo, notaAntes, coment, iaAntes)
    Supabase (Data API con la clave secret)
    ================================================================ */
 
+function urlSegura_(t) {
+  return encodeURIComponent(t).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); });
+}
+
 function supabase_(cfg) {
   const cab = { apikey: cfg.secreto };
   if (!cfg.secreto.startsWith('sb_')) cab.Authorization = 'Bearer ' + cfg.secreto;
@@ -718,7 +723,7 @@ function supabase_(cfg) {
     leer: function (tabla, cols, filtro) {
       const filas = [];
       for (let desde = 0; ; desde += 1000) {
-        const resp = UrlFetchApp.fetch(cfg.url + '/rest/v1/' + tabla + '?select=' + encodeURIComponent(cols) + (filtro ? '&' + filtro : ''), {
+        const resp = UrlFetchApp.fetch(cfg.url + '/rest/v1/' + tabla + '?select=' + urlSegura_(cols) + (filtro ? '&' + filtro : ''), {
           headers: Object.assign({ Range: desde + '-' + (desde + 999) }, cab),
           muteHttpExceptions: true
         });
@@ -730,7 +735,7 @@ function supabase_(cfg) {
     },
     upsert: function (tabla, filas, conflicto) {
       if (!filas.length) return;
-      const resp = UrlFetchApp.fetch(cfg.url + '/rest/v1/' + tabla + '?on_conflict=' + encodeURIComponent(conflicto), {
+      const resp = UrlFetchApp.fetch(cfg.url + '/rest/v1/' + tabla + '?on_conflict=' + urlSegura_(conflicto), {
         method: 'post',
         contentType: 'application/json',
         headers: Object.assign({ Prefer: 'resolution=merge-duplicates,return=minimal' }, cab),
