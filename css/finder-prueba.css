@@ -167,3 +167,11 @@ a.finder-asig:hover { background: var(--finder-hover); }
 /* Con el menú más ancho, la marca de agua girada de la cabecera asomaba
    y daba scroll horizontal en pantallas medianas. */
 :root[data-finder] .card__escena { overflow: clip; }
+/* Asignatura, Escritorio y lupa, en el centro de la barra (Carles,
+   04/12/2026); a la derecha lo demás. En móvil, todo en fila. */
+@media (min-width: 900px) {
+  :root[data-finder] .barra { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center; }
+  :root[data-finder] .barra > .barra__marca { grid-column: 2; grid-row: 1; }
+  :root[data-finder] .barra > .barra__nav { grid-column: 3; grid-row: 1; margin: 0; }
+  :root[data-finder] .barra > .finder-derecha { grid-column: 4; grid-row: 1; justify-self: end; }
+}
