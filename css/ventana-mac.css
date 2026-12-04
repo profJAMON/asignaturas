@@ -1,0 +1,308 @@
+/* ============================================================
+   Campus — ventanas estilo Mac (Cuaderno y Avisos), 04/12/2026
+   ============================================================
+   Prueba de la «opción A» de las maquetas Apple (Carles, 04/12/2026):
+     · Cuaderno como Numbers: barra lateral con asignatura y grupo,
+       barra de herramientas, hoja con cabecera fija e inspector a la
+       derecha (Alumno · Exámenes · Cálculo).
+     · Avisos como Mail: barra lateral (próximos, pasados y por
+       asignatura), lista de avisos y el aviso abierto con
+       «Visto por N de M».
+   Va DESPUÉS de estilos.css y escritorio.css y solo lo cargan
+   cuaderno.html y avisos.html (main.mac). Todo color, variable en
+   los dos temas. El acento de la ventana es el azul del escritorio;
+   magenta = aviso, lima = bien/visto, cian = actividad (guia-web §4).
+   ============================================================ */
+
+:root[data-escritorio] {
+  --mac-ventana: #1f2026;
+  --mac-lado: rgba(38, 39, 46, 0.96);
+  --mac-barra: #2a2b32;
+  --mac-cab: #26272e;
+  --mac-borde: #3a3b44;
+  --mac-linea: #2f3038;
+  --mac-texto: #ececf0;
+  --mac-dim: #a8a8b3;
+  --mac-tenue: #8a8a96;
+  --mac-sel: #2f63c0;
+  --mac-sel-texto: #ffffff;
+  --mac-sel-suave: rgba(74, 142, 240, 0.16);
+  --mac-hover: rgba(255, 255, 255, 0.05);
+  --mac-campo: rgba(255, 255, 255, 0.06);
+  --mac-seg-on: #4a4b55;
+  --mac-sombra: 0 30px 80px rgba(0, 0, 0, 0.40);
+  --mac-rojo: #ff5f57;
+  --mac-ambar: #febc2e;
+  --mac-verde: #28c840;
+  --mac-magenta: #ff6b96;
+  --mac-lima: #5bd46f;
+  --mac-cian: #4aa3ff;
+  --mac-ambar-texto: #f5b84a;
+  --mac-op: #8b7cf6;
+  --mac-inst: #f2685a;
+  --mac-proy: #14b8c4;
+}
+:root[data-escritorio][data-tema="claro"] {
+  --mac-ventana: #ffffff;
+  --mac-lado: rgba(242, 242, 246, 0.97);
+  --mac-barra: #f3f3f6;
+  --mac-cab: #f6f6f8;
+  --mac-borde: #d9d9de;
+  --mac-linea: #ececf0;
+  --mac-texto: #1d1d1f;
+  --mac-dim: #5d5d66;
+  --mac-tenue: #6e6e78;
+  --mac-sel: #0a64d8;
+  --mac-sel-texto: #ffffff;
+  --mac-sel-suave: rgba(10, 100, 216, 0.09);
+  --mac-hover: rgba(0, 0, 0, 0.035);
+  --mac-campo: #ffffff;
+  --mac-seg-on: #ffffff;
+  --mac-sombra: 0 24px 60px rgba(40, 50, 80, 0.18);
+  --mac-magenta: #b8175a;
+  --mac-lima: #2a7a2e;
+  --mac-cian: #0062d1;
+  --mac-ambar-texto: #8a5a00;
+  --mac-op: #5b46d6;
+  --mac-inst: #c93a22;
+  --mac-proy: #0d7d7a;
+}
+
+/* ---------- La ventana ---------- */
+:root[data-escritorio][data-pagina="portada"] .main-content.mac {
+  max-width: 1560px;
+  width: calc(100% - 48px);
+  margin: 18px auto 120px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  font-size: 15px;
+  color: var(--mac-texto);
+}
+.mac .campus-mensaje:empty { display: none; }
+.mac .campus-mensaje { margin: 0 0 10px; padding: 8px 14px; border-radius: 10px; background: var(--mac-ventana); border: 1px solid var(--mac-borde); font-size: 14px; }
+.mac-ventana {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 320px;
+  height: calc(100vh - var(--alto-barra, 44px) - 170px);
+  min-height: 560px;
+  background: var(--mac-ventana);
+  border: 1px solid var(--mac-borde);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--mac-sombra);
+  color: var(--mac-texto);
+}
+.mac-ventana[hidden] { display: none; }
+.mac-ventana--mail { grid-template-columns: 220px 360px minmax(0, 1fr); }
+
+.mac-oculto { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+
+/* ---------- Barra lateral ---------- */
+.mac-lado {
+  background: var(--mac-lado);
+  border-right: 1px solid var(--mac-borde);
+  padding: 14px 10px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: 14px;
+}
+.mac-semaforo { display: flex; gap: 8px; padding: 2px 6px 12px; }
+.mac-semaforo i { width: 12px; height: 12px; border-radius: 50%; background: var(--mac-rojo); }
+.mac-semaforo i:nth-child(2) { background: var(--mac-ambar); }
+.mac-semaforo i:nth-child(3) { background: var(--mac-verde); }
+.mac-seccion { font-size: 11.5px; font-weight: 700; color: var(--mac-tenue); padding: 12px 8px 4px; margin: 0; }
+.mac-item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 7px 8px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--mac-texto);
+  font: inherit; text-align: left; cursor: pointer; text-decoration: none;
+}
+.mac-item:hover { background: var(--mac-hover); }
+.mac-item[aria-current="true"] { background: var(--mac-sel); color: var(--mac-sel-texto); }
+.mac-item__n { margin-left: auto; font-size: 12.5px; color: var(--mac-tenue); font-variant-numeric: tabular-nums; }
+.mac-item[aria-current="true"] .mac-item__n { color: inherit; opacity: 0.85; }
+.mac-punto { width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--mac-tenue)); flex: none; }
+.mac-item[aria-current="true"] .mac-punto { box-shadow: 0 0 0 2px var(--mac-sel-texto); }
+.mac-item__asig { display: none; }
+.mac-c-instalaciones { --c: var(--mac-inst); }
+.mac-c-operaciones { --c: var(--mac-op); }
+.mac-c-proyecto { --c: var(--mac-proy); }
+
+/* ---------- Cuerpo central ---------- */
+.mac-cuerpo { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.mac-barra {
+  flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  min-height: 56px; padding: 8px 18px;
+  background: var(--mac-barra); border-bottom: 1px solid var(--mac-borde);
+}
+.mac-barra__t { margin-right: auto; min-width: 0; }
+:root[data-escritorio] .mac .mac-barra :is(h1, h2) { font: 700 16px var(--font-body); margin: 0; letter-spacing: 0; color: var(--mac-texto); }
+.mac-barra__sub { font-size: 12.5px; color: var(--mac-dim); }
+.mac-seg { display: inline-flex; background: var(--mac-hover); border: 1px solid var(--mac-borde); border-radius: 8px; padding: 2px; gap: 2px; }
+.mac-seg button {
+  border: 0; background: transparent; color: var(--mac-dim);
+  font: 500 13px var(--font-body); padding: 5px 12px; border-radius: 6px; cursor: pointer;
+}
+.mac-seg button[aria-pressed="true"] { background: var(--mac-seg-on); color: var(--mac-texto); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+.mac-busca {
+  width: 190px; height: 30px; border-radius: 7px; padding: 0 10px;
+  border: 1px solid var(--mac-borde); background: var(--mac-campo); color: var(--mac-texto); font: 13px var(--font-body);
+}
+:root[data-escritorio] .mac .mac-boton {
+  border: 1px solid var(--mac-sel); background: var(--mac-sel); color: var(--mac-sel-texto);
+  font: 600 13px var(--font-body); padding: 6px 14px; border-radius: 8px; cursor: pointer;
+}
+:root[data-escritorio] .mac .mac-boton--suave { background: var(--mac-campo); color: var(--mac-texto); border-color: var(--mac-borde); font-weight: 500; }
+.mac-boton:disabled { opacity: 0.6; cursor: default; }
+.mac :focus-visible { outline: 3px solid var(--mac-cian); outline-offset: 2px; }
+
+/* ---------- Hoja (tabla tipo Numbers) ---------- */
+.mac-hoja { flex: 1; overflow: auto; padding: 16px 20px 20px; min-height: 0; }
+.mac-hoja[hidden] { display: none; }
+:root[data-escritorio] .mac .mac-hoja h2 { font: 700 19px var(--font-body); margin: 0 0 12px; color: var(--mac-texto); }
+.mac .mac-hoja .campus-tabla-caja { overflow: visible; }
+.mac .mac-tabla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.mac .mac-tabla th, .mac .mac-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--mac-linea); text-align: center; font-variant-numeric: tabular-nums; }
+.mac .mac-tabla thead th {
+  position: sticky; top: -16px; z-index: 1;
+  background: var(--mac-cab); color: var(--mac-dim);
+  font: 600 12px var(--font-body); border-bottom: 2px solid var(--mac-borde);
+}
+.mac .mac-tabla :is(th, td):first-child { text-align: left; }
+.mac .mac-tabla tbody th { font-weight: 500; color: var(--mac-texto); white-space: nowrap; }
+.mac .mac-tabla tbody tr { cursor: pointer; }
+.mac .mac-tabla tbody tr:hover :is(th, td) { background: var(--mac-hover); }
+.mac .mac-tabla tbody tr[aria-selected="true"] :is(th, td) { background: var(--mac-sel-suave); }
+.mac .mac-tabla tbody tr[aria-selected="true"] th { box-shadow: inset 3px 0 0 var(--mac-sel); }
+.mac .mac-tabla .cuaderno__gestib { font-weight: 700; }
+.mac .mac-tabla small { display: block; font-size: 11px; color: var(--mac-tenue); font-weight: 500; }
+.mac .mac-pie { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.mac .mac-nota { font-size: 13px; color: var(--mac-dim); margin: 0 0 10px; }
+.mac .mac-elegir-u { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.mac :is(.mac-hoja, .mac-panel) :is(select, input[type="date"], input[type="time"]) {
+  height: 30px; border-radius: 7px; border: 1px solid var(--mac-borde);
+  background: var(--mac-campo); color: var(--mac-texto); font: 13px var(--font-body); padding: 0 8px;
+}
+.mac .cuaderno__ley { font-size: 12.5px; }
+
+/* ---------- Inspector ---------- */
+.mac-inspector {
+  border-left: 1px solid var(--mac-borde); background: var(--mac-cab);
+  display: flex; flex-direction: column; min-height: 0; font-size: 14px;
+}
+.mac-inspector > .mac-seg { margin: 12px 14px 0; align-self: stretch; display: flex; }
+.mac-inspector > .mac-seg button { flex: 1; }
+.mac-panel { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.mac-panel[hidden] { display: none; }
+:root[data-escritorio] .mac .mac-panel h2 { font: 700 15px var(--font-body); margin: 0; color: var(--mac-texto); }
+:root[data-escritorio] .mac .mac-panel h3 { font: 600 14px var(--font-body); margin: 4px 0 0; color: var(--mac-texto); }
+.mac-caja { background: var(--mac-ventana); border: 1px solid var(--mac-borde); border-radius: 10px; padding: 12px; }
+.mac-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--mac-linea); }
+.mac-fila:last-child { border-bottom: 0; }
+.mac-fila b { font-variant-numeric: tabular-nums; }
+.mac-grande { display: block; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.mac-vacio { color: var(--mac-dim); text-align: center; padding: 30px 10px; line-height: 1.5; }
+.mac-quien { display: flex; align-items: center; gap: 12px; }
+.mac-quien__ini {
+  width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center;
+  background: var(--mac-sel-suave); color: var(--mac-sel); font-weight: 700; font-size: 18px;
+}
+.mac-quien b { font-size: 16px; display: block; }
+.mac-quien span { color: var(--mac-dim); font-size: 13px; }
+.mac-sesiones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mac-sesiones span {
+  min-width: 46px; text-align: center; font-size: 12px; padding: 4px 6px; border-radius: 7px;
+  border: 1px solid var(--mac-borde); font-variant-numeric: tabular-nums;
+}
+.mac-sesiones span small { display: block; font-size: 10px; color: var(--mac-tenue); }
+
+/* Las secciones de siempre del cuaderno, dentro del inspector. */
+.mac-panel .cuaderno__regla { font-size: 13px; line-height: 1.5; margin: 0; color: var(--mac-dim); }
+.mac-panel .cuaderno__regla b { color: var(--mac-texto); }
+.mac-panel .campus-tabla { font-size: 13px; }
+.mac-panel .campus-tabla :is(th, td) { padding: 6px 4px; border-bottom: 1px solid var(--mac-linea); }
+.mac-panel .cuaderno__examenes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mac-panel .cuaderno__examenes li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px; border: 1px solid var(--mac-borde); border-radius: 10px; background: var(--mac-ventana); font-size: 13px; }
+.mac-panel .cuaderno__examenes li > span { flex: 1 1 100%; }
+.mac-panel .cuaderno__nuevo { display: flex; flex-direction: column; gap: 8px; }
+.mac-panel .cuaderno__diahora { display: flex; gap: 8px; }
+.mac-panel .cuaderno__diahora label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; flex: 1; }
+.mac-panel fieldset { border: 1px solid var(--mac-borde); border-radius: 10px; padding: 8px 10px; margin: 0; }
+.mac-panel legend { font-size: 12.5px; color: var(--mac-dim); padding: 0 4px; }
+.mac-panel fieldset label { display: inline-flex; gap: 4px; margin: 2px 10px 2px 0; font-size: 13px; }
+.mac-panel .cuaderno__check { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.mac-panel label.mac-campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+
+/* ---------- Mail: lista y lectura ---------- */
+.mac-lista { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--mac-borde); background: var(--mac-ventana); }
+.mac-lista__cab { flex: none; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 14px 8px 16px; background: var(--mac-barra); border-bottom: 1px solid var(--mac-borde); }
+.mac-lista__cab b { margin-right: auto; font-size: 15px; }
+.mac-mensajes { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.mac-msj {
+  position: relative; display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: 12px 16px 12px 28px; border: 0; border-bottom: 1px solid var(--mac-linea);
+  background: transparent; color: var(--mac-texto); font: inherit;
+}
+.mac-msj:hover { background: var(--mac-hover); }
+.mac-msj[aria-current="true"] { background: var(--mac-sel); color: var(--mac-sel-texto); }
+.mac-msj__t { display: block; font-weight: 700; font-size: 14.5px; padding-right: 64px; }
+.mac-msj__dia { position: absolute; right: 16px; top: 13px; font-size: 12px; color: var(--mac-tenue); }
+.mac-msj__pre { display: block; color: var(--mac-dim); font-size: 13px; margin-top: 3px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mac-msj__meta { display: block; font-size: 12px; font-weight: 600; margin-top: 5px; color: var(--c, var(--mac-dim)); }
+.mac-msj[aria-current="true"] :is(.mac-msj__dia, .mac-msj__pre, .mac-msj__meta) { color: inherit; opacity: 0.9; }
+.mac-msj::before { content: ""; position: absolute; left: 11px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--punto, transparent); }
+.mac-msj--examen { --punto: var(--mac-magenta); }
+.mac-msj__vacio { padding: 24px 16px; color: var(--mac-dim); font-size: 14px; }
+.mac-leer { overflow-y: auto; padding: 26px 34px 30px; min-width: 0; }
+.mac-leer[hidden] { display: none; }
+.mac-leer__cab { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c, var(--mac-dim)); }
+:root[data-escritorio] .mac .mac-leer h2 { font: 700 24px var(--font-body); margin: 6px 0 4px; letter-spacing: -0.01em; color: var(--mac-texto); }
+.mac-leer__meta { color: var(--mac-dim); font-size: 13.5px; margin: 0 0 18px; }
+.mac-leer .postit { max-width: 420px; }
+.mac-visto { margin-top: 22px; }
+.mac-visto__t { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mac-dim); }
+.mac-visto__barra { height: 8px; border-radius: 99px; background: var(--mac-hover); border: 1px solid var(--mac-borde); overflow: hidden; margin: 8px 0 12px; max-width: 560px; }
+.mac-visto__barra i { display: block; height: 100%; background: var(--mac-cian); }
+.mac-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.mac-chips li { font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--mac-borde); color: var(--mac-dim); }
+.mac-chips li.si { color: var(--mac-lima); border-color: color-mix(in srgb, var(--mac-lima) 50%, transparent); }
+.mac-acciones { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+:root[data-escritorio] .mac .mac-acciones .borrar { color: var(--mac-magenta); border-color: color-mix(in srgb, var(--mac-magenta) 50%, transparent); background: transparent; }
+/* El formulario de siempre, en el panel de lectura. */
+.mac-leer .campus-form { max-width: 640px; }
+.mac-leer .campus-form :is(input, textarea, select) { background: var(--mac-campo); border: 1px solid var(--mac-borde); color: var(--mac-texto); }
+
+/* ---------- Pantalla estrecha: una columna ---------- */
+@media (max-width: 1100px) {
+  .mac-ventana { grid-template-columns: 200px minmax(0, 1fr); }
+  .mac-ventana:not(.mac-ventana--mail) .mac-inspector { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--mac-borde); max-height: 50vh; }
+  .mac-ventana:not(.mac-ventana--mail) { height: auto; }
+  .mac-ventana:not(.mac-ventana--mail) .mac-hoja { max-height: 60vh; }
+  .mac-ventana--mail { grid-template-columns: 190px 300px minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  :root[data-escritorio][data-pagina="portada"] .main-content.mac { width: auto; margin: 10px 8px 110px; }
+  .mac-ventana, .mac-ventana--mail { display: flex; flex-direction: column; height: auto; min-height: 0; border-radius: 12px; }
+  .mac-lado { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--mac-borde); padding: 8px; gap: 6px; }
+  .mac-semaforo, .mac-seccion { display: none; }
+  .mac-lado > div:not([hidden]):not(.mac-semaforo) { display: flex; gap: 6px; }
+  .mac-item__asig { display: inline; margin-right: -4px; }
+  .mac-item { width: auto; flex: none; white-space: nowrap; border: 1px solid var(--mac-borde); border-radius: 999px; padding: 6px 12px; }
+  .mac-barra { padding: 10px 12px; }
+  .mac-busca { width: 100%; }
+  .mac-hoja { max-height: none; overflow-x: auto; padding: 12px; }
+  .mac .mac-tabla thead th { top: 0; }
+  .mac-inspector { border-left: 0; border-top: 1px solid var(--mac-borde); }
+  .mac-lista { border-right: 0; max-height: 46vh; }
+  .mac-leer { padding: 18px 14px; border-top: 1px solid var(--mac-borde); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mac * { transition: none !important; }
+}
+/* Cifras con la letra de la ventana, no la de código. */
+.mac .mac-tabla :is(th, td), .mac-sesiones span, .mac-panel .cuaderno__examenes li { font-family: var(--font-body); }
+.mac-leer .campus-form :is(input:not([type="radio"]), select, textarea) { width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 10px; font: 15px var(--font-body); }
+.mac-leer .campus-form textarea { min-height: 80px; }

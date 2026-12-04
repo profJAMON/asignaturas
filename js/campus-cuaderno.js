@@ -33,6 +33,12 @@
    las entregas tardías, evaluación de la unidad y post-it).
    Al alumno no se le publica ninguna media.
 
+   Ventana estilo Numbers (04/12/2026, css/ventana-mac.css): barra
+   lateral con asignatura y grupo, barra con «Evaluación / Unidad» y
+   la evaluación, hoja con cabecera fija e inspector (Alumno ·
+   Exámenes · Cálculo). Al pulsar un alumno, el inspector enseña su
+   media, sus unidades y el estado de cada sesión.
+
    Nombres y correos solo los ve el profesor (RLS); todo con textContent.
    ============================================================ */
 
@@ -141,6 +147,139 @@
       const prev = JSON.parse(localStorage.getItem('ob-cuaderno') || 'null');
       if (prev) { ['asig', 'grupo', 'ev'].forEach(k => { if (prev[k] && [...$(k).options].some(o => o.value === prev[k])) $(k).value = prev[k]; }); }
     } catch (e) { /* da igual */ }
+    pintarLado();
+    marcarSeg('seg-ev', 'ev', $('ev').value);
+  }
+
+  /* ---------- Ventana estilo Numbers (04/12/2026) ----------
+     Barra lateral: cada asignatura con sus grupos (los que tienen
+     alumnos matriculados en ella). Pulsar uno cambia los <select>
+     ocultos de siempre, así que el resto del código no cambia. */
+  const CLASE_ASIG = { instalaciones: 'mac-c-instalaciones', operaciones: 'mac-c-operaciones', proyecto: 'mac-c-proyecto' };
+  function alumnosDe(asig, grupo) {
+    return base.alumnos.filter(a => a.grupo_id === grupo && base.matriculas.some(m => m.correo === a.correo && m.asignatura_id === asig)).length;
+  }
+  function pintarLado() {
+    const lado = $('lado');
+    lado.textContent = '';
+    [...$('asig').options].forEach(oa => {
+      lado.appendChild(el('p', 'mac-seccion', oa.textContent));
+      let grupos = base.grupos.filter(g => alumnosDe(oa.value, g.id) > 0);
+      if (!grupos.length) grupos = base.grupos;
+      grupos.forEach(g => {
+        const b = el('button', 'mac-item ' + (CLASE_ASIG[oa.value] || ''));
+        b.type = 'button';
+        b.dataset.asig = oa.value; b.dataset.grupo = g.id;
+        b.append(el('span', 'mac-punto'), el('span', 'mac-item__asig', oa.textContent + ' · '), el('span', '', g.nombre), el('span', 'mac-item__n', String(alumnosDe(oa.value, g.id))));
+        b.setAttribute('aria-label', oa.textContent + ', ' + g.nombre);
+        b.addEventListener('click', () => {
+          $('asig').value = oa.value; $('grupo').value = g.id;
+          alumnoSel = null;
+          cargar().catch(fallo);
+        });
+        lado.appendChild(b);
+      });
+    });
+    marcarLado();
+  }
+  function marcarLado() {
+    $('lado').querySelectorAll('.mac-item').forEach(b => {
+      const si = b.dataset.asig === $('asig').value && b.dataset.grupo === $('grupo').value;
+      if (si) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    const og = $('grupo').selectedOptions[0];
+    $('titulo-hoja').textContent = $('asig').selectedOptions[0].textContent + (og ? ' · ' + og.textContent : '');
+  }
+  function marcarSeg(id, attr, valor) {
+    $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(valor))));
+  }
+  $('seg-vista').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    marcarSeg('seg-vista', 'vista', b.dataset.vista);
+    $('vista-ev').hidden = b.dataset.vista !== 'ev';
+    $('vista-unidad').hidden = b.dataset.vista !== 'unidad';
+  });
+  $('seg-ev').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('ev').value = b.dataset.ev;
+    marcarSeg('seg-ev', 'ev', b.dataset.ev);
+    $('ev').dispatchEvent(new Event('change'));
+  });
+  function verPanel(nombre) {
+    marcarSeg('seg-insp', 'panel', nombre);
+    ['alumno', 'examenes', 'calculo'].forEach(n => { $('panel-' + n).hidden = n !== nombre; });
+  }
+  $('seg-insp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) verPanel(b.dataset.panel); });
+  $('buscar').addEventListener('input', filtrar);
+  function filtrar() {
+    const q = $('buscar').value.trim().toLowerCase();
+    document.querySelectorAll('#hoja tbody tr, #sesiones tbody tr').forEach(tr => {
+      tr.hidden = !!q && !tr.dataset.nombre.toLowerCase().includes(q);
+    });
+  }
+
+  /* Filas: se pulsan (o Intro) para ver al alumno en el inspector. */
+  let alumnoSel = null;
+  function filaAlumno(tr, a) {
+    tr.dataset.correo = a.correo;
+    tr.dataset.nombre = a.nombre;
+    tr.tabIndex = 0;
+    tr.setAttribute('aria-selected', String(a.correo === alumnoSel));
+    const elegir = () => { alumnoSel = a.correo; marcarFilas(); pintarAlumno(); verPanel('alumno'); };
+    tr.addEventListener('click', elegir);
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } });
+  }
+  function marcarFilas() {
+    document.querySelectorAll('#hoja tbody tr, #sesiones tbody tr').forEach(tr => tr.setAttribute('aria-selected', String(tr.dataset.correo === alumnoSel)));
+  }
+  const TXT_CORTO = { papel: 'papel', ok: 'a tiempo', tarde: 'tarde', fuera: 'tras examen', falta: 'sin entregar', sincorregir: 'sin corregir' };
+  function pintarAlumno() {
+    const p = $('panel-alumno');
+    p.textContent = '';
+    const a = d && d.alumnos.find(x => x.correo === alumnoSel);
+    if (!a) { p.appendChild(el('p', 'mac-vacio', 'Pulsa un alumno de la hoja para ver sus sesiones.')); return; }
+    const quien = el('div', 'mac-quien');
+    const txt = el('div');
+    txt.append(el('b', '', a.nombre), el('span', '', $('titulo-hoja').textContent));
+    quien.append(el('span', 'mac-quien__ini', a.nombre.trim().charAt(0).toUpperCase()), txt);
+    p.appendChild(quien);
+    const media = el('div', 'mac-caja');
+    media.style.textAlign = 'center';
+    media.append(el('span', 'mac-nota', 'Media de trabajos · ' + $('ev').value + '.ª evaluación'), el('span', 'mac-grande', coma(mediaEv(a.correo))));
+    p.appendChild(media);
+    if (d.subeNota) {
+      const x = subeNotaDe(a.correo);
+      const c = el('div', 'mac-caja');
+      const f = el('div', 'mac-fila');
+      f.append(el('span', '', '⭐ Sube nota hechas'), el('b', '', x.de ? x.hechas + ' de ' + x.de : '—'));
+      c.appendChild(f);
+      if (d.subeNota.conIa) { const f2 = el('div', 'mac-fila'); f2.append(el('span', '', '⭐ bien según la IA'), el('b', '', x.de ? String(x.bien) : '—')); c.appendChild(f2); }
+      p.appendChild(c);
+    }
+    const unis = unidadesEv();
+    if (!unis.length) p.appendChild(el('p', 'mac-nota', 'Esta evaluación aún no tiene unidades.'));
+    unis.forEach(u => {
+      const c = el('div', 'mac-caja');
+      const f = el('div', 'mac-fila');
+      f.append(el('span', '', u.titulo), el('b', '', coma(trabajos(a.correo, u))));
+      c.appendChild(f);
+      const s = el('div', 'mac-sesiones');
+      u.sesiones.forEach((sid, i) => {
+        if (!sesionCuenta(sid)) return;
+        const x = valorSesion(a.correo, sid, u.id);
+        const chip = el('span', 'cuaderno__s cuaderno__s--' + x.estado, 'S' + (i + 1) + ' · ' + (x.v === null ? '?' : coma(x.v, 1)));
+        chip.appendChild(el('small', '', TXT_CORTO[x.estado]));
+        chip.title = TXT[x.estado];
+        s.appendChild(chip);
+      });
+      if (!s.children.length) s.appendChild(el('span', 'mac-nota', 'Nadie ha entregado aún.'));
+      c.appendChild(s);
+      p.appendChild(c);
+    });
+    const ver = el('a', 'mac-boton', 'Ver sus respuestas');
+    ver.href = 'revisar.html';
+    ver.style.textAlign = 'center'; ver.style.textDecoration = 'none';
+    p.appendChild(ver);
   }
 
   async function cargar() {
@@ -173,6 +312,8 @@
     en.data.filter(e => correos.includes(e.correo)).forEach(e => { entregas[e.correo + '|' + e.sesion_id] = e.entregada; });
     no.data.forEach(n => { if (n.nota !== null) notas[n.correo + '|' + n.sesion_id] = Number(n.nota); });
     d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas };
+    if (!alumnos.some(a => a.correo === alumnoSel)) alumnoSel = null;
+    marcarLado();
     if (!alumnos.length) avisar('No hay alumnos de este grupo matriculados en esta asignatura.');
     else if (cal.tieneGrupos(asig) && !gcal) avisar('Elige en «En el calendario es» qué grupo de la web es este: sin eso no hay fechas de sesión ni de examen.', 'error');
     else avisar('');
@@ -315,6 +456,8 @@
     pintarExamenes();
     pintarHoja();
     pintarSesiones();
+    pintarAlumno();
+    $('titulo-ev').textContent = 'La hoja · ' + $('ev').value + '.ª evaluación';
     if (typeof window.retraducir === 'function') window.retraducir();
   }
 
@@ -447,6 +590,7 @@
     const filas = [['Alumno', ...unis.map(etiquetaU), 'Media de trabajos', ...(sn ? ['Sube nota hechas', 'Sube nota de', ...(sn.conIa ? ['Sube nota bien (IA)'] : [])] : [])]];
     d.alumnos.forEach(a => {
       const tr = el('tr');
+      filaAlumno(tr, a);
       tr.appendChild(el('th', '', a.nombre));
       const fila = [a.nombre];
       unis.forEach(u => { const v = trabajos(a.correo, u); tr.appendChild(el('td', 'cuaderno__num', coma(v))); fila.push(v === null ? '' : coma(v)); });
@@ -464,6 +608,7 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb);
+    filtrar();
     $('copiar').onclick = async () => {
       try {
         await navigator.clipboard.writeText(filas.map(f => f.join('\t')).join('\n'));
@@ -503,6 +648,7 @@
     const tb = el('tbody');
     d.alumnos.forEach(a => {
       const tr = el('tr');
+      filaAlumno(tr, a);
       tr.appendChild(el('th', '', a.nombre));
       u.sesiones.forEach(s => {
         if (!sesionCuenta(s)) { tr.appendChild(el('td', 'cuaderno__nocuenta', '·')); return; }
@@ -515,6 +661,7 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb);
+    filtrar();
     const ex = diaExamen(u.id), lim = limiteExamen(u.id);
     const conHora = examenDe(u.id) && examenDe(u.id).hora;
     $('sesiones-nota').textContent = ex ? 'Examen: ' + fechaCorta(ex) + (conHora ? ' a las ' + lim.slice(11) + '. Entregas tardías válidas hasta esa hora.' : '. Sin hora apuntada: entregas tardías válidas todo ese día.') : 'Esta unidad aún no tiene examen: las entregas tardías valen como mucho 5, sin límite.';
@@ -523,6 +670,7 @@
 
   ['asig', 'grupo'].forEach(id => $(id).addEventListener('change', () => cargar().catch(fallo)));
   $('ev').addEventListener('change', () => {
+    marcarSeg('seg-ev', 'ev', $('ev').value);
     try { localStorage.setItem('ob-cuaderno', JSON.stringify({ asig: $('asig').value, grupo: $('grupo').value, ev: $('ev').value })); } catch (e) { /* da igual */ }
     pintarTodo();
   });

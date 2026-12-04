@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/ventana-mac.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -32,17 +33,32 @@
   <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
 </header>
 
-<main class="main-content campus-pagina">
-  <header class="card">
-    <span class="badge">Campus · profesor</span>
-    <h1>Avisos</h1>
-    <p>Al alumno le sale como un post-it que tapa la pantalla hasta que pulsa su botón («Vale», «Que sí, pesado»…). Después sigue pegado en pequeño en «Avisos» de su escritorio y en la portada hasta que pasa el día.</p>
-  </header>
+<main class="main-content campus-pagina mac">
+  <h1 class="mac-oculto">Avisos</h1>
   <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
 
-  <div class="campus-avisos" id="contenido" hidden>
-    <section class="card">
-      <h2>Poner un aviso</h2>
+  <!-- Ventana estilo Mail (04/12/2026, css/ventana-mac.css): buzones,
+       lista de avisos y el aviso abierto (o el formulario). -->
+  <div class="mac-ventana mac-ventana--mail" id="contenido" hidden>
+    <nav class="mac-lado" aria-label="Buzones">
+      <div class="mac-semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="buzones"></div>
+    </nav>
+
+    <section class="mac-lista" aria-labelledby="titulo-lista">
+      <div class="mac-lista__cab">
+        <b id="titulo-lista">Próximos</b>
+        <button class="mac-boton" type="button" id="nuevo">✎ Nuevo aviso</button>
+      </div>
+      <ul class="mac-mensajes" id="lista"></ul>
+    </section>
+
+    <section class="mac-leer" id="leer" aria-live="polite" hidden></section>
+
+    <section class="mac-leer" id="panel-nuevo" aria-labelledby="titulo-nuevo">
+      <p class="mac-leer__cab">Nuevo</p>
+      <h2 id="titulo-nuevo">Poner un aviso</h2>
+      <p class="mac-leer__meta">Al alumno le sale como un post-it que tapa la pantalla hasta que pulsa su botón («Vale», «Que sí, pesado»…). Después sigue pegado en pequeño en «Avisos» de su escritorio y en la portada hasta que pasa el día.</p>
       <form class="campus-form" id="form-aviso" novalidate>
         <fieldset class="campus-avisos__tipo">
           <legend>Tipo</legend>
@@ -64,19 +80,10 @@
         <p class="campus-form__ayuda">Así lo verá en su portada:</p>
         <div id="vista-previa"></div>
         <div class="campus-form__botones">
-          <button class="boton" type="submit" id="publicar">Publicar aviso</button>
-          <button class="campus-form__secundario" type="button" id="probar">Ver el post-it grande</button>
+          <button class="mac-boton" type="submit" id="publicar">Publicar aviso</button>
+          <button class="mac-boton mac-boton--suave" type="button" id="probar">Ver el post-it grande</button>
         </div>
       </form>
-    </section>
-
-    <section class="card">
-      <h2>Avisos puestos</h2>
-      <ul class="campus-avisos__lista" id="lista"></ul>
-      <details class="campus-avisos__pasados" id="pasados" hidden>
-        <summary>Avisos que ya han pasado</summary>
-        <ul class="campus-avisos__lista" id="lista-pasados"></ul>
-      </details>
     </section>
   </div>
 </main>

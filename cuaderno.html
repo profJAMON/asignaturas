@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/ventana-mac.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -31,67 +32,95 @@
   <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
 </header>
 
-<main class="main-content campus-pagina cuaderno">
-  <header class="card">
-    <span class="badge">Campus · profesor</span>
-    <h1>Cuaderno de notas</h1>
-    <p>Saca solo la media de los trabajos de las sesiones, con las entregas y las notas que pones en «Respuestas». El examen y la ponderación, en tu Excel: copia la hoja y pégala allí.</p>
-  </header>
+<main class="main-content campus-pagina cuaderno mac">
+  <h1 class="mac-oculto">Cuaderno de notas</h1>
   <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
 
-  <div id="contenido" hidden>
-    <div class="cuaderno__elegir">
-      <label>Asignatura<select id="asig"></select></label>
-      <label>Grupo<select id="grupo"></select></label>
-      <label id="caja-grupo-cal" hidden>En el calendario es<select id="grupo-cal"><option value="">¿Cuál?</option></select></label>
-      <label>Evaluación<select id="ev"><option value="1">1.ª evaluación</option><option value="2">2.ª evaluación</option><option value="3">3.ª evaluación</option></select></label>
-    </div>
+  <!-- Ventana estilo Numbers (04/12/2026, css/ventana-mac.css):
+       barra lateral (asignatura y grupo), hoja e inspector. -->
+  <div class="mac-ventana" id="contenido" hidden>
+    <nav class="mac-lado" aria-label="Asignatura y grupo">
+      <div class="mac-semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="lado"></div>
+      <div hidden>
+        <label>Asignatura<select id="asig"></select></label>
+        <label>Grupo<select id="grupo"></select></label>
+        <label>Evaluación<select id="ev"><option value="1">1.ª evaluación</option><option value="2">2.ª evaluación</option><option value="3">3.ª evaluación</option></select></label>
+      </div>
+    </nav>
 
-    <div class="cuaderno__dos">
-      <section class="card">
+    <section class="mac-cuerpo" aria-labelledby="titulo-hoja">
+      <div class="mac-barra">
+        <div class="mac-barra__t"><h2 id="titulo-hoja">Cuaderno</h2><div class="mac-barra__sub">Media de los trabajos de las sesiones</div></div>
+        <div class="mac-seg" role="group" aria-label="Qué ver" id="seg-vista">
+          <button type="button" data-vista="ev" aria-pressed="true">Evaluación</button>
+          <button type="button" data-vista="unidad" aria-pressed="false">Unidad</button>
+        </div>
+        <div class="mac-seg" role="group" aria-label="Evaluación" id="seg-ev">
+          <button type="button" data-ev="1" aria-pressed="true">1.ª</button>
+          <button type="button" data-ev="2" aria-pressed="false">2.ª</button>
+          <button type="button" data-ev="3" aria-pressed="false">3.ª</button>
+        </div>
+        <input class="mac-busca" id="buscar" type="search" placeholder="Buscar alumno" aria-label="Buscar alumno">
+      </div>
+
+      <div class="mac-hoja" id="vista-ev">
+        <h2 id="titulo-ev">La hoja</h2>
+        <div class="campus-tabla-caja"><table class="campus-tabla cuaderno__hoja mac-tabla" id="hoja"></table></div>
+        <div class="mac-pie">
+          <button class="mac-boton" type="button" id="copiar">Copiar para Excel</button>
+          <span class="mac-nota" id="estado-copiar" role="status"></span>
+        </div>
+      </div>
+
+      <div class="mac-hoja" id="vista-unidad" hidden>
+        <label class="mac-elegir-u">Unidad <select id="ver-unidad"></select></label>
+        <p class="mac-nota" id="sesiones-nota"></p>
+        <div class="campus-tabla-caja"><table class="campus-tabla cuaderno__sesiones mac-tabla" id="sesiones"></table></div>
+        <p class="mac-nota cuaderno__ley"><span class="cuaderno__s--ok">a tiempo</span> <span class="cuaderno__s--tarde">tarde (máx. 5)</span> <span class="cuaderno__s--fuera">tras el examen: 0</span> <span class="cuaderno__s--falta">sin entregar: 0</span> <span class="cuaderno__s--sincorregir">? sin corregir</span> <span class="cuaderno__s--papel">nota a mano (papel)</span></p>
+      </div>
+    </section>
+
+    <aside class="mac-inspector" aria-label="Inspector">
+      <div class="mac-seg" role="group" aria-label="Inspector" id="seg-insp">
+        <button type="button" data-panel="alumno" aria-pressed="true">Alumno</button>
+        <button type="button" data-panel="examenes" aria-pressed="false">Exámenes</button>
+        <button type="button" data-panel="calculo" aria-pressed="false">Cálculo</button>
+      </div>
+
+      <div class="mac-panel" id="panel-alumno">
+        <p class="mac-vacio">Pulsa un alumno de la hoja para ver sus sesiones.</p>
+      </div>
+
+      <div class="mac-panel" id="panel-examenes" hidden>
+        <h2>Exámenes</h2>
+        <p class="mac-nota">Solo el día y la hora: marcan hasta cuándo valen las entregas tardías y en qué evaluación cae cada unidad. La nota del examen va en tu Excel.</p>
+        <ul class="cuaderno__examenes" id="lista-examenes"></ul>
+        <form class="cuaderno__nuevo mac-caja" id="nuevo-examen" novalidate>
+          <h3>Nuevo examen</h3>
+          <div class="cuaderno__diahora"><label>Día<input id="nuevo-dia" type="date"></label><label>Hora<input id="nuevo-hora" type="time"></label></div>
+          <fieldset><legend>Unidades que entran</legend><div id="nuevo-unidades"></div></fieldset>
+          <label class="cuaderno__check"><input type="checkbox" id="nuevo-aviso" checked> Poner también el post-it del examen</label>
+          <button class="mac-boton" type="submit">Guardar examen</button>
+        </form>
+      </div>
+
+      <div class="mac-panel" id="panel-calculo" hidden>
         <h2>Cómo se calcula</h2>
+        <label class="mac-campo" id="caja-grupo-cal" hidden>En el calendario es<select id="grupo-cal"><option value="">¿Cuál?</option></select></label>
         <p class="cuaderno__regla"><b>Trabajos de una unidad</b> = media de sus sesiones, todas con el mismo peso. A tiempo (hasta las 23:59 del día): su nota. Tarde, hasta la hora del examen: como mucho un 5. Después del examen o sin entregar: 0. Si nadie del grupo entrega una sesión, no cuenta.</p>
         <p class="cuaderno__regla"><b>Media de trabajos</b> = media de todas las sesiones de las unidades de la evaluación, cada una con el mismo peso.</p>
-        <p class="cuaderno__regla"><b>Evaluación de cada unidad</b> = la de su examen. Sin examen todavía, la de su última sesión (provisional). Notas de la 1.ª hasta el <input id="fin1" type="date" aria-label="Último día de la 1.ª evaluación">; de la 2.ª hasta el <input id="fin2" type="date" aria-label="Último día de la 2.ª evaluación">.</p>
+        <p class="cuaderno__regla"><b>Evaluación de cada unidad</b> = la de su examen. Sin examen todavía, la de su última sesión (provisional).</p>
+        <div class="cuaderno__diahora"><label>Fin de la 1.ª<input id="fin1" type="date" aria-label="Último día de la 1.ª evaluación"></label><label>Fin de la 2.ª<input id="fin2" type="date" aria-label="Último día de la 2.ª evaluación"></label></div>
         <div class="campus-tabla-caja">
           <table class="campus-tabla cuaderno__unidades">
             <thead><tr><th>Unidad</th><th>Evaluación</th></tr></thead>
             <tbody id="tabla-unidades"></tbody>
           </table>
         </div>
-        <p class="cuaderno__nota" id="estado-ajustes" role="status"></p>
-      </section>
-
-      <section class="card">
-        <h2>Exámenes</h2>
-        <p class="cuaderno__nota">Solo el día y la hora: marcan hasta cuándo valen las entregas tardías y en qué evaluación cae cada unidad. La nota del examen va en tu Excel.</p>
-        <ul class="cuaderno__examenes" id="lista-examenes"></ul>
-        <form class="cuaderno__nuevo" id="nuevo-examen" novalidate>
-          <h3>Nuevo examen</h3>
-          <div class="cuaderno__diahora"><label>Día<input id="nuevo-dia" type="date"></label><label>Hora<input id="nuevo-hora" type="time"></label></div>
-          <fieldset><legend>Unidades que entran</legend><div id="nuevo-unidades"></div></fieldset>
-          <label class="cuaderno__check"><input type="checkbox" id="nuevo-aviso" checked> Poner también el post-it del examen</label>
-          <button class="boton" type="submit">Guardar examen</button>
-        </form>
-      </section>
-    </div>
-
-    <section class="card">
-      <h2>La hoja</h2>
-      <div class="campus-tabla-caja"><table class="campus-tabla cuaderno__hoja" id="hoja"></table></div>
-      <div class="cuaderno__pie">
-        <button class="boton" type="button" id="copiar">Copiar para Excel</button>
-        <span class="cuaderno__nota" id="estado-copiar" role="status"></span>
+        <p class="mac-nota" id="estado-ajustes" role="status"></p>
       </div>
-    </section>
-
-    <section class="card">
-      <h2>Sesiones de una unidad</h2>
-      <label class="cuaderno__elegir-u">Unidad <select id="ver-unidad"></select></label>
-      <p class="cuaderno__nota" id="sesiones-nota"></p>
-      <div class="campus-tabla-caja"><table class="campus-tabla cuaderno__sesiones" id="sesiones"></table></div>
-      <p class="cuaderno__nota cuaderno__ley"><span class="cuaderno__s--ok">a tiempo</span> <span class="cuaderno__s--tarde">tarde (máx. 5)</span> <span class="cuaderno__s--fuera">tras el examen: 0</span> <span class="cuaderno__s--falta">sin entregar: 0</span> <span class="cuaderno__s--sincorregir">? sin corregir</span> <span class="cuaderno__s--papel">nota a mano (papel)</span></p>
-    </section>
+    </aside>
   </div>
 </main>
 

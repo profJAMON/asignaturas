@@ -1,0 +1,110 @@
+/* ============================================================
+   PRUEBA (04/12/2026): menú lateral «estilo Finder».
+   Solo actúa con :root[data-finder], que pone js/finder-prueba.js en
+   unas pocas sesiones. En el resto de la web este archivo no hace nada.
+   Colores: los de cada asignatura (--asig-*-1) y variables propias en
+   los dos temas.
+   ============================================================ */
+
+:root[data-finder] {
+  --finder-lado: #232328;
+  --finder-sel: #2f63c0;
+  --finder-sel-texto: #ffffff;
+  --finder-hover: rgba(255, 255, 255, 0.06);
+  --finder-texto: #e6e6ea;
+  --finder-tenue: #9a9aa6;
+  --finder-ok: #5bd46f;
+  --finder-doc: #c9c9d1;
+  --finder-rojo: #ff5f57;
+  --finder-ambar: #febc2e;
+  --finder-verde: #28c840;
+}
+:root[data-finder][data-tema="claro"] {
+  --finder-lado: #ececf0;
+  --finder-sel: #0a64d8;
+  --finder-hover: rgba(0, 0, 0, 0.05);
+  --finder-texto: #1d1d1f;
+  --finder-tenue: #6e6e78;
+  --finder-ok: #2a7a2e;
+  --finder-doc: #8e8e98;
+}
+
+:root[data-finder] { --ancho-menu: 290px; }
+:root[data-finder] .sidebar {
+  background: var(--finder-lado);
+  padding: 12px 10px 24px;
+  border-right: 1px solid var(--border);
+}
+.finder-semaforo { display: flex; gap: 8px; padding: 4px 8px 14px; }
+.finder-semaforo i { width: 12px; height: 12px; border-radius: 50%; background: var(--finder-rojo); }
+.finder-semaforo i:nth-child(2) { background: var(--finder-ambar); }
+.finder-semaforo i:nth-child(3) { background: var(--finder-verde); }
+
+/* La cabecera de siempre se queda solo con «Cambiar de asignatura». */
+:root[data-finder] .sidebar__asignatura { border: 0; margin: 0; padding: 0 8px; }
+:root[data-finder] .sidebar__asignatura-nombre { display: none; }
+:root[data-finder] .sidebar__cambiar { display: none; }
+
+.finder-seccion { margin: 4px 0 4px; padding: 0 8px; font: 700 0.72rem var(--font-body); color: var(--finder-tenue); }
+
+/* Asignaturas: carpetas de primer nivel */
+.finder-asig {
+  display: flex; align-items: center; gap: 7px;
+  margin: 0; padding: 5px 8px; border-radius: 7px;
+  font: 600 0.9rem var(--font-body); color: var(--finder-texto); text-decoration: none;
+}
+a.finder-asig:hover { background: var(--finder-hover); }
+.finder-flecha { width: 10px; font-size: 0.65rem; color: var(--finder-tenue); flex: none; text-align: center; }
+.finder-asig--0 { --f-color: var(--asig-op-1); }
+.finder-asig--1 { --f-color: var(--asig-inst-1); }
+.finder-asig--2 { --f-color: var(--asig-proy-1); }
+.finder-carpeta svg { width: 20px; height: 16px; display: block; }
+.finder-carpeta .f-atras { fill: color-mix(in srgb, var(--f-color, var(--finder-tenue)) 75%, #000); }
+.finder-carpeta .f-delante { fill: color-mix(in srgb, var(--f-color, var(--finder-tenue)) 82%, #fff); }
+
+/* Unidades: subcarpetas, una línea, con su triángulo */
+.finder-dentro { padding-left: 16px; }
+:root[data-finder] .unidad { margin: 0; }
+:root[data-finder] .unidad summary {
+  align-items: center; gap: 6px;
+  padding: 5px 8px; border-radius: 7px;
+  font: 500 0.88rem var(--font-body); color: var(--finder-texto);
+}
+:root[data-finder] .unidad summary:hover { background: var(--finder-hover); }
+:root[data-finder] .unidad summary::before { content: "▸"; margin: 0; width: 10px; font-size: 0.65rem; text-align: center; color: var(--finder-tenue); }
+:root[data-finder] .unidad__chip.finder-carpeta { width: 20px; height: 16px; margin: 0; flex: none; }
+:root[data-finder] .unidad__nombre { font-weight: 500; line-height: 1.3; }
+:root[data-finder] .unidad__etiqueta { display: inline; font-size: inherit; font-weight: 700; color: var(--finder-texto); margin: 0; }
+:root[data-finder] .unidad__etiqueta::after { content: " ·"; }
+
+/* Sesiones: archivos */
+:root[data-finder] .unidad__cuerpo { padding-left: 22px; }
+:root[data-finder] .sesion,
+:root[data-finder] .sesion--con-numero {
+  display: grid; grid-template-columns: 12px auto minmax(0, 1fr) auto; align-items: center; column-gap: 7px;
+  margin: 1px 0; padding: 5px 8px; border-radius: 7px; line-height: 1.3;
+  font: 400 0.86rem var(--font-body); color: var(--finder-texto);
+  background: transparent; box-shadow: none;
+}
+:root[data-finder] .sesion:hover { background: var(--finder-hover); }
+:root[data-finder] .sesion::before {
+  content: ""; display: block !important; position: static; flex: none;
+  grid-column: 1; grid-row: 1;
+  width: 12px; height: 15px; border-radius: 2px 5px 2px 2px;
+  border: 1.5px solid var(--finder-doc); background: transparent;
+}
+:root[data-finder] .sesion__num { min-width: 0; height: auto; padding: 0; border: 0; background: none; color: var(--finder-tenue); font: 600 0.75rem var(--font-body); }
+:root[data-finder] .sesion--vista .sesion__num { background: none; color: var(--finder-tenue); }
+:root[data-finder] .sesion__num { grid-column: 2; grid-row: 1; }
+:root[data-finder] .sesion__nombre { grid-column: 3; grid-row: 1; min-width: 0; }
+:root[data-finder] .sesion--vista::after { content: "✓"; grid-column: 4; grid-row: 1; color: var(--finder-ok); font-size: 0.8rem; }
+:root[data-finder] .sesion.activa { background: var(--finder-sel); color: var(--finder-sel-texto); font-weight: 600; }
+:root[data-finder] .sesion.activa :is(.sesion__num, .sesion__fecha) { color: inherit; opacity: 0.85; }
+:root[data-finder] .sesion.activa::before { border-color: currentColor; }
+:root[data-finder] .sesion.activa::after { color: inherit; }
+:root[data-finder] .sesion__fecha { grid-column: 3; grid-row: 2; margin: 0; font: 0.72rem var(--font-body); color: var(--finder-tenue); }
+:root[data-finder] .finder-carpeta { flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-finder] .sidebar * { transition: none !important; animation: none !important; }
+}

@@ -4,8 +4,9 @@
    · Formulario: examen o aviso, asignatura y grupo (vacío = todos),
      el día, desde cuándo sale, qué entra / qué pasa y detalles.
      Vista previa en pequeño y botón para ver el post-it grande.
-   · Lista: los que vienen (con «lo han visto 7 de 9» y quién falta)
-     y, plegados, los que ya han pasado. Se pueden borrar.
+   · Ventana estilo Mail (04/12/2026): buzones «Próximos», «Ya
+     pasados» y por asignatura; lista; y el aviso abierto con «Visto
+     por 7 de 9», quién lo ha visto y quién no. Se pueden borrar.
    · Tablas en supabase/06-avisos.sql. Nombres de alumnos: solo los
      ve el profesor (RLS) y se pintan con textContent.
    ============================================================ */
@@ -76,6 +77,7 @@
       $('titulo').value = ''; $('texto').value = '';
       previa();
       avisar('Aviso publicado.', 'ok');
+      abierto = null; buzon = 'proximos';
       await pintarLista();
     } catch (err) {
       avisar('No se ha podido publicar: ' + (err.message || err), 'error');
@@ -92,7 +94,13 @@
     );
   }
 
-  /* ---------- Lista ---------- */
+  /* ---------- Ventana estilo Mail (04/12/2026, css/ventana-mac.css) ----------
+     Buzones a la izquierda (próximos, ya pasados y por asignatura),
+     la lista en medio y, a la derecha, el aviso abierto con
+     «Visto por N de M» y quién lo ha visto, o el formulario. */
+  const COLOR = { instalaciones: 'mac-c-instalaciones', operaciones: 'mac-c-operaciones', proyecto: 'mac-c-proyecto' };
+  let todos = [], vistos = {}, buzon = 'proximos', abierto = null;
+
   async function pintarLista() {
     const [av, vi] = await Promise.all([
       sb.from('avisos').select('*').order('dia'),
@@ -100,37 +108,120 @@
     ]);
     if (av.error) throw av.error;
     if (vi.error) throw vi.error;
-    const vistos = {};
+    vistos = {};
     vi.data.forEach(v => { (vistos[v.aviso_id] = vistos[v.aviso_id] || new Set()).add(v.correo); });
-
-    const futuros = av.data.filter(a => a.dia >= HOY);
-    const pasados = av.data.filter(a => a.dia < HOY).reverse();
-    $('lista').textContent = '';
-    $('lista-pasados').textContent = '';
-    if (!futuros.length) $('lista').appendChild(el('li', 'campus-avisos__visto', 'No hay avisos pendientes.'));
-    futuros.forEach(a => $('lista').appendChild(item(a, vistos[a.id] || new Set())));
-    pasados.forEach(a => $('lista-pasados').appendChild(item(a, vistos[a.id] || new Set())));
-    $('pasados').hidden = !pasados.length;
+    todos = av.data;
+    if (abierto !== null && abierto !== 'nuevo' && !todos.some(a => a.id === abierto)) abierto = null;
+    pintarBuzones();
+    pintarMensajes();
   }
 
-  function item(a, vistos) {
-    const li = el('li', 'campus-avisos__item');
-    li.appendChild(postits.mini(a));
-    const para = [a.asignatura_id ? (nombreAsig[a.asignatura_id] || a.asignatura_id) : 'Todas las asignaturas',
-      a.grupo_id ? (nombreGrupo[a.grupo_id] || a.grupo_id) : 'todos los grupos'];
-    if (a.desde > HOY) para.push('sale a partir del ' + new Date(a.desde + 'T12:00').toLocaleDateString('es-ES'));
-    li.appendChild(el('p', 'campus-avisos__visto', 'Para: ' + para.join(' · ')));
+  function deBuzon(nombre) {
+    if (nombre === 'proximos') return todos.filter(a => a.dia >= HOY);
+    if (nombre === 'pasados') return todos.filter(a => a.dia < HOY).reverse();
+    const id = nombre.slice(5);
+    return todos.filter(a => a.dia >= HOY && (a.asignatura_id === id || !a.asignatura_id));
+  }
+  function pintarBuzones() {
+    const caja = $('buzones');
+    caja.textContent = '';
+    const boton = (nombre, icono, texto, clase) => {
+      const b = el('button', 'mac-item' + (clase ? ' ' + clase : ''));
+      b.type = 'button';
+      b.dataset.buzon = nombre;
+      if (icono) b.appendChild(el('span', '', icono)); else b.appendChild(el('span', 'mac-punto'));
+      b.append(el('span', '', texto), el('span', 'mac-item__n', String(deBuzon(nombre).length)));
+      if (nombre === buzon) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', () => { buzon = nombre; abierto = null; pintarBuzones(); pintarMensajes(); });
+      caja.appendChild(b);
+    };
+    boton('proximos', '📥', 'Próximos');
+    boton('pasados', '🗂', 'Ya pasados');
+    caja.appendChild(el('p', 'mac-seccion', 'Asignaturas'));
+    datos.asignaturas.forEach(a => boton('asig:' + a.id, '', nombreAsig[a.id], COLOR[a.id]));
+  }
+  function tituloBuzon() {
+    if (buzon === 'proximos') return 'Próximos';
+    if (buzon === 'pasados') return 'Ya pasados';
+    return nombreAsig[buzon.slice(5)] || '';
+  }
+  function fechaCorta(iso) { return new Date(iso + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }); }
+  function contar(a) {
     const quien = destinatarios(a);
-    const faltan = quien.filter(al => !vistos.has(al.correo));
-    let txt = 'Lo han visto ' + (quien.length - faltan.length) + ' de ' + quien.length + '.';
-    if (faltan.length && faltan.length < quien.length) txt += ' Falta: ' + faltan.map(f => String(f.nombre).split(/\s+/)[0]).join(', ') + '.';
-    li.appendChild(el('p', 'campus-avisos__visto', txt));
+    const vis = vistos[a.id] || new Set();
+    return { quien, vis, n: quien.filter(al => vis.has(al.correo)).length };
+  }
+  function paraQuien(a) {
+    return [a.asignatura_id ? (nombreAsig[a.asignatura_id] || a.asignatura_id) : 'Todas las asignaturas',
+      a.grupo_id ? (nombreGrupo[a.grupo_id] || a.grupo_id) : 'todos los grupos'].join(' · ');
+  }
 
-    const acc = el('div', 'campus-avisos__acciones');
-    const ver = el('button', '', 'Ver grande');
+  function pintarMensajes() {
+    $('titulo-lista').textContent = tituloBuzon();
+    const ul = $('lista');
+    ul.textContent = '';
+    const lista = deBuzon(buzon);
+    if (!lista.length) ul.appendChild(el('li', 'mac-msj__vacio', buzon === 'pasados' ? 'Ningún aviso ha pasado todavía.' : 'No hay avisos pendientes.'));
+    if (abierto === null) abierto = lista.length ? lista[0].id : 'nuevo';
+    lista.forEach(a => {
+      const li = el('li');
+      const b = el('button', 'mac-msj' + (a.tipo === 'examen' ? ' mac-msj--examen' : '') + ' ' + (COLOR[a.asignatura_id] || ''));
+      b.type = 'button';
+      if (a.id === abierto) b.setAttribute('aria-current', 'true');
+      const c = contar(a);
+      b.append(
+        el('span', 'mac-msj__t', (a.tipo === 'examen' ? 'Examen: ' : '') + a.titulo),
+        el('span', 'mac-msj__dia', fechaCorta(a.dia)),
+        el('span', 'mac-msj__pre', a.texto || paraQuien(a)),
+        el('span', 'mac-msj__meta', paraQuien(a) + ' · Visto por ' + c.n + ' de ' + c.quien.length)
+      );
+      b.addEventListener('click', () => { abierto = a.id; pintarMensajes(); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    pintarAbierto();
+  }
+
+  function pintarAbierto() {
+    const nuevo = abierto === 'nuevo';
+    $('panel-nuevo').hidden = !nuevo;
+    $('leer').hidden = nuevo;
+    $('nuevo').setAttribute('aria-pressed', String(nuevo));
+    if (nuevo) return;
+    const a = todos.find(x => x.id === abierto);
+    const caja = $('leer');
+    caja.textContent = '';
+    if (!a) return;
+    caja.className = 'mac-leer ' + (COLOR[a.asignatura_id] || '');
+    caja.appendChild(el('p', 'mac-leer__cab', paraQuien(a)));
+    caja.appendChild(el('h2', '', (a.tipo === 'examen' ? 'Examen: ' : '') + a.titulo));
+    let meta = (a.tipo === 'examen' ? 'Examen el ' : 'Día: ') + new Date(a.dia + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    if (a.desde > HOY) meta += ' · sale a partir del ' + new Date(a.desde + 'T12:00').toLocaleDateString('es-ES');
+    meta += a.dia < HOY ? ' · ya ha pasado' : ' · se quita solo al pasar ese día';
+    caja.appendChild(el('p', 'mac-leer__meta', meta));
+    caja.appendChild(postits.mini(a));
+
+    const c = contar(a);
+    const v = el('div', 'mac-visto');
+    v.appendChild(el('p', 'mac-visto__t', 'Visto por ' + c.n + ' de ' + c.quien.length));
+    const barra = el('div', 'mac-visto__barra');
+    const i = el('i');
+    i.style.width = (c.quien.length ? Math.round(100 * c.n / c.quien.length) : 0) + '%';
+    barra.appendChild(i);
+    v.appendChild(barra);
+    const chips = el('ul', 'mac-chips');
+    c.quien.slice().sort((x, y) => (c.vis.has(y.correo) - c.vis.has(x.correo)) || x.nombre.localeCompare(y.nombre, 'es')).forEach(al => {
+      const visto = c.vis.has(al.correo);
+      chips.appendChild(el('li', visto ? 'si' : '', (visto ? '✓ ' : '') + String(al.nombre).split(/\s+/)[0] + (visto ? '' : ' · sin ver')));
+    });
+    v.appendChild(chips);
+    caja.appendChild(v);
+
+    const acc = el('div', 'mac-acciones');
+    const ver = el('button', 'mac-boton mac-boton--suave', 'Ver grande');
     ver.type = 'button';
     ver.addEventListener('click', () => postits.probar(a));
-    const borrar = el('button', 'borrar', 'Borrar');
+    const borrar = el('button', 'mac-boton borrar', 'Borrar');
     borrar.type = 'button';
     borrar.addEventListener('click', async () => {
       if (borrar.dataset.seguro !== '1') {
@@ -143,12 +234,13 @@
       const r = await sb.from('avisos').delete().eq('id', a.id);
       if (r.error) { borrar.disabled = false; avisar('No se ha podido borrar: ' + r.error.message, 'error'); return; }
       avisar('Aviso borrado.', 'ok');
+      abierto = null;
       pintarLista().catch(() => {});
     });
     acc.append(ver, borrar);
-    li.appendChild(acc);
-    return li;
+    caja.appendChild(acc);
   }
+  $('nuevo').addEventListener('click', () => { abierto = 'nuevo'; pintarMensajes(); $('titulo').focus(); });
 
   /* ---------- Arranque ---------- */
   (async function () {
