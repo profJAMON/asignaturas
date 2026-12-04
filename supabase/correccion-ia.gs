@@ -74,12 +74,27 @@ function programarCorreccionDiaria() {
   console.log('Listo: la corrección se hará cada día hacia las 23:00 (hora de Madrid).');
 }
 
+/* Prueba los dos modelos (el principal y la reserva). Un 503 («high
+   demand») es que Google está saturado en ese momento, no que la clave
+   falle: se reintenta dos veces y se pasa al siguiente. */
 function probarGemini() {
   const cfg = config_();
   if (!cfg.clave) { console.log('No hay GEMINI_API_KEY: todo iría simulado.'); return; }
-  const r = llamarGemini_(cfg, cfg.modelo, 'Responde solo con la palabra: funciona', null);
-  console.log('Modelo ' + cfg.modelo + ' → ' + (r.ok ? r.texto : 'ERROR ' + r.codigo + ': ' + r.error));
-  console.log('Hoy van ' + usoHoy_(cfg.modelo) + ' peticiones a ' + cfg.modelo + ' (límite propio ' + cfg.maxDia + ').');
+  let alguno = false;
+  [cfg.modelo, cfg.reserva].forEach(function (modelo) {
+    if (!modelo) return;
+    for (let intento = 0; intento < 3; intento++) {
+      const r = llamarGemini_(cfg, modelo, 'Responde solo con la palabra: funciona', null);
+      if (r.ok) { console.log('Modelo ' + modelo + ' → ' + r.texto.trim() + ' ✓'); alguno = true; return; }
+      const saturado = r.codigo === 503 || r.codigo === 429 || r.codigo === 0;
+      console.log('Modelo ' + modelo + ' → ERROR ' + r.codigo + (saturado ? ' (saturado o sin cupo ahora; ' + (intento < 2 ? 'reintento en 10 s' : 'lo dejo') + ')' : ': ' + r.error.slice(0, 300)));
+      if (!saturado) return;
+      if (intento < 2) Utilities.sleep(10000);
+    }
+  });
+  console.log(alguno
+    ? 'La clave funciona. Si un modelo sale saturado, por la noche se reintenta y, si sigue, corrige con el otro.'
+    : 'Ningún modelo ha contestado. Si los errores son 503, es saturación de Google: prueba más tarde. Si es 400/403, revisa la clave.');
 }
 
 function config_() {
@@ -153,7 +168,7 @@ function ejecutarCorreccion_(op) {
         resultado = simular_(conTexto);
       } else {
         if (peticiones) Utilities.sleep(IA.ESPERA_ENTRE_PETICIONES);
-        const r = pedirConCupo_(cfg, prompt);
+        const r = pedirConCupo_(cfg, prompt, inicio + IA.TIEMPO_MAXIMO + 60000);
         peticiones++;
         if (!r.ok) {
           parar = r.motivo;
@@ -508,13 +523,20 @@ const ESQUEMA_ = {
   required: ['alumnos']
 };
 
-/* Pide con el modelo principal mientras quede cupo; si no, con la reserva. */
-function pedirConCupo_(cfg, prompt) {
+/* Pide con el modelo principal mientras quede cupo; si no, con la reserva.
+   503 (saturado) o sin conexión: dos reintentos con espera (15 s y 30 s);
+   si sigue, ese modelo queda «saturado» para el resto de esta noche y se
+   pasa a la reserva. Si no queda tiempo, lo que falta se queda para
+   la noche siguiente. */
+const saturados_ = {};
+function pedirConCupo_(cfg, prompt, limite) {
+  const queda = function (ms) { return !limite || Date.now() + ms < limite; };
   const modelos = [[cfg.modelo, cfg.maxDia], [cfg.reserva, cfg.maxReserva]];
   for (let i = 0; i < modelos.length; i++) {
     const modelo = modelos[i][0], max = modelos[i][1];
-    if (!modelo || agotadoHoy_(modelo) || usoHoy_(modelo) >= max) continue;
+    if (!modelo || saturados_[modelo] || agotadoHoy_(modelo) || usoHoy_(modelo) >= max) continue;
     for (let intento = 0; intento < 3; intento++) {
+      if (!queda(60000)) return { ok: false, motivo: 'sin tiempo esta noche' };
       sumarUso_(modelo);
       const r = llamarGemini_(cfg, modelo, prompt, ESQUEMA_);
       if (r.ok) {
@@ -523,16 +545,22 @@ function pedirConCupo_(cfg, prompt) {
       }
       if (r.codigo === 429) {
         if (/per.?day|PerDay|daily/i.test(r.error)) { marcarAgotado_(modelo); break; }
+        if (intento === 2 || !queda(90000)) { saturados_[modelo] = true; break; }
         Utilities.sleep(60000); // límite por minuto: esperar y repetir
         continue;
       }
-      if (r.codigo >= 500 || r.codigo === 0) { Utilities.sleep(20000 * (intento + 1)); continue; }
+      if (r.codigo >= 500 || r.codigo === 0) {
+        console.log('Gemini (' + modelo + ') saturado o sin respuesta (' + r.codigo + ').');
+        if (intento === 2 || !queda(15000 * (intento + 1) + 60000)) { saturados_[modelo] = true; console.log('Paso a la reserva.'); break; }
+        Utilities.sleep(15000 * (intento + 1));
+        continue;
+      }
       console.log('Gemini (' + modelo + ') ha dicho ' + r.codigo + ': ' + r.error);
       if (r.codigo === 404) break; // modelo que no existe: probar la reserva
       return { ok: false, motivo: 'error ' + r.codigo + ' de Gemini' };
     }
   }
-  return { ok: false, motivo: 'sin cupo de Gemini por hoy' };
+  return { ok: false, motivo: 'Gemini saturado o sin cupo por hoy' };
 }
 
 function llamarGemini_(cfg, modelo, texto, esquema) {
