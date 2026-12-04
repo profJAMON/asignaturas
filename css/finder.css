@@ -1,7 +1,8 @@
 /* ============================================================
-   PRUEBA (04/12/2026): menú lateral «estilo Finder».
-   Solo actúa con :root[data-finder], que pone js/finder-prueba.js en
-   unas pocas sesiones. En el resto de la web este archivo no hace nada.
+   Apuntes con estética Mac (04/12/2026): menú lateral «estilo Finder»
+   y barra de arriba como la del escritorio. Solo actúa con
+   :root[data-finder], que pone js/finder.js en las sesiones, la
+   portada de cada asignatura y el calendario.
    Colores: los de cada asignatura (--asig-*-1) y variables propias en
    los dos temas.
    ============================================================ */

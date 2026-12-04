@@ -1,39 +1,29 @@
 /* ============================================================
-   PRUEBA (04/12/2026): menú lateral «estilo Finder» en unas pocas
-   sesiones, para que Carles vea cómo queda antes de decidir.
+   Apuntes con estética Mac (04/12/2026, rama campus)
    ============================================================
-   Solo se enciende en las sesiones de SESIONES_PRUEBA (y en cualquier
-   página con ?finder=1). En las demás no hace nada: la web queda igual.
-   Va en el <head> de tema.html, sin defer, para poner el atributo
+   Empezó como prueba en unas pocas sesiones; Carles pidió el
+   04/12/2026 pasarlo a TODAS: tema.html (todas las sesiones de las
+   tres asignaturas), la portada de cada asignatura (index.html?a=…)
+   y el calendario. La portada general (index.html sin ?a=) se queda
+   como estaba. Va en el <head>, sin defer, para poner data-finder
    antes de pintar (si no, se vería un fogonazo del menú de siempre).
 
-   Qué cambia (css/finder-prueba.css, todo bajo :root[data-finder]):
-     · Arriba, «Mis asignaturas»: las tres como carpetas de su color;
-       la tuya abierta, las otras dos son enlaces a su portada.
-     · Cada unidad es una carpeta (subcarpeta) con su triángulo.
-     · Cada sesión es un archivo; ✓ si ya la has abierto.
-     · El menú, con los tres botones de ventana y fondo de barra lateral.
-     · La barra de arriba, como la del escritorio: nombre corto de la
-       asignatura, «Escritorio», lupa, 🌐 idioma, aspecto, nombre,
-       Salir y hora. Unidades y Calendario, en «Accesos» del menú.
-   Para quitar la prueba: borrar este archivo, css/finder-prueba.css
-   y sus dos líneas en tema.html.
+   Qué cambia (css/finder.css, todo bajo :root[data-finder]):
+     · Menú lateral como Finder: «Mis asignaturas», las tres como
+       carpetas de su color (la tuya abierta, las otras son enlaces);
+       cada unidad, una subcarpeta; cada sesión, un archivo (✓ si ya
+       la has abierto). «Accesos»: Unidades y Calendario.
+     · Barra de arriba como la del escritorio: en el centro, nombre
+       corto de la asignatura, «Escritorio» (o «Entrar») y la lupa; a
+       la derecha, 🌐 idioma (plegado), aspecto, nombre, Salir y hora.
    ============================================================ */
 
 (function () {
   'use strict';
-  const SESIONES_PRUEBA = [
-    /* Instalaciones, unidad 3 entera (para moverse dentro de ella) */
-    'inst-u3-medios', 'inst-u3-topologias-bus-anillo', 'inst-u3-topologias-estrella-malla',
-    'inst-u3-mapa-de-red', 'inst-u3-par-trenzado', 'inst-u3-categorias-ethernet',
-    'inst-u3-conectores', 'inst-u3-t568', 'inst-u3-directo-cruzado',
-    'inst-u3-tarjeta-y-enlace', 'inst-u3-coaxial', 'inst-u3-repaso',
-    /* Una de Operaciones y una de Proyecto */
-    'sesion-1-teclado-explorador',
-    'proy-s03-listas-imagenes'
-  ];
+  /* Portada general (index.html sin asignatura): sin cambios. */
   const q = new URLSearchParams(location.search);
-  if (!(q.get('finder') === '1' || SESIONES_PRUEBA.includes(q.get('id')))) return;
+  const pagina = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if ((pagina === 'index.html' || pagina === '') && !q.get('a')) return;
   document.documentElement.setAttribute('data-finder', '');
 
   const CORTOS = { operaciones: 'Operaciones', instalaciones: 'Instalaciones', proyecto: 'Proyecto' };
