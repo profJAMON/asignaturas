@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/ventana-mac.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -28,15 +29,30 @@
   <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
 </header>
 
-<main class="main-content campus-revisar">
-  <a class="volver" href="revisar.html" id="volver" hidden>&larr; Todas las sesiones</a>
-  <header class="card">
-    <span class="badge">Campus · profesor</span>
-    <h1 id="titulo">Poner notas</h1>
-    <p id="subtitulo">Elige una sesión. Arriba, la que tiene respuestas más recientes.</p>
-  </header>
-  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
-  <div id="contenido"></div>
+<main class="main-content campus-revisar mac">
+  <!-- Ventana estilo Mac (04/12/2026, css/ventana-mac.css): a la
+       izquierda las sesiones con respuestas; en medio, la sesión. -->
+  <div class="mac-ventana mac-ventana--notas">
+    <nav class="mac-lado" aria-label="Sesiones con respuestas">
+      <div class="mac-semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="mac-item" href="revisar.html" id="lado-todas"><span aria-hidden="true">🗂</span><span>Todas las sesiones</span></a>
+      <p class="mac-seccion">Más recientes</p>
+      <div id="lado-sesiones"></div>
+    </nav>
+    <section class="mac-cuerpo" aria-labelledby="titulo">
+      <div class="mac-barra">
+        <a class="mac-volver" href="revisar.html" id="volver" hidden aria-label="Todas las sesiones">‹</a>
+        <div class="mac-barra__t">
+          <h1 id="titulo">Poner notas</h1>
+          <div class="mac-barra__sub" id="subtitulo">Elige una sesión. Arriba, la que tiene respuestas más recientes.</div>
+        </div>
+      </div>
+      <div class="mac-hoja">
+        <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+        <div id="contenido"></div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <!-- Cajón lateral (04/12/2026): las respuestas de un alumno, sin salir
@@ -125,13 +141,36 @@
   if (yo.rol !== 'profesor') { avisar('Esta página es solo para el profesor.', 'error'); return; }
 
   const sesionId = new URLSearchParams(location.search).get('s');
+  /* La barra lateral (todas las sesiones con respuestas) sale siempre;
+     si no hay sesión elegida, la lista grande va también en medio. */
+  if (sesionId) document.getElementById('lado-todas').removeAttribute('aria-current');
+  else document.getElementById('lado-todas').setAttribute('aria-current', 'true');
+  cargarLista().then(lista => pintarLado(lista)).catch(err => console.warn('[campus] lista', err));
   (sesionId ? verSesion(sesionId) : verLista()).catch(err => {
     console.warn('[campus]', err);
     avisar('No se han podido cargar los datos: ' + (err.message || err), 'error');
   });
 
   /* ---------- Lista de sesiones ---------- */
-  async function verLista() {
+  var _lista = null;   // var: se usa antes de esta línea (arranque, arriba)
+  function cargarLista() { return _lista || (_lista = leerLista()); }
+  function pintarLado(lista) {
+    const caja = document.getElementById('lado-sesiones');
+    caja.textContent = '';
+    if (!lista.length) { caja.append(el('p', 'mac-nota', 'Todavía no hay respuestas.')); return; }
+    lista.forEach(s => {
+      const a = el('a', 'mac-item mac-item--sesion mac-c-' + s.asig);
+      a.href = `revisar.html?s=${encodeURIComponent(s.id)}`;
+      if (s.id === sesionId) a.setAttribute('aria-current', 'true');
+      const t = el('span', 'mac-item__t', s.id);
+      const pend = s.entregas - s.enviadas;
+      a.append(el('span', 'mac-punto'), t, el('span', 'mac-item__n', pend > 0 ? String(pend) : ''));
+      if (pend > 0) a.title = pend + ' entregas sin nota enviada';
+      infoSesion(s.asig, s.id).then(info => { if (info) t.textContent = info.titulo; });
+      caja.append(a);
+    });
+  }
+  async function leerLista() {
     const sb = await campus.cliente();
     const [r, e] = await Promise.all([
       sb.from('respuestas').select('sesion_id, asignatura_id, correo, actualizada'),
@@ -157,7 +196,10 @@
       if (x.enviada) s.enviadas += 1;
     });
 
-    const lista = Object.values(sesiones).sort((a, b) => (a.ultima < b.ultima ? 1 : -1));
+    return Object.values(sesiones).sort((a, b) => (a.ultima < b.ultima ? 1 : -1));
+  }
+  async function verLista() {
+    const lista = await cargarLista();
     if (!lista.length) { avisar('Todavía no hay respuestas.'); return; }
     avisar('');
 

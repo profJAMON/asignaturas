@@ -30,6 +30,7 @@
 }
 
 :root[data-finder] { --ancho-menu: 290px; }
+@media (max-width: 1199px) { :root[data-finder] { --ancho-menu: 240px; } }
 :root[data-finder] .sidebar {
   background: var(--finder-lado);
   padding: 12px 10px 24px;
@@ -108,3 +109,61 @@ a.finder-asig:hover { background: var(--finder-hover); }
 @media (prefers-reduced-motion: reduce) {
   :root[data-finder] .sidebar * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Barra de arriba como la del escritorio (04/12/2026) ---------- */
+:root[data-finder] .barra { min-height: 44px; gap: 12px; padding: 0 16px; flex-wrap: nowrap; }
+:root[data-finder] { --alto-barra: 44px; }
+/* Nombre corto de la asignatura (el id, en mayúscula por CSS) */
+:root[data-finder] .barra__marca--asignatura { font-size: 0.95rem; max-width: none; }
+:root[data-finder] .barra__marca--asignatura .barra__nombre { display: none; }
+:root[data-finder] .barra__marca--asignatura .barra__nombre-corto { display: inline; text-transform: capitalize; font-family: var(--font-body); font-weight: 600; }
+/* De la navegación solo queda Escritorio (o Entrar) y la lupa */
+:root[data-finder] .barra__nav { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+:root[data-finder] .barra__nav .barra__enlace:not([href="panel.html"]):not([href="entrar.html"]) { display: none; }
+:root[data-finder] .barra__nav .barra__enlace {
+  padding: 4px 14px; border-radius: 999px; font: 500 0.88rem var(--font-body);
+  background: var(--finder-hover); border: 1px solid var(--border); color: var(--finder-texto);
+}
+:root[data-finder] .barra__buscar { padding: 6px; border-radius: 8px; }
+:root[data-finder] .barra__buscar svg { width: 16px; height: 16px; }
+:root[data-finder] .barra__buscar-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root[data-finder] .barra__atajo { display: none; }
+/* Derecha: 🌐 idioma, aspecto, nombre, Salir y hora */
+.finder-derecha { display: flex; align-items: center; gap: 14px; flex: none; }
+.finder-idioma { position: relative; }
+.finder-idioma > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+  font: 600 0.8rem var(--font-body); color: var(--finder-texto);
+}
+.finder-idioma > summary::-webkit-details-marker { display: none; }
+.finder-idioma[open] > summary { background: var(--finder-hover); }
+.finder-idioma > .selector-idioma {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 80;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; min-width: 220px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+.finder-idioma > .selector-idioma .sidebar__titulo { position: static; width: auto; height: auto; clip-path: none; font: 600 0.75rem var(--font-body); color: var(--finder-tenue); margin: 0; }
+.finder-idioma > .selector-idioma .idioma-extra { width: 100%; }
+.finder-yo { font-size: 0.9rem; color: var(--finder-texto); white-space: nowrap; }
+.finder-salir { font-size: 0.88rem; color: var(--finder-tenue); text-decoration: none; }
+.finder-salir:hover { color: var(--finder-texto); text-decoration: underline; }
+.finder-reloj { font: 500 0.88rem var(--font-mono); color: var(--finder-tenue); font-variant-numeric: tabular-nums; }
+/* Accesos del menú */
+.finder-seccion--accesos { margin-top: 14px; }
+.finder-acceso { display: flex; gap: 7px; padding: 5px 8px 5px 25px; border-radius: 7px; font: 500 0.88rem var(--font-body); color: var(--finder-texto); text-decoration: none; }
+.finder-acceso:hover { background: var(--finder-hover); }
+@media (max-width: 899px) {
+  :root[data-finder] .barra__nav { order: 0; flex-basis: auto; width: auto; overflow: visible; padding: 0; border: 0; }
+}
+@media (max-width: 599px) {
+  :root[data-finder] .barra { gap: 8px; padding: 0 10px; }
+  :root[data-finder] .barra__marca--asignatura .barra__nombre-corto { display: none; }
+  :root[data-finder] .barra__nav { gap: 6px; }
+  :root[data-finder] .barra__nav .barra__enlace { padding: 4px 10px; }
+  .finder-derecha { gap: 8px; }
+  .finder-yo, .finder-reloj { display: none; }
+}
+/* Con el menú más ancho, la marca de agua girada de la cabecera asomaba
+   y daba scroll horizontal en pantallas medianas. */
+:root[data-finder] .card__escena { overflow: clip; }

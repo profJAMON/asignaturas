@@ -306,3 +306,54 @@
 .mac .mac-tabla :is(th, td), .mac-sesiones span, .mac-panel .cuaderno__examenes li { font-family: var(--font-body); }
 .mac-leer .campus-form :is(input:not([type="radio"]), select, textarea) { width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 10px; font: 15px var(--font-body); }
 .mac-leer .campus-form textarea { min-height: 80px; }
+
+/* ---------- Poner notas (revisar.html), 04/12/2026 ----------
+   Barra lateral con las sesiones con respuestas (la elegida, en azul;
+   el número = entregas sin nota enviada) y la sesión en medio. El
+   cajón con las respuestas de un alumno hace de inspector. */
+.mac-ventana--notas { grid-template-columns: 270px minmax(0, 1fr); }
+.mac-item--sesion { align-items: flex-start; }
+.mac-item--sesion .mac-punto { margin-top: 4px; }
+.mac-item__t { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+.mac-volver {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border-radius: 8px; border: 1px solid var(--mac-borde); background: var(--mac-campo);
+  color: var(--mac-texto); text-decoration: none; font-size: 20px; line-height: 1;
+}
+.mac-volver[hidden] { display: none; }
+.mac-volver:hover { background: var(--mac-hover); }
+.mac-barra__sub a { color: var(--mac-cian); }
+.mac .mac-hoja > .campus-mensaje { margin-bottom: 12px; }
+.mac .campus-sesiones { list-style: none; margin: 0; padding: 0; border: 1px solid var(--mac-borde); border-radius: 10px; overflow: hidden; }
+.mac .campus-sesiones li + li { border-top: 1px solid var(--mac-linea); }
+.mac .campus-sesion { border: 0; border-radius: 0; background: transparent; box-shadow: none; margin: 0; }
+.mac .campus-sesion:hover { background: var(--mac-hover); transform: none; }
+.mac .campus-resumen__dato { background: var(--mac-campo); border: 1px solid var(--mac-borde); border-radius: 10px; }
+.mac .campus-tabla-notas thead th { position: sticky; top: -16px; z-index: 1; background: var(--mac-cab); color: var(--mac-dim); font: 600 12px var(--font-body); border-bottom: 2px solid var(--mac-borde); }
+.mac .campus-tabla-notas :is(th, td) { border-bottom: 1px solid var(--mac-linea); }
+.mac .campus-tabla-notas tbody tr:hover td { background: var(--mac-hover); }
+:root[data-escritorio] .mac .campus-notas__barra .boton { border-radius: 8px; padding: 6px 14px; font: 600 13px var(--font-body); background: var(--mac-sel); color: var(--mac-sel-texto); }
+/* El cajón, como el inspector de una ventana de Mac */
+:root[data-escritorio] main.mac ~ .campus-cajon {
+  background: var(--mac-cab); color: var(--mac-texto);
+  border-left: 1px solid var(--mac-borde); box-shadow: -18px 0 50px rgba(0, 0, 0, 0.25);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+:root[data-escritorio] main.mac ~ .campus-cajon .campus-cajon__cab { background: var(--mac-barra); border-bottom: 1px solid var(--mac-borde); }
+:root[data-escritorio] main.mac ~ .campus-cajon .campus-cajon__btn { border-radius: 8px; border: 1px solid var(--mac-borde); background: var(--mac-campo); color: var(--mac-texto); }
+@media (max-width: 1100px) { .mac-ventana--notas { grid-template-columns: 220px minmax(0, 1fr); height: calc(100vh - var(--alto-barra, 44px) - 170px); } }
+@media (max-width: 899px) { .mac-ventana--notas { height: auto; } .mac-item--sesion { max-width: 240px; } }
+:root[data-escritorio] .mac.campus-revisar h1#titulo { font: 700 16px var(--font-body); margin: 0; color: var(--mac-texto); }
+:root[data-escritorio] main.mac ~ .campus-cajon { border-radius: 12px; }
+/* La tabla de alumnos, en filas de hoja (sin tarjetas sueltas) */
+.mac .campus-tabla-notas { border-collapse: separate; border-spacing: 0; margin-top: 0; }
+.mac .campus-tabla-notas td,
+.mac .campus-tabla-notas td:first-child,
+.mac .campus-tabla-notas td:last-child { border: 0; border-bottom: 1px solid var(--mac-linea); border-radius: 0; background: transparent; padding-block: 8px; }
+.mac .campus-tabla-notas tr[aria-current] td { background: var(--mac-sel-suave); }
+.mac .campus-tabla-notas tr[aria-current] td:first-child { box-shadow: inset 3px 0 0 var(--mac-sel); }
+.mac .campus-tabla-notas .campus-fila__avatar { width: 30px; height: 30px; font-size: 13px; border-radius: 8px; }
+.mac .campus-resumen strong { font-family: var(--font-body); }
+.mac-barra:has(> .mac-volver:not([hidden])) { flex-wrap: nowrap; }
+.mac-volver + .mac-barra__t { flex: 1; }
+@media (max-width: 899px) { .mac-item--sesion .mac-item__t { -webkit-line-clamp: 1; } }
