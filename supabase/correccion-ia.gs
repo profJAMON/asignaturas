@@ -23,7 +23,7 @@
  *   WEB_URL           de dónde se leen las sesiones (por defecto la web real)
  *   MODELO            por defecto gemini-flash-latest
  *   MODELO_RESERVA    por defecto gemini-flash-lite-latest (si se acaba el cupo del otro)
- *   MODELO_RESERVA_2  por defecto gemini-2.5-flash (si los dos están saturados)
+ *   MODELO_RESERVA_2  por defecto gemini-3.5-flash-lite (si los dos están saturados)
  *   MAX_DIA           peticiones al día al MODELO (por defecto 15; el gratuito da ~20)
  *   MAX_DIA_RESERVA   peticiones al día a la reserva (por defecto 300; da ~500)
  *
@@ -41,7 +41,7 @@ const IA = {
   WEB_URL: 'https://asignaturas.profesorjamon.workers.dev',
   MODELO: 'gemini-flash-latest',
   MODELO_RESERVA: 'gemini-flash-lite-latest',
-  MODELO_RESERVA_2: 'gemini-2.5-flash',   // versión fija, menos solicitada que las «latest»; si ya no existe (404), se salta
+  MODELO_RESERVA_2: 'gemini-3.5-flash-lite', // versión fija (la que recomienda Google, 04/12/2026); si ya no existe (404), se salta
   MAX_DIA: 15,
   MAX_DIA_RESERVA: 300,
   ALUMNOS_POR_PETICION: 6,       // entregas de la misma sesión en una sola petición
