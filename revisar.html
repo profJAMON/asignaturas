@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Respuestas · Campus</title>
+<title>Poner notas · Campus</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/escritorio.css">
@@ -32,8 +32,8 @@
   <a class="volver" href="revisar.html" id="volver" hidden>&larr; Todas las sesiones</a>
   <header class="card">
     <span class="badge">Campus · profesor</span>
-    <h1 id="titulo">Respuestas de los alumnos</h1>
-    <p id="subtitulo">Sesiones con alguna respuesta, de la más reciente a la más antigua.</p>
+    <h1 id="titulo">Poner notas</h1>
+    <p id="subtitulo">Elige una sesión. Arriba, la que tiene respuestas más recientes.</p>
   </header>
   <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
   <div id="contenido"></div>
@@ -63,10 +63,14 @@
   }
   const mensaje = document.getElementById('mensaje');
   const contenido = document.getElementById('contenido');
-  function avisar(t, tipo) { mensaje.textContent = t; mensaje.dataset.tipo = tipo || ''; }
+  function avisar(t, tipo) { mensaje.textContent = t; mensaje.dataset.tipo = tipo || ''; mensaje.hidden = !t; }
   function fecha(iso) {
     const d = new Date(iso);
     return `${d.toLocaleDateString('es-ES')} ${d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
+  }
+  function fechaCorta(iso) {
+    const d = new Date(iso);
+    return `${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'numeric' })} ${d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
   }
   function ordenPregunta(a, b) {
     const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
@@ -75,6 +79,28 @@
       if (d) return d;
     }
     return 0;
+  }
+  /* Etiqueta pequeña (chip) de la fila de cada alumno o sesión. */
+  function chip(texto, tipo, titulo) {
+    const c = el('span', 'campus-chip', texto);
+    if (tipo) c.dataset.tipo = tipo;
+    if (titulo) c.title = titulo;
+    return c;
+  }
+  const NOMBRE_ASIG = { instalaciones: 'Instalaciones', operaciones: 'Operaciones', proyecto: 'Proyecto' };
+
+  /* Título y unidad de una sesión (data/curso-*.json y el .json de la
+     sesión). Si no se encuentra, se queda el id. */
+  const cursos = {};
+  async function infoSesion(asig, id) {
+    try {
+      const curso = cursos[asig] || (cursos[asig] = await (await fetch('data/curso-' + encodeURIComponent(asig) + '.json')).json());
+      const u = (curso.unidades || []).find(x => (x.sesiones || []).includes(id));
+      if (!u) return null;
+      const ruta = 'data/' + encodeURIComponent(asig) + '/' + encodeURIComponent(u.id) + '/' + encodeURIComponent(id);
+      const j = await (await fetch(ruta + '.json')).json();
+      return { titulo: j.titulo || id, unidad: u.titulo || '', ruta };
+    } catch (e) { return null; }
   }
 
   const yo = campus.sesion();
@@ -97,48 +123,75 @@
     ]);
     if (r.error) throw r.error;
     if (e.error) throw e.error;
+    let n = await sb.from('notas').select('sesion_id, correo, nota_ia, enviada');
+    if (n.error) n = await sb.from('notas').select('sesion_id, correo, enviada');
+    const notas = n.error ? [] : n.data;
 
     const sesiones = {};
     r.data.forEach(x => {
-      const s = sesiones[x.sesion_id] || (sesiones[x.sesion_id] = { id: x.sesion_id, asig: x.asignatura_id, alumnos: new Set(), ultima: x.actualizada, entregas: 0 });
+      const s = sesiones[x.sesion_id] || (sesiones[x.sesion_id] = { id: x.sesion_id, asig: x.asignatura_id, alumnos: new Set(), ultima: x.actualizada, entregas: 0, ia: 0, enviadas: 0 });
       s.alumnos.add(x.correo);
       if (x.actualizada > s.ultima) s.ultima = x.actualizada;
     });
     e.data.forEach(x => { if (sesiones[x.sesion_id]) sesiones[x.sesion_id].entregas += 1; });
+    notas.forEach(x => {
+      const s = sesiones[x.sesion_id];
+      if (!s) return;
+      if (x.nota_ia !== null && x.nota_ia !== undefined) s.ia += 1;
+      if (x.enviada) s.enviadas += 1;
+    });
 
     const lista = Object.values(sesiones).sort((a, b) => (a.ultima < b.ultima ? 1 : -1));
     if (!lista.length) { avisar('Todavía no hay respuestas.'); return; }
     avisar('');
 
-    const tabla = el('table', 'campus-tabla');
-    const cab = el('tr');
-    ['Sesión', 'Asignatura', 'Alumnos', 'Entregadas', 'Última respuesta'].forEach(t => cab.append(el('th', null, t)));
-    tabla.append(el('thead')); tabla.tHead.append(cab);
-    const cuerpo = el('tbody');
+    const ul = el('ul', 'campus-sesiones');
     lista.forEach(s => {
-      const tr = el('tr');
-      const td = el('td');
-      const a = el('a', null, s.id);
+      const total = s.alumnos.size;
+      const li = el('li');
+      const a = el('a', 'campus-sesion');
       a.href = `revisar.html?s=${encodeURIComponent(s.id)}`;
-      td.append(a);
-      tr.append(td, el('td', null, s.asig), el('td', null, String(s.alumnos.size)), el('td', null, `${s.entregas} de ${s.alumnos.size}`), el('td', null, fecha(s.ultima)));
-      cuerpo.append(tr);
+      a.dataset.asig = s.asig;
+
+      const izq = el('div', 'campus-sesion__izq');
+      const titulo = el('span', 'campus-sesion__titulo', s.id);
+      const sub = el('span', 'campus-sesion__sub', NOMBRE_ASIG[s.asig] || s.asig);
+      izq.append(titulo, sub);
+
+      const der = el('div', 'campus-sesion__der');
+      const barra = el('span', 'campus-progreso');
+      barra.setAttribute('aria-hidden', 'true');
+      const relleno = el('span');
+      relleno.style.width = Math.round(100 * s.entregas / Math.max(1, total)) + '%';
+      barra.append(relleno);
+      const ent = el('span', 'campus-sesion__ent', `${s.entregas} de ${total} entregadas`);
+      ent.prepend(barra);
+      der.append(ent);
+      const chips = el('span', 'campus-sesion__chips');
+      if (s.entregas) chips.append(s.ia ? chip(`🤖 ${s.ia} corregidas`, 'ia') : chip('🤖 sin corregir', 'tenue', 'La IA corrige cada noche a las 23:00'));
+      if (s.enviadas) chips.append(chip(`✓ ${s.enviadas} enviadas`, 'ok'));
+      der.append(chips, el('span', 'campus-sesion__fecha', fecha(s.ultima)));
+
+      a.append(izq, der, el('span', 'campus-fila__flecha', '›'));
+      a.querySelector('.campus-fila__flecha').setAttribute('aria-hidden', 'true');
+      li.append(a);
+      ul.append(li);
+
+      infoSesion(s.asig, s.id).then(info => {
+        if (!info) return;
+        titulo.textContent = info.titulo;
+        sub.textContent = `${NOMBRE_ASIG[s.asig] || s.asig} · ${info.unidad}`;
+      });
     });
-    tabla.append(cuerpo);
-    const caja = el('div', 'campus-tabla-caja');
-    caja.append(tabla);
-    contenido.append(caja);
+    contenido.append(ul);
   }
 
-  /* ---------- Una sesión: respuestas por alumno ---------- */
+  /* ---------- Una sesión: lista de alumnos; al pulsar, sus respuestas ---------- */
   async function verSesion(id) {
     document.getElementById('volver').hidden = false;
-    document.getElementById('titulo').textContent = id;
-    const enlace = el('a', null, 'Abrir la sesión');
-    enlace.href = `tema.html?id=${encodeURIComponent(id)}`;
+    const tit = document.getElementById('titulo');
+    tit.textContent = id;
     const sub = document.getElementById('subtitulo');
-    sub.textContent = 'Respuestas por alumno. ';
-    sub.append(enlace);
 
     const sb = await campus.cliente();
     const [r, e] = await Promise.all([
@@ -172,19 +225,28 @@
       avisar('Para poner notas, falta ejecutar supabase/08-notas.sql.');
     }
     const asignatura = r.data[0].asignatura_id;
-    /* ¿La sesión tiene parte en el cuaderno (dibujo, esquema, tabla:
-       data-campus="cuaderno", 03/12/2026)? Entonces la nota de la web
-       (y, más adelante, la que proponga la IA) es solo de lo tecleado:
-       Carles le suma sus puntos y eso es la nota total de la sesión. */
+
+    /* Título de verdad de la sesión y ¿tiene parte en el cuaderno?
+       (dibujo, esquema, tabla: data-campus="cuaderno", 03/12/2026).
+       Cuenta solo si está en las obligatorias, no en «Sube nota»
+       (igual que supabase/correccion-ia.gs). Entonces la nota de la
+       IA es solo de lo tecleado: Carles le suma sus puntos y eso es
+       la nota total de la sesión. */
     let conCuaderno = false;
-    try {
-      const curso = await (await fetch('data/curso-' + encodeURIComponent(asignatura) + '.json')).json();
-      const u = (curso.unidades || []).find(x => (x.sesiones || []).includes(id));
-      if (u) {
-        const html = await (await fetch('data/' + encodeURIComponent(asignatura) + '/' + encodeURIComponent(u.id) + '/' + encodeURIComponent(id) + '.html')).text();
-        conCuaderno = /data-campus=["']cuaderno["']/.test(html);
-      }
-    } catch (e) { /* sin saberlo, sin aviso */ }
+    const info = await infoSesion(asignatura, id);
+    sub.textContent = `${NOMBRE_ASIG[asignatura] || asignatura}${info && info.unidad ? ' · ' + info.unidad : ''} · `;
+    const enlace = el('a', null, 'Abrir la sesión');
+    enlace.href = `tema.html?id=${encodeURIComponent(id)}`;
+    sub.append(enlace);
+    if (info) {
+      tit.textContent = info.titulo;
+      document.title = `${info.titulo} · Poner notas`;
+      try {
+        const html = await (await fetch(info.ruta + '.html')).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        conCuaderno = [...doc.querySelectorAll('[data-campus="cuaderno"]')].some(x => !x.closest('.papel--extra'));
+      } catch (err) { /* sin saberlo, sin aviso */ }
+    }
     const interruptores = [];
 
     /* ---------- Propuesta de la IA (supabase/correccion-ia.gs) ----------
@@ -195,6 +257,7 @@
     const MITAD = 0.5;
     const dosDec = v => Math.round(v * 100) / 100;
     const coma = v => (v === null || v === undefined || v === '') ? '' : String(dosDec(Number(v))).replace('.', ',');
+    const hay = v => v !== null && v !== undefined;
     function notaIaDe(correo) {
       const filas = Object.values(propuesta[correo] || {});
       if (!filas.length) return null;
@@ -203,12 +266,17 @@
       return Math.min(10, dosDec(s));
     }
     function automatica(x) {
-      if (!x || x.nota_ia === null || x.nota_ia === undefined) return null;
+      if (!x || !hay(x.nota_ia)) return null;
       return Math.min(10, dosDec(Number(x.nota_ia) + (Number(x.puntos_profesor) || 0)));
     }
-    /* Lo que hay que repintar en el pie de cada alumno cuando cambia la
-       propuesta (botón «parece IA» o tus puntos). */
-    const pies = {};
+    /* Lo que hay que repintar de cada alumno cuando cambia algo: la
+       fila de la lista (resumen) y el pie de la nota. */
+    const pies = {}, filas = {};
+    function refrescar(correo) {
+      if (pies[correo]) pies[correo].pintarIa();
+      if (filas[correo]) filas[correo]();
+      pintarResumen();
+    }
 
     function leerNota(txt) {
       const t = String(txt).trim().replace(',', '.');
@@ -219,40 +287,58 @@
     async function guardarNota(correo, campos, estado) {
       const fila = Object.assign({ correo, asignatura_id: asignatura, sesion_id: id }, campos);
       const { error } = await sb.from('notas').upsert(fila);
-      if (estado) { estado.textContent = error ? 'No se ha guardado' : 'Guardado'; estado.dataset.tipo = error ? 'error' : 'ok'; }
-      if (!error) notas[correo] = Object.assign(notas[correo] || {}, campos);
+      if (estado) { estado.textContent = error ? 'No se ha guardado' : 'Guardado ✓'; estado.dataset.tipo = error ? 'error' : 'ok'; }
+      if (!error) { notas[correo] = Object.assign(notas[correo] || {}, campos); if (filas[correo]) filas[correo](); pintarResumen(); }
       return !error;
     }
     function pintarInterruptor(b, enviada) {
       b.setAttribute('aria-checked', enviada ? 'true' : 'false');
-      b.textContent = enviada ? 'Enviada ✓' : 'Sin enviar';
+      b.textContent = enviada ? 'Enviada al alumno ✓' : 'Enviar al alumno';
     }
 
-    function pieNota(a) {
+    function pieNota(a, entregada) {
       const x = notas[a.correo] || {};
       const pie = el('div', 'campus-notas');
-      const lNota = el('label', 'campus-notas__nota', 'Nota ');
-      const nota = el('input');
-      nota.inputMode = 'decimal';
-      nota.size = 4;
-      nota.value = x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',');
-      lNota.append(nota, ' / 10');
-      if (conCuaderno) lNota.firstChild.textContent = 'Nota total ';
+      pie.append(el('h3', 'campus-notas__titulo', 'Nota de la sesión'));
+      if (conCuaderno) pie.append(el('p', 'campus-cuaderno-aviso campus-cuaderno-aviso--mini', '📒 Completa la nota: lo de la web + tus puntos del cuaderno.'));
 
-      /* La IA: su propuesta y, con cuaderno, tus puntos. */
+      /* La IA: su propuesta (o que aún no ha corregido) y, con cuaderno, tus puntos. */
       const iaInfo = el('p', 'campus-ia__pie');
+      pie.append(iaInfo);
+      const fila1 = el('div', 'campus-notas__fila');
       const lPuntos = el('label', 'campus-notas__nota', 'Tus puntos del cuaderno ');
       const puntos = el('input');
       puntos.inputMode = 'decimal';
       puntos.size = 4;
       puntos.value = coma(x.puntos_profesor);
       lPuntos.append(puntos);
+      const lNota = el('label', 'campus-notas__nota', conCuaderno ? 'Nota total ' : 'Nota ');
+      const nota = el('input');
+      nota.inputMode = 'decimal';
+      nota.size = 4;
+      lNota.append(nota, ' / 10');
+      const enviar = el('button', 'campus-notas__enviar');
+      enviar.type = 'button';
+      enviar.setAttribute('role', 'switch');
+      enviar.setAttribute('aria-label', `Enviar la nota a ${a.nombre}`);
+      pintarInterruptor(enviar, !!x.enviada);
+      const estado = el('span', 'campus-alumno__estado');
+      estado.setAttribute('role', 'status');
+      fila1.append(lPuntos, lNota, enviar, estado);
+
       function pintarIa() {
         const y = notas[a.correo] || {};
-        iaInfo.hidden = y.nota_ia === null || y.nota_ia === undefined;
-        iaInfo.textContent = iaInfo.hidden ? '' : `🤖 Propuesta de la IA: ${coma(y.nota_ia)}${conCuaderno ? ' (solo lo tecleado)' : ''} · sin enviar hasta que tú la envíes`;
-        lPuntos.hidden = !conCuaderno || iaInfo.hidden;
-        nota.value = y.nota === null || y.nota === undefined ? '' : coma(y.nota);
+        if (hay(y.nota_ia)) {
+          iaInfo.dataset.tipo = '';
+          iaInfo.textContent = `🤖 La IA propone ${coma(y.nota_ia)}${conCuaderno ? ' (solo lo tecleado)' : ''}. El alumno no ve nada hasta que la envíes.`;
+        } else {
+          iaInfo.dataset.tipo = 'tenue';
+          iaInfo.textContent = entregada
+            ? '🤖 La IA aún no ha corregido esta entrega (corrige cada noche a las 23:00). Puedes poner la nota tú.'
+            : '🤖 La IA solo corrige lo entregado. Puedes poner la nota tú.';
+        }
+        lPuntos.hidden = !conCuaderno || !hay(y.nota_ia);
+        nota.value = hay(y.nota) ? coma(y.nota) : '';
       }
       puntos.addEventListener('change', async () => {
         const v = leerNota(puntos.value);
@@ -261,7 +347,7 @@
         const antes = automatica(y);
         const campos = { puntos_profesor: v };
         /* Si la nota era la automática (o estaba vacía), se recalcula. */
-        if (y.nota === null || y.nota === undefined || (antes !== null && Math.abs(Number(y.nota) - antes) < 0.005)) {
+        if (!hay(y.nota) || (antes !== null && Math.abs(Number(y.nota) - antes) < 0.005)) {
           campos.nota = Math.min(10, dosDec((Number(y.nota_ia) || 0) + (v || 0)));
         }
         if (await guardarNota(a.correo, campos, estado)) pintarIa();
@@ -272,12 +358,6 @@
       general.maxLength = 1000;
       general.value = x.comentario || '';
       lCom.append(general);
-      const enviar = el('button', 'campus-notas__enviar');
-      enviar.type = 'button';
-      enviar.setAttribute('role', 'switch');
-      enviar.setAttribute('aria-label', `Enviar la nota a ${a.nombre}`);
-      pintarInterruptor(enviar, !!x.enviada);
-      const estado = el('span', 'campus-alumno__estado');
       pies[a.correo] = { pintarIa, estado };
       nota.addEventListener('change', () => {
         const v = leerNota(nota.value);
@@ -288,44 +368,13 @@
       enviar.addEventListener('click', async () => {
         const cur = notas[a.correo] || {};
         const quiere = !cur.enviada;
-        if (quiere && (cur.nota === null || cur.nota === undefined)) { estado.textContent = 'Pon la nota antes de enviarla'; estado.dataset.tipo = 'error'; return; }
+        if (quiere && !hay(cur.nota)) { estado.textContent = 'Pon la nota antes de enviarla'; estado.dataset.tipo = 'error'; return; }
         if (await guardarNota(a.correo, { enviada: quiere }, estado)) pintarInterruptor(enviar, quiere);
       });
       interruptores.push({ correo: a.correo, boton: enviar });
-      pie.append(lPuntos, lNota, lCom, enviar, estado);
-      pie.prepend(iaInfo);
-      if (conCuaderno) pie.prepend(el('p', 'campus-cuaderno-aviso campus-cuaderno-aviso--mini', '📒 Completa la nota: lo de la web + tus puntos del cuaderno.'));
+      pie.append(lCom, fila1);
       pintarIa();
       return pie;
-    }
-
-    if (corregir && conCuaderno) {
-      contenido.append(el('p', 'campus-cuaderno-aviso', '📒 Esta sesión tiene parte en el cuaderno (dibujo, esquema o tabla). Lo de la web es solo lo tecleado: antes de enviar, rectifica cada nota sumando tus puntos del cuaderno. Esa es la nota total de la sesión.'));
-    }
-    const conPropuesta = Object.keys(propuesta).length;
-    if (corregir && conPropuesta) {
-      const simulada = Object.values(notas).some(x => x.ia_modelo === 'simulado');
-      contenido.append(el('p', 'campus-ia__aviso', `🤖 La IA ha propuesto nota a ${conPropuesta} ${conPropuesta === 1 ? 'alumno' : 'alumnos'}. Nadie ve nada hasta que envíes. Revisa cada respuesta: los «⚠ Parece IA» no restan hasta que pulses «Aplicar».` + (simulada ? ' OJO: hay notas SIMULADAS (sin clave de Gemini): son de prueba.' : '')));
-    }
-    if (corregir) {
-      const barra = el('div', 'campus-notas__barra');
-      const todas = el('button', 'boton', 'Enviar todas las que tienen nota');
-      todas.type = 'button';
-      const info = el('span', 'campus-alumno__estado');
-      todas.addEventListener('click', async () => {
-        todas.disabled = true;
-        let cuantas = 0;
-        for (const it of interruptores) {
-          const x = notas[it.correo];
-          if (x && x.nota !== null && x.nota !== undefined && !x.enviada) {
-            if (await guardarNota(it.correo, { enviada: true })) { notas[it.correo].enviada = true; pintarInterruptor(it.boton, true); cuantas++; }
-          }
-        }
-        info.textContent = cuantas ? `Enviadas ${cuantas}.` : 'No había ninguna con nota sin enviar.';
-        todas.disabled = false;
-      });
-      barra.append(todas, info);
-      contenido.append(barra);
     }
 
     /* Debajo de cada respuesta: los puntos que propone la IA y, si le
@@ -339,6 +388,7 @@
       }
       pintar();
       caja.append(linea);
+      if (pr.comentario) caja.append(el('p', 'campus-ia__coment', `💬 ${pr.comentario}`));
       if (pr.parece_ia) {
         const sosp = el('div', 'campus-ia__sospecha');
         sosp.append(el('p', null, `⚠ Parece IA: ${pr.motivo_ia || 'sin motivo'}`));
@@ -357,12 +407,12 @@
             pr.mitad = quiere;
             const nueva = notaIaDe(a.correo);
             const campos = { nota_ia: nueva };
-            if (y.nota === null || y.nota === undefined || (antes !== null && Math.abs(Number(y.nota) - antes) < 0.005)) {
+            if (!hay(y.nota) || (antes !== null && Math.abs(Number(y.nota) - antes) < 0.005)) {
               campos.nota = Math.min(10, dosDec(nueva + (Number(y.puntos_profesor) || 0)));
             }
             const p = pies[a.correo];
             await guardarNota(a.correo, campos, p && p.estado);
-            if (p) p.pintarIa();
+            refrescar(a.correo);
             pintar();
             textoBoton();
             b.setAttribute('aria-pressed', quiere ? 'true' : 'false');
@@ -375,21 +425,95 @@
       return caja;
     }
 
-    const alumnos = {};
-    r.data.forEach(x => {
-      const a = alumnos[x.correo] || (alumnos[x.correo] = { correo: x.correo, nombre: (x.lista_clase && x.lista_clase.nombre) || x.correo, filas: [] });
-      a.filas.push(x);
-    });
+    /* Una respuesta: número, enunciado, lo que escribió y cómo lo escribió. */
+    function bloqueRespuesta(a, f) {
+      const bloque = el('div', 'campus-r');
+      const cab = el('div', 'campus-r__cab');
+      cab.append(el('span', 'campus-r__num', f.pregunta), el('p', 'campus-r__enunciado', f.enunciado));
+      bloque.append(cab);
+      const vacia = !String(f.texto || '').trim();
+      const texto = el('p', 'campus-r__texto' + (vacia ? ' campus-r__texto--vacia' : ''), vacia ? '(vacía)' : f.texto);
+      bloque.append(texto);
+      const ind = el('p', 'campus-r__ind');
+      const partes = [
+        el('span', f.intentos_pegar ? 'campus-r__alerta' : '', `${f.intentos_pegar ? '⚠ ' : ''}pegar: ${f.intentos_pegar}`),
+        el('span', f.cambios_pestana ? 'campus-r__alerta' : '', `${f.cambios_pestana ? '⚠ ' : ''}otra pestaña: ${f.cambios_pestana}`),
+        el('span', '', `${(f.texto || '').length} caracteres en ${f.segundos} s`),
+        el('span', '', fecha(f.actualizada))
+      ];
+      partes.forEach((p, i) => { if (i) ind.append(' · '); ind.append(p); });
+      bloque.append(ind);
+      const pr = (propuesta[a.correo] || {})[f.pregunta];
+      if (corregir && pr) bloque.append(bloqueIa(a, pr));
+      if (corregir) {
+        const com = el('textarea', 'campus-notas__com');
+        com.rows = 1;
+        com.maxLength = 1000;
+        com.placeholder = 'Tu comentario en esta pregunta (opcional)';
+        com.setAttribute('aria-label', `Comentario a ${a.nombre}, pregunta ${f.pregunta}`);
+        com.value = coments[a.correo + '|' + f.pregunta] || '';
+        com.addEventListener('change', async () => {
+          const { error } = await sb.from('comentarios').upsert({ correo: a.correo, sesion_id: id, pregunta: f.pregunta, texto: com.value.trim(), cambiado: new Date().toISOString() });
+          com.dataset.tipo = error ? 'error' : 'ok';
+        });
+        bloque.append(com);
+      }
+      return bloque;
+    }
 
-    Object.values(alumnos).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).forEach(a => {
-      const tarjeta = el('section', 'card campus-alumno');
-      const cab = el('div', 'campus-alumno__cab');
-      cab.append(el('h2', null, a.nombre));
-      const estado = el('p', 'campus-alumno__estado');
-      if (entregas[a.correo]) {
-        estado.textContent = `Entregada ${fecha(entregas[a.correo])}`;
-        estado.dataset.tipo = 'ok';
-        const reabrir = el('button', 'campus-form__secundario', 'Reabrir');
+    /* La fila de un alumno: <details> nativo (se abre con clic, Intro o
+       espacio). Cerrada solo enseña el resumen; abierta, lo que contestó. */
+    function inicial(nombre) {
+      const parte = nombre.includes('·') ? nombre.split('·').pop() : nombre;
+      return (parte.trim()[0] || '?').toUpperCase();
+    }
+    function filaAlumno(a) {
+      const det = el('details', 'campus-fila');
+      const sum = el('summary', 'campus-fila__sum');
+      const av = el('span', 'campus-fila__avatar', inicial(a.nombre));
+      av.setAttribute('aria-hidden', 'true');
+      const quien = el('span', 'campus-fila__quien');
+      const meta = el('span', 'campus-fila__meta');
+      quien.append(el('span', 'campus-fila__nombre', a.nombre), meta);
+      const chips = el('span', 'campus-fila__chips');
+      const notaGrande = el('span', 'campus-fila__nota');
+      const flecha = el('span', 'campus-fila__flecha', '›');
+      flecha.setAttribute('aria-hidden', 'true');
+      sum.append(av, quien, chips, notaGrande, flecha);
+      det.append(sum);
+
+      const entregada = entregas[a.correo];
+      const respondidas = a.filas.filter(f => String(f.texto || '').trim()).length;
+      function pintar() {
+        const x = notas[a.correo] || {};
+        meta.textContent = '';
+        const est = el('span', 'campus-fila__est', entregada ? `Entregada ${fechaCorta(entregada)}` : (a.filas.length ? 'Sin entregar' : 'No ha respondido nada aquí'));
+        est.dataset.tipo = entregada ? 'ok' : 'tenue';
+        meta.append(est);
+        if (a.filas.length) meta.append(` · ${respondidas} ${respondidas === 1 ? 'respuesta' : 'respuestas'}`);
+
+        chips.textContent = '';
+        if (corregir) {
+          if (hay(x.nota_ia)) chips.append(chip(`🤖 IA ${coma(x.nota_ia)}`, 'ia', 'Nota que propone la IA'));
+          else if (entregada && a.filas.length) chips.append(chip('🤖 sin corregir', 'tenue', 'La IA corrige cada noche a las 23:00'));
+          const sosp = Object.values(propuesta[a.correo] || {}).filter(p => p.parece_ia && !p.mitad).length;
+          if (sosp) chips.append(chip(`⚠ ${sosp} parece IA`, 'aviso', 'Respuestas que parecen de una IA y aún no has decidido'));
+          const pegar = a.filas.reduce((s, f) => s + (f.intentos_pegar || 0), 0);
+          if (pegar) chips.append(chip(`📋 pegar ${pegar}`, 'aviso', 'Intentos de pegar en total'));
+          chips.append(x.enviada ? chip('✓ enviada', 'ok') : chip('sin enviar', 'tenue'));
+        }
+        notaGrande.textContent = hay(x.nota) ? coma(x.nota) : '–';
+        notaGrande.dataset.vacia = hay(x.nota) ? '' : 'si';
+        notaGrande.title = hay(x.nota) ? 'Nota que se enviará' : 'Sin nota todavía';
+      }
+      filas[a.correo] = pintar;
+      pintar();
+
+      const cuerpo = el('div', 'campus-fila__cuerpo');
+      if (entregada) {
+        const barra = el('div', 'campus-fila__acciones');
+        const estado = el('span', 'campus-alumno__estado');
+        const reabrir = el('button', 'campus-form__secundario', 'Reabrir la entrega');
         reabrir.type = 'button';
         reabrir.title = 'Borra la entrega para que el alumno pueda volver a cambiar sus respuestas';
         reabrir.addEventListener('click', async () => {
@@ -400,48 +524,30 @@
           estado.dataset.tipo = '';
           reabrir.remove();
         });
-        cab.append(estado, reabrir);
-      } else {
-        estado.textContent = 'Sin entregar';
-        cab.append(estado);
+        barra.append(reabrir, estado);
+        cuerpo.append(barra);
       }
-      tarjeta.append(cab);
+      a.filas.sort((x, y) => ordenPregunta(x.pregunta, y.pregunta)).forEach(f => cuerpo.append(bloqueRespuesta(a, f)));
+      if (corregir) cuerpo.append(pieNota(a, !!entregada));
+      det.append(cuerpo);
+      return det;
+    }
 
-      a.filas.sort((x, y) => ordenPregunta(x.pregunta, y.pregunta)).forEach(f => {
-        const bloque = el('div', 'campus-r');
-        bloque.append(el('p', 'campus-r__enunciado', `${f.pregunta}. ${f.enunciado}`));
-        bloque.append(el('p', 'campus-r__texto', f.texto || '(vacía)'));
-        const ind = el('p', 'campus-r__ind');
-        const partes = [];
-        const pegar = el('span', f.intentos_pegar ? 'campus-r__alerta' : '', `pegar: ${f.intentos_pegar}`);
-        const pest = el('span', f.cambios_pestana ? 'campus-r__alerta' : '', `otra pestaña: ${f.cambios_pestana}`);
-        partes.push(pegar, pest, el('span', '', `${f.texto.length} caracteres en ${f.segundos} s`), el('span', '', fecha(f.actualizada)));
-        partes.forEach((p, i) => { if (i) ind.append(' · '); ind.append(p); });
-        bloque.append(ind);
-        const pr = (propuesta[a.correo] || {})[f.pregunta];
-        if (corregir && pr) bloque.append(bloqueIa(a, pr));
-        if (corregir) {
-          const com = el('textarea', 'campus-notas__com');
-          com.rows = 1;
-          com.maxLength = 1000;
-          com.placeholder = 'Tu comentario en esta pregunta';
-          com.setAttribute('aria-label', `Comentario a ${a.nombre}, pregunta ${f.pregunta}`);
-          com.value = coments[a.correo + '|' + f.pregunta] || '';
-          com.addEventListener('change', async () => {
-            const { error } = await sb.from('comentarios').upsert({ correo: a.correo, sesion_id: id, pregunta: f.pregunta, texto: com.value.trim(), cambiado: new Date().toISOString() });
-            com.dataset.tipo = error ? 'error' : 'ok';
-          });
-          bloque.append(com);
-        }
-        tarjeta.append(bloque);
-      });
+    /* ---------- Arriba: avisos, resumen y botones ---------- */
+    if (corregir && conCuaderno) {
+      contenido.append(el('p', 'campus-cuaderno-aviso', '📒 Esta sesión tiene parte en el cuaderno (dibujo, esquema o tabla). Lo de la web es solo lo tecleado: antes de enviar, suma a cada nota tus puntos del cuaderno.'));
+    }
+    const simulada = Object.values(notas).some(x => x.ia_modelo === 'simulado');
+    if (simulada) contenido.append(el('p', 'campus-cuaderno-aviso', 'OJO: hay notas SIMULADAS (sin clave de Gemini): son de prueba.'));
 
-      if (corregir) tarjeta.append(pieNota(a));
-      contenido.append(tarjeta);
+    const alumnos = {};
+    r.data.forEach(x => {
+      const a = alumnos[x.correo] || (alumnos[x.correo] = { correo: x.correo, nombre: (x.lista_clase && x.lista_clase.nombre) || x.correo, filas: [] });
+      a.filas.push(x);
     });
-
     /* Los matriculados que no han respondido nada en la web (la hicieron
        en papel, o no la hicieron): también se les puede poner nota. */
+    let resto = [];
     if (corregir) {
       const [m, l] = await Promise.all([
         sb.from('matriculas').select('correo').eq('asignatura_id', asignatura),
@@ -449,19 +555,77 @@
       ]);
       if (!m.error && !l.error) {
         const mat = new Set(m.data.map(x => x.correo));
-        const resto = l.data.filter(x => x.rol === 'alumno' && mat.has(x.correo) && !alumnos[x.correo])
-          .sort((x, y) => x.nombre.localeCompare(y.nombre, 'es'));
-        if (resto.length) {
-          contenido.append(el('h2', 'campus-notas__sin', 'Sin respuestas en la web'));
-          resto.forEach(x => {
-            const tarjeta = el('section', 'card campus-alumno');
-            const cab = el('div', 'campus-alumno__cab');
-            cab.append(el('h2', null, x.nombre), el('p', 'campus-alumno__estado', entregas[x.correo] ? 'Entregada sin respuestas' : 'No ha respondido nada aquí'));
-            tarjeta.append(cab, pieNota({ correo: x.correo, nombre: x.nombre }));
-            contenido.append(tarjeta);
-          });
-        }
+        resto = l.data.filter(x => x.rol === 'alumno' && mat.has(x.correo) && !alumnos[x.correo])
+          .map(x => ({ correo: x.correo, nombre: x.nombre, filas: [] }));
       }
+    }
+    const todos = Object.values(alumnos).concat(resto);
+    const porNombre = (x, y) => x.nombre.localeCompare(y.nombre, 'es');
+
+    const resumen = el('div', 'campus-resumen');
+    resumen.setAttribute('aria-live', 'polite');
+    function pintarResumen() {
+      const ent = todos.filter(a => entregas[a.correo]).length;
+      const conIa = todos.filter(a => hay((notas[a.correo] || {}).nota_ia)).length;
+      const env = todos.filter(a => (notas[a.correo] || {}).enviada).length;
+      const conNota = todos.filter(a => hay((notas[a.correo] || {}).nota)).length;
+      resumen.textContent = '';
+      [[ent, 'entregadas'], [conIa, 'corregidas por la IA'], [conNota, 'con nota'], [env, 'enviadas']].forEach(([v, t]) => {
+        const d = el('div', 'campus-resumen__dato');
+        d.append(el('strong', null, `${v}/${todos.length}`), el('span', null, t));
+        resumen.append(d);
+      });
+    }
+    pintarResumen();
+    contenido.append(resumen);
+
+    if (corregir) {
+      const ent = todos.filter(a => entregas[a.correo] && a.filas.length).length;
+      const conIa = todos.filter(a => hay((notas[a.correo] || {}).nota_ia)).length;
+      if (ent && !conIa) contenido.append(el('p', 'campus-ia__aviso campus-ia__aviso--tenue', '🤖 La IA todavía no ha corregido esta sesión. Corrige cada noche a las 23:00; mañana verás aquí su nota propuesta.'));
+      else if (conIa) contenido.append(el('p', 'campus-ia__aviso', `🤖 La IA ha propuesto nota a ${conIa} ${conIa === 1 ? 'alumno' : 'alumnos'}. Nadie ve nada hasta que envíes. Los «⚠ parece IA» no restan hasta que pulses «Aplicar».`));
+    }
+
+    const barra = el('div', 'campus-notas__barra');
+    const desplegar = el('button', 'campus-form__secundario', 'Abrir todos');
+    desplegar.type = 'button';
+    desplegar.addEventListener('click', () => {
+      const dets = [...contenido.querySelectorAll('.campus-fila')];
+      const abrir = dets.some(d => !d.open);
+      dets.forEach(d => { d.open = abrir; });
+      desplegar.textContent = abrir ? 'Cerrar todos' : 'Abrir todos';
+    });
+    if (corregir) {
+      const todas = el('button', 'boton', 'Enviar todas las que tienen nota');
+      todas.type = 'button';
+      const info2 = el('span', 'campus-alumno__estado');
+      info2.setAttribute('role', 'status');
+      todas.addEventListener('click', async () => {
+        todas.disabled = true;
+        let cuantas = 0;
+        for (const it of interruptores) {
+          const x = notas[it.correo];
+          if (x && hay(x.nota) && !x.enviada) {
+            if (await guardarNota(it.correo, { enviada: true })) { pintarInterruptor(it.boton, true); cuantas++; }
+          }
+        }
+        info2.textContent = cuantas ? `Enviadas ${cuantas}.` : 'No había ninguna con nota sin enviar.';
+        todas.disabled = false;
+      });
+      barra.append(todas, desplegar, info2);
+    } else {
+      barra.append(desplegar);
+    }
+    contenido.append(barra);
+
+    const lista = el('div', 'campus-filas');
+    Object.values(alumnos).sort(porNombre).forEach(a => lista.append(filaAlumno(a)));
+    contenido.append(lista);
+    if (resto.length) {
+      contenido.append(el('h2', 'campus-notas__sin', 'Sin respuestas en la web'));
+      const lista2 = el('div', 'campus-filas');
+      resto.sort(porNombre).forEach(a => lista2.append(filaAlumno(a)));
+      contenido.append(lista2);
     }
   }
 })();

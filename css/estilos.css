@@ -9679,3 +9679,118 @@ a.panel-chip:hover { text-decoration: underline; }
 .campus-ia__pie { flex-basis: 100%; margin: 0; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
 .campus-ia__pie[hidden] { display: none; }
 .campus-notas__nota[hidden] { display: none; }
+
+/* ============================================================
+   Campus: «Poner notas» por filas (revisar.html, 04/12/2026)
+   Carles: «que me salga el nombre del alumno y, si clico, lo que ha
+   contestado». Cada sesión y cada alumno es una fila; la del alumno es
+   un <details> (desplegable → lima, como las pistas). Chips: azul =
+   lo de la IA, rosa = aviso (parece IA, pegar), verde = enviada.
+   Sin colores nuevos: todo sale de las variables de los dos temas.
+   ============================================================ */
+.campus-revisar .campus-mensaje[hidden] { display: none; }
+.campus-chip {
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.6rem; border-radius: 999px;
+  font: 600 0.78rem var(--font-mono); white-space: nowrap; line-height: 1.4;
+  border: 1px solid var(--border); color: var(--text-dim);
+}
+.campus-chip[data-tipo="ia"] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.campus-chip[data-tipo="aviso"] { color: var(--accent-warm); border-color: color-mix(in srgb, var(--accent-warm) 55%, transparent); background: color-mix(in srgb, var(--accent-warm) 12%, transparent); }
+.campus-chip[data-tipo="ok"] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, transparent); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.campus-chip[data-tipo="tenue"] { border-style: dashed; }
+
+/* Lista de sesiones */
+.campus-sesiones { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.campus-sesion {
+  display: flex; align-items: center; gap: 0.6rem 1.2rem; padding: 0.9rem 1.1rem; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.campus-sesion:hover { border-color: var(--accent); }
+.campus-sesion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.campus-sesion__izq { flex: 1 1 auto; min-width: 0; display: grid; gap: 0.15rem; }
+.campus-sesion__titulo { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+.campus-sesion__sub { font-size: 0.85rem; color: var(--text-dim); }
+.campus-sesion__der { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem 0.9rem; }
+.campus-sesion__ent { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text-dim); white-space: nowrap; }
+.campus-sesion__chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.campus-sesion__fecha { font: 0.78rem var(--font-mono); color: var(--text-dim); white-space: nowrap; }
+.campus-progreso { display: inline-block; width: 64px; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.campus-progreso span { display: block; height: 100%; background: var(--ok); border-radius: inherit; }
+
+/* Resumen de la sesión */
+.campus-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
+.campus-resumen__dato { display: grid; gap: 0.1rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.campus-resumen__dato strong { font: 600 1.35rem var(--font-mono); color: var(--text); }
+.campus-resumen__dato span { font-size: 0.85rem; color: var(--text-dim); }
+.campus-ia__aviso--tenue { border-left-color: var(--border); background: var(--surface); color: var(--text-dim); }
+
+/* Filas de alumnos */
+.campus-filas { display: grid; gap: 0.6rem; }
+.campus-fila { border-radius: 14px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+.campus-fila[open] { border-color: var(--accent-lima); }
+.campus-fila__sum {
+  display: flex; align-items: center; gap: 0.5rem 0.9rem; flex-wrap: wrap; padding: 0.75rem 1rem;
+  cursor: pointer; list-style: none; min-height: 44px;
+}
+.campus-fila__sum::-webkit-details-marker { display: none; }
+.campus-fila__sum:hover { background: color-mix(in srgb, var(--accent-lima) 7%, transparent); }
+.campus-fila__sum:focus-visible { outline: 2px solid var(--accent-lima); outline-offset: -2px; }
+.campus-fila__avatar {
+  flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--border); font: 600 1.05rem var(--font-body); color: var(--text);
+}
+.campus-fila__quien { flex: 1 1 200px; min-width: 0; display: grid; gap: 0.1rem; }
+.campus-fila__nombre { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+.campus-fila__meta { font-size: 0.85rem; color: var(--text-dim); }
+.campus-fila__est[data-tipo="ok"] { color: var(--ok); }
+.campus-fila__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.campus-fila__nota {
+  flex: none; min-width: 3.2rem; text-align: center; padding: 0.2rem 0.5rem; border-radius: 10px;
+  font: 600 1.25rem var(--font-mono); color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
+}
+.campus-fila__nota[data-vacia="si"] { color: var(--text-dim); font-weight: 400; }
+.campus-fila__flecha { flex: none; font-size: 1.5rem; line-height: 1; color: var(--text-dim); transition: transform 0.15s; }
+.campus-fila[open] .campus-fila__flecha { transform: rotate(90deg); color: var(--accent-lima); }
+.campus-fila__cuerpo { display: grid; gap: 0.9rem; padding: 0.4rem 1rem 1.1rem; border-top: 1px solid var(--border); }
+.campus-fila__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-top: 0.5rem; }
+
+/* Cada respuesta dentro de la fila */
+.campus-fila .campus-r { border-top: 0; padding: 0.8rem 0 0; display: grid; gap: 0.45rem; }
+.campus-fila .campus-r + .campus-r { border-top: 1px solid var(--border); }
+.campus-r__cab { display: flex; gap: 0.6rem; align-items: flex-start; }
+.campus-r__num {
+  flex: none; display: grid; place-items: center; min-width: 1.8rem; height: 1.8rem; padding: 0 0.3rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font: 600 0.85rem var(--font-mono);
+}
+.campus-fila .campus-r__enunciado { margin: 0.15rem 0 0; color: var(--text-dim); }
+.campus-fila .campus-r__texto {
+  margin: 0; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); line-height: 1.55;
+}
+.campus-fila .campus-r__texto--vacia { color: var(--text-dim); font-style: italic; }
+.campus-fila .campus-ia, .campus-fila .campus-notas__com { margin: 0; }
+.campus-ia__coment { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
+
+/* Pie: la nota */
+.campus-fila .campus-notas {
+  display: grid; gap: 0.7rem; margin: 0.4rem 0 0; padding: 0.9rem 1rem; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface-2);
+}
+.campus-notas__titulo { margin: 0; font-size: 1.05rem; }
+.campus-notas__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
+.campus-fila .campus-ia__pie[data-tipo="tenue"] { color: var(--text-dim); font-weight: 400; }
+
+@media (max-width: 600px) {
+  .campus-sesion { flex-wrap: wrap; }
+  .campus-sesion__der { justify-content: flex-start; }
+  .campus-fila__sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "av quien nota fl" ". chips chips chips"; }
+  .campus-fila__avatar { grid-area: av; }
+  .campus-fila__quien { grid-area: quien; }
+  .campus-fila__chips { grid-area: chips; }
+  .campus-fila__nota { grid-area: nota; }
+  .campus-fila__flecha { grid-area: fl; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-sesion, .campus-fila__flecha { transition: none; }
+}
