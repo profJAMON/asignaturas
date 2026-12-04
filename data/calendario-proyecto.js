@@ -60,6 +60,13 @@
      (proy-impresora-3d: 3D1 el 14/01, 3D2 el 21/01, 3D3 el 28/01).
      JavaScript pasa a "extra" (si da tiempo al final): se queda en la
      web, sin fechas.
+   - 04/12/2026: el 03/12 solo hubo 1 h y la 10a se quedó en el
+     ejercicio 2. El 10/12 es la miniprueba de HTML y CSS (2 h, sin
+     Flexbox, cuenta en la 1.ª evaluación),
+     como "examen" del Bloque 2. La 10b pasa al 17/12 (empieza por los
+     ejercicios 3 y 4 de la 10a) y el taller de CSS (s11) al 07/01. El
+     repaso (s11b) sale del calendario y del menú: era para preparar el
+     examen. Sus archivos se quedan en el repo.
 
    Cómo actualizar
    ---------------
@@ -69,7 +76,7 @@
    ============================================================ */
 const CALENDARIO_PROYECTO = 
 {
-  "actualizado": "2026-11-25",
+  "actualizado": "2026-12-04",
   "nota": "Una sesión por semana, los jueves de 15:55 a 17:45, con el calendario escolar 2026-2027. La prueba individual es la primera hora de la sesión 19. Las fechas son previstas: sirven para saber si vas bien de tiempo, no como fecha exacta.",
   "unidades": [
     {
@@ -122,13 +129,14 @@ const CALENDARIO_PROYECTO =
         "proy-s09b-hover",
         "proy-s10-flexbox",
         "proy-s10b-menu-tarjetas",
-        "proy-s11-revision-1",
-        "proy-s11b-repaso"
+        "proy-s11-revision-1"
       ],
       "fechas": {
         "inicio": "2026-11-12",
         "fin": "2027-01-07"
-      }
+      },
+      "examen": "2026-12-10",
+      "examenTitulo": "Miniprueba de HTML y CSS"
     },
     {
       "id": "proy-javascript",
@@ -239,15 +247,10 @@ const CALENDARIO_PROYECTO =
     "proy-s10b-menu-tarjetas": {
       "titulo": "Sesión 10b — Flexbox: menú y tarjetas",
       "unidad": "proy-css",
-      "fecha": "2026-12-10"
+      "fecha": "2026-12-17"
     },
     "proy-s11-revision-1": {
       "titulo": "Sesión 11 — Taller de CSS y primera revisión",
-      "unidad": "proy-css",
-      "fecha": "2026-12-17"
-    },
-    "proy-s11b-repaso": {
-      "titulo": "Sesión 11b — Repaso: hazlo todo tú",
       "unidad": "proy-css",
       "fecha": "2027-01-07"
     },
