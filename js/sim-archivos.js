@@ -333,10 +333,12 @@
       'Pon los tres nombres según la norma de clase, sin cambiar la extensión.',
     ],
     final: 'Apunta en tu cuaderno los tres nombres que estaban mal, cómo los has dejado y cuál tenía la extensión repetida (pregunta 15).',
+    dato: { pregunta: 'El archivo de notas llevaba un número en el nombre. ¿Cuál?', generar: () => String(SIM_AZAR.entre(12, 98)) },
     crear(ctx) {
+      const NOTAS = `notas ${ctx.dato}.txt`;
       const W = WIN11.escritorio(ctx, { fs: pc({ escritorio: [
         W11.archivo('Trabajo Final.docx', 48 * KB), W11.archivo('foto perro.JPG', 2 * MB),
-        W11.archivo('notas.txt.txt', 3 * KB, { contenido: 'Notas de clase' }), W11.archivo('juego-gratis.exe', 85 * MB),
+        W11.archivo(NOTAS + '.txt', 3 * KB, { contenido: 'Notas de clase' }), W11.archivo('juego-gratis.exe', 85 * MB),
       ] }), barra: ['explorador', 'navegador'] });
       W.abrirExplorador(ESC);
       const CLASE = [/trabajo/i, /perro/i, /notas/i];
@@ -350,7 +352,7 @@
         if (juego) W.aviso('El juego no es de clase: no va en la carpeta de prácticas.', 'cuidado');
         if (clase.every(Boolean) && !juego) ctx.cumple(1, 'Mover a practicas-u1 los tres archivos de clase.');
         else if (ctx.hecho(1)) ctx.deshace(1);
-        if (W.est.verExt) ctx.cumple(2, 'Ver → Mostrar → Extensiones de nombre de archivo: «notas.txt» era en realidad «notas.txt.txt».');
+        if (W.est.verExt) ctx.cumple(2, `Ver → Mostrar → Extensiones de nombre de archivo: «${NOTAS}» era en realidad «${NOTAS}.txt».`);
         const bien = clase.every(h => h && norma(h.n)) && /\.docx$/.test(clase[0].n) && /\.jpg$/.test(clase[1].n) && /\.txt$/.test(clase[2].n);
         if (bien) ctx.cumple(3, `Nombres con la norma: ${clase.map(h => h.n).join(', ')}.`);
         else if (ctx.hecho(3)) ctx.deshace(3);
@@ -367,6 +369,7 @@
       'Escribe la ruta relativa de la foto desde la carpeta mi-web.',
     ],
     final: 'Apunta en tu cuaderno la ruta completa de la foto después de moverla y su ruta relativa desde mi-web (pregunta 12).',
+    dato: { pregunta: 'En Descargas, junto a la foto, había un PDF. ¿Cómo se llamaba?', generar: () => `horario-${SIM_AZAR.codigo(3)}.pdf` },
     crear(ctx) {
       const { el, boton, pantalla } = ctx;
       const W = WIN11.escritorio(ctx, { fs: pc({
@@ -374,7 +377,7 @@
           W11.carpeta('practicas-u0', [W11.carpeta('textos', [W11.archivo('notas.txt', 3 * KB)]), W11.carpeta('imagenes')]),
           W11.carpeta('mi-web', [W11.archivo('index.html', 4 * KB), W11.carpeta('img', [W11.archivo('logo.png', 24 * KB)])]),
         ],
-        descargas: [W11.archivo('perro.jpg', 1.4 * MB), W11.archivo('horario.pdf', 210 * KB)],
+        descargas: [W11.archivo('perro.jpg', 1.4 * MB), W11.archivo(ctx.dato, 210 * KB)],
       }), barra: ['explorador', 'navegador'] });
       W.abrirExplorador(['C:']);
       const revisa = () => {
@@ -423,8 +426,9 @@
       'Expulsa el USB antes de quitarlo.',
     ],
     final: 'Apunta en tu cuaderno cuánto ocupa cada carpeta, cuánto espacio libre tenía el USB y por qué no cabía fotos-viaje (pregunta 15).',
+    dato: { pregunta: 'En el USB ya había una presentación. ¿Cómo se llamaba?', generar: () => `presentacion-${SIM_AZAR.codigo(3)}.pptx` },
     crear(ctx) {
-      const usb = W11.unidad('E:', 'USB', 14.6 * GB, 2.5 * GB, [W11.archivo('presentacion.pptx', 300 * MB)], { usb: true, fs: 'FAT32' });
+      const usb = W11.unidad('E:', 'USB', 14.6 * GB, 2.5 * GB, [W11.archivo(ctx.dato, 300 * MB)], { usb: true, fs: 'FAT32' });
       const musica = W11.carpeta('musica', Array.from({ length: 12 }, (_, i) => W11.archivo(`cancion-${i + 1}.mp3`, 102.4 * MB)));
       const trabajos = W11.carpeta('trabajos-clase', [W11.archivo('resumen-u2.docx', 350 * MB), W11.archivo('maqueta.pdf', 500 * MB)]);
       const fotos = W11.carpeta('fotos-viaje', Array.from({ length: 7 }, (_, i) => W11.archivo(`foto-${i + 1}.jpg`, 512 * MB)));
@@ -453,6 +457,7 @@
       'Sube la copia a tu Drive, a la carpeta copias-mi-web.',
     ],
     final: 'Apunta en tu cuaderno el nombre exacto de la copia y en qué carpeta de Drive la has dejado (pregunta 6).',
+    dato: { pregunta: 'En la carpeta copias-mi-web de Drive ya había una copia antigua. ¿Cómo se llamaba?', generar: () => `mi-web-2026-10-${String(SIM_AZAR.entre(1, 28)).padStart(2, '0')}.zip` },
     crear(ctx) {
       const { el, boton } = ctx;
       const W = WIN11.escritorio(ctx, { fs: pc({ escritorio: [
@@ -460,7 +465,7 @@
         W11.carpeta('practicas-u0', [W11.carpeta('textos')]),
       ] }), barra: ['explorador', 'navegador'] });
       W.abrirExplorador(ESC);
-      const drive = { 'Mi unidad': [], 'copias-mi-web': [W11.archivo('mi-web-2026-10-05.zip', 1.2 * MB)], fotos: [] };
+      const drive = { 'Mi unidad': [], 'copias-mi-web': [W11.archivo(ctx.dato, 1.2 * MB)], fotos: [] };
       let dCarpeta = 'Mi unidad';
       const zipDe = h => h.zipDe && h.zipDe.join() === 'mi-web';
       W.on('cambio', () => {

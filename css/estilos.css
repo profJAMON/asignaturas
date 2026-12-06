@@ -9319,6 +9319,30 @@ button.isim__trozo { cursor: pointer; }
   border-style: dashed;
   cursor: not-allowed;
 }
+/* Pregunta de simulación (06/12/2026): sin cuadro, se puntúa con los pasos. */
+.leccion .campus-resp__sim {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hoja-tinta);
+}
+.leccion .campus-resp--sim .campus-resp__estado { font-size: 0.85rem; font-weight: 700; }
+.leccion .campus-resp__dato {
+  display: block;
+  font: 1rem/calc(var(--paso-linea, 1.75rem) - 2px) var(--font-mono);
+  color: var(--hoja-texto);
+  background: var(--campus-cuadro);
+  border: 1px solid var(--hoja-borde);
+  border-radius: 6px;
+  padding: 0 0.7rem;
+  height: var(--paso-linea, 1.75rem);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0;
+}
+.leccion .campus-resp__dato:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
+.leccion .campus-resp__dato[readonly] { background: transparent; border-style: dashed; }
 .leccion .campus-resp__texto:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
 .leccion .campus-resp__texto[readonly] { background: transparent; border-style: dashed; }
 .leccion .campus-resp__estado { font-family: var(--font-mono); font-size: 0.72rem; color: var(--hoja-faint); }

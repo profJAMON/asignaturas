@@ -95,6 +95,7 @@
       'Crea la cuenta local «alumno», con contraseña, y apaga lo de privacidad que envía datos de más.',
     ],
     final: 'Apunta en tu cuaderno qué edición elegiste, qué requisito no cumplía el PC y cómo lo arreglaste, dónde lo instalaste y qué cuatro opciones de privacidad apagaste (pregunta 13).',
+    dato: { pregunta: 'En la pantalla de particiones, ¿cuánto espacio libre tenía la partición «Datos»?', generar: () => `${SIM_AZAR.entre(21, 89)},${SIM_AZAR.entre(1, 9)}` },
     crear(ctx) {
       const s = {
         fase: 'idioma', idioma: 'English (United States)', teclado: 'Estados Unidos-Internacional',
@@ -257,7 +258,7 @@
         const c = dialogo();
         c.appendChild(el('p', 'isim__h', '¿Dónde quieres instalar Windows?'));
         const filas = [];
-        if (s.datos) filas.push({ id: 'datos', n: 'Unidad 0 Partición 1: Datos', t: '200,0 GB', l: '35,2 GB', tipo: 'Principal' });
+        if (s.datos) filas.push({ id: 'datos', n: 'Unidad 0 Partición 1: Datos', t: '200,0 GB', l: `${ctx.dato} GB`, tipo: 'Principal' });
         filas.push({ id: 'libre', n: 'Unidad 0 Espacio sin asignar', t: s.datos ? '276,9 GB' : '476,9 GB', l: s.datos ? '276,9 GB' : '476,9 GB', tipo: '' });
         const t = el('table', 'isim__part');
         const cab = el('tr');
@@ -431,8 +432,9 @@
       'Reinicia y entra en Linux Mint desde el mismo menú.',
     ],
     final: 'Apunta en tu cuaderno cuántos MB has reducido C: y por qué no has elegido «Borrar disco», cómo se llama el menú que sale al encender y qué tecla pulsas para elegir (pregunta 13).',
+    dato: { pregunta: 'En Administración de discos, ¿cuántos GB usados tenía Windows (C:)?', generar: () => String(SIM_AZAR.entre(121, 189)) },
     crear(ctx) {
-      const TOTAL = 476 * 1024, USADO = 150 * 1024;
+      const TOTAL = 476 * 1024, USADO = Number(ctx.dato) * 1024;
       const s = { fase: 'discos', c: TOTAL, libre: 0, sel: null, linux: false, windowsVivo: true, grub: 2, vistoWin: false, cuenta: 0, timer: null };
       const caja = el('div', 'isim');
       ctx.pantalla.appendChild(caja);

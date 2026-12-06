@@ -182,8 +182,10 @@
     if (n.error) n = await sb.from('notas').select('sesion_id, correo, enviada');
     const notas = n.error ? [] : n.data;
 
+    /* Las que solo tienen pasos de simulación también salen (06/12/2026). */
+    const sc = await sb.from('sim_checks').select('sesion_id, asignatura_id, correo, actualizada');
     const sesiones = {};
-    r.data.forEach(x => {
+    r.data.concat(sc.error ? [] : sc.data).forEach(x => {
       const s = sesiones[x.sesion_id] || (sesiones[x.sesion_id] = { id: x.sesion_id, asig: x.asignatura_id, alumnos: new Set(), ultima: x.actualizada, entregas: 0, ia: 0, enviadas: 0 });
       s.alumnos.add(x.correo);
       if (x.actualizada > s.ultima) s.ultima = x.actualizada;
@@ -258,7 +260,25 @@
     ]);
     if (r.error) throw r.error;
     if (e.error) throw e.error;
-    if (!r.data.length) { avisar('Nadie ha respondido todavía a esta sesión.'); return; }
+    /* Pasos de las simulaciones (supabase/12-simulaciones.sql, 06/12/2026):
+       la pregunta enlazada se puntúa sola. Sin la tabla, como antes. */
+    const sc = await sb.from('sim_checks').select('correo, asignatura_id, sim, pregunta, titulo, total, hechos, dato_alumno, actualizada, lista_clase(nombre)').eq('sesion_id', id);
+    const simFilas = sc.error ? [] : sc.data;
+    /* El dato bueno de cada alumno: solo el profesor, con datos_sim_sesion(). */
+    const datosBuenos = {};
+    if (simFilas.length) {
+      const db = await sb.rpc('datos_sim_sesion', { p_sesion: id });
+      if (!db.error) db.data.forEach(x => { datosBuenos[x.correo + '|' + x.sim] = x.dato; });
+    }
+    /* Igual que datoIgual_() en supabase/correccion-ia.gs. */
+    const normal = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s«»"'`€]/g, '').replace(/,/g, '.').replace(/\.+$/, '');
+    const datoIgual = (escrito, bueno) => {
+      const b = normal(bueno);
+      let e = normal(escrito);
+      if (/^[\d.:]+$/.test(b)) e = e.replace(/[^\d.:]/g, '').replace(/\.+$/, '').replace(/^\.+/, '');
+      return !!e && e === b;
+    };
+    if (!r.data.length && !simFilas.length) { avisar('Nadie ha respondido todavía a esta sesión.'); return; }
     avisar('');
 
     const entregas = {};
@@ -282,7 +302,7 @@
     } else {
       avisar('Para poner notas, falta ejecutar supabase/08-notas.sql.');
     }
-    const asignatura = r.data[0].asignatura_id;
+    const asignatura = (r.data[0] || simFilas[0]).asignatura_id;
 
     /* Título de verdad de la sesión y ¿tiene parte en el cuaderno?
        (dibujo, esquema, tabla: data-campus="cuaderno", 03/12/2026).
@@ -452,12 +472,12 @@
 
     /* Debajo de cada respuesta: los puntos que propone la IA y, si le
        parece copiada de una IA, el motivo y el botón para aplicarlo. */
-    function bloqueIa(a, pr) {
+    function bloqueIa(a, pr, esSim) {
       const caja = el('div', 'campus-ia');
       const linea = el('p', 'campus-ia__puntos');
       function pintar() {
         const ef = pr.mitad ? Number(pr.puntos) * MITAD : Number(pr.puntos);
-        linea.textContent = `🤖 IA: ${coma(ef)} / 10` + (pr.mitad && ef < Number(pr.puntos) ? ` (eran ${coma(pr.puntos)})` : '') + (pr.extra ? ' · Sube nota' : '') + ` · vale ${coma(pr.valor)} de la nota`;
+        linea.textContent = `${esSim ? '🎮 Automática' : '🤖 IA'}: ${coma(ef)} / 10` + (pr.mitad && ef < Number(pr.puntos) ? ` (eran ${coma(pr.puntos)})` : '') + (pr.extra ? ' · Sube nota' : '') + ` · vale ${coma(pr.valor)} de la nota`;
       }
       pintar();
       caja.append(linea);
@@ -503,6 +523,25 @@
       const cab = el('div', 'campus-r__cab');
       cab.append(el('span', 'campus-r__num', f.pregunta), el('p', 'campus-r__enunciado', f.enunciado));
       bloque.append(cab);
+      if (f.sim) {
+        /* Simulación: pasos hechos y a qué hora, sin texto ni indicadores. */
+        const h = f.sim.hechos || {};
+        const pasos = Object.keys(h).map(Number).sort((x, y) => x - y);
+        bloque.append(el('p', 'campus-r__texto' + (pasos.length ? '' : ' campus-r__texto--vacia'),
+          pasos.length ? `🎮 ${pasos.length} de ${f.sim.total} pasos de la misión hechos.` : '(no ha hecho ningún paso)'));
+        if (pasos.length) bloque.append(el('p', 'campus-r__ind', pasos.map(i => `paso ${i + 1}: ${fecha(h[i])}`).join(' · ')));
+        const bueno = datosBuenos[a.correo + '|' + f.sim.sim];
+        if (bueno) {
+          const escrito = String(f.sim.dato_alumno || '').trim();
+          const ok = datoIgual(escrito, bueno);
+          bloque.append(el('p', 'campus-r__ind' + (ok ? '' : ' campus-r__alerta'),
+            `🔑 Dato: ${escrito ? `«${escrito}»` : '(en blanco)'} · el suyo era «${bueno}» ${ok ? '✓' : '✗ (vale la mitad)'}`));
+        }
+        const prs = (propuesta[a.correo] || {})[f.pregunta];
+        if (corregir && prs) bloque.append(bloqueIa(a, prs, true));
+        else if (corregir) bloque.append(el('p', 'campus-r__ind', `Se puntúa sola al corregir: ${pasos.length} de ${f.sim.total} = ${coma(Math.round(Math.min(1, pasos.length / f.sim.total) * 100) / 10)} / 10` + (bueno ? ' (la mitad si el dato está mal).' : '.')));
+        return bloque;
+      }
       const vacia = !String(f.texto || '').trim();
       bloque.append(el('p', 'campus-r__texto' + (vacia ? ' campus-r__texto--vacia' : ''), vacia ? '(vacía)' : f.texto));
       const ind = el('p', 'campus-r__ind');
@@ -649,7 +688,7 @@
       tr.append(tdNombre, tdEstado, tdIa, tdAlertas, tdNota, tdEnviar, tdFlecha);
       tr.addEventListener('click', () => abrirCajon(a));
 
-      const respondidas = a.filas.filter(f => String(f.texto || '').trim()).length;
+      const respondidas = a.filas.filter(f => f.sim ? Object.keys(f.sim.hechos || {}).length : String(f.texto || '').trim()).length;
       function pintar() {
         const x = notas[a.correo] || {};
         const ent = entregas[a.correo];
@@ -692,6 +731,10 @@
     r.data.forEach(x => {
       const a = alumnos[x.correo] || (alumnos[x.correo] = { correo: x.correo, nombre: (x.lista_clase && x.lista_clase.nombre) || x.correo, filas: [] });
       a.filas.push(x);
+    });
+    simFilas.forEach(x => {
+      const a = alumnos[x.correo] || (alumnos[x.correo] = { correo: x.correo, nombre: (x.lista_clase && x.lista_clase.nombre) || x.correo, filas: [] });
+      a.filas.push({ correo: x.correo, pregunta: x.pregunta, enunciado: `Simulación «${x.titulo || x.sim}»`, texto: '', intentos_pegar: 0, cambios_pestana: 0, segundos: 0, actualizada: x.actualizada, sim: x });
     });
     /* Los matriculados que no han respondido nada en la web (la hicieron
        en papel, o no la hicieron): también se les puede poner nota. */

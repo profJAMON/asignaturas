@@ -22,12 +22,24 @@
        mision: ['Haz la cuenta privada', '…'],
        final: 'Apunta en tu cuaderno…',  // al cumplirlo todo
        etiqueta: 'Web de ejemplo',       // opcional (29/10/2026); si no, «Simulación»
-       crear(ctx) { … }                  // monta la pantalla
+       crear(ctx) { … },                 // monta la pantalla
+       dato: {                           // opcional (06/12/2026), ver abajo
+         pregunta: '¿Cómo se llamaba…?',
+         generar: () => 'fotos-k7'
+       }
      });
+
+   Dato al azar (campus, 06/12/2026): cada alumno ve en la simulación
+   un dato suyo (ctx.dato) en un sitio al que solo llega haciendo la
+   misión, y lo escribe debajo de la pregunta enlazada. Lo compara el
+   servidor, sin IA. generar() propone uno; si el alumno ya tenía uno
+   guardado, el campus lo cambia por ese y la simulación empieza otra
+   vez (antes de que toque nada). Sin campus, uno al azar cada vez.
 
    ctx (lo que recibe crear):
      ctx.pantalla       el div donde se dibuja
      ctx.barra(t)       cambia el título de la ventana
+     ctx.dato           el dato al azar de este alumno (si hay def.dato)
      ctx.cumple(i, t)   marca la misión i (y apunta t, si se da)
      ctx.deshace(i)     la desmarca (si el alumno lo vuelve a romper)
      ctx.apunta(t)      una línea en «Lo que has hecho»
@@ -37,6 +49,11 @@
 
    Sin colores nuevos: variables de siempre (ver css/estilos.css,
    «Simulaciones»). No guarda nada en el navegador.
+
+   Campus (06/12/2026): cada paso que se marca lanza el evento
+   «simulacion-paso» { sim, paso, total }. Si la caja lleva
+   data-pregunta="N", js/campus-actividades.js lo guarda en Supabase
+   y la pregunta N se puntúa sola (pasos hechos / total), sin IA.
    ============================================================ */
 
 (function () {
@@ -126,6 +143,25 @@
       casillas[i].classList.toggle('sim__casilla--hecha', si);
       casillas[i].estado.textContent = si ? 'Hecho: ' : 'Pendiente: ';
       pintarFin();
+      /* Para el campus (06/12/2026): cada paso hecho se guarda con la
+         hora y puntúa la pregunta enlazada (js/campus-actividades.js). */
+      if (si) caja.dispatchEvent(new CustomEvent('simulacion-paso', {
+        bubbles: true,
+        detail: { sim: caja.dataset.sim, paso: i, total: hecho.length }
+      }));
+    }
+
+    /* Dato al azar: solo vive aquí y en la pantalla de la simulación. */
+    let datoActual = def.dato ? String(def.dato.generar()) : null;
+    if (def.dato) {
+      Object.defineProperty(caja, '_simDato', {
+        enumerable: false,
+        value: {
+          pregunta: def.dato.pregunta,
+          propuesta: () => datoActual,
+          fijar(v) { if (v && v !== datoActual) { datoActual = String(v); empezar(); } }
+        }
+      });
     }
 
     function empezar() {
@@ -142,6 +178,7 @@
         pantalla,
         el,
         boton,
+        dato: datoActual,
         barra: t => { tituloVentana.textContent = t; },
         cumple: (i, t) => { if (!hecho[i] && t) apunta(t); marcar(i, true); },
         deshace: i => marcar(i, false),
@@ -161,5 +198,18 @@
   }
 
   window.registrarSimulacion = (nombre, def) => { SIMS[nombre] = def; };
+
+  /* Ayudas para los datos al azar (06/12/2026). Sin letras ni cifras
+     que se confunden (0/o, 1/l/i). */
+  window.SIM_AZAR = {
+    entre: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+    elige: lista => lista[Math.floor(Math.random() * lista.length)],
+    codigo(n) {
+      const c = 'abcdefghjkmnpqrstuvwxyz23456789';
+      let t = '';
+      for (let i = 0; i < (n || 3); i++) t += c[Math.floor(Math.random() * c.length)];
+      return t;
+    },
+  };
   window.registrarLab('simulacion', labSimulacion);
 })();

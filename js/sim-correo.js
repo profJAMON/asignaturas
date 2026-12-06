@@ -534,12 +534,13 @@
       'Encuentra tu correo en los dos sitios de Gmail donde aparece.',
     ],
     final: 'Apunta en tu cuaderno el asunto exacto, el archivo que has adjuntado y en qué dos sitios de Gmail aparece el correo (pregunta 6).',
+    dato: { pregunta: 'En tu bandeja había un correo de Google Classroom con una tarea. ¿Qué código llevaba la tarea?', generar: () => SIM_AZAR.codigo(4).toUpperCase() },
     crear(ctx) {
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
       let bueno = null, vistos = {};
       const G = gmail(W, ctx, {
         cuentas: [YO],
-        buzones: { [YO]: [BIENVENIDA, { de: 'no-reply@classroom.google.com', nombreDe: 'Google Classroom', para: [YO], as: 'Nueva tarea: Unidad 4 - Sesión 3', cu: 'Profe ha publicado una tarea nueva en Operaciones básicas.', fecha: 'ayer' }] },
+        buzones: { [YO]: [BIENVENIDA, { de: 'no-reply@classroom.google.com', nombreDe: 'Google Classroom', para: [YO], as: `Nueva tarea: Unidad 4 - Sesión 3 (código ${ctx.dato})`, cu: 'Profe ha publicado una tarea nueva en Operaciones básicas.', fecha: 'ayer' }] },
         archivos: ARCHIVOS,
         evento(n, d) {
           if (n === 'enviar') {
@@ -607,13 +608,14 @@
       'Repite con «Prueba CC» (Para: Ana, CC: Dani) y mira otra vez en la cuenta de Ana.',
     ],
     final: 'Apunta en tu cuaderno a quién veían Ana y Dani en cada prueba (pregunta 7).',
+    dato: { pregunta: 'En la cuenta de Ana había un correo de Dani sobre su taquilla. ¿Qué número de taquilla decía?', generar: () => String(SIM_AZAR.entre(12, 98)) },
     crear(ctx) {
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
       let mCco = null, mCc = null, vA = false, vD = false;
       const iguales = (a, b) => a.length === b.length && a.every(x => b.indexOf(x) !== -1);
       gmail(W, ctx, {
         cuentas: [YO, ANA, DANI],
-        buzones: { [YO]: [BIENVENIDA], [ANA]: [Object.assign({}, BIENVENIDA, { para: [ANA] })], [DANI]: [Object.assign({}, BIENVENIDA, { para: [DANI] })] },
+        buzones: { [YO]: [BIENVENIDA], [ANA]: [{ de: DANI, para: [ANA], as: 'Taquilla del gimnasio', cu: `Hola, Ana:\n\nMañana deja las zapatillas en mi taquilla, la número ${ctx.dato}.\n\nDani`, fecha: '8:20', leido: false }, Object.assign({}, BIENVENIDA, { para: [ANA] })], [DANI]: [Object.assign({}, BIENVENIDA, { para: [DANI] })] },
         archivos: ARCHIVOS,
         evento(n, d) {
           if (n === 'enviar') {
@@ -666,6 +668,7 @@
       'En el Spam se ha colado un correo bueno: sácalo con «No es spam».',
     ],
     final: 'Apunta en tu cuaderno dónde has encontrado el correo archivado y qué tipo de correos había en el Spam (pregunta 9).',
+    dato: { pregunta: 'El correo bueno que estaba en el Spam decía a qué aula vamos el jueves. ¿A cuál?', generar: () => `2.${SIM_AZAR.entre(10, 29)}` },
     crear(ctx) {
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
       const G = gmail(W, ctx, {
@@ -677,7 +680,7 @@
           Object.assign({}, BIENVENIDA, { etiq: ['Clase'] }),
           { de: 'ofertas@superskins-mc.shop', nombreDe: 'SuperSkins', para: [YO], as: '¡¡SKINS GRATIS SOLO HOY!!', cu: 'Consigue 500 skins de Minecraft gratis. Oferta por tiempo limitado. Pulsa aquí.', fecha: '8:01', spam: true, leido: false },
           { de: 'info@descuentos-top.es', nombreDe: 'Descuentos Top', para: [YO], as: 'Has sido seleccionado: -70 % en zapatillas', cu: 'Solo para ti: zapatillas con un 70 % de descuento. Date prisa, quedan pocas.', fecha: 'ayer', spam: true, leido: false },
-          { de: PROFE, para: [YO], as: 'Cambio de aula el jueves', cu: 'Hola:\n\nEl jueves damos clase en el aula 2.14 (la de siempre está ocupada).\n\nUn saludo,\nProfe', fecha: 'ayer', spam: true, leido: false, bueno: true },
+          { de: PROFE, para: [YO], as: 'Cambio de aula el jueves', cu: `Hola:\n\nEl jueves damos clase en el aula ${ctx.dato} (la de siempre está ocupada).\n\nUn saludo,\nProfe`, fecha: 'ayer', spam: true, leido: false, bueno: true },
           { de: 'premios@loteria-mundial.win', nombreDe: 'Lotería Mundial', para: [YO], as: 'Has ganado 1.000.000 €', cu: 'Para cobrar tu premio, envíanos tus datos bancarios.', fecha: '15 nov', spam: true, leido: false },
         ] },
         archivos: ARCHIVOS,
@@ -732,6 +735,7 @@
       'Sal de la reunión con el botón rojo.',
     ],
     final: 'Apunta en tu cuaderno qué botones has usado, en orden, y para qué servía cada uno (pregunta 15).',
+    dato: { pregunta: 'Cuando levantaste la mano, el profe te dio en el chat una palabra clave. ¿Cuál?', generar: () => `${SIM_AZAR.elige(['lince', 'tejon', 'buho', 'zorro', 'nutria', 'garza', 'erizo', 'halcon'])}-${SIM_AZAR.entre(12, 98)}` },
     crear(ctx) {
       const { el, boton } = ctx;
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
@@ -830,7 +834,7 @@
           M.mano = true; M.palabra = false;
           ctx.apunta('Levantar la mano (3): pides la palabra sin interrumpir.');
           W.notificacion('Has levantado la mano', 'Todos ven ✋ en tu recuadro.', 'info');
-          later(() => { if (!M.mano) return; M.palabra = true; M.chat.push({ de: 'Profe', t: 'Te veo la mano, ProfesorCabron. Ya puedes bajarla.' }); if (M.panel !== 'chat') M.nuevo = true; W.aviso('Te he contestado en el chat (7).', 'ok'); C.pintar(); }, 2500);
+          later(() => { if (!M.mano) return; M.palabra = true; M.chat.push({ de: 'Profe', t: `Te veo la mano, ProfesorCabron. La palabra clave de hoy es «${ctx.dato}». Ya puedes bajarla.` }); if (M.panel !== 'chat') M.nuevo = true; W.aviso('Te he contestado en el chat (7).', 'ok'); C.pintar(); }, 2500);
         } else {
           M.mano = false;
           if (M.palabra) ctx.cumple(2, 'Bajar la mano (3) cuando te doy la palabra.');

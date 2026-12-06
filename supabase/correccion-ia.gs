@@ -169,13 +169,21 @@ function ejecutarCorreccion_(op) {
     for (let i = 0; i < grupo.entregas.length && !parar; i += IA.ALUMNOS_POR_PETICION) {
       if (Date.now() - inicio > IA.TIEMPO_MAXIMO) { parar = 'tiempo'; break; }
       const lote = grupo.entregas.slice(i, i + IA.ALUMNOS_POR_PETICION).map(function (e, k) {
-        return prepararAlumno_(e, k + 1, est, pend.respuestas[e.correo + '|' + sesionId] || {}, nombrePorCorreo[e.correo]);
+        return prepararAlumno_(e, k + 1, est, pend.respuestas[e.correo + '|' + sesionId] || {}, nombrePorCorreo[e.correo], pend.sims[e.correo + '|' + sesionId] || {});
       });
       /* Entregada sin nada tecleado (lo hizo en papel, o en blanco): no
          se propone nada; la nota la pone el profesor. */
+      /* Solo simulaciones (nada tecleado, pero sí pasos hechos): nota
+         automática, sin Gemini (06/12/2026). */
+      lote.filter(function (a) { return !a.preguntas.length && a.conSim; }).forEach(function (a) {
+        const prop = combinar_(a, null, est);
+        if (op.escribir) guardarPropuesta_(db, a, prop, est, 'simulaciones', pend.notas[a.correo + '|' + sesionId], pend.coment, pend.ia);
+        corregidas++; quedan--;
+      });
+      const sinNada = lote.filter(function (a) { return !a.preguntas.length && !a.conSim; }).length;
+      sinTexto += sinNada;
+      quedan -= sinNada;
       const conTexto = lote.filter(function (a) { return a.preguntas.length; });
-      sinTexto += lote.length - conTexto.length;
-      quedan -= lote.length - conTexto.length;
       if (!conTexto.length) continue;
       const prompt = construirPrompt_(est, conTexto);
 
@@ -264,7 +272,7 @@ function pendientes_(db, simulado) {
     porSesion[s].entregas.sort(function (a, b) { return a.entregada < b.entregada ? -1 : 1; });
   });
 
-  const respuestas = {}, coment = {}, ia = {};
+  const respuestas = {}, coment = {}, ia = {}, sims = {};
   const ids = Object.keys(sesionesQueToca);
   if (ids.length) {
     /* UrlFetchApp no admite comillas ni paréntesis sin codificar en la URL. */
@@ -275,8 +283,14 @@ function pendientes_(db, simulado) {
     });
     db.leer('comentarios', 'correo,sesion_id,pregunta,texto', filtro).forEach(function (c) { coment[c.correo + '|' + c.sesion_id + '|' + c.pregunta] = c.texto; });
     db.leer('correccion_ia', 'correo,sesion_id,pregunta,comentario', filtro).forEach(function (c) { ia[c.correo + '|' + c.sesion_id + '|' + c.pregunta] = c.comentario; });
+    /* Pasos de las simulaciones (12-simulaciones.sql). Sin esa tabla, nada. */
+    try {
+      db.leer('sim_checks', 'correo,sesion_id,sim,pregunta,total,hechos,dato,dato_alumno', filtro).forEach(function (x) {
+        (sims[x.correo + '|' + x.sesion_id] || (sims[x.correo + '|' + x.sesion_id] = {}))[x.sim] = x;
+      });
+    } catch (e) { console.log('Sin tabla sim_checks (falta 12-simulaciones.sql): ' + e); }
   }
-  return { porSesion: porSesion, total: total, respuestas: respuestas, notas: notas, coment: coment, ia: ia };
+  return { porSesion: porSesion, total: total, respuestas: respuestas, notas: notas, coment: coment, ia: ia, sims: sims };
 }
 
 /* ================================================================
@@ -326,6 +340,14 @@ function analizarSesion_(html, sesionId) {
   const vistos = {};
   lista.forEach(function (p) { vistos[p.n] = (vistos[p.n] || 0) + 1; });
   lista.forEach(function (p) { p.clave = vistos[p.n] > 1 ? p.bloque + '.' + p.n : p.n; });
+
+  /* Enlazadas a una simulación (data-sim + data-pregunta, 06/12/2026):
+     se puntúan con los pasos hechos, no con Gemini. Igual que
+     js/campus-actividades.js. */
+  todos_(raiz, function (n) { return n.attrs && n.attrs['data-sim'] !== undefined && n.attrs['data-pregunta'] !== undefined; }).forEach(function (c) {
+    const p = lista.filter(function (x) { return x.n === String(c.attrs['data-pregunta']) && !x.extra && !x.cuaderno && !x.sim; })[0];
+    if (p) p.sim = c.attrs['data-sim'];
+  });
 
   /* Cuánto vale cada pregunta: 10 entre las obligatorias (las del
      cuaderno también cuentan). Las de «Sube nota» valen lo mismo y
@@ -458,11 +480,13 @@ function anonimizar_(texto, nombre) {
   return t;
 }
 
-function prepararAlumno_(entrega, num, est, resp, nombre) {
+function prepararAlumno_(entrega, num, est, resp, nombre, sims) {
   const preguntas = [];
   const vacias = [];
+  const simFilas = [];
   est.preguntas.forEach(function (p) {
     if (p.cuaderno) return;
+    if (p.sim) { simFilas.push(filaSimulacion_(p, (sims || {})[p.sim])); return; }
     const r = resp[p.clave];
     const texto = r ? String(r.texto || '').trim() : '';
     if (!texto) { vacias.push(p.clave); return; }
@@ -475,7 +499,41 @@ function prepararAlumno_(entrega, num, est, resp, nombre) {
       pestana: r.cambios_pestana || 0
     });
   });
-  return { correo: entrega.correo, sesionId: entrega.sesion_id, asignatura: entrega.asignatura_id, num: num, preguntas: preguntas, vacias: vacias };
+  return { correo: entrega.correo, sesionId: entrega.sesion_id, asignatura: entrega.asignatura_id, num: num, preguntas: preguntas, vacias: vacias,
+    simFilas: simFilas, conSim: simFilas.some(function (f) { return f.hechos > 0; }) };
+}
+
+/* Pregunta de simulación: puntos = 10 × pasos hechos / pasos de la misión.
+   Si la simulación tiene dato al azar y lo que escribió no coincide (o
+   está en blanco), vale la mitad (Carles, 06/12/2026). */
+function filaSimulacion_(p, x) {
+  const total = x ? Number(x.total) || 0 : 0;
+  const hechos = x && x.hechos ? Object.keys(typeof x.hechos === 'string' ? JSON.parse(x.hechos) : x.hechos).length : 0;
+  let puntos = total ? Math.round(Math.min(1, hechos / total) * 100) / 10 : 0;
+  let comentario = hechos ? 'Simulación: ' + hechos + ' de ' + total + ' pasos hechos.' : 'Simulación sin hacer.';
+  if (hechos && x.dato) {
+    if (datoIgual_(x.dato_alumno, x.dato)) comentario += ' Dato bien.';
+    else {
+      puntos = Math.round(puntos * IA.MITAD * 10) / 10;
+      comentario += String(x.dato_alumno || '').trim() ? ' El dato no es el de tu simulación: vale la mitad.' : ' Falta el dato de tu simulación: vale la mitad.';
+    }
+  }
+  return { pregunta: p.clave, puntos: puntos, hechos: hechos, comentario: comentario, parece_ia: false, motivo_ia: '' };
+}
+
+/* Sin mayúsculas, tildes, espacios, comillas, € ni punto final; la coma
+   decimal cuenta como punto. Si el bueno es solo un número (47, 2.14,
+   18:35), de lo escrito solo cuentan las cifras: «512 GB» vale por 512.
+   Igual que normal() en revisar.html. */
+function datoNormal_(t) {
+  return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[\s«»"'`€]/g, '').replace(/,/g, '.').replace(/\.+$/, '');
+}
+function datoIgual_(escrito, bueno) {
+  const b = datoNormal_(bueno);
+  let e = datoNormal_(escrito);
+  if (/^[\d.:]+$/.test(b)) e = e.replace(/[^\d.:]/g, '').replace(/\.+$/, '').replace(/^\.+/, '');
+  return !!e && e === b;
 }
 
 const INSTRUCCIONES_ = [
@@ -705,7 +763,7 @@ function combinar_(a, resultado, est) {
   const filas = [];
   const porClave = {};
   est.preguntas.forEach(function (p) { porClave[p.clave] = p; });
-  if (a.preguntas.length) {
+  if (a.preguntas.length && resultado) {
     /* Tolerante con el formato: «1», «Alumno 1», «[3]», «Pregunta 3»… */
     const num = function (v) { const m = String(v === undefined || v === null ? '' : v).match(/\d+(?:\.\d+)?/); return m ? m[0] : ''; };
     const lista = resultado.alumnos || [];
@@ -730,6 +788,9 @@ function combinar_(a, resultado, est) {
   }
   a.vacias.forEach(function (clave) {
     filas.push({ pregunta: clave, puntos: 0, comentario: 'Sin responder.', parece_ia: false, motivo_ia: '' });
+  });
+  (a.simFilas || []).forEach(function (f) {
+    filas.push({ pregunta: f.pregunta, puntos: f.puntos, comentario: f.comentario, parece_ia: false, motivo_ia: '' });
   });
   filas.forEach(function (f) { const p = porClave[f.pregunta]; f.valor = p.valor; f.extra = p.extra; });
   return { filas: filas, notaIa: notaDe_(filas) };

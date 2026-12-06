@@ -41,6 +41,7 @@
       'Arregla el wifi con el controlador de su modelo.',
     ],
     final: 'Apunta en tu cuaderno qué dos aparatos tenían el triángulo, cómo arreglaste cada uno y qué controlador elegiste para el wifi (pregunta 7).',
+    dato: { pregunta: 'En el Administrador de dispositivos, en «Unidades de disco», ¿cuántos GB tenía el disco SAMSUNG?', generar: () => String(SIM_AZAR.elige([240, 256, 480, 500, 512, 960, 1000])) },
     crear(ctx) {
       const F = WIN11.fs;
       const DESC = ['C:', 'Users', 'alumno', 'Downloads'];
@@ -57,7 +58,7 @@
         { g: 'Colas de impresión', i: '🖨️', d: [{ n: 'Fax' }, { n: 'Microsoft Print to PDF' }] },
         { g: 'Otros dispositivos', i: '❓', d: [{ n: 'Dispositivo desconocido', mal: 'impresora' }] },
         { g: 'Teclados', i: '⌨️', d: [{ n: 'Teclado HID estándar' }] },
-        { g: 'Unidades de disco', i: '💽', d: [{ n: 'SAMSUNG SSD 512GB' }] },
+        { g: 'Unidades de disco', i: '💽', d: [{ n: `SAMSUNG SSD ${ctx.dato}GB` }] },
       ];
       const abiertos = new Set([1, 3]); // Windows abre solo los grupos con problemas
       const vistos = new Set();
@@ -333,13 +334,15 @@
       'Con Linux ya instalado, vuelve a poner el disco el primero y guarda.',
     ],
     final: 'Apunta en tu cuaderno la tecla con la que entraste en la BIOS, cómo quedó el orden de arranque para instalar y por qué al final volviste a poner el disco el primero (pregunta 13).',
+    dato: { pregunta: 'En el orden de arranque de la BIOS, ¿cuántos GB tenía el USB Kingston?', generar: () => String(SIM_AZAR.elige([8, 16, 32, 64, 128])) },
     crear(ctx) {
+      const USB = `USB: Kingston ${ctx.dato}GB`;
       const { pantalla } = ctx;
       const SEG = 6; // segundos para pulsar F2
       const PESTANAS = ['Main', 'Advanced', 'Boot', 'Security', 'Exit'];
       const EXIT = ['Save Changes and Exit', 'Exit Discarding Changes', 'Load Setup Defaults'];
       const s = {
-        orden: ['SSD: SAMSUNG 512GB', 'USB: Kingston 32GB', 'Network: PXE IPv4'],
+        orden: ['SSD: SAMSUNG 512GB', USB, 'Network: PXE IPv4'],
         guardado: null, instalado: false, fase: 'apagado', pest: 0, item: 0, dialogo: null, dsel: 0, menu12: 0, timer: null, linea: 0,
       };
       s.guardado = s.orden.slice();
@@ -457,7 +460,7 @@
           if (c === 'Esc') { s.dialogo = null; pinta(); return true; }
           if (c === 'Intro') {
             const d = s.dialogo; s.dialogo = null;
-            if (s.dsel === 0) { if (d === 'guardar') guardar(); else if (d === 'descartar') descartar(); else if (d === 'defecto') { s.orden = ['SSD: SAMSUNG 512GB', 'USB: Kingston 32GB', 'Network: PXE IPv4']; revisa(); pinta(); } }
+            if (s.dsel === 0) { if (d === 'guardar') guardar(); else if (d === 'descartar') descartar(); else if (d === 'defecto') { s.orden = ['SSD: SAMSUNG 512GB', USB, 'Network: PXE IPv4']; revisa(); pinta(); } }
             else pinta();
             return true;
           }

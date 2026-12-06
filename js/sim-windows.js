@@ -70,6 +70,7 @@
       'Esconde todas las ventanas de golpe para ver el escritorio.',
     ],
     final: 'Apunta en tu cuaderno cómo has hecho cada una de las cinco cosas: el atajo que has pulsado o dónde has hecho clic (pregunta 13).',
+    dato: { pregunta: 'En la nota del Bloc de notas, ¿en qué aula era el examen?', generar: () => `1.${SIM_AZAR.entre(10, 29)}` },
     crear(ctx) {
       const W = WIN11.escritorio(ctx, {
         fs: equipo(usuario({
@@ -78,7 +79,7 @@
         })),
         barra: ['explorador', 'navegador'],
       });
-      W.abrirApp('bloc', { origen: 'inicio', texto: 'Para mañana:\n- traer el USB\n- acabar la práctica de Windows' });
+      W.abrirApp('bloc', { origen: 'inicio', texto: `Para mañana:\n- traer el USB\n- acabar la práctica de Windows\n- el examen es en el aula ${ctx.dato}` });
       let antes = null, ahora = W.activa;
       W.on('foco', d => { if (d.v !== ahora) { antes = ahora; ahora = d.v; } });
       W.on('app', d => {
@@ -132,6 +133,7 @@
       'Encuentra con el buscador del Explorador todos los PDF de Documentos, también los de dentro de las carpetas.',
     ],
     final: 'Apunta en tu cuaderno el nombre del archivo oculto y cómo lo hiciste aparecer, cómo pusiste normas-clase.pdf de solo lectura, cómo creaste el acceso directo y en qué se nota que no es una copia, y qué escribiste en el buscador (pregunta 14).',
+    dato: { pregunta: '¿Cómo se llamaba el archivo oculto de Documentos?', generar: () => `notas-privadas-${SIM_AZAR.codigo(3)}.txt` },
     crear(ctx) {
       const normas = archivo('normas-clase.pdf', 320 * KB);
       const W = WIN11.escritorio(ctx, {
@@ -141,7 +143,7 @@
             carpeta('practicas-u6', [archivo('enunciado-u6.pdf', 180 * KB), archivo('ejercicio-1.txt', 3 * KB), archivo('ejercicio-2.txt', 2 * KB)]),
             carpeta('fotos-clase', [archivo('grupo.jpg', 2.4 * MB)]),
             normas,
-            archivo('notas-privadas.txt', 2 * KB, { oculto: true, contenido: 'Contraseña del wifi de casa: ¡no la pongas aquí! :)' }),
+            archivo(ctx.dato, 2 * KB, { oculto: true, contenido: 'Contraseña del wifi de casa: ¡no la pongas aquí! :)' }),
             archivo('apuntes-u5.docx', 64 * KB),
           ],
           descargas: [archivo('ficha-matricula.pdf', 95 * KB)],
@@ -156,7 +158,7 @@
       W.on('cambio', () => {
         const doc = W.buscar(DOC);
         if (doc && doc.hijos.some(h => h.n === 'trabajo-final.docx')) ctx.cumple(0, 'Papelera de reciclaje → trabajo-final.docx → Restaurar: vuelve a Documentos.');
-        if (W.est.verOcultos) ctx.cumple(1, 'Ver → Mostrar → Elementos ocultos: aparece notas-privadas.txt, más clarito.');
+        if (W.est.verOcultos) ctx.cumple(1, `Ver → Mostrar → Elementos ocultos: aparece ${ctx.dato}, más clarito.`);
         else if (ctx.hecho(1)) ctx.deshace(1);
         if (normas.soloLectura) ctx.cumple(2, 'Clic derecho en normas-clase.pdf → Propiedades → Atributos: Solo lectura → Aplicar.');
         else if (ctx.hecho(2)) { ctx.deshace(2); }
@@ -198,8 +200,9 @@
       'Expulsa el USB antes de quitarlo.',
     ],
     final: 'Apunta en tu cuaderno qué sistema de archivos tenía el USB, qué mensaje salió y por qué, qué sistema elegiste al formatear y por qué guardaste antes lo que había en el USB (pregunta 13).',
+    dato: { pregunta: '¿Cómo se llamaba el documento de Word que había en el USB?', generar: () => `trabajo-${SIM_AZAR.elige(['tecnologia', 'historia', 'ingles', 'musica', 'plastica'])}-${SIM_AZAR.entre(2, 9)}.docx` },
     crear(ctx) {
-      const usb = unidad('E:', 'USB', 28.8 * GB, 0, [archivo('trabajo-tecnologia.docx', 52 * KB), carpeta('fotos-excursion', Array.from({ length: 6 }, (_, i) => archivo(`foto-${i + 1}.jpg`, 3.2 * MB)))], { usb: true, fs: 'FAT32' });
+      const usb = unidad('E:', 'USB', 28.8 * GB, 0, [archivo(ctx.dato, 52 * KB), carpeta('fotos-excursion', Array.from({ length: 6 }, (_, i) => archivo(`foto-${i + 1}.jpg`, 3.2 * MB)))], { usb: true, fs: 'FAT32' });
       usb.libre = usb.capacidad - (52 * KB + 6 * Math.round(3.2 * MB));
       const W = WIN11.escritorio(ctx, {
         fs: equipo(usuario({ videos: [archivo('video-proyecto.mp4', 6.2 * GB)], documentos: [archivo('apuntes-u5.docx', 64 * KB)] }), usb),
@@ -209,7 +212,7 @@
       W.notificacion('USB (E:)', 'Se ha conectado un dispositivo USB.', 'usb');
       let perdido = false;
       const DOC = ['C:', 'Users', 'alumno', 'Documents'];
-      function guardado() { const d = W.buscar(DOC); return d && ['trabajo-tecnologia.docx', 'fotos-excursion'].every(n => d.hijos.some(h => h.n === n)); }
+      function guardado() { const d = W.buscar(DOC); return d && [ctx.dato, 'fotos-excursion'].every(n => d.hijos.some(h => h.n === n)); }
       W.on('fs', d => {
         if (d.tipo === 'error' && d.error === 'fat32') ctx.cumple(0, 'Copiar video-proyecto.mp4 al USB: «El archivo es demasiado grande para el sistema de archivos de destino». El USB está en FAT32, que no admite archivos de más de 4 GB.');
         if (d.tipo === 'formatear' && d.nodo === usb) {
@@ -229,7 +232,7 @@
         }
       });
       W.on('cambio', () => {
-        if (!perdido && guardado()) ctx.cumple(1, 'Copiar trabajo-tecnologia.docx y fotos-excursion del USB a Documentos.');
+        if (!perdido && guardado()) ctx.cumple(1, 'Copiar ' + ctx.dato + ' y fotos-excursion del USB a Documentos.');
         if (!usb.expulsado && usb.hijos.some(h => h.n === 'video-proyecto.mp4') && ctx.hecho(2)) ctx.cumple(3, `Copiar video-proyecto.mp4 (6,2 GB) al USB en ${usb.fs}: ahora sí cabe.`);
       });
     },
@@ -491,6 +494,7 @@
       'Pon como impresora predeterminada la HP LaserJet aula 2B.',
     ],
     final: 'Apunta en tu cuaderno los pasos que has seguido para crear la cuenta de leo, qué tipo de cuenta tiene y por qué, qué programa desinstalaste y qué tuviste que desactivar para poder cambiar la impresora predeterminada (pregunta 14).',
+    dato: { pregunta: 'En la lista de aplicaciones, ¿cuántos MB ocupaba Turbo Optimizador PC?', generar: () => String(SIM_AZAR.entre(121, 489)) },
     crear(ctx) {
       const estado = {
         usuarios: [],
@@ -499,7 +503,7 @@
           { n: 'Google Chrome', ed: 'Google LLC', t: '512 MB', f: '10/12/2026', ic: 'navegador' },
           { n: 'LibreOffice 25.2', ed: 'The Document Foundation', t: '712 MB', f: '02/10/2026', ic: 'documento' },
           { n: 'Minecraft Launcher', ed: 'Mojang', t: '1,2 GB', f: '20/11/2026', ic: 'juego' },
-          { n: 'Turbo Optimizador PC', ed: 'Desconocido', t: '186 MB', f: '04/01/2027', ic: 'exe', basura: true },
+          { n: 'Turbo Optimizador PC', ed: 'Desconocido', t: `${ctx.dato} MB`, f: '04/01/2027', ic: 'exe', basura: true },
           { n: 'VLC media player', ed: 'VideoLAN', t: '160 MB', f: '15/10/2026', ic: 'video' },
         ],
         impresoras: [{ n: 'HP LaserJet aula 2B' }, { n: 'Microsoft Print to PDF' }, { n: 'Fax' }],
@@ -550,12 +554,13 @@
       'Haz que «Turbo Optimizador PC» no se abra solo al encender el ordenador.',
     ],
     final: 'Apunta en tu cuaderno cómo abriste el Administrador de tareas, cómo cerraste el juego, qué programa gastaba más memoria y cuánta, y dónde quitaste Turbo Optimizador del arranque (pregunta 7).',
+    dato: { pregunta: 'En el Administrador de tareas, ¿cuánta CPU (%) gastaba Turbo Optimizador PC?', generar: () => `${SIM_AZAR.entre(12, 19)},${SIM_AZAR.entre(1, 9)}` },
     crear(ctx) {
       const procesos = [
         { n: 'BloqueCraft', g: 'app', cpu: 24.8, mem: 1.1 * GB, cuelga: true, ic: 'juego' },
         { n: 'Google Chrome (12)', g: 'app', cpu: 3.1, mem: 2.6 * GB, ic: 'navegador' },
         { n: 'Bloc de notas', g: 'app', cpu: 0, mem: 14 * MB, ic: 'bloc' },
-        { n: 'Turbo Optimizador PC', g: 'fondo', cpu: 17.6, mem: 640 * MB, ic: 'exe' },
+        { n: 'Turbo Optimizador PC', g: 'fondo', cpu: Number(ctx.dato.replace(',', '.')), mem: 640 * MB, ic: 'exe' },
         { n: 'Spotify', g: 'fondo', cpu: 0.8, mem: 312 * MB, ic: 'musica' },
         { n: 'Antimalware Service Executable', g: 'fondo', cpu: 1.9, mem: 186 * MB, ic: 'escudo' },
         { n: 'Explorador de Windows', g: 'win', cpu: 0.6, mem: 92 * MB, ic: 'explorador', explorer: true },
@@ -861,14 +866,16 @@
       'El usuario profe tiene que poder modificar las notas.',
     ],
     final: 'Apunta en tu cuaderno qué permisos tenía el grupo Alumnos al principio, cuáles le has dejado y qué permiso le has dado a profe. Explica por qué no hay que usar «Denegar» en la lectura (pregunta 12).',
+    dato: { pregunta: 'En la pestaña Seguridad, los grupos llevan el nombre del ordenador (PC-AULA-…). ¿Qué número tenía?', generar: () => String(SIM_AZAR.entre(13, 39)) },
     crear(ctx) {
+      const PC = `PC-AULA-${ctx.dato}`;
       const todo = { control: true, modificar: true, lecturaEj: true, mostrar: true, lectura: true, escritura: true };
       const nada = { control: false, modificar: false, lecturaEj: false, mostrar: false, lectura: false, escritura: false };
       const leer = { control: false, modificar: false, lecturaEj: true, mostrar: true, lectura: true, escritura: false };
       const notas = carpeta('notas-1r', [archivo('notas-1a-evaluacion.xlsx', 38 * KB), archivo('notas-2a-evaluacion.xlsx', 12 * KB)], { permisos: [
-        { n: 'Administradores (PC-AULA-12\\Administradores)', p: Object.assign({}, todo), d: Object.assign({}, nada) },
-        { n: 'profe (PC-AULA-12\\profe)', p: Object.assign({}, leer), d: Object.assign({}, nada) },
-        { n: 'Alumnos (PC-AULA-12\\Alumnos)', p: Object.assign({}, todo), d: Object.assign({}, nada) },
+        { n: `Administradores (${PC}\\Administradores)`, p: Object.assign({}, todo), d: Object.assign({}, nada) },
+        { n: `profe (${PC}\\profe)`, p: Object.assign({}, leer), d: Object.assign({}, nada) },
+        { n: `Alumnos (${PC}\\Alumnos)`, p: Object.assign({}, todo), d: Object.assign({}, nada) },
         { n: 'SYSTEM', p: Object.assign({}, todo), d: Object.assign({}, nada) },
       ] });
       let W;

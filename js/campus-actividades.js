@@ -27,6 +27,11 @@
    nada: la sesión se ve como siempre, con sus preguntas para el
    cuaderno. El profesor ve un enlace a las respuestas de la sesión.
 
+   Simulaciones (06/12/2026): la pregunta enlazada a una simulación
+   (su caja lleva data-pregunta="N") no lleva cuadro: se puntúa sola
+   con los pasos de la misión hechos (supabase/12-simulaciones.sql).
+   Cada paso se guarda al momento con la hora; Gemini no la corrige.
+
    No cambia el HTML de ninguna sesión: lo lee tal cual. Lo llama
    cargarTema (js/tema.js) después de pintar la lección.
    ============================================================ */
@@ -97,6 +102,13 @@
     const vistos = {};
     lista.forEach(p => { vistos[p.n] = (vistos[p.n] || 0) + 1; });
     lista.forEach(p => { p.clave = vistos[p.n] > 1 ? `${p.bloque}.${p.n}` : p.n; });
+
+    /* Las enlazadas a una simulación: <div data-sim="…" data-pregunta="N">.
+       Va a la obligatoria con ese número (no a «Sube nota» ni a cuaderno). */
+    raiz.querySelectorAll('[data-sim][data-pregunta]').forEach(caja => {
+      const p = lista.find(x => x.n === caja.dataset.pregunta && !x.extra && !x.cuaderno && !x.sim);
+      if (p) p.sim = { nombre: caja.dataset.sim, titulo: caja.getAttribute('aria-label') || '', caja };
+    });
     return lista;
   }
 
@@ -189,6 +201,54 @@
     return { caja, datos };
   }
 
+  /* ---------- Pregunta de simulación: marcador de pasos ----------
+     En vez de cuadro, «🎮 Llevas 2 de 4 pasos». Se pinta con lo que
+     hay guardado y se actualiza con cada paso nuevo. */
+  function crearMarcador(p, guardado) {
+    const caja = document.createElement('div');
+    caja.className = 'campus-resp campus-resp--sim';
+    const aviso = document.createElement('p');
+    aviso.className = 'campus-resp__sim';
+    aviso.textContent = `🎮 Esta pregunta se puntúa sola con la simulación «${p.sim.titulo || p.sim.nombre}»: cada paso de la misión que hagas cuenta.` +
+      (p.sim.caja._simDato ? ' Debajo, escribe el dato que te sale a ti en la simulación: cada uno tiene el suyo. Si no está bien, la pregunta vale la mitad.' : ' No hay que escribir nada.');
+    const estado = document.createElement('p');
+    estado.className = 'campus-resp__estado';
+    estado.setAttribute('aria-live', 'polite');
+    caja.append(aviso, estado);
+    /* Dato al azar de la simulación (06/12/2026): un campo corto. */
+    const sd = p.sim.caja._simDato;
+    let campo = null;
+    if (sd) {
+      const id = `campus-dato-${p.clave.replace(/\W/g, '-')}`;
+      const label = document.createElement('label');
+      label.className = 'campus-resp__label';
+      label.htmlFor = id;
+      label.textContent = `🔑 ${sd.pregunta}`;
+      campo = document.createElement('input');
+      campo.type = 'text';
+      campo.id = id;
+      campo.className = 'campus-resp__dato';
+      campo.maxLength = 200;
+      campo.spellcheck = false;
+      campo.setAttribute('autocomplete', 'off');
+      campo.setAttribute('translate', 'no');
+      campo.placeholder = 'Lo ves en la simulación cuando haces la misión';
+      campo.value = (guardado && guardado.dato_alumno) || '';
+      caja.insertBefore(label, estado);
+      caja.insertBefore(campo, estado);
+    }
+    const datos = { p, estado, campo, sd, hechos: new Set(Object.keys((guardado && guardado.hechos) || {})), total: (guardado && guardado.total) || p.sim.caja.querySelectorAll('.sim__casilla').length || null };
+    datos.pintar = function (tipo, texto) {
+      const total = datos.total || '?';
+      estado.textContent = texto || (datos.hechos.size
+        ? `Llevas ${datos.hechos.size} de ${total} pasos guardados.` + (datos.total && datos.hechos.size >= datos.total ? ' ✓ ¡Completa!' : '')
+        : 'Todavía no has hecho ningún paso.');
+      estado.dataset.tipo = tipo || (datos.total && datos.hechos.size >= datos.total ? 'ok' : '');
+    };
+    datos.pintar();
+    return { caja, datos };
+  }
+
   /* ---------- Rótulos que mandan al cuaderno ----------
      Las sesiones dicen «a mano, en el cuaderno» y «Apunta en tu cuaderno
      (pregunta N)». Con el alumno dentro, se cambian al vuelo, sin tocar
@@ -198,9 +258,17 @@
       t.textContent = t.textContent.replace('a mano, en el cuaderno', 'respóndelas aquí; dibujos y tablas, en el cuaderno');
     });
     const deCuaderno = new Set(preguntas.filter(p => p.cuaderno).map(p => p.n));
+    const deSim = new Set(preguntas.filter(p => p.sim).map(p => p.n));
     raiz.querySelectorAll('ol.instr li[data-tipo="apunta"] .instr__que').forEach(q => {
       const m = q.textContent.match(/^Apunta en tu cuaderno \(pregunta (\d+)\)$/);
-      if (m && !deCuaderno.has(m[1])) q.textContent = `Responde la pregunta ${m[1]}, en su cuadro`;
+      if (!m || deCuaderno.has(m[1])) return;
+      if (deSim.has(m[1])) {
+        q.textContent = `La pregunta ${m[1]} se puntúa sola con esta simulación`;
+        const det = q.nextElementSibling;
+        if (det && det.tagName === 'P') det.textContent = 'Cada paso de la misión que hagas se guarda al momento y cuenta para la nota. Si quieres, apunta igualmente en tu cuaderno lo que has hecho: te sirve para estudiar.';
+        return;
+      }
+      q.textContent = `Responde la pregunta ${m[1]}, en su cuadro`;
     });
   }
 
@@ -235,16 +303,22 @@
     let sb;
     let guardadas = [];
     let entregada = null;
+    const simGuardadas = {};
     try {
       sb = await campus.cliente();
-      const [r, e] = await Promise.all([
+      const haySims = preguntas.some(p => p.sim);
+      const [r, e, sc] = await Promise.all([
         sb.from('respuestas').select('pregunta, texto, intentos_pegar, cambios_pestana, segundos').eq('correo', yo.correo).eq('sesion_id', sesionId),
-        sb.from('entregas').select('entregada').eq('correo', yo.correo).eq('sesion_id', sesionId).maybeSingle()
+        sb.from('entregas').select('entregada').eq('correo', yo.correo).eq('sesion_id', sesionId).maybeSingle(),
+        haySims ? sb.from('sim_checks').select('sim, total, hechos, dato_alumno').eq('correo', yo.correo).eq('sesion_id', sesionId) : Promise.resolve({ data: [] })
       ]);
       if (r.error) throw r.error;
       if (e.error) throw e.error;
       guardadas = r.data;
       entregada = e.data ? e.data.entregada : null;
+      /* Sin 12-simulaciones.sql todavía: las de simulación, con cuadro como siempre. */
+      if (sc.error) { console.warn('[campus] sim_checks', sc.error); preguntas.forEach(p => { delete p.sim; }); }
+      else sc.data.forEach(x => { simGuardadas[x.sim] = x; });
     } catch (err) {
       console.warn('[campus]', err);
       const aviso = document.createElement('p');
@@ -289,12 +363,61 @@
     }
 
     preguntas.filter(p => p.cuaderno).forEach(p => p.ancla.appendChild(crearCuadroCuaderno(p)));
-    const cuadros = preguntas.filter(p => !p.cuaderno).map(p => {
+    const marcadores = preguntas.filter(p => p.sim).map(p => {
+      const { caja, datos } = crearMarcador(p, simGuardadas[p.sim.nombre]);
+      p.ancla.appendChild(caja);
+      return datos;
+    });
+    const cuadros = preguntas.filter(p => !p.cuaderno && !p.sim).map(p => {
       const { caja, datos } = crearCuadro(p, porClave[p.clave], guardar);
       p.ancla.appendChild(caja);
       return datos;
     });
     cambiarRotulos(raiz, preguntas);
+
+    /* Cada paso de una simulación, a la base de datos (con su hora). */
+    let cerrada = !!entregada;
+    raiz.addEventListener('simulacion-paso', async ev => {
+      const d = marcadores.find(m => m.p.sim.caja === ev.target || m.p.sim.nombre === ev.detail.sim);
+      if (!d || cerrada) return;
+      const { paso, total } = ev.detail;
+      d.total = total;
+      if (d.hechos.has(String(paso))) { d.pintar(); return; }
+      for (let intento = 0; intento < 3; intento++) {
+        const { error } = await sb.rpc('marcar_check', {
+          p_asignatura: asignatura.id, p_sesion: sesionId, p_sim: d.p.sim.nombre, p_pregunta: d.p.clave,
+          p_titulo: d.p.sim.titulo, p_total: total, p_paso: paso
+        });
+        if (!error) { d.hechos.add(String(paso)); d.pintar(); return; }
+        console.warn('[campus]', error);
+        if (/entregada/.test(error.message || '')) { d.pintar('aviso', 'Ya has entregado: este paso no se guarda.'); return; }
+        await new Promise(res => setTimeout(res, 3000));
+      }
+      d.pintar('error', 'No se ha podido guardar el último paso. Revisa la conexión y vuelve a hacerlo.');
+    });
+
+    /* El dato de cada alumno: el que tenga guardado, o se guarda el
+       que propone la simulación. Y lo que escribe, al dejar de teclear. */
+    marcadores.filter(d => d.sd).forEach(async d => {
+      const pedir = () => sb.rpc('dato_sim', {
+        p_asignatura: asignatura.id, p_sesion: sesionId, p_sim: d.p.sim.nombre, p_pregunta: d.p.clave,
+        p_titulo: d.p.sim.titulo, p_total: d.total || 1, p_propuesta: d.sd.propuesta()
+      });
+      let r = await pedir();
+      if (r.error) { await new Promise(res => setTimeout(res, 2000)); r = await pedir(); }
+      if (r.error) { console.warn('[campus]', r.error); d.pintar('error', 'No se ha podido preparar tu simulación. Recarga la página.'); return; }
+      d.sd.fijar(r.data);
+      d.listo = true;
+      let t = null;
+      const guardarDato = async () => {
+        const { error } = await sb.rpc('responder_dato', { p_asignatura: asignatura.id, p_sesion: sesionId, p_sim: d.p.sim.nombre, p_texto: d.campo.value.trim() });
+        if (error) { console.warn('[campus]', error); d.pintar('error', /entregada/.test(error.message || '') ? 'Ya has entregado: no se guarda.' : 'No se ha podido guardar el dato. Revisa la conexión.'); return; }
+        d.pintar(null, null);
+      };
+      d.campo.addEventListener('input', () => { clearTimeout(t); t = setTimeout(guardarDato, ESPERA_GUARDAR); });
+      d.campo.addEventListener('blur', () => { if (t) { clearTimeout(t); t = null; guardarDato(); } });
+      d.guardarDato = () => { if (t) { clearTimeout(t); t = null; return guardarDato(); } };
+    });
 
     /* Ajustar la altura de los que ya traen texto. */
     cuadros.forEach(d => { if (d.area.value) ajustarAltura(d.area); });
@@ -333,7 +456,9 @@
     ultimo.after(pie);
 
     function cerrar(cuando) {
+      cerrada = true;
       cuadros.forEach(d => { d.area.readOnly = true; });
+      marcadores.forEach(d => { if (d.campo) d.campo.readOnly = true; });
       boton.hidden = true;
       const fecha = new Date(cuando);
       nota.textContent = `Entregada el ${fecha.toLocaleDateString('es-ES')} a las ${fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}. Ya no se puede cambiar; si tienes que corregir algo, pídeselo a tu profesor.`;
@@ -348,7 +473,12 @@
       if (!confirmando) {
         confirmando = true;
         boton.textContent = 'Sí, entregar';
-        nota.textContent = (vacias ? `Te faltan ${vacias} por responder. ` : '') + 'Después de entregar no se puede cambiar. Pulsa otra vez para confirmar.';
+        const simsAMedias = marcadores.filter(m => !m.total || m.hechos.size < m.total).length;
+        const sinDato = marcadores.filter(m => m.campo && !m.campo.value.trim()).length;
+        nota.textContent = (vacias ? `Te faltan ${vacias} por responder. ` : '') +
+          (simsAMedias ? `Tienes ${simsAMedias === 1 ? 'una simulación sin acabar' : simsAMedias + ' simulaciones sin acabar'}. ` : '') +
+          (sinDato ? `Falta el dato de ${sinDato === 1 ? 'una simulación' : sinDato + ' simulaciones'}. ` : '') +
+          'Después de entregar no se puede cambiar. Pulsa otra vez para confirmar.';
         nota.dataset.tipo = 'aviso';
         setTimeout(() => { if (confirmando) { confirmando = false; boton.textContent = 'Entregar respuestas'; nota.textContent = ''; } }, 8000);
         return;
@@ -360,6 +490,7 @@
       for (const d of cuadros) {
         if (d.pendiente) { clearTimeout(d.temporizador); await guardar(d); }
       }
+      for (const d of marcadores) { if (d.guardarDato) await d.guardarDato(); }
       const { error } = await sb.from('entregas').insert({ correo: yo.correo, asignatura_id: asignatura.id, sesion_id: sesionId });
       boton.disabled = false;
       if (error && error.code !== '23505') {

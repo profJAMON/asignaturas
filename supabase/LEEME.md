@@ -89,6 +89,18 @@ Cada noche, hacia las 23:00, un Apps Script corrige con Gemini (plan gratuito) l
    - `corregirEntregas` corrige ya, si no quieres esperar.
 6. **Probar sin clave:** propiedad `SIMULAR` = `si` y ejecuta `corregirEntregas`: notas de mentira (comentarios con «(SIMULADO)»). Cuando pongas la clave, esas se corrigen de verdad. Quita `SIMULAR` después.
 
+## Simulaciones: se puntúan solas (06/12/2026)
+
+Las preguntas enlazadas a una simulación (la caja lleva `data-pregunta="N"`) **no pasan por Gemini**: no sabe qué pasa dentro de la simulación. El alumno no escribe nada en esa pregunta: ve «🎮 Llevas 2 de 4 pasos guardados». Cada paso de la misión se guarda al momento, con la hora del servidor (tabla `sim_checks`). Un paso hecho cuenta aunque luego lo deshaga o pulse «Empezar otra vez»; después de entregar no se guarda nada.
+
+- **Nota de esa pregunta:** 10 × pasos hechos / pasos de la misión (2 de 4 = 5). La pone la corrección nocturna, como «🎮 Automática». Si solo hay simulaciones y nada tecleado, se puntúa igual, sin Gemini.
+- **En «Poner notas»:** cada paso con su hora.
+- **Para que un alumno la repita:** borra su fila en `sim_checks` (Table Editor) y reabre la entrega.
+- **Dato al azar:** cada simulación enseña a cada alumno un dato suyo (una IP, el nombre de un archivo, un número…) en un sitio al que llega haciendo la misión, y debajo de la pregunta hay un campo «🔑» para escribirlo. Se compara sin IA (sin mayúsculas, tildes ni espacios; si es un número, «512 GB» vale por 512). **Mal o en blanco: la pregunta vale la mitad de lo que den los pasos** (Carles, 06/12/2026). En «Poner notas» ves lo que escribió y el bueno. El alumno no puede leer el bueno de la tabla.
+- Se pueden falsear desde la consola del navegador: riesgo aceptado.
+
+**Puesta en marcha:** (1) SQL Editor → ejecuta `12-simulaciones.sql`. (2) En el proyecto **Copia campus** de Apps Script, sustituye `correccion-ia` y `copia-drive` por los nuevos de `supabase/` (la copia semanal ya guarda `sim_checks`: ejecuta antes el SQL).
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.
