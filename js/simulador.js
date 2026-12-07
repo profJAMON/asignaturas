@@ -211,5 +211,121 @@
       return t;
     },
   };
+  /* Arrastrar y soltar (07/12/2026, simulaciones de montar: UT6 S10
+     y UT8 S1 y S3 de Instalaciones). Dentro de «raiz», las piezas
+     llevan data-arrastra="clave" y los sitios data-suelta="clave".
+     Con ratón o con el dedo se arrastran; también vale tocar la pieza
+     y luego su sitio (y con el teclado: Tab, Intro, Tab, Intro).
+     alSoltar(pieza, sitio, elSitio) decide qué pasa. Un sitio con
+     .quitar (una función) se vacía al tocarlo sin pieza elegida.
+     Clases simd-* en css/estilos.css («Simulaciones de arrastrar»). */
+  function arrastre(raiz, alSoltar) {
+    let elegida = null, recien = false;
+    function elige(p) {
+      if (elegida) { elegida.classList.remove('simd--elegida'); elegida.setAttribute('aria-pressed', 'false'); }
+      elegida = p;
+      if (p) { p.classList.add('simd--elegida'); p.setAttribute('aria-pressed', 'true'); }
+    }
+    function sitio(x, y) {
+      const e = document.elementFromPoint(x, y);
+      const h = e && e.closest('[data-suelta]');
+      return h && raiz.contains(h) ? h : null;
+    }
+    raiz.addEventListener('pointerdown', ev => {
+      const p = ev.target.closest('[data-arrastra]');
+      if (!p || p.disabled || ev.button > 0) return;
+      const x0 = ev.clientX, y0 = ev.clientY;
+      let fantasma = null, sobre = null;
+      function mueve(e) {
+        if (!fantasma) {
+          if (Math.hypot(e.clientX - x0, e.clientY - y0) < 8) return;
+          fantasma = p.cloneNode(true);
+          fantasma.removeAttribute('id');
+          fantasma.classList.add('simd-fantasma');
+          fantasma.setAttribute('aria-hidden', 'true');
+          fantasma.style.width = p.offsetWidth + 'px';
+          document.body.appendChild(fantasma);
+        }
+        fantasma.style.left = e.clientX + 'px';
+        fantasma.style.top = e.clientY + 'px';
+        if (e.clientY < 60) window.scrollBy(0, -12);
+        else if (e.clientY > window.innerHeight - 60) window.scrollBy(0, 12);
+        const h = sitio(e.clientX, e.clientY);
+        if (h !== sobre) {
+          if (sobre) sobre.classList.remove('simd--sobre');
+          if (h) h.classList.add('simd--sobre');
+          sobre = h;
+        }
+      }
+      function fin(e) {
+        window.removeEventListener('pointermove', mueve);
+        window.removeEventListener('pointerup', fin);
+        window.removeEventListener('pointercancel', fin);
+        if (sobre) sobre.classList.remove('simd--sobre');
+        if (!fantasma) return;
+        fantasma.remove();
+        recien = true;
+        setTimeout(() => { recien = false; }, 0);
+        elige(null);
+        const h = e.type === 'pointerup' ? sitio(e.clientX, e.clientY) : null;
+        if (h) alSoltar(p.dataset.arrastra, h.dataset.suelta, h);
+      }
+      window.addEventListener('pointermove', mueve);
+      window.addEventListener('pointerup', fin);
+      window.addEventListener('pointercancel', fin);
+    });
+    raiz.addEventListener('click', ev => {
+      if (recien) return;
+      const p = ev.target.closest('[data-arrastra]');
+      if (p) { if (!p.disabled) elige(elegida === p ? null : p); return; }
+      const h = ev.target.closest('[data-suelta]');
+      if (!h) return;
+      if (elegida) { const k = elegida.dataset.arrastra; elige(null); alSoltar(k, h.dataset.suelta, h); }
+      else if (typeof h.quitar === 'function') h.quitar();
+    });
+  }
+
+  /* Dibujos de trazo para las piezas (currentColor, 64 × 44). */
+  const RANURAS = n => Array.from({ length: n }, (_, i) => `<rect x="${8 + i * (48 / n)}" y="19" width="${48 / n - 1.6}" height="6"/>`).join('');
+  const DIBUJOS = {
+    router: '<path d="M18 20 14 6M46 20l4-14" stroke="currentColor" stroke-width="2.5"/><rect x="6" y="20" width="52" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="28" r="2" fill="currentColor"/><circle cx="24" cy="28" r="2" fill="currentColor"/>',
+    switch: '<rect x="3" y="14" width="58" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor">' + RANURAS(8) + '</g>',
+    hub: '<rect x="10" y="14" width="44" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/><g fill="currentColor"><rect x="16" y="19" width="5" height="6"/><rect x="25" y="19" width="5" height="6"/><rect x="34" y="19" width="5" height="6"/><rect x="43" y="19" width="5" height="6"/></g>',
+    ap: '<ellipse cx="32" cy="30" rx="20" ry="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 16q10-9 20 0M26 20q6-5 12 0" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+    pc: '<rect x="12" y="4" width="40" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M26 36h12M32 30v6" stroke="currentColor" stroke-width="2.5"/>',
+    portatil: '<rect x="14" y="8" width="36" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 36h52l-4-6H10z" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+    fibra: '<path d="M2 22h16" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><rect x="18" y="8" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="22" r="3" fill="currentColor"/>',
+    latiguillo: '<path d="M10 22c14-18 30 18 44 0" fill="none" stroke="currentColor" stroke-width="3"/><rect x="2" y="17" width="10" height="10" rx="2" fill="currentColor"/><rect x="52" y="17" width="10" height="10" rx="2" fill="currentColor"/>',
+    roseta: '<rect x="16" y="4" width="32" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="25" y="15" width="14" height="12" rx="1" fill="currentColor"/>',
+    fijo: '<circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="22" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M34 22h26" stroke="currentColor" stroke-width="3"/>',
+    panel: '<rect x="3" y="14" width="58" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="none" stroke="currentColor" stroke-width="1.6">' + RANURAS(8).replace(/height="6"/g, 'height="7"') + '</g>',
+    pasa: '<rect x="3" y="14" width="58" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 14v8M26 14v8M38 14v8M50 14v8" stroke="currentColor" stroke-width="2"/><path d="M8 26h48" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>',
+    switch48: '<rect x="3" y="12" width="58" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor">' + RANURAS(12).replace(/y="19"/g, 'y="15"').replace(/height="6"/g, 'height="5"') + RANURAS(12).replace(/y="19"/g, 'y="23"').replace(/height="6"/g, 'height="5"') + '</g>',
+    bandeja: '<path d="M3 30h58M3 30v-4M61 30v-4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="16" width="28" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>',
+    coaxial: '<path d="M4 22h40" stroke="currentColor" stroke-width="5"/><rect x="44" y="15" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M58 22h4" stroke="currentColor" stroke-width="2"/>',
+    regleta: '<rect x="4" y="15" width="56" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><circle cx="16" cy="22" r="3"/><circle cx="30" cy="22" r="3"/><circle cx="44" cy="22" r="3"/></g>'
+  };
+  function dibujo(k) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 64 44');
+    s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('class', 'simd-dibujo');
+    s.innerHTML = DIBUJOS[k] || '';
+    return s;
+  }
+  function pieza(clave, nombre, dib) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'simd-pieza';
+    b.dataset.arrastra = clave;
+    b.setAttribute('aria-pressed', 'false');
+    b.appendChild(dibujo(dib || clave));
+    const t = document.createElement('span');
+    t.textContent = nombre;
+    b.appendChild(t);
+    return b;
+  }
+  window.SIM_ARRASTRE = { activa: arrastre, dibujo, pieza };
+
   window.registrarLab('simulacion', labSimulacion);
 })();

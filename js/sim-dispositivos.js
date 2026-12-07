@@ -21,6 +21,8 @@
                      y a Internet.
      protege-empresa S9 «Protege la red de la empresa»: cortafuegos,
                      proxy y VPN.
+     conecta-oficina S10 «Conecta la oficina» (07/12/2026): se monta
+                     arrastrando; ver su bloque, al final del archivo.
 
    Notación de la unidad (Carles, 13/11/2026): MAC cortas (0A, 0B…)
    y puertos Fa1, Fa2… Sin colores nuevos: variables de siempre.
@@ -833,6 +835,233 @@
       pestanas();
       panel();
       revisa();
+    }
+  });
+})();
+
+
+/* ============================================================
+   Conecta la oficina (07/12/2026, S10 «Un mensaje de punta a punta»).
+   Se monta arrastrando (SIM_ARRASTRE, en js/simulador.js; clases
+   simd-* en css/estilos.css): el router donde llega la fibra, el
+   switch en el armario (el hub es la trampa), el punto de acceso en
+   el techo y los cables a las bocas del switch; el punto de acceso,
+   a una boca PoE (Fa7 y Fa8). Dato al azar: el nombre del wifi, que
+   solo sale en el portátil cuando todo está bien.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof window.registrarSimulacion !== 'function' || !window.SIM_ARRASTRE) return;
+  const A = window.SIM_ARRASTRE;
+  const PREG = 11;
+  const NOM = { router: 'Router', switch: 'Switch de 8 bocas', hub: 'Hub', ap: 'Punto de acceso' };
+  const SITIO = { router: 'calle', switch: 'armario', ap: 'techo' };
+  const DONDE = {
+    router: 'El router une la oficina con Internet: va donde llega la fibra de la calle.',
+    switch: 'El switch reparte a los PC: va en el armario, en el centro de la estrella.',
+    ap: 'El punto de acceso da el wifi: arriba, en el techo, para que llegue a todos.'
+  };
+  const CABLE = { pc1: 'PC 1', pc2: 'PC 2', pc3: 'PC 3', router: 'router', ap: 'punto de acceso' };
+  const ZONAS = [['calle', 'Entrada de la fibra'], ['armario', 'Armario de la oficina'], ['techo', 'Techo del pasillo']];
+  const POE = n => n >= 7;
+
+  registrarSimulacion('conecta-oficina', {
+    ventana: 'Gestoría · plano de la red',
+    mision: [
+      'Pon el router donde llega la fibra de la calle.',
+      'En el armario, el aparato que manda cada mensaje solo a su PC.',
+      'Conecta los tres PC y el router a bocas del switch.',
+      'Pon el punto de acceso en el techo, sin enchufe, y que el portátil tenga wifi.'
+    ],
+    final: `Apunta en tu cuaderno (pregunta ${PREG}): qué aparato has puesto en cada sitio y en qué boca del switch has conectado el punto de acceso. Debajo, el nombre del wifi.`,
+    dato: { pregunta: '¿Cómo se llama el wifi de la oficina?', generar: () => 'Gestoria-' + window.SIM_AZAR.codigo(3) },
+    crear(ctx) {
+      const { el } = ctx;
+      const raiz = el('div', 'simd');
+      ctx.pantalla.appendChild(raiz);
+      const st = { calle: null, armario: null, techo: null, con: {} };
+
+      const bandeja = el('div', 'simd-bandeja');
+      bandeja.appendChild(el('p', 'simd-bandeja__t', 'Arrastra cada aparato a su sitio (o tócalo y toca su sitio):'));
+      const piezas = ['router', 'switch', 'hub', 'ap'].map(k => { const b = A.pieza(k, NOM[k]); bandeja.appendChild(b); return b; });
+      raiz.appendChild(bandeja);
+
+      const escena = el('div', 'simd-escena');
+      const lineas = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      lineas.setAttribute('class', 'simd-lineas');
+      lineas.setAttribute('aria-hidden', 'true');
+      escena.appendChild(lineas);
+      const fila = el('div', 'simd-fila');
+      const hueco = {}, extra = {};
+      ZONAS.forEach(([z, t]) => {
+        const zona = el('div', 'simd-zona');
+        zona.appendChild(el('p', 'simd-zona__t', t));
+        const caja = el('div', 'simd-zona__caja');
+        if (z === 'calle') caja.appendChild(A.dibujo('fibra'));
+        const h = el('button', 'simd-hueco');
+        h.type = 'button';
+        h.dataset.suelta = z;
+        caja.appendChild(h);
+        zona.appendChild(caja);
+        const x = el('div', 'simd-zona__extra');
+        zona.appendChild(x);
+        fila.appendChild(zona);
+        hueco[z] = h; extra[z] = x;
+      });
+      escena.appendChild(fila);
+      const mesas = el('div', 'simd-mesas');
+      const mesa = {}, enchufe = {};
+      ['pc1', 'pc2', 'pc3'].forEach(k => {
+        const m = el('div', 'simd-mesa');
+        m.appendChild(A.dibujo('pc'));
+        m.appendChild(el('span', null, CABLE[k]));
+        const c = el('div');
+        m.appendChild(c);
+        mesas.appendChild(m);
+        mesa[k] = m; enchufe[k] = c;
+      });
+      const portatil = el('div', 'simd-mesa');
+      portatil.appendChild(A.dibujo('portatil'));
+      portatil.appendChild(el('span', null, 'Portátil'));
+      const wifi = el('span', 'simd-estado', 'Sin wifi');
+      portatil.appendChild(wifi);
+      mesas.appendChild(portatil);
+      escena.appendChild(mesas);
+      raiz.appendChild(escena);
+      const aviso = el('div');
+      aviso.setAttribute('aria-live', 'polite');
+      raiz.appendChild(aviso);
+      const avisa = (t, tipo) => { aviso.innerHTML = ''; if (t) aviso.appendChild(ctx.aviso(t, tipo || 'cuidado')); };
+
+      function clavija(k) {
+        if (st.con[k]) return el('span', 'simd-clavija simd-clavija--puesta', `Cable en Fa${st.con[k]}`);
+        const b = el('button', 'simd-clavija', `Cable del ${CABLE[k]} →`);
+        b.type = 'button';
+        b.dataset.arrastra = 'cable-' + k;
+        b.setAttribute('aria-pressed', 'false');
+        return b;
+      }
+      function bocas() {
+        const caja = el('div', 'simd-bocas');
+        for (let n = 1; n <= 8; n++) {
+          const quien = Object.keys(st.con).find(c => st.con[c] === n);
+          const b = el('button', 'simd-boca' + (POE(n) ? ' simd-boca--poe' : '') + (quien ? ' simd-boca--ocupada' : ''));
+          b.type = 'button';
+          b.dataset.suelta = 'boca-' + n;
+          b.dataset.n = n;
+          b.setAttribute('aria-label', `Boca Fa${n}${POE(n) ? ', con PoE' : ''}${quien ? ', ocupada por el ' + CABLE[quien] : ', libre'}`);
+          b.appendChild(el('span', 'simd-led'));
+          const t = el('span', null, 'Fa' + n);
+          t.setAttribute('translate', 'no');
+          b.appendChild(t);
+          if (POE(n)) b.appendChild(el('small', null, 'PoE'));
+          if (quien) b.quitar = () => { delete st.con[quien]; ctx.apunta(`Desconecto el ${CABLE[quien]} de Fa${n}.`); pinta(); };
+          caja.appendChild(b);
+        }
+        return caja;
+      }
+      function pinta() {
+        const hayS = st.armario === 'switch';
+        ZONAS.forEach(([z, t]) => {
+          const h = hueco[z], k = st[z];
+          h.innerHTML = '';
+          extra[z].innerHTML = '';
+          h.classList.toggle('simd-hueco--lleno', !!k);
+          if (!k) {
+            h.appendChild(el('span', null, 'Suelta aquí'));
+            h.setAttribute('aria-label', t + ': vacío');
+            h.quitar = null;
+            return;
+          }
+          h.appendChild(A.dibujo(k));
+          h.appendChild(el('span', null, NOM[k]));
+          h.setAttribute('aria-label', `${t}: ${NOM[k]}. Tócalo para quitarlo.`);
+          h.quitar = () => {
+            st[z] = null;
+            if (k === 'switch') st.con = {};
+            else delete st.con[k];
+            ctx.apunta(`Quito: ${NOM[k]}.`);
+            pinta();
+          };
+          if (k === 'switch') extra[z].appendChild(bocas());
+          else if (hayS) extra[z].appendChild(clavija(k));
+        });
+        ['pc1', 'pc2', 'pc3'].forEach(k => {
+          enchufe[k].innerHTML = '';
+          enchufe[k].appendChild(hayS ? clavija(k) : el('span', 'simd-estado', 'Sin switch'));
+        });
+        piezas.forEach(b => { b.disabled = [st.calle, st.armario, st.techo].includes(b.dataset.arrastra); });
+        const conWifi = st.calle === 'router' && hayS && !!st.con.router && st.techo === 'ap' && POE(st.con.ap || 0);
+        wifi.textContent = '';
+        if (conWifi) {
+          wifi.appendChild(document.createTextNode('Wi-Fi: '));
+          const n = el('strong', 'simd-dato', ctx.dato);
+          n.setAttribute('translate', 'no');
+          wifi.appendChild(n);
+        } else wifi.textContent = 'Sin wifi';
+        revisa(conWifi);
+        requestAnimationFrame(dibujaLineas);
+      }
+      function revisa(conWifi) {
+        const marcas = [
+          [st.calle === 'router', 'El router va donde llega la fibra: une la oficina con Internet.'],
+          [st.armario === 'switch', 'En el armario, el switch: manda cada mensaje solo a su PC.'],
+          [['pc1', 'pc2', 'pc3', 'router'].every(k => st.con[k]), 'Los tres PC y el router, al switch: una estrella.'],
+          [conWifi, `El punto de acceso coge la corriente por el cable (PoE, Fa${st.con.ap}). El portátil ya tiene wifi.`]
+        ];
+        marcas.forEach(([ok, t], i) => { if (ok) ctx.cumple(i, t); else ctx.deshace(i); });
+        if (marcas.every(m => m[0])) avisa('¡La oficina funciona! Todos tienen red y el portátil tiene wifi.', 'ok');
+      }
+      function dibujaLineas() {
+        if (!escena.isConnected) return;
+        const r = escena.getBoundingClientRect();
+        lineas.setAttribute('viewBox', `0 0 ${Math.max(1, r.width)} ${Math.max(1, r.height)}`);
+        lineas.innerHTML = Object.entries(st.con).map(([k, n]) => {
+          const a = k === 'router' ? hueco.calle : k === 'ap' ? hueco.techo : mesa[k];
+          const b = extra.armario.querySelector(`[data-n="${n}"]`);
+          if (!a || !b) return '';
+          const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+          const x1 = ra.left + ra.width / 2 - r.left, y1 = (k.startsWith('pc') ? ra.top : ra.bottom) - r.top;
+          const x2 = rb.left + rb.width / 2 - r.left, y2 = (k.startsWith('pc') ? rb.bottom : rb.top) - r.top;
+          const my = (y1 + y2) / 2;
+          return `<path d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}" class="simd-cable${k === 'ap' ? ' simd-cable--poe' : ''}"/>`;
+        }).join('');
+      }
+      if (typeof ResizeObserver === 'function') new ResizeObserver(() => dibujaLineas()).observe(escena);
+
+      A.activa(raiz, (k, d) => {
+        avisa('');
+        if (k.startsWith('cable-')) {
+          const c = k.slice(6);
+          if (!d.startsWith('boca-')) { ctx.falla(`El cable del ${CABLE[c]} va a una boca del switch.`); return; }
+          const n = +d.slice(5);
+          if (Object.values(st.con).includes(n)) { ctx.falla(`Fa${n} ya está ocupada.`); avisa('Esa boca ya tiene un cable. Usa otra.'); return; }
+          if (c === 'ap' && !POE(n)) {
+            ctx.falla(`Punto de acceso en Fa${n}: no se enciende.`);
+            avisa('El punto de acceso está en el techo y no tiene enchufe. Esta boca no le da corriente: busca una que sí.');
+            return;
+          }
+          st.con[c] = n;
+          ctx.apunta(`Conecto el ${CABLE[c]} a Fa${n}.`);
+          pinta();
+          return;
+        }
+        if (!SITIO[k] && k !== 'hub') return;
+        if (!ZONAS.some(([z]) => z === d)) return;
+        if (st[d]) { ctx.falla('Ahí ya hay un aparato.'); avisa('Ese sitio ya está ocupado. Toca el aparato para quitarlo.'); return; }
+        if (k === 'hub') {
+          ctx.falla(`Pongo el hub en «${ZONAS.find(([z]) => z === d)[1]}»: no vale.`);
+          avisa(d === 'armario'
+            ? 'El hub repite cada mensaje a todos los PC: chocan y todos se enteran de todo. Aquí va otro aparato.'
+            : 'El hub no va ahí.');
+          return;
+        }
+        if (SITIO[k] !== d) { ctx.falla(`${NOM[k]}: no va ahí.`); avisa(DONDE[k]); return; }
+        st[d] = k;
+        ctx.apunta(`Pongo el ${NOM[k].toLowerCase()}.`);
+        pinta();
+      });
+      pinta();
     }
   });
 })();

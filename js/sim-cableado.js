@@ -20,22 +20,30 @@
                     llenar un armario de 12 U con paneles, pasahilos,
                     switches, bandeja y regleta. Comprueba el 25 % de
                     margen, las bocas de switch, un pasahilos debajo de
-                    cada panel, la regleta abajo y que quepa.
+                    cada panel y la regleta abajo. Desde el 07/12/2026
+                    se monta arrastrando (SIM_ARRASTRE, js/simulador.js)
+                    y lleva dato al azar: la etiqueta del armario.
+     camino-cable   S1 «Del PC al switch» (07/12/2026): arrastrar
+                    latiguillo, toma, cable fijo, panel y latiguillo a
+                    su sitio (coaxial y regleta de trampa) y tocar en el
+                    panel la boca de la etiqueta de la toma. Dato al
+                    azar: la boca del switch que se enciende.
    ============================================================ */
 
 (function () {
   'use strict';
-  if (typeof window === 'undefined' || typeof window.registrarSimulacion !== 'function' || !window.LAB) return;
+  if (typeof window === 'undefined' || typeof window.registrarSimulacion !== 'function' || !window.LAB || !window.SIM_ARRASTRE) return;
   const { el, boton } = window.LAB;
-  const PREG = { armario: 5 };
+  const A = window.SIM_ARRASTRE;
+  const PREG = { armario: 5, camino: 6 };
   const TOTAL_U = 12;
   const PIEZAS = {
-    panel: { nombre: 'Panel de parcheo de 24', corto: 'Panel 24', bocas: 24 },
-    pasa: { nombre: 'Pasahilos', corto: 'Pasahilos' },
-    sw24: { nombre: 'Switch de 24 bocas', corto: 'Switch 24', bocasSw: 24 },
-    sw48: { nombre: 'Switch de 48 bocas', corto: 'Switch 48', bocasSw: 48 },
-    bandeja: { nombre: 'Bandeja con el router', corto: 'Bandeja + router' },
-    regleta: { nombre: 'Regleta de enchufes', corto: 'Regleta' }
+    panel: { nombre: 'Panel de parcheo de 24', corto: 'Panel 24', dib: 'panel' },
+    pasa: { nombre: 'Pasahilos', corto: 'Pasahilos', dib: 'pasa' },
+    sw24: { nombre: 'Switch de 24 bocas', corto: 'Switch 24', bocasSw: 24, dib: 'switch' },
+    sw48: { nombre: 'Switch de 48 bocas', corto: 'Switch 48', bocasSw: 48, dib: 'switch48' },
+    bandeja: { nombre: 'Bandeja con el router', corto: 'Bandeja + router', dib: 'bandeja' },
+    regleta: { nombre: 'Regleta de enchufes', corto: 'Regleta', dib: 'regleta' }
   };
   const PLANTAS = [12, 14, 16, 18, 20, 22, 30, 34, 36];
 
@@ -44,119 +52,292 @@
     if (texto) caja.appendChild(ctx.aviso(texto, tipo));
   }
 
+  /* ---------- Monta el armario (S3), arrastrando desde el 07/12/2026 ---------- */
   registrarSimulacion('monta-armario', {
     ventana: 'Armario de la planta · 12 U',
     mision: [
       'Pon bocas de panel para todas las tomas, con el 25 % de margen.',
       'Pon bocas de switch para todas esas bocas de panel.',
       'Debajo de cada panel, un pasahilos.',
-      'Añade la bandeja del router y la regleta, abajo del todo, sin pasarte de 12 U.'
+      'Añade la bandeja del router y la regleta, abajo del todo.'
     ],
-    final: `Apunta en tu cuaderno (pregunta ${PREG.armario}): cuántas tomas tenía la planta, cuántas bocas has preparado con el margen, qué has puesto en el armario de arriba abajo y cuántas U has usado.`,
+    final: `Apunta en tu cuaderno (pregunta ${PREG.armario}): cuántas tomas tenía la planta, cuántas bocas has preparado con el margen, qué has puesto en el armario de arriba abajo y cuántas U has usado. Debajo, la etiqueta del armario.`,
+    dato: { pregunta: '¿Qué etiqueta tiene tu armario?', generar: () => 'AP' + window.SIM_AZAR.entre(1, 4) + '-' + window.SIM_AZAR.codigo(2) },
     crear(ctx) {
-      const { pantalla } = ctx;
+      const raiz = el('div', 'simd');
+      ctx.pantalla.appendChild(raiz);
       let tomas = 0, rack = [];
       const ayuda = el('p', 'sim__ayuda', '');
-      pantalla.appendChild(ayuda);
+      raiz.appendChild(ayuda);
       const dos = el('div', 'sim__dos');
-      pantalla.appendChild(dos);
+      raiz.appendChild(dos);
       const izq = el('div', 'sim__ajustes'), der = el('div', 'sim__ajustes');
       dos.appendChild(izq);
       dos.appendChild(der);
-      izq.appendChild(el('p', 'sim__h', 'Añade, de arriba abajo'));
-      Object.entries(PIEZAS).forEach(([k, p]) => {
-        const b = boton('+ ' + p.nombre);
-        b.addEventListener('click', () => {
-          if (rack.length >= TOTAL_U) { avisa(aviso, ctx, 'El armario ya está lleno: 12 U. Quita algo.', 'cuidado'); return; }
-          rack.push(k);
-          ctx.apunta(`Añado: ${p.nombre}.`);
-          revisa();
-        });
-        izq.appendChild(b);
-      });
+      const bandeja = el('div', 'simd-bandeja');
+      bandeja.appendChild(el('p', 'simd-bandeja__t', 'Arrastra cada pieza a una U del armario (o tócala y toca la U). Hay de todas las que quieras.'));
+      Object.entries(PIEZAS).forEach(([k, p]) => bandeja.appendChild(A.pieza(k, p.nombre, p.dib)));
+      izq.appendChild(bandeja);
       const fila = el('div', 'lab__fila');
-      const bQuita = boton('Quitar la última');
+      const bVacia = boton('Vaciar el armario');
       const bOtra = boton('Otra planta');
-      fila.appendChild(bQuita);
+      fila.appendChild(bVacia);
       fila.appendChild(bOtra);
       izq.appendChild(fila);
-      der.appendChild(el('p', 'sim__h', 'El armario'));
-      const armario = el('ol');
-      armario.setAttribute('aria-label', 'Contenido del armario, de arriba abajo');
-      armario.style.cssText = 'list-style:none;margin:0;padding:0.3rem;border:2px solid var(--border);border-radius:6px;font-family:var(--font-mono, monospace);font-size:0.85rem;';
-      der.appendChild(armario);
       const cuenta = el('p', 'sim__etiqueta', '');
-      der.appendChild(cuenta);
+      izq.appendChild(cuenta);
+      der.appendChild(el('p', 'sim__h', 'El armario, de arriba abajo'));
+      const etiqueta = el('p', 'simd-etiqueta', '');
+      der.appendChild(etiqueta);
+      const armario = el('ol', 'simd-rack');
+      armario.setAttribute('aria-label', 'Armario de 12 U, de arriba abajo');
+      der.appendChild(armario);
       const aviso = el('div');
       aviso.setAttribute('aria-live', 'polite');
-      pantalla.appendChild(aviso);
+      raiz.appendChild(aviso);
 
       function nueva() {
         let n;
         do { n = PLANTAS[Math.floor(Math.random() * PLANTAS.length)]; } while (n === tomas);
         tomas = n;
-        rack = [];
+        rack = new Array(TOTAL_U).fill(null);
         ayuda.innerHTML = '';
         ayuda.append('Esta planta tiene ');
-        const s = document.createElement('strong');
-        s.textContent = `${tomas} tomas`;
-        ayuda.append(s, '. Monta su armario de 12 U de arriba abajo: cada botón añade una pieza de 1 U debajo de la anterior.');
-        [0, 1, 2, 3].forEach(i => ctx.deshace(i));
+        ayuda.appendChild(el('strong', null, `${tomas} tomas`));
+        ayuda.append('. Monta su armario de 12 U: cada pieza ocupa 1 U. Para quitar una, tócala en el armario.');
         avisa(aviso, ctx, '');
         revisa();
       }
 
       function pinta() {
         armario.innerHTML = '';
-        for (let u = 0; u < TOTAL_U; u++) {
-          const li = document.createElement('li');
-          const k = rack[u];
-          li.style.cssText = 'display:flex;gap:0.6rem;padding:0.15rem 0.4rem;border-bottom:1px dashed var(--border);' + (k ? 'background:color-mix(in srgb, var(--accent) 16%, transparent);' : 'opacity:0.55;');
-          const n = el('span', '', `U${u + 1}`);
-          n.style.minWidth = '2.4rem';
-          li.appendChild(n);
-          li.appendChild(el('span', '', k ? PIEZAS[k].corto : '—'));
+        rack.forEach((k, u) => {
+          const li = el('li');
+          const b = el('button', 'simd-u' + (k ? ' simd-u--llena' : ''));
+          b.type = 'button';
+          b.dataset.suelta = 'u-' + u;
+          b.appendChild(el('span', 'simd-u__n', 'U' + (u + 1)));
+          if (k) {
+            b.appendChild(A.dibujo(PIEZAS[k].dib));
+            b.appendChild(el('span', null, PIEZAS[k].corto));
+            b.setAttribute('aria-label', `U${u + 1}: ${PIEZAS[k].nombre}. Tócala para quitarla.`);
+            b.quitar = () => { rack[u] = null; ctx.apunta(`Quito de U${u + 1}: ${PIEZAS[k].nombre}.`); avisa(aviso, ctx, ''); revisa(); };
+          } else {
+            b.appendChild(el('span', 'simd-u__vacia', 'vacía'));
+            b.setAttribute('aria-label', `U${u + 1}: vacía`);
+          }
+          li.appendChild(b);
           armario.appendChild(li);
-        }
+        });
       }
 
       function revisa() {
         pinta();
+        const puestas = rack.filter(Boolean);
         const necesarias = Math.ceil(tomas * 1.25);
-        const bocasPanel = rack.filter(k => k === 'panel').length * 24;
-        const bocasSw = rack.reduce((a, k) => a + (PIEZAS[k].bocasSw || 0), 0);
-        cuenta.textContent = `Usadas ${rack.length} de 12 U · bocas de panel: ${bocasPanel} · bocas de switch: ${bocasSw}`;
+        const bocasPanel = puestas.filter(k => k === 'panel').length * 24;
+        const bocasSw = puestas.reduce((a, k) => a + (PIEZAS[k].bocasSw || 0), 0);
+        cuenta.textContent = `Usadas ${puestas.length} de 12 U · bocas de panel: ${bocasPanel} · bocas de switch: ${bocasSw}`;
         const paneles = rack.map((k, i) => [k, i]).filter(([k]) => k === 'panel');
+        const ultimaU = rack.reduce((a, k, i) => (k ? i : a), -1);
         const okPanel = bocasPanel >= necesarias;
         const okSw = okPanel && bocasSw >= necesarias;
         const okPasa = paneles.length > 0 && paneles.every(([, i]) => rack[i + 1] === 'pasa');
-        const okFinal = rack.includes('bandeja') && rack[rack.length - 1] === 'regleta' && rack.filter(k => k === 'regleta').length === 1 && rack.length <= TOTAL_U;
+        const okFinal = puestas.includes('bandeja') && puestas.filter(k => k === 'regleta').length === 1 && rack[ultimaU] === 'regleta';
         const marcas = [okPanel, okSw, okPasa, okFinal];
         const textos = [
           `Bocas de panel: ${bocasPanel}, y hacían falta ${necesarias} (${tomas} + 25 %).`,
           `Bocas de switch: ${bocasSw}.`,
           'Cada panel tiene su pasahilos debajo.',
-          `Bandeja y regleta puestas; ${rack.length} U de 12.`
+          `Bandeja y regleta puestas; ${puestas.length} U de 12.`
         ];
-        marcas.forEach((m, i) => { if (m) { if (!ctx.hecho(i)) ctx.cumple(i, textos[i]); } else ctx.deshace(i); });
-        if (!rack.length) return;
-        if (marcas.every(Boolean)) { avisa(aviso, ctx, '¡Armario montado! Todo cabe y cada cosa está en su sitio.', 'ok'); return; }
-        const ultima = rack[rack.length - 1];
-        let t = '';
-        if (ultima === 'panel' || (ultima !== 'pasa' && paneles.some(([, i]) => rack[i + 1] && rack[i + 1] !== 'pasa'))) t = 'Debajo de un panel va un pasahilos: si no, los latiguillos cuelgan por delante del switch.';
-        else if (bocasPanel > 0 && bocasPanel < necesarias) t = `Te faltan bocas de panel: necesitas ${necesarias} (${tomas} tomas + 25 % de margen).`;
-        else if (rack.includes('regleta') && ultima !== 'regleta') t = 'La regleta va abajo del todo: los cables de corriente, lejos de los de datos.';
-        avisa(aviso, ctx, t, 'cuidado');
+        marcas.forEach((m, i) => { if (m) ctx.cumple(i, textos[i]); else ctx.deshace(i); });
+        etiqueta.textContent = '';
+        if (marcas.every(Boolean)) {
+          etiqueta.append('Etiqueta del armario: ');
+          const d = el('strong', 'simd-dato', ctx.dato);
+          d.setAttribute('translate', 'no');
+          etiqueta.appendChild(d);
+          avisa(aviso, ctx, '¡Armario montado! Todo cabe y cada cosa está en su sitio. Ya tiene etiqueta.', 'ok');
+        }
       }
 
-      bQuita.addEventListener('click', () => {
-        if (!rack.length) return;
-        const k = rack.pop();
-        ctx.apunta(`Quito: ${PIEZAS[k].nombre}.`);
+      function pista() {
+        const necesarias = Math.ceil(tomas * 1.25);
+        const bocasPanel = rack.filter(k => k === 'panel').length * 24;
+        if (rack.some((k, i) => k === 'panel' && rack[i + 1] && rack[i + 1] !== 'pasa')) return 'Debajo de un panel va un pasahilos: si no, los latiguillos cuelgan por delante del switch.';
+        if (rack.filter(k => k === 'regleta').length > 1) return 'Con una regleta basta.';
+        const ultimaU = rack.reduce((a, k, i) => (k ? i : a), -1);
+        if (rack.includes('regleta') && rack[ultimaU] !== 'regleta') return 'La regleta va abajo del todo: los cables de corriente, lejos de los de datos.';
+        if (bocasPanel > 0 && bocasPanel < necesarias) return `Te faltan bocas de panel: necesitas ${necesarias} (${tomas} tomas + 25 % de margen).`;
+        return '';
+      }
+
+      A.activa(raiz, (k, d) => {
+        if (!PIEZAS[k] || !d.startsWith('u-')) return;
+        const u = +d.slice(2);
+        if (rack[u]) { ctx.falla(`U${u + 1} ya está ocupada.`); avisa(aviso, ctx, 'Esa U ya está ocupada. Toca la pieza para quitarla, o suelta en una vacía.', 'cuidado'); return; }
+        rack[u] = k;
+        ctx.apunta(`U${u + 1}: ${PIEZAS[k].nombre}.`);
+        avisa(aviso, ctx, '');
         revisa();
+        if (!ctx.hecho(3) || !ctx.hecho(2)) { const t = pista(); if (t) avisa(aviso, ctx, t, 'cuidado'); }
       });
+      bVacia.addEventListener('click', () => { rack = new Array(TOTAL_U).fill(null); ctx.apunta('Vacío el armario.'); avisa(aviso, ctx, ''); revisa(); });
       bOtra.addEventListener('click', () => { ctx.apunta('Otra planta.'); nueva(); });
       nueva();
+    }
+  });
+
+  /* ---------- Del PC al switch (S1), 07/12/2026 ---------- */
+  const CAMINO = [
+    { id: 's1', quiere: 'latiguillo', lugar: 'Del PC a la pared' },
+    { id: 's2', quiere: 'roseta', lugar: 'En la pared' },
+    { id: 's3', quiere: 'fijo', lugar: 'Por la canaleta' },
+    { id: 's4', quiere: 'panel', lugar: 'En el armario' },
+    { id: 's5', quiere: 'latiguillo', lugar: 'Del panel al switch' }
+  ];
+  const NOM = { latiguillo: 'Latiguillo', roseta: 'Toma RJ-45 (roseta)', fijo: 'Cable fijo (de bobina)', panel: 'Panel de parcheo', coaxial: 'Cable coaxial', regleta: 'Regleta' };
+  const PORQUE = {
+    fijo: 'El cable fijo es rígido: si lo mueves cada día, se rompe. Va escondido por la canaleta, de la toma al panel.',
+    latiguillo: 'El latiguillo es para lo que se mueve: del PC a la pared y del panel al switch.',
+    roseta: 'La toma va en la pared: es donde enchufas el PC.',
+    panel: 'El panel de parcheo va en el armario: allí llegan todos los cables fijos.',
+    coaxial: 'El coaxial es el cable de la antena de la tele. Aquí no va.',
+    regleta: 'La regleta da corriente, no lleva datos.'
+  };
+
+  registrarSimulacion('camino-cable', {
+    ventana: 'Taller · del puesto al armario',
+    mision: [
+      'Del PC a la pared, el cable que se puede mover.',
+      'En la pared, la toma; por la canaleta, el cable fijo.',
+      'En el armario, el panel de parcheo y el cable hasta el switch.',
+      'En el panel, la boca que dice la etiqueta de la toma.'
+    ],
+    final: `Apunta en tu cuaderno (pregunta ${PREG.camino}): las piezas del camino, en orden, del PC al switch. Debajo, la boca del switch que se ha encendido.`,
+    dato: { pregunta: '¿En qué boca del switch se ha encendido la luz?', generar: () => String(window.SIM_AZAR.entre(2, 23)) },
+    crear(ctx) {
+      const raiz = el('div', 'simd');
+      ctx.pantalla.appendChild(raiz);
+      const st = {};
+      const etq = window.SIM_AZAR.entre(1, 12);
+      let boca = null;
+
+      const bandeja = el('div', 'simd-bandeja');
+      bandeja.appendChild(el('p', 'simd-bandeja__t', 'Arrastra cada pieza a su sitio del camino (o tócala y toca su sitio):'));
+      const piezas = ['latiguillo', 'roseta', 'fijo', 'panel', 'coaxial', 'regleta'].map(k => { const b = A.pieza(k, NOM[k]); bandeja.appendChild(b); return b; });
+      raiz.appendChild(bandeja);
+      const camino = el('div', 'simd-camino');
+      const pc = el('div', 'simd-fijo');
+      pc.appendChild(A.dibujo('pc'));
+      pc.appendChild(el('span', null, 'PC'));
+      camino.appendChild(pc);
+      const hueco = {};
+      CAMINO.forEach(h => {
+        const c = el('div', 'simd-paso');
+        const b = el('button', 'simd-hueco');
+        b.type = 'button';
+        b.dataset.suelta = h.id;
+        c.appendChild(b);
+        c.appendChild(el('span', 'simd-lugar', h.lugar));
+        camino.appendChild(c);
+        hueco[h.id] = b;
+      });
+      const sw = el('div', 'simd-fijo');
+      sw.appendChild(A.dibujo('switch'));
+      sw.appendChild(el('span', null, 'Switch'));
+      const luz = el('span', 'simd-estado', 'Sin luz');
+      sw.appendChild(luz);
+      camino.appendChild(sw);
+      raiz.appendChild(camino);
+      const panel = el('div');
+      raiz.appendChild(panel);
+      const aviso = el('div');
+      aviso.setAttribute('aria-live', 'polite');
+      raiz.appendChild(aviso);
+
+      function pinta() {
+        CAMINO.forEach(h => {
+          const b = hueco[h.id], k = st[h.id];
+          b.innerHTML = '';
+          b.classList.toggle('simd-hueco--lleno', !!k);
+          if (!k) { b.appendChild(el('span', null, 'Suelta aquí')); b.setAttribute('aria-label', h.lugar + ': vacío'); b.quitar = null; return; }
+          b.appendChild(A.dibujo(k));
+          b.appendChild(el('span', null, NOM[k]));
+          if (k === 'roseta') {
+            const e = el('span', 'simd-estado', 'Etiqueta: ');
+            e.appendChild(el('strong', null, String(etq)));
+            b.appendChild(e);
+          }
+          b.setAttribute('aria-label', `${h.lugar}: ${NOM[k]}${k === 'roseta' ? ', etiqueta ' + etq : ''}. Tócalo para quitarlo.`);
+          b.quitar = () => { delete st[h.id]; if (h.id === 's4') boca = null; ctx.apunta(`Quito: ${NOM[k].toLowerCase()}.`); avisa(aviso, ctx, ''); pinta(); };
+        });
+        const lat = ['s1', 's5'].filter(s => st[s] === 'latiguillo').length;
+        piezas.forEach(b => {
+          const k = b.dataset.arrastra;
+          b.disabled = k === 'latiguillo' ? lat >= 2 : Object.values(st).includes(k);
+        });
+        panel.innerHTML = '';
+        if (st.s4 === 'panel') {
+          const z = el('div', 'simd-zona');
+          z.appendChild(el('p', 'simd-zona__t', 'Panel de parcheo: toca la boca a la que llega el cable fijo de la toma'));
+          const fila = el('div', 'simd-panel');
+          for (let n = 1; n <= 12; n++) {
+            const b = el('button', 'simd-boca' + (boca === n ? ' simd-boca--ocupada' : ''));
+            b.type = 'button';
+            b.appendChild(el('span', 'simd-led'));
+            b.appendChild(el('span', null, String(n)));
+            b.setAttribute('aria-label', `Boca ${n} del panel${boca === n ? ', elegida' : ''}`);
+            b.addEventListener('click', () => elige(n));
+            fila.appendChild(b);
+          }
+          z.appendChild(fila);
+          panel.appendChild(z);
+        }
+        const bien = CAMINO.every(h => st[h.id] === h.quiere);
+        const todo = bien && boca === etq;
+        luz.textContent = '';
+        if (todo) {
+          luz.append('Luz en la boca ');
+          const d = el('strong', 'simd-dato', ctx.dato);
+          d.setAttribute('translate', 'no');
+          luz.appendChild(d);
+        } else luz.textContent = 'Sin luz';
+        const marcas = [
+          [st.s1 === 'latiguillo', 'Del PC a la pared, latiguillo: se puede mover.'],
+          [st.s2 === 'roseta' && st.s3 === 'fijo', 'Toma en la pared y cable fijo por la canaleta.'],
+          [st.s4 === 'panel' && st.s5 === 'latiguillo', 'Panel en el armario y latiguillo hasta el switch.'],
+          [todo, `Toma ${etq} = boca ${etq} del panel. El switch enciende la luz.`]
+        ];
+        marcas.forEach(([ok, t], i) => { if (ok) ctx.cumple(i, t); else ctx.deshace(i); });
+        if (todo) avisa(aviso, ctx, '¡Camino montado! El PC ya llega al switch.', 'ok');
+      }
+      function elige(n) {
+        avisa(aviso, ctx, '');
+        if (st.s2 !== 'roseta') { avisa(aviso, ctx, 'Primero pon la toma en la pared: su etiqueta te dice la boca del panel.', 'cuidado'); return; }
+        if (n !== etq) {
+          boca = null;
+          ctx.falla(`Boca ${n} del panel: no es la de la toma.`);
+          avisa(aviso, ctx, 'Mira la etiqueta de la toma: en el panel, la boca con el mismo número.', 'cuidado');
+          pinta();
+          return;
+        }
+        boca = n;
+        ctx.apunta(`En el panel, la boca ${n}: la misma que la toma.`);
+        pinta();
+      }
+      A.activa(raiz, (k, d) => {
+        avisa(aviso, ctx, '');
+        const h = CAMINO.find(x => x.id === d);
+        if (!h || !NOM[k]) return;
+        if (st[d]) { ctx.falla('Ese sitio ya está ocupado.'); avisa(aviso, ctx, 'Ese sitio ya tiene una pieza. Tócala para quitarla.', 'cuidado'); return; }
+        if (h.quiere !== k) { ctx.falla(`${NOM[k]} ${h.lugar.toLowerCase()}: no.`); avisa(aviso, ctx, PORQUE[k], 'cuidado'); return; }
+        st[d] = k;
+        ctx.apunta(`${h.lugar}: ${NOM[k].toLowerCase()}.`);
+        pinta();
+      });
+      pinta();
     }
   });
 })();
