@@ -7,8 +7,18 @@
      · «Actividad de clase»: entregas sin corregir, notas puestas sin
        enviar y quién ha visto el próximo aviso. No hay «conectados»:
        el campus no lo apunta (decidido con Carles, 03/12/2026).
+     · «Desde tu última conexión» (07/12/2026): quién no ha entregado,
+       notas bajas que propone la IA, respuestas «⚠ parece IA» y
+       sesiones con parte de cuaderno por completar. «Última conexión»
+       = la última vez que abrió el escritorio un día anterior
+       (marcar_visita(), supabase/13-resumen-errores.sql): el lunes
+       sale el viernes y el fin de semana; tras un puente, el puente.
+       Si vuelve a entrar el mismo día, el resumen no se vacía.
+     · Ventana «Errores» (07/12/2026): los errores más frecuentes de
+       cada unidad terminada (tabla errores_unidad, los escribe la
+       corrección nocturna, supabase/correccion-ia.gs).
      · Dock: Poner notas (revisar.html, con el globo de sin corregir),
-       Cuaderno, Avisos y Fondo (ventana para elegir el fondo
+       Cuaderno, Errores, Avisos y Fondo (ventana para elegir el fondo
        de la entrada: tabla ajustes, clave fondo_entrada,
        supabase/04-ajustes.sql; lo lee js/entrar-aspecto.js).
    Todo lo que viene de la base de datos se pinta con textContent.
@@ -114,6 +124,264 @@
       caja.appendChild(cifra('0', 'avisos pendientes', 'avisos.html'));
     }
     avisar('');
+    resumen(sb).catch(err => { console.warn('[campus resumen]', err); });
+  }
+
+  /* ---------- Desde tu última conexión (07/12/2026) ---------- */
+  const NOMBRE_ASIG = { operaciones: 'Operaciones', instalaciones: 'Instalaciones', proyecto: 'Proyecto' };
+  const BAJA = 5;          // nota de la IA por debajo de esto = «nota baja»
+  const MAX_FILAS = 6;     // filas a la vista en cada bloque; el resto, «y N más»
+  const isoDia = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const coma = (x) => String(Math.round(Number(x) * 10) / 10).replace('.', ',');
+
+  /* Sin 13-resumen-errores.sql: la misma regla, pero en este navegador. */
+  function visitaLocal() {
+    const CLAVE = 'ob-campus-visita-profe';
+    const ahora = new Date().toISOString();
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { /* nada */ }
+    let desde;
+    if (!v) desde = new Date(Date.now() - 86400000).toISOString();
+    else if (isoDia(new Date(v.ultima)) < HOY) desde = v.ultima;
+    else desde = v.desde;
+    try { localStorage.setItem(CLAVE, JSON.stringify({ ultima: ahora, desde })); } catch (e) { /* nada */ }
+    return desde;
+  }
+  async function marcarVisita(sb) {
+    try {
+      const r = await sb.rpc('marcar_visita');
+      if (!r.error && r.data) return r.data;
+    } catch (e) { /* sin la función */ }
+    return visitaLocal();
+  }
+  function cuandoLargo(iso) {
+    const d = new Date(iso);
+    const ayer = new Date(); ayer.setDate(ayer.getDate() - 1);
+    const hora = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    if (isoDia(d) === HOY) return 'hoy, ' + hora;
+    if (isoDia(d) === isoDia(ayer)) return 'ayer, ' + hora;
+    return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()] + ', ' + hora;
+  }
+
+  /* ¿La sesión tiene parte en el cuaderno? Igual que revisar.html. */
+  const cacheCurso = {}, cacheCuaderno = {};
+  async function conCuaderno(asig, id) {
+    if (cacheCuaderno[id] !== undefined) return cacheCuaderno[id];
+    try {
+      const curso = cacheCurso[asig] || (cacheCurso[asig] = await (await fetch('data/curso-' + encodeURIComponent(asig) + '.json')).json());
+      const u = (curso.unidades || []).find(x => (x.sesiones || []).includes(id));
+      if (!u) return (cacheCuaderno[id] = false);
+      const html = await (await fetch('data/' + encodeURIComponent(asig) + '/' + encodeURIComponent(u.id) + '/' + encodeURIComponent(id) + '.html')).text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      return (cacheCuaderno[id] = [...doc.querySelectorAll('[data-campus="cuaderno"]')].some(x => !x.closest('.papel--extra')));
+    } catch (e) { return (cacheCuaderno[id] = false); }
+  }
+
+  function bloque(clase, titulo, filas, vacio) {
+    const d = el('details', 'esc-res esc-res--' + clase);
+    if (filas.length) d.open = true;
+    const s = el('summary');
+    s.append(el('span', 'esc-res__t', titulo), el('span', 'esc-res__n', String(filas.length)));
+    d.appendChild(s);
+    const caja = el('div', 'esc-res__filas');
+    if (!filas.length) caja.appendChild(el('p', 'esc-res__vacio', vacio));
+    filas.slice(0, MAX_FILAS).forEach(f => caja.appendChild(f));
+    if (filas.length > MAX_FILAS) {
+      const mas = el('button', 'esc-res__mas', 'Ver ' + (filas.length - MAX_FILAS) + ' más');
+      mas.type = 'button';
+      mas.addEventListener('click', () => { filas.slice(MAX_FILAS).forEach(f => caja.insertBefore(f, mas)); mas.remove(); });
+      caja.appendChild(mas);
+    }
+    d.appendChild(caja);
+    return d;
+  }
+  function fila(href, principal, detalle, dato) {
+    const a = el(href ? 'a' : 'div', 'esc-fila esc-res__fila');
+    if (href) a.href = href;
+    const t = el('span');
+    t.append(el('b', '', principal), el('span', '', detalle));
+    a.appendChild(t);
+    if (dato) a.appendChild(el('span', 'esc-res__dato', dato));
+    return a;
+  }
+
+  async function resumen(sb) {
+    const cal = window.calendarioRitmo;
+    const desde = await marcarVisita(sb);
+    const desdeDia = isoDia(new Date(desde));
+    const [e, n, ia, li, ma, gr, aj, er] = await Promise.all([
+      sb.from('entregas').select('correo, asignatura_id, sesion_id'),
+      sb.from('notas').select('correo, asignatura_id, sesion_id, nota, enviada, nota_ia, puntos_profesor, ia_corregida'),
+      sb.from('correccion_ia').select('correo, sesion_id, pregunta, corregida, mitad').eq('parece_ia', true).gte('corregida', desde),
+      sb.from('lista_clase').select('correo, nombre, rol, grupo_id'),
+      sb.from('matriculas').select('correo, asignatura_id'),
+      sb.from('grupos').select('id, nombre'),
+      sb.from('ajustes').select('valor').eq('clave', 'grupos_calendario').maybeSingle(),
+      sb.from('errores_unidad').select('asignatura_id, unidad_id, grupo_id, titulo, generado').gte('generado', desde)
+    ]);
+    if (e.error || li.error) throw e.error || li.error;
+    const nombre = {};
+    li.data.forEach(x => { nombre[x.correo] = x.nombre || x.correo; });
+    const nombreGrupo = {};
+    (gr.data || []).forEach(g => { nombreGrupo[g.id] = g.nombre; });
+    let mapa = {};
+    try { if (aj && !aj.error && aj.data) mapa = JSON.parse(aj.data.valor) || {}; } catch (x) { /* sin mapa */ }
+    /* Una nota puesta sin entrega en la web (lo hizo en papel) cuenta como entregada. */
+    const entregada = new Set(e.data.map(x => x.correo + '|' + x.sesion_id)
+      .concat((n.data || []).filter(x => x.nota !== null).map(x => x.correo + '|' + x.sesion_id)));
+    const titulo = (asig, id) => { const c = cal && cal.datos(asig); return (c && c.sesiones[id] && c.sesiones[id].titulo) || id; };
+    const asigDe = {};
+    e.data.forEach(x => { asigDe[x.sesion_id] = x.asignatura_id; });
+    (n.data || []).forEach(x => { if (x.asignatura_id) asigDe[x.sesion_id] = x.asignatura_id; });
+
+    /* 1. No han entregado: sesiones del calendario de cada grupo entre
+       el día de la última conexión y ayer (la de hoy aún está a
+       tiempo, hasta las 23:59). Si nadie del grupo la ha entregado,
+       no sale: o no se hizo o no tenía preguntas (y no cuenta). */
+    const faltan = [];
+    if (cal) {
+      cal.asignaturasConCalendario().forEach(asig => {
+        const c = cal.datos(asig);
+        const conGrupos = cal.tieneGrupos(asig);
+        const ids = conGrupos ? c.grupos.map(g => g.id) : [];
+        const porGrupo = {};
+        li.data.filter(a => a.rol === 'alumno' && (ma.data || []).some(m => m.correo === a.correo && m.asignatura_id === asig))
+          .forEach(a => (porGrupo[a.grupo_id || ''] || (porGrupo[a.grupo_id || ''] = [])).push(a));
+        Object.keys(porGrupo).forEach(g => {
+          const gcal = conGrupos ? (campus.grupoWeb(g, ids) || campus.grupoWeb(nombreGrupo[g], ids) || (ids.includes(mapa[g]) ? mapa[g] : null)) : null;
+          if (conGrupos && !gcal) return;
+          Object.keys(c.sesiones).forEach(sid => {
+            const f = conGrupos ? c.sesiones[sid][gcal] : c.sesiones[sid].fecha;
+            if (!f || f < desdeDia || f >= HOY) return;
+            const alumnos = porGrupo[g];
+            const sin = alumnos.filter(a => !entregada.has(a.correo + '|' + sid));
+            if (!sin.length || sin.length === alumnos.length) return;
+            faltan.push({ f, fila: fila('revisar.html?s=' + encodeURIComponent(sid),
+              sin.map(a => nombre[a.correo]).join(', '),
+              (NOMBRE_ASIG[asig] || asig) + (Object.keys(porGrupo).length > 1 ? ' · ' + (nombreGrupo[g] || g) : '') + ' · ' + titulo(asig, sid) + ' (' + cal.formatearFecha(f) + ')',
+              sin.length + ' de ' + alumnos.length) });
+          });
+        });
+      });
+    }
+    faltan.sort((a, b) => a.f < b.f ? -1 : 1);
+
+    /* 2. Notas bajas que propone la IA (corregidas desde entonces, sin enviar). */
+    const bajas = (n.data || []).filter(x => !x.enviada && x.nota_ia !== null && Number(x.nota_ia) < BAJA && x.ia_corregida && x.ia_corregida >= desde)
+      .sort((a, b) => Number(a.nota_ia) - Number(b.nota_ia))
+      .map(x => fila('revisar.html?s=' + encodeURIComponent(x.sesion_id), nombre[x.correo] || x.correo,
+        titulo(x.asignatura_id || asigDe[x.sesion_id], x.sesion_id), coma(x.nota_ia)));
+
+    /* 3. ⚠ Parece IA, sin aplicar todavía: por alumno y sesión. */
+    const sosp = {};
+    (ia.error ? [] : ia.data).filter(x => !x.mitad).forEach(x => {
+      const k = x.correo + '|' + x.sesion_id;
+      (sosp[k] || (sosp[k] = { correo: x.correo, sesion: x.sesion_id, n: 0 })).n++;
+    });
+    const enviada = new Set((n.data || []).filter(x => x.enviada).map(x => x.correo + '|' + x.sesion_id));
+    const parece = Object.values(sosp).filter(x => !enviada.has(x.correo + '|' + x.sesion))
+      .map(x => fila('revisar.html?s=' + encodeURIComponent(x.sesion), nombre[x.correo] || x.correo,
+        titulo(asigDe[x.sesion], x.sesion), x.n === 1 ? '1 respuesta' : x.n + ' respuestas'));
+
+    /* 4. Cuaderno por completar: corregidas por la IA, sin tus puntos ni
+       nota cambiada a mano, sin enviar, en sesiones con parte en papel.
+       Esto no depende de la fecha: sale mientras esté pendiente. */
+    const porSesion = {};
+    (n.data || []).filter(x => !x.enviada && x.nota_ia !== null && x.puntos_profesor === null &&
+      (x.nota === null || Math.abs(Number(x.nota) - Number(x.nota_ia)) < 0.005))
+      .forEach(x => { (porSesion[x.sesion_id] || (porSesion[x.sesion_id] = [])).push(x); });
+    const ids = Object.keys(porSesion).slice(0, 40);
+    const tiene = await Promise.all(ids.map(sid => conCuaderno(porSesion[sid][0].asignatura_id || asigDe[sid], sid)));
+    const cuaderno = ids.filter((sid, i) => tiene[i]).map(sid => {
+      const l = porSesion[sid], asig = l[0].asignatura_id || asigDe[sid];
+      return fila('revisar.html?s=' + encodeURIComponent(sid), titulo(asig, sid),
+        l.map(x => nombre[x.correo] || x.correo).join(', '), l.length === 1 ? '1 alumno' : l.length + ' alumnos');
+    });
+
+    /* 5. Errores frecuentes nuevos. */
+    const errores = (er.error ? [] : er.data).map(x => {
+      const b = fila(null, (NOMBRE_ASIG[x.asignatura_id] || x.asignatura_id) + ' · ' + (x.titulo || x.unidad_id),
+        (nombreGrupo[x.grupo_id] || x.grupo_id || '') + ' · listos para repasar en clase', 'Ver');
+      const boton = el('button', b.className);
+      boton.type = 'button';
+      boton.append(...b.childNodes);
+      boton.addEventListener('click', () => { if (esc) esc.abrir('v-errores'); });
+      return boton;
+    });
+
+    const caja = $('resumen-bloques');
+    caja.textContent = '';
+    $('resumen-desde').textContent = 'Desde tu última conexión · ' + cuandoLargo(desde);
+    const total = faltan.length + bajas.length + parece.length + cuaderno.length + errores.length;
+    $('resumen-titulo').textContent = total ? 'Lo que ha pasado' : 'Nada pendiente';
+    caja.append(
+      bloque('entregas', 'No han entregado', faltan.map(x => x.fila), 'Todos han entregado lo de estos días.'),
+      bloque('bajas', 'Notas bajas de la IA (menos de ' + BAJA + ')', bajas, 'Ninguna nota baja nueva.'),
+      bloque('ia', '⚠️ Parece IA, sin aplicar', parece, 'Ninguna respuesta marcada.'),
+      bloque('cuaderno', '📒 Cuaderno por completar', cuaderno, 'No hay sesiones con cuaderno pendientes.')
+    );
+    if (errores.length) caja.append(bloque('errores', '🎯 Errores frecuentes nuevos', errores, ''));
+    $('resumen').hidden = false;
+    if (esc) esc.badge('badge-errores', errores.length);
+  }
+
+  /* ---------- Errores frecuentes por unidad (07/12/2026) ---------- */
+  async function erroresUnidad() {
+    const sb = await campus.cliente();
+    const caja = $('errores');
+    const [r, gr] = await Promise.all([
+      sb.from('errores_unidad').select('asignatura_id, unidad_id, grupo_id, titulo, fin, respuestas, contenido, generado').order('fin', { ascending: false }),
+      sb.from('grupos').select('id, nombre')
+    ]);
+    caja.textContent = '';
+    if (r.error) { caja.appendChild(el('p', 'panel__vacio', 'Falta ejecutar supabase/13-resumen-errores.sql.')); return; }
+    if (!r.data.length) { caja.appendChild(el('p', 'panel__vacio', 'Todavía no ha terminado ninguna unidad con respuestas corregidas.')); return; }
+    const nombreGrupo = {};
+    (gr.data || []).forEach(g => { nombreGrupo[g.id] = g.nombre; });
+    r.data.forEach((u, i) => {
+      const c = u.contenido || {};
+      const pregs = c.preguntas || [];
+      const d = el('details', 'esc-err');
+      if (i === 0) d.open = true;
+      const s = el('summary');
+      const t = el('span', 'esc-err__t');
+      t.append(el('b', '', (NOMBRE_ASIG[u.asignatura_id] || u.asignatura_id) + ' · ' + (u.titulo || u.unidad_id)),
+        el('span', '', (nombreGrupo[u.grupo_id] || u.grupo_id || '') + (u.fin && window.calendarioRitmo ? ' · terminó el ' + window.calendarioRitmo.formatearFecha(u.fin) : '')));
+      s.append(t, el('span', 'esc-res__n', String(pregs.length)));
+      d.appendChild(s);
+      const cuerpo = el('div', 'esc-err__cuerpo');
+      if (c.resumen) {
+        const p = el('p', 'esc-err__resumen');
+        p.append(el('b', '', 'Para repasar: '), document.createTextNode(c.resumen));
+        cuerpo.appendChild(p);
+      }
+      if (!pregs.length) cuerpo.appendChild(el('p', 'panel__vacio', 'Ninguna pregunta la han fallado dos o más.'));
+      pregs.forEach(q => {
+        const art = el('article', 'esc-err__preg');
+        const cab = el('a', 'esc-err__cab');
+        cab.href = 'revisar.html?s=' + encodeURIComponent(q.sesion);
+        cab.append(el('span', '', q.titulo + ' · pregunta ' + q.pregunta), el('b', 'esc-err__fallan', 'Fallan ' + q.fallan + ' de ' + q.de + (q.blancos ? ' (' + q.blancos + ' en blanco)' : '')));
+        art.appendChild(cab);
+        art.appendChild(el('p', 'esc-err__enun', q.enunciado));
+        if ((q.errores || []).length) {
+          const ul = el('ul', 'esc-err__lista');
+          q.errores.forEach(x => {
+            const li = el('li', '', x.texto);
+            if (x.cuantos) li.appendChild(el('span', 'esc-err__cuantos', x.cuantos === 1 ? '1 alumno' : x.cuantos + ' alumnos'));
+            ul.appendChild(li);
+          });
+          art.appendChild(ul);
+        }
+        if (q.repaso) {
+          const p = el('p', 'esc-err__repaso');
+          p.append(el('b', '', 'En clase: '), document.createTextNode(q.repaso));
+          art.appendChild(p);
+        }
+        cuerpo.appendChild(art);
+      });
+      d.appendChild(cuerpo);
+      caja.appendChild(d);
+    });
   }
 
   /* ---------- Fondo de la entrada ---------- */
@@ -139,4 +407,5 @@
   avisar('Cargando…');
   cargar().catch(err => { console.warn('[campus escritorio]', err); avisar('No se ha podido cargar la actividad. Prueba a recargar.', 'error'); });
   fondo().catch(() => {});
+  erroresUnidad().catch(err => { console.warn('[campus errores]', err); });
 })();

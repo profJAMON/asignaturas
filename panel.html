@@ -67,6 +67,12 @@
       <div class="esc-cifras" id="cifras"></div>
       <a class="esc-boton" href="revisar.html">Corregir y poner notas</a>
     </section>
+    <!-- Resumen desde la última conexión (07/12/2026): js/campus-escritorio-profe.js -->
+    <section class="esc-resumen esc-cristal" id="resumen" aria-labelledby="resumen-titulo" hidden>
+      <p class="esc-etq" id="resumen-desde">Desde tu última conexión</p>
+      <h2 class="esc-resumen__titulo" id="resumen-titulo">Lo que ha pasado</h2>
+      <div class="esc-resumen__bloques" id="resumen-bloques"></div>
+    </section>
       <div id="semana-profe"></div>
     </div>
   </div>
@@ -81,6 +87,7 @@
 
     <a class="esc-app" href="revisar.html" data-rol="profesor"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span><span class="esc-badge" id="badge-corregir" hidden></span></a>
     <a class="esc-app" href="cuaderno.html" data-rol="profesor"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+    <button type="button" class="esc-app" data-ventana="v-errores" data-rol="profesor"><span class="esc-app__ic esc-ic--errores" aria-hidden="true">🎯</span><span>Errores</span><span class="esc-badge" id="badge-errores" hidden></span></button>
     <a class="esc-app" href="avisos.html" data-rol="profesor"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
     <button type="button" class="esc-app" data-ventana="v-fondo" data-rol="profesor"><span class="esc-app__ic esc-ic--fondo" aria-hidden="true">🎨</span><span>Fondo</span></button>
   </nav>
@@ -125,6 +132,14 @@
       <a class="esc-fila" href="entrar.html?salir=1"><span><b>Tu contraseña</b><span>Sal y, en la entrada, pulsa «He olvidado la contraseña»: te llega un código y pones otra.</span></span><span aria-hidden="true">→</span></a>
       <div class="esc-fila"><span><b>Aspecto e idioma</b><span>Arriba: ☾ oscuro o ☀ cuaderno, y el idioma.</span></span></div>
       <a class="esc-fila" href="entrar.html?salir=1"><span><b>Salir</b><span>Si usas un ordenador del instituto, sal siempre.</span></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="esc-ventana esc-ventana--ancha esc-cristal" id="v-errores" role="dialog" aria-labelledby="t-errores" hidden>
+    <div class="esc-vbarra"><h2 id="t-errores">Errores frecuentes</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Errores frecuentes»">×</button></div>
+    <div class="esc-vcuerpo">
+      <p class="panel__vacio">Al terminar cada unidad, la corrección de la noche junta lo que más se ha fallado, para repasarlo en clase.</p>
+      <div class="esc-errores" id="errores"><p class="panel__vacio">Mirando…</p></div>
     </div>
   </section>
 

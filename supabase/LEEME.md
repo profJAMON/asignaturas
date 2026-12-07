@@ -101,6 +101,24 @@ Las preguntas enlazadas a una simulación (la caja lleva `data-pregunta="N"`) **
 
 **Puesta en marcha:** (1) SQL Editor → ejecuta `12-simulaciones.sql`. (2) En el proyecto **Copia campus** de Apps Script, sustituye `correccion-ia` y `copia-drive` por los nuevos de `supabase/` (la copia semanal ya guarda `sim_checks`: ejecuta antes el SQL).
 
+## Resumen al entrar y errores frecuentes (07/12/2026)
+
+**Desde tu última conexión** (escritorio del profesor, debajo de «Actividad de clase»): lo que ha pasado desde la última vez que abriste el escritorio **un día anterior**. El lunes sale el viernes y el fin de semana; después de un puente, todo el puente. Si vuelves a entrar el mismo día, no se vacía. Se guarda en la base de datos (`profesor_visitas`, función `marcar_visita()`), así que vale igual en casa y en el instituto.
+
+- **No han entregado:** sesiones del calendario de cada grupo desde ese día hasta ayer (la de hoy aún está a tiempo). Si nadie del grupo la entregó, no sale (no se hizo o no tenía preguntas). Una nota puesta a mano cuenta como entregada.
+- **Notas bajas de la IA:** menos de 5, corregidas desde entonces y sin enviar.
+- **⚠️ Parece IA, sin aplicar:** por alumno y sesión.
+- **📒 Cuaderno por completar:** sesiones con parte en papel con notas de la IA sin tus puntos. Sale mientras esté pendiente, sea de cuando sea.
+- Cada fila lleva a «Poner notas» de esa sesión.
+
+**Errores frecuentes** (botón 🎯 «Errores» del dock): cuando una unidad **termina** en un grupo (su última sesión del calendario ya ha pasado), la corrección de la noche, después de corregir, junta las respuestas con menos de 5 de cada pregunta y pide a Gemini **una vez por unidad y grupo** que agrupe los fallos que se repiten: «Fallan 4 de 6», hasta 3 errores con cuántos alumnos, una idea para repasarlo en clase y un resumen de la unidad. Solo preguntas tecleadas obligatorias (ni cuaderno, ni simulaciones, ni «Sube nota»).
+
+- **A Gemini va:** enunciado y respuestas que fallan (con «[nombre]» y «[correo]»), con el comentario de la corrección. Ni alumnos ni números de alumno. `verErroresQueSeEnvian` enseña lo que se enviaría.
+- **Cupo:** como mucho 3 peticiones por noche y solo si ya está todo corregido. Se rehace si llegan respuestas nuevas de esa unidad (entregas tarde); unidades terminadas hace más de 45 días, ya no.
+- La fecha de fin sale del calendario de la web (`data/calendario-*.js`): si cambias el calendario, cambia cuándo sale.
+
+**Puesta en marcha:** (1) SQL Editor → ejecuta `13-resumen-errores.sql`. (2) En **Copia campus**, sustituye `correccion-ia` por el nuevo de `supabase/`. (3) Opcional: ejecuta `verErroresQueSeEnvian` y luego `generarErroresFrecuentes` para no esperar a la noche. Sin el SQL, el resumen funciona igual pero recuerda la última conexión solo en ese navegador.
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.

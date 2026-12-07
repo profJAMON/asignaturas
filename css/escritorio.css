@@ -50,6 +50,7 @@
   --esc-ic-ajustes: #52525b;
   --esc-ic-cuaderno: #7c3aed;
   --esc-ic-fondo: #db2777;
+  --esc-ic-errores: #0e7490;
 }
 :root:is([data-escritorio], [data-escritorio-web])[data-tema="claro"] {
   --esc-fondo: #f8f7f4;
@@ -83,6 +84,7 @@
   --esc-ic-ajustes: #6b6b74;
   --esc-ic-cuaderno: #7c3aed;
   --esc-ic-fondo: #db2777;
+  --esc-ic-errores: #0e7490;
 }
 
 /* Las variables de la web, pasadas a cristal dentro del escritorio. */
@@ -238,6 +240,7 @@ a.esc-cifra:hover { background: var(--esc-brillo); }
 .esc-ic--ajustes { --ic: var(--esc-ic-ajustes); }
 .esc-ic--cuaderno { --ic: var(--esc-ic-cuaderno); }
 .esc-ic--fondo { --ic: var(--esc-ic-fondo); }
+.esc-ic--errores { --ic: var(--esc-ic-errores); }
 .esc-app[aria-expanded="true"]::after { content: ""; position: absolute; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--esc-texto); }
 .esc-badge {
   position: absolute; top: 0; right: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
@@ -605,4 +608,63 @@ a.esc-fila:hover { background: var(--esc-brillo); }
   .esc-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; justify-self: stretch; }
   .esc-cifra { padding: 18px 20px; min-width: 0; }
   .esc-cifra b { font-size: 2.2rem; }
+}
+
+/* ---------- Profesor: «Desde tu última conexión» y «Errores» (07/12/2026) ----------
+   Bloques plegables (lima = desplegable); «⚠ parece IA» en magenta
+   (aviso), como en el resto de la web. Sin porcentajes: «3 de 9». */
+.esc-resumen { padding: 22px 26px 24px; min-width: 0; display: grid; gap: 12px; }
+.esc-resumen[hidden] { display: none; }
+.esc-resumen__titulo { margin: 0; font: 600 1.35rem var(--font-body); color: var(--esc-texto); }
+.esc-resumen__bloques { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.esc-res, .esc-err { border-radius: 16px; background: var(--esc-campo); border: 1px solid var(--esc-borde); min-width: 0; }
+.esc-res summary, .esc-err summary {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; list-style: none;
+  font-weight: 600; color: var(--esc-texto); border-radius: 16px;
+}
+.esc-res summary::-webkit-details-marker, .esc-err summary::-webkit-details-marker { display: none; }
+.esc-res summary::before, .esc-err summary::before {
+  content: "›"; display: inline-block; width: 1ch; color: var(--esc-lima); font-weight: 700;
+  transition: transform 0.15s ease;
+}
+.esc-res[open] > summary::before, .esc-err[open] > summary::before { transform: rotate(90deg); }
+.esc-res__t { flex: 1; min-width: 0; }
+.esc-res__n {
+  min-width: 2em; padding: 2px 8px; border-radius: 999px; text-align: center; font: 600 0.85rem var(--font-mono);
+  background: var(--esc-brillo); color: var(--esc-texto);
+}
+.esc-res--ia .esc-res__n:not(:empty) { background: var(--esc-globo); color: var(--esc-globo-texto); }
+.esc-res--ia summary { color: var(--esc-texto); }
+.esc-res__filas { display: grid; gap: 6px; padding: 0 10px 12px; }
+.esc-res__fila { padding: 10px 14px; border-radius: 12px; background: var(--esc-brillo-2); border: 1px solid var(--esc-borde); width: 100%; font: inherit; text-align: left; cursor: pointer; }
+div.esc-res__fila { cursor: default; }
+.esc-res__fila:hover { background: var(--esc-brillo); }
+.esc-res__fila b { overflow-wrap: anywhere; }
+.esc-res__fila span span { overflow-wrap: anywhere; }
+.esc-res__dato { flex: none; font: 600 0.95rem var(--font-mono); color: var(--esc-texto); white-space: nowrap; }
+.esc-res--bajas .esc-res__dato, .esc-res--ia .esc-res__dato { color: var(--esc-globo); }
+.esc-res__vacio { margin: 0; padding: 4px 8px; color: var(--esc-dim); font-size: 0.95rem; }
+.esc-res__mas {
+  justify-self: start; padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+  border: 1px solid var(--esc-borde); background: transparent; color: var(--esc-lima);
+}
+.esc-errores { display: grid; gap: 10px; }
+.esc-err__t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.esc-err__t span { color: var(--esc-dim); font-weight: 400; font-size: 0.92rem; }
+.esc-err__cuerpo { display: grid; gap: 10px; padding: 0 14px 14px; }
+.esc-err__resumen { margin: 0; padding: 10px 14px; border-radius: 12px; border-left: 3px solid var(--esc-cian); background: var(--esc-brillo-2); }
+.esc-err__preg { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--esc-brillo-2); border: 1px solid var(--esc-borde); min-width: 0; }
+.esc-err__cab { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; color: var(--esc-dim); font-size: 0.92rem; text-decoration: none; }
+.esc-err__cab:hover span { text-decoration: underline; }
+.esc-err__fallan { color: var(--esc-texto); font-weight: 600; }
+.esc-err__enun { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.esc-err__lista { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.esc-err__cuantos { margin-left: 8px; font: 500 0.85rem var(--font-mono); color: var(--esc-dim); white-space: nowrap; }
+.esc-err__repaso { margin: 0; color: var(--esc-texto); }
+.esc-err__repaso b, .esc-err__resumen b { color: var(--esc-cian); }
+@media (min-width: 1400px) {
+  .esc-resumen { grid-column: 1 / -1; padding: 26px 34px 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esc-res summary::before, .esc-err summary::before { transition: none; }
 }
