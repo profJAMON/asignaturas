@@ -209,15 +209,16 @@
     const cal = window.calendarioRitmo;
     const desde = await marcarVisita(sb);
     const desdeDia = isoDia(new Date(desde));
-    const [e, n, ia, li, ma, gr, aj, er] = await Promise.all([
-      sb.from('entregas').select('correo, asignatura_id, sesion_id'),
+    const [e, n, ia, li, ma, gr, aj, er, ej] = await Promise.all([
+      sb.from('entregas').select('correo, asignatura_id, sesion_id, entregada'),
       sb.from('notas').select('correo, asignatura_id, sesion_id, nota, enviada, nota_ia, puntos_profesor, ia_corregida'),
       sb.from('correccion_ia').select('correo, sesion_id, pregunta, corregida, mitad').eq('parece_ia', true).gte('corregida', desde),
       sb.from('lista_clase').select('correo, nombre, rol, grupo_id'),
       sb.from('matriculas').select('correo, asignatura_id'),
       sb.from('grupos').select('id, nombre'),
       sb.from('ajustes').select('valor').eq('clave', 'grupos_calendario').maybeSingle(),
-      sb.from('errores_unidad').select('asignatura_id, unidad_id, grupo_id, titulo, generado').gte('generado', desde)
+      sb.from('errores_unidad').select('asignatura_id, unidad_id, grupo_id, titulo, generado').gte('generado', desde),
+      sb.from('ia_ejecuciones').select('empezada, corregidas, pendientes, motivo, error').order('empezada', { ascending: false }).limit(3)
     ]);
     if (e.error || li.error) throw e.error || li.error;
     const nombre = {};
@@ -309,6 +310,8 @@
       return boton;
     });
 
+    pintarAlerta(e.data, n.data || [], ej && !ej.error ? ej.data : null);
+
     const caja = $('resumen-bloques');
     caja.textContent = '';
     $('resumen-desde').textContent = 'Desde tu última conexión · ' + cuandoLargo(desde);
@@ -323,6 +326,45 @@
     if (errores.length) caja.append(bloque('errores', '🎯 Errores frecuentes nuevos', errores, ''));
     $('resumen').hidden = false;
     if (esc) esc.badge('badge-errores', errores.length);
+  }
+
+  /* ---------- Aviso: la corrección de la noche no ha ido bien (07/12/2026) ----------
+     Solo si hay entregas de antes de las últimas 23:00 sin corregir
+     (si no, todo está al día y no hace falta avisar). Lee la tabla
+     ia_ejecuciones (14-avisos-correccion.sql), que apunta el Apps
+     Script cada vez que corre. */
+  function pintarAlerta(entregas, notas, ejecuciones) {
+    const caja = $('resumen-alerta');
+    caja.textContent = '';
+    caja.hidden = true;
+    if (!ejecuciones) return;                       // sin el SQL 14: sin aviso
+    const porNota = {};
+    notas.forEach(x => { porNota[x.correo + '|' + x.sesion_id] = x; });
+    const esperada = new Date(); esperada.setHours(23, 0, 0, 0);
+    if (Date.now() < esperada.getTime() + 20 * 60000) esperada.setDate(esperada.getDate() - 1);
+    const viejas = entregas.filter(x => {
+      const y = porNota[x.correo + '|' + x.sesion_id];
+      if (y && (y.enviada || (y.ia_corregida && y.ia_corregida >= x.entregada))) return false;
+      return x.entregada && new Date(x.entregada) < esperada;
+    }).length;
+    if (!viejas) return;
+    const u = ejecuciones[0];
+    const cuantas = viejas === 1 ? 'Queda 1 entrega sin corregir' : 'Quedan ' + viejas + ' entregas sin corregir';
+    let texto;
+    if (!u || new Date(u.empezada) < new Date(esperada.getTime() - 30 * 60000)) {
+      texto = 'La corrección de las 23:00 no se ha ejecutado' + (u ? ' desde ' + cuandoLargo(u.empezada) : '') + '. ' + cuantas +
+        '. Mira en Apps Script («Copia campus» → Activadores) que siga programada.';
+    } else if (u.error) {
+      texto = 'La corrección de ' + cuandoLargo(u.empezada) + ' ha fallado: «' + u.error.slice(0, 140) + '». ' + cuantas + '.';
+    } else if (u.pendientes > 0) {
+      texto = cuantas + ' (' + (u.motivo || 'no ha dado tiempo') + '). Se vuelve a intentar sola esta noche.';
+    } else {
+      texto = cuantas + ' de antes de anoche, y la corrección no las coge. Mira el registro del Apps Script (puede que no encuentre la sesión en la web).';
+    }
+    const p = el('p', 'esc-alerta', texto);
+    p.prepend(el('b', '', '⚠️ Corrección automática: '));
+    caja.appendChild(p);
+    caja.hidden = false;
   }
 
   /* ---------- Errores frecuentes por unidad (07/12/2026) ---------- */

@@ -147,6 +147,70 @@
     }
   }
 
+  /* ---------- Círculo de cada sesión en el menú (07/12/2026) ----------
+     Carles: verde si la ha ENTREGADO; gris si la ha abierto pero no
+     la ha entregado (js/sidebar.js ya pone .sesion--vista al abrirla).
+     Una sesión sin preguntas no se entrega: abierta ya cuenta como
+     hecha (lo apunta js/campus-actividades.js en «ob-campus-sin-preguntas»).
+     La lista de entregadas se guarda en el navegador para pintar al
+     momento y se pide a Supabase en segundo plano. */
+  const CLAVE_ENTREGADAS = 'ob-campus-entregadas';
+  const CLAVE_SIN_PREGUNTAS = 'ob-campus-sin-preguntas';
+  function leerJson(k, def) { try { return JSON.parse(localStorage.getItem(k) || 'null') || def; } catch (e) { return def; } }
+  function entregadas() {
+    const s = leer(), g = leerJson(CLAVE_ENTREGADAS, {});
+    return new Set(s && g.correo === s.correo ? g.ids || [] : []);
+  }
+  function apuntarEntregada(id) {
+    const s = leer();
+    if (!s || !id) return;
+    const ids = entregadas(); ids.add(id);
+    try { localStorage.setItem(CLAVE_ENTREGADAS, JSON.stringify({ correo: s.correo, ids: [...ids] })); } catch (e) { /* da igual */ }
+    marcarSesiones();
+  }
+  function apuntarSinPreguntas(id) {
+    const l = leerJson(CLAVE_SIN_PREGUNTAS, []);
+    if (!id || l.includes(id)) return;
+    l.push(id);
+    try { localStorage.setItem(CLAVE_SIN_PREGUNTAS, JSON.stringify(l)); } catch (e) { /* da igual */ }
+    marcarSesiones();
+  }
+  function marcarSesiones() {
+    const ids = entregadas(), sinPreg = new Set(leerJson(CLAVE_SIN_PREGUNTAS, []));
+    document.querySelectorAll('a.sesion[href*="id="]').forEach(a => {
+      const id = new URL(a.href, location.href).searchParams.get('id');
+      const hecha = ids.has(id) || (sinPreg.has(id) && a.classList.contains('sesion--vista'));
+      a.classList.toggle('sesion--entregada', hecha);
+      if (hecha) a.title = ids.has(id) ? 'Ya la has entregado' : 'Ya la has hecho';
+      else if (a.classList.contains('sesion--vista')) a.title = 'La has abierto, pero no la has entregado';
+    });
+  }
+  async function pedirEntregadas() {
+    const s = leer();
+    if (!s || s.rol === 'profesor') return;
+    try {
+      const sb = await cliente();
+      const r = await sb.from('entregas').select('sesion_id').eq('correo', s.correo);
+      if (r.error) return;
+      localStorage.setItem(CLAVE_ENTREGADAS, JSON.stringify({ correo: s.correo, ids: r.data.map(x => x.sesion_id) }));
+      marcarSesiones();
+    } catch (e) { /* sin red: lo guardado */ }
+  }
+  function vigilarMenu() {
+    marcarSesiones();
+    /* El menú se pinta después (js/sidebar.js, js/finder.js): se repasa
+       cuando cambia, durante los primeros segundos. */
+    let pendiente = false;
+    const obs = new MutationObserver(() => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; marcarSesiones(); });
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => obs.disconnect(), 15000);
+    pedirEntregadas();
+  }
+
   window.campus = {
     activo,
     sesion: () => (activo ? leer() : null),
@@ -157,7 +221,9 @@
     salir,
     recuerdo,
     olvidar,
-    grupoWeb
+    grupoWeb,
+    apuntarEntregada,
+    apuntarSinPreguntas
   };
 
   /* Quien ya estaba dentro antes de existir «Te recuerda». */
@@ -166,5 +232,7 @@
   if (activo && leer()) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisar);
     else revisar();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilarMenu);
+    else vigilarMenu();
   }
 })();

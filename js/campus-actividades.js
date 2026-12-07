@@ -313,7 +313,7 @@
     if (!(yo.asignaturas || []).includes(asignatura.id)) return;
 
     const preguntas = buscarPreguntas(raiz);
-    if (!preguntas.length) return;
+    if (!preguntas.length) { if (campus.apuntarSinPreguntas) campus.apuntarSinPreguntas(sesionId); return; }
 
     let sb;
     let guardadas = [];
@@ -345,9 +345,36 @@
 
     const porClave = {};
     guardadas.forEach(g => { porClave[g.pregunta] = g; });
+    if (entregada && campus.apuntarEntregada) campus.apuntarEntregada(sesionId);
+
+    /* ---------- Copia en este ordenador por si se cae internet (07/12/2026) ----------
+       Cada tecla se guarda también en localStorage (clave
+       «ob-campus-borradores», por correo, sesión y pregunta). Al
+       guardarse en el campus, se borra. Si al volver a abrir la sesión
+       hay algo que no llegó al campus, se recupera y se envía. */
+    const CLAVE_BORR = 'ob-campus-borradores';
+    const kBorr = (d) => yo.correo + '|' + sesionId + '|' + d.clave;
+    const leerBorr = () => { try { return JSON.parse(localStorage.getItem(CLAVE_BORR) || '{}') || {}; } catch (e) { return {}; } };
+    const escribirBorr = (b) => { try { localStorage.setItem(CLAVE_BORR, JSON.stringify(b)); } catch (e) { /* lleno o bloqueado */ } };
+    function guardarLocal(d) {
+      const b = leerBorr();
+      b[kBorr(d)] = { texto: d.area.value, intentos_pegar: d.intentos_pegar, cambios_pestana: d.cambios_pestana, segundos: Math.round(d.segundos), t: Date.now() };
+      escribirBorr(b);
+    }
+    function borrarLocal(d, texto) {
+      const b = leerBorr(), k = kBorr(d);
+      if (b[k] && b[k].texto === texto) { delete b[k]; escribirBorr(b); }
+    }
+    function borrarLocalSesion() {
+      const b = leerBorr(), pre = yo.correo + '|' + sesionId + '|';
+      let cambia = false;
+      Object.keys(b).forEach(k => { if (k.startsWith(pre)) { delete b[k]; cambia = true; } });
+      if (cambia) escribirBorr(b);
+    }
 
     async function guardar(d) {
       d.pendiente = false;
+      const enviado = d.area.value;
       d.estado.textContent = 'Guardando…';
       d.estado.dataset.tipo = '';
       const fila = {
@@ -364,13 +391,17 @@
       const { error } = await sb.from('respuestas').upsert(fila, { onConflict: 'correo,sesion_id,pregunta' });
       if (error) {
         console.warn('[campus]', error);
-        d.estado.textContent = 'No se ha podido guardar. Revisa la conexión; se volverá a intentar.';
+        guardarLocal(d);
+        d.estado.textContent = navigator.onLine === false
+          ? 'Sin internet: tu respuesta está guardada en este ordenador. Se enviará sola cuando vuelva la conexión.'
+          : 'No se ha podido guardar en el campus (está guardada en este ordenador). Se volverá a intentar.';
         d.estado.dataset.tipo = 'error';
         d.pendiente = true;
         clearTimeout(d.temporizador);
         d.temporizador = setTimeout(() => guardar(d), 8000);
         return;
       }
+      borrarLocal(d, enviado);
       if (!d.pendiente) {
         d.estado.textContent = 'Guardada';
         d.estado.dataset.tipo = 'ok';
@@ -385,10 +416,33 @@
     });
     const cuadros = preguntas.filter(p => !p.cuaderno && !p.sim).map(p => {
       const { caja, datos } = crearCuadro(p, porClave[p.clave], guardar);
+      datos.extra = !!p.extra;
       p.ancla.appendChild(caja);
       return datos;
     });
     cambiarRotulos(raiz, preguntas);
+
+    /* Copia local: cada tecla, y recuperar lo que no llegó al campus. */
+    if (entregada) borrarLocalSesion();
+    else {
+      const b = leerBorr();
+      cuadros.forEach(d => {
+        d.area.addEventListener('input', () => guardarLocal(d));
+        const x = b[kBorr(d)];
+        if (!x || x.texto === d.area.value) { if (x) borrarLocal(d, x.texto); return; }
+        d.area.value = x.texto;
+        d.intentos_pegar = Math.max(d.intentos_pegar || 0, x.intentos_pegar || 0);
+        d.cambios_pestana = Math.max(d.cambios_pestana || 0, x.cambios_pestana || 0);
+        d.segundos = Math.max(d.segundos || 0, x.segundos || 0);
+        ajustarAltura(d.area);
+        d.estado.textContent = 'Recuperada de este ordenador: enviándola…';
+        guardar(d);
+      });
+    }
+    /* Vuelve internet: se envía ya lo pendiente, sin esperar. */
+    window.addEventListener('online', () => {
+      cuadros.forEach(d => { if (d.pendiente) { clearTimeout(d.temporizador); guardar(d); } });
+    });
 
     /* Cada paso de una simulación, a la base de datos (con su hora). */
     let cerrada = !!entregada;
@@ -456,7 +510,7 @@
     const primero = preguntas[0].ancla.closest('.papel, .pregunta') || preguntas[0].ancla;
     const aviso = document.createElement('p');
     aviso.className = 'campus-aviso';
-    aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado. Las de dibujar o hacer tablas, a mano en el cuaderno.';
+    aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado. Las de dibujar o hacer tablas, a mano en el cuaderno. Cuando acabes, pulsa «Entregar respuestas». Cada pregunta obligatoria en blanco te quita 1 punto.';
     primero.before(aviso);
 
     /* Botón de entregar, al final del último bloque de preguntas. */
@@ -487,13 +541,15 @@
 
     let confirmando = false;
     boton.addEventListener('click', async () => {
-      const vacias = cuadros.filter(d => !d.area.value.trim()).length;
+      const vacias = cuadros.filter(d => !d.extra && !d.area.value.trim()).length;
       if (!confirmando) {
         confirmando = true;
         boton.textContent = 'Sí, entregar';
         const simsAMedias = marcadores.filter(m => !m.total || m.hechos.size < m.total).length;
         const sinDato = marcadores.filter(m => m.campo && !m.campo.value.trim()).length;
-        nota.textContent = (vacias ? `Te faltan ${vacias} por responder. ` : '') +
+        nota.textContent = (vacias ? (vacias === 1
+          ? 'Te falta 1 pregunta obligatoria: vale 0 y además te quita 1 punto. '
+          : `Te faltan ${vacias} preguntas obligatorias: cada una vale 0 y además te quita 1 punto (−${vacias}). `) : '') +
           (simsAMedias ? `Tienes ${simsAMedias === 1 ? 'una simulación sin acabar' : simsAMedias + ' simulaciones sin acabar'}. ` : '') +
           (sinDato ? `Falta el dato de ${sinDato === 1 ? 'una simulación' : sinDato + ' simulaciones'}. ` : '') +
           'Después de entregar no se puede cambiar. Pulsa otra vez para confirmar.';
@@ -513,12 +569,16 @@
       boton.disabled = false;
       if (error && error.code !== '23505') {
         console.warn('[campus]', error);
-        nota.textContent = 'No se ha podido entregar. Inténtalo otra vez.';
+        nota.textContent = navigator.onLine === false
+          ? 'Sin internet: no se ha podido entregar. Tus respuestas están guardadas en este ordenador; cuando vuelva la conexión, pulsa otra vez «Entregar respuestas».'
+          : 'No se ha podido entregar. Inténtalo otra vez.';
         nota.dataset.tipo = 'error';
         boton.textContent = 'Entregar respuestas';
         return;
       }
       cerrar(new Date().toISOString());
+      borrarLocalSesion();
+      if (campus.apuntarEntregada) campus.apuntarEntregada(sesionId);
     });
 
     /* Al salir de la página con algo sin guardar, se intenta guardar. */

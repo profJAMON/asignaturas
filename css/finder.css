@@ -93,8 +93,13 @@ a.finder-asig:hover { background: var(--finder-hover); }
   width: 13px; height: 13px; border-radius: 50%;
   border: 1.5px solid var(--finder-tenue); background: transparent;
 }
-/* Ya abierta: círculo verde relleno, como en Recordatorios (Carles, 07/12/2026). */
+/* Círculo como en Recordatorios (Carles, 07/12/2026): vacío = sin abrir;
+   gris = abierta, sin entregar; verde = entregada (js/campus.js). */
 :root[data-finder] .sesion--vista::before {
+  border-color: var(--finder-tenue); background: var(--finder-tenue);
+  box-shadow: inset 0 0 0 2px var(--finder-lado);
+}
+:root[data-finder] .sesion--entregada::before {
   border-color: var(--finder-ok); background: var(--finder-ok);
   box-shadow: inset 0 0 0 2px var(--finder-lado);
 }
@@ -105,7 +110,8 @@ a.finder-asig:hover { background: var(--finder-hover); }
 :root[data-finder] .sesion.activa { background: var(--finder-sel); color: var(--finder-sel-texto); font-weight: 600; }
 :root[data-finder] .sesion.activa :is(.sesion__num, .sesion__fecha) { color: inherit; opacity: 0.85; }
 :root[data-finder] .sesion.activa::before { border-color: currentColor; }
-:root[data-finder] .sesion.activa.sesion--vista::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--finder-sel); }
+:root[data-finder] .sesion.activa.sesion--vista::before { background: transparent; box-shadow: none; }
+:root[data-finder] .sesion.activa.sesion--entregada::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--finder-sel); }
 :root[data-finder] .sesion__fecha { grid-column: 3; grid-row: 2; margin: 0; font: 0.72rem var(--font-body); color: var(--finder-tenue); }
 :root[data-finder] .finder-carpeta { flex: none; }
 

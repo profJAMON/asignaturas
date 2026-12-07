@@ -60,7 +60,15 @@ const IA = {
 
 function corregirEntregas() {
   const inicio = Date.now();
-  const r = ejecutarCorreccion_({ escribir: true });
+  let r;
+  try {
+    r = ejecutarCorreccion_({ escribir: true });
+  } catch (e) {
+    /* Que el escritorio del profesor avise (14-avisos-correccion.sql). */
+    apuntarEjecucion_(inicio, { corregidas: 0, pendientes: -1, peticiones: 0, motivo: 'error' }, String(e && e.message || e));
+    throw e;
+  }
+  apuntarEjecucion_(inicio, r, '');
   /* Con todo corregido, y si queda tiempo y cupo: los errores más
      frecuentes de las unidades que han terminado (07/12/2026). */
   if (!r.pendientes) {
@@ -68,6 +76,27 @@ function corregirEntregas() {
     catch (e) { console.log('Errores frecuentes: ' + e); }
   }
   return r;
+}
+
+/* Deja constancia de cada corrección (tabla ia_ejecuciones): el
+   escritorio del profesor avisa si anoche no corrió o si quedaron
+   entregas sin corregir. Sin la tabla, no pasa nada. */
+function apuntarEjecucion_(inicio, r, error) {
+  try {
+    const cfg = config_();
+    if (!cfg.url || !cfg.secreto) return;
+    const cab = { apikey: cfg.secreto };
+    if (!cfg.secreto.startsWith('sb_')) cab.Authorization = 'Bearer ' + cfg.secreto;
+    UrlFetchApp.fetch(cfg.url + '/rest/v1/ia_ejecuciones', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: Object.assign({ Prefer: 'return=minimal' }, cab),
+      payload: JSON.stringify({
+        empezada: new Date(inicio).toISOString(), terminada: new Date().toISOString(),
+        corregidas: (r && r.corregidas) || 0, pendientes: r && r.pendientes !== undefined ? r.pendientes : 0,
+        peticiones: (r && r.peticiones) || 0, motivo: String((r && r.motivo) || '').slice(0, 300), error: String(error || '').slice(0, 1000)
+      })
+    });
+  } catch (e) { console.log('No he podido apuntar la ejecución: ' + e); }
 }
 
 /* A mano: solo los errores frecuentes (sin corregir nada). */
@@ -802,8 +831,11 @@ function combinar_(a, resultado, est) {
     }
     if (faltan.length) { a.motivo = 'no ha corregido las preguntas ' + faltan.join(', '); return null; }
   }
+  /* En blanco: 0. Si es obligatoria, además resta 1 punto a la nota
+     de la sesión (Carles, 07/12/2026: las obligatorias son obligatorias). */
   a.vacias.forEach(function (clave) {
-    filas.push({ pregunta: clave, puntos: 0, comentario: 'Sin responder.', parece_ia: false, motivo_ia: '' });
+    const extra = porClave[clave] && porClave[clave].extra;
+    filas.push({ pregunta: clave, puntos: 0, comentario: extra ? 'Sin responder.' : SIN_RESPONDER_, parece_ia: false, motivo_ia: '', blanco: !extra });
   });
   (a.simFilas || []).forEach(function (f) {
     filas.push({ pregunta: f.pregunta, puntos: f.puntos, comentario: f.comentario, parece_ia: false, motivo_ia: '' });
@@ -813,14 +845,18 @@ function combinar_(a, resultado, est) {
 }
 
 /* nota de la IA = suma de (valor × puntos / 10), como mucho 10.
-   Con «parece IA» aplicado (mitad), esa respuesta vale la mitad de lo que sacó. */
+   Con «parece IA» aplicado (mitad), esa respuesta vale la mitad de lo que sacó.
+   Cada obligatoria en blanco: además, −1 punto; nunca por debajo de 0
+   (Carles, 07/12/2026). Igual que notaIaDe() en revisar.html. */
+const SIN_RESPONDER_ = 'Sin responder: resta 1 punto.';
 function notaDe_(filas) {
   let s = 0;
   filas.forEach(function (f) {
     const p = f.mitad ? Number(f.puntos) * IA.MITAD : Number(f.puntos);
     s += Number(f.valor) * p / 10;
+    if (f.blanco) s -= 1;
   });
-  return Math.min(10, Math.round(s * 100) / 100);
+  return Math.max(0, Math.min(10, Math.round(s * 100) / 100));
 }
 
 function guardarPropuesta_(db, a, prop, est, modelo, notaAntes, coment, iaAntes) {

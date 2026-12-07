@@ -341,7 +341,10 @@
       if (!filas.length) return null;
       let s = 0;
       filas.forEach(f => { s += Number(f.valor) * (f.mitad ? Number(f.puntos) * MITAD : Number(f.puntos)) / 10; });
-      return Math.min(10, dosDec(s));
+      /* Obligatoria en blanco: además −1 punto, sin bajar de 0 (Carles,
+         07/12/2026). La marca es el comentario que pone correccion-ia.gs. */
+      s -= filas.filter(f => !f.extra && Number(f.puntos) === 0 && String(f.comentario || '').startsWith('Sin responder: resta')).length;
+      return Math.max(0, Math.min(10, dosDec(s)));
     }
     function automatica(x) {
       if (!x || !hay(x.nota_ia)) return null;
