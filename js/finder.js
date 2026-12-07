@@ -11,7 +11,7 @@
    Qué cambia (css/finder.css, todo bajo :root[data-finder]):
      · Menú lateral como Finder: «Mis asignaturas», las tres como
        carpetas de su color (la tuya abierta, las otras son enlaces);
-       cada unidad, una subcarpeta; cada sesión, un archivo (✓ si ya
+       cada unidad, una subcarpeta; cada sesión, un archivo (círculo verde si ya
        la has abierto). «Accesos»: Unidades y Calendario.
      · Barra de arriba como la del escritorio: en el centro, nombre
        corto de la asignatura, «Escritorio» (o «Entrar») y la lupa; a
