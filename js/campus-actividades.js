@@ -112,9 +112,24 @@
     return lista;
   }
 
-  /* Alto del cuadro en rayas enteras de la hoja (--paso-linea), para
-     que el texto que va detrás siga cayendo encima de las rayas. */
+  /* El cuadro crece solo mientras escribe, sin scroll (07/12/2026).
+     Donde el navegador sabe hacerlo (field-sizing: content, en el CSS)
+     no hace falta nada. Donde no, se ajusta aquí: alto en rayas enteras
+     de la hoja (--paso-linea), para que el texto que va detrás siga
+     cayendo encima de las rayas. Se repite si cambia el ancho (girar el
+     móvil, abrir el menú) o al acabar de cargar las fuentes. */
+  const CRECE_SOLO = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+  const vigilarAncho = (!CRECE_SOLO && 'ResizeObserver' in window)
+    ? new ResizeObserver(entradas => entradas.forEach(e => {
+        const ancho = Math.round(e.contentRect.width);
+        if (e.target._ancho === ancho) return;   /* solo si cambia el ancho */
+        e.target._ancho = ancho;
+        ajustarAltura(e.target);
+      }))
+    : null;
+
   function ajustarAltura(area) {
+    if (CRECE_SOLO || !area.offsetParent) return;
     const raya = parseFloat(getComputedStyle(area).lineHeight) || 28;
     area.style.height = 'auto';
     const rayas = Math.max(3, Math.ceil((area.scrollHeight - 1) / raya));
@@ -419,8 +434,11 @@
       d.guardarDato = () => { if (t) { clearTimeout(t); t = null; return guardarDato(); } };
     });
 
-    /* Ajustar la altura de los que ya traen texto. */
-    cuadros.forEach(d => { if (d.area.value) ajustarAltura(d.area); });
+    /* Ajustar la altura de los que ya traen texto (sin field-sizing). */
+    if (!CRECE_SOLO) {
+      cuadros.forEach(d => { ajustarAltura(d.area); if (vigilarAncho) vigilarAncho.observe(d.area); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => cuadros.forEach(d => ajustarAltura(d.area)));
+    }
 
     /* Cambios de pestaña: cuenta para la pregunta que tenía el foco. */
     let enfocada = null;

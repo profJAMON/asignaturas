@@ -9295,7 +9295,11 @@ button.isim__trozo { cursor: pointer; }
   font: 1rem/var(--paso-linea, 1.75rem) var(--font-body);
   color: var(--hoja-texto);
   background: var(--campus-cuadro);
-  border: 1px solid var(--hoja-borde);
+  /* El borde va con outline (no ocupa sitio): así el alto del cuadro es
+     justo N rayas y la última línea no se corta ni se mueve 2 px. */
+  border: 0;
+  outline: 1px solid var(--hoja-borde);
+  outline-offset: -1px;
   border-radius: 6px;
   padding: 0 0.7rem;
   height: calc(3 * var(--paso-linea, 1.75rem));
@@ -9305,6 +9309,11 @@ button.isim__trozo { cursor: pointer; }
   box-sizing: border-box;
   width: 100%;
   margin: 0;
+}
+/* Crece solo mientras escribe (07/12/2026): sin scroll y de raya en raya.
+   Con field-sizing lo hace el navegador; donde no hay, js/campus-actividades.js. */
+@supports (field-sizing: content) {
+  .leccion .campus-resp__texto { field-sizing: content; height: auto; }
 }
 .leccion .campus-resp__cuaderno {
   font-family: var(--font-body);
@@ -9316,7 +9325,7 @@ button.isim__trozo { cursor: pointer; }
   height: var(--paso-linea, 1.75rem);
   min-height: var(--paso-linea, 1.75rem);
   background: var(--campus-cuadro-off);
-  border-style: dashed;
+  outline-style: dashed;
   cursor: not-allowed;
 }
 /* Pregunta de simulación (06/12/2026): sin cuadro, se puntúa con los pasos. */
@@ -9344,7 +9353,7 @@ button.isim__trozo { cursor: pointer; }
 .leccion .campus-resp__dato:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
 .leccion .campus-resp__dato[readonly] { background: transparent; border-style: dashed; }
 .leccion .campus-resp__texto:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
-.leccion .campus-resp__texto[readonly] { background: transparent; border-style: dashed; }
+.leccion .campus-resp__texto[readonly] { background: transparent; outline-style: dashed; }
 .leccion .campus-resp__estado { font-family: var(--font-mono); font-size: 0.72rem; color: var(--hoja-faint); }
 .leccion .campus-resp__estado[data-tipo="ok"] { color: var(--hoja-verde); }
 .leccion .campus-resp__estado[data-tipo="aviso"],
