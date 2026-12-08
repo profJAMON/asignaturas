@@ -11,8 +11,10 @@
 </head>
 <body>
 
-<!-- Entrada del campus, diseño «H · Neón» (elegido por Carles el
-     03/12/2026). El aspecto está aquí, en css/entrar.css y en
+<!-- Entrada del campus: recreativa (08/12/2026, Carles). La máquina es
+     un PNG hecho con Gemini (img/recreativa-arriba/medio/abajo.webp,
+     cortado en tres para que la pantalla pueda crecer) y el formulario
+     va DENTRO de su pantalla. Antes, diseño «H · Neón» (03/12/2026). El aspecto está aquí, en css/entrar.css y en
      js/entrar-aspecto.js (saludo, fondo y «Ver sin entrar").
      La lógica de entrar está en js/campus-entrar.js y solo depende
      de los id de los formularios: no cambiarlos. -->
@@ -22,7 +24,14 @@
 <main class="pas">
   <header class="pas__cab"><span class="pas__led" aria-hidden="true"></span>IES Ramon Llull · Campus virtual</header>
 
-  <div class="pas__cuerpo">
+  <div class="rec">
+  <div class="rec__mueble">
+  <div class="rec__pieza rec__pieza--arriba" aria-hidden="true"></div>
+  <div class="rec__pieza rec__pieza--medio" aria-hidden="true"></div>
+  <div class="rec__pieza rec__pieza--abajo" aria-hidden="true"></div>
+  <p class="rec__marquesina" aria-hidden="true">CAMPUS FP</p>
+
+  <div class="pas__cuerpo rec__pantalla">
     <h1 class="pas__titulo" id="titulo">Entrar</h1>
 
     <div class="pas__quien" id="quien" hidden>
@@ -74,6 +83,8 @@
     <a class="pas__dentro" id="ir-dentro" href="panel.html" hidden>Ir a mi escritorio →</a>
 
     <a class="pas__sin" id="ver-sin-entrar" href="index.html">Ver los apuntes sin entrar</a>
+  </div>
+  </div>
   </div>
 
   <footer class="pas__pie">Solo cuentas de la lista de clase. Sin matrícula no se entra, ni con ensaimadas.</footer>

@@ -9,7 +9,7 @@
    (como la pizarra o las hojas de cuaderno; ver guia-web.md §4).
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
 
 :root {
   color-scheme: dark;
@@ -186,3 +186,89 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
 .img__mini { width: 72px; height: 72px; font-size: 1.6rem; border-width: 2px; box-shadow: none; }
 .img__item button { background: none; border: 1px solid var(--pas-error); color: var(--pas-error); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: 600 0.85rem var(--font-body); }
 .img__item button:disabled { opacity: 0.5; }
+
+/* ============================================================
+   Recreativa (08/12/2026, Carles): el formulario va DENTRO de la
+   pantalla de una máquina recreativa. La máquina es un PNG de Gemini
+   (1152 × 864, fondo transparente) cortado en tres franjas:
+   arriba (0-360), medio (360-560) y abajo (560-864). La de en medio
+   se estira en alto si el formulario no cabe, así la pantalla crece
+   y nunca se sale nada. Las medidas en cqw son píxeles del PNG
+   pasados a ancho de la máquina (100cqw = 1152 px del PNG):
+   pantalla útil x 300-852, y 282-670; marquesina x 240-912, y 76-158.
+   Solo esta página: imagen.html usa la misma hoja sin .rec.
+   ============================================================ */
+:root {
+  --rec-titulo: #ffd27a;            /* letras de la marquesina y «ENTRAR» */
+  --rec-titulo-brillo: rgba(255, 140, 40, 0.75);
+  --rec-crt: #9cf6ff;               /* texto verde-cian de pantalla */
+  --rec-campo: rgba(8, 14, 30, 0.85);
+  --rec-campo-borde: #2f4a7a;
+}
+
+.rec { width: min(980px, 100%, calc((100svh - 80px) * 1.25)); min-width: min(560px, 100%); margin: 0 auto; align-self: center; overflow: hidden; }
+.rec__mueble {
+  position: relative; container-type: inline-size;
+  display: grid; grid-template-columns: 100%; grid-template-rows: auto 1fr auto;
+}
+.rec__pieza { grid-column: 1; background: center / 100% 100% no-repeat; }
+.rec__pieza--arriba { grid-row: 1; aspect-ratio: 1152 / 360; background-image: url("../img/recreativa-arriba.webp"); }
+.rec__pieza--medio  { grid-row: 2; min-height: calc(100cqw * 200 / 1152); background-image: url("../img/recreativa-medio.webp"); }
+.rec__pieza--abajo  { grid-row: 3; aspect-ratio: 1152 / 304; background-image: url("../img/recreativa-abajo.webp"); }
+
+.rec__marquesina {
+  position: absolute; z-index: 1; margin: 0;
+  left: calc(100cqw * 240 / 1152); width: calc(100cqw * 672 / 1152);
+  top: calc(100cqw * 76 / 1152); height: calc(100cqw * 82 / 1152);
+  display: grid; place-items: center;
+  font: 400 clamp(1rem, 4.6cqw, 2.6rem)/1 'Press Start 2P', var(--font-mono);
+  color: var(--rec-titulo); letter-spacing: .06em;
+  text-shadow: 0 0 6px var(--rec-titulo-brillo), 0 0 18px var(--rec-titulo-brillo);
+}
+
+/* La pantalla: ocupa las tres franjas y deja el margen del cristal */
+.pas__cuerpo.rec__pantalla {
+  grid-row: 1 / 4; grid-column: 1; z-index: 1;
+  width: auto; max-width: none;
+  margin: calc(100cqw * 282 / 1152) calc(100cqw * 300 / 1152) calc(100cqw * 194 / 1152);
+  padding: clamp(10px, 2.2cqw, 26px) clamp(10px, 3cqw, 40px);
+  align-content: center; gap: 10px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.rec__pantalla .pas__titulo {
+  font: 400 clamp(1.1rem, 2.6cqw, 1.7rem)/1.3 'Press Start 2P', var(--font-mono);
+  color: var(--rec-titulo); letter-spacing: 0; text-transform: uppercase;
+  text-shadow: 0 0 10px var(--rec-titulo-brillo);
+}
+.rec__pantalla .pas__av { width: 64px; height: 64px; font-size: 1.8rem; border-width: 2px; border-radius: 10px; box-shadow: none; }
+.rec__pantalla .pas__hola { font: 400 1.5rem/1.1 'VT323', var(--font-mono); color: var(--rec-crt); }
+.rec__pantalla .pas__quien { gap: 6px; }
+.rec__pantalla .pas__form { gap: 9px; }
+.rec__pantalla .pas__campo label { font: 400 1.3rem/1 'VT323', var(--font-mono); letter-spacing: .05em; color: var(--pas-dim); }
+.rec__pantalla .pas__campo input { min-height: 44px; padding: 9px 12px; border-radius: 6px; border: 2px solid var(--rec-campo-borde); background: var(--rec-campo); }
+.rec__pantalla .pas__boton {
+  min-height: 48px; border-radius: 8px;
+  font: 400 .85rem/1.3 'Press Start 2P', var(--font-mono); letter-spacing: .02em;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--pas-lima) 45%, #000), 0 0 22px color-mix(in srgb, var(--pas-lima) 40%, transparent);
+}
+.rec__pantalla .pas__boton:active { transform: translateY(3px); }
+.rec__pantalla .pas__ayuda { font-size: .95rem; }
+.rec__pantalla .pas__enlaces { gap: 2px 16px; }
+.rec__pantalla .pas__enlaces button, .rec__pantalla .pas__sin { font-size: .9rem; padding: 3px 2px; }
+.rec__pantalla .pas__sin { margin-top: 0; }
+.rec__pantalla .pas__msg:empty { min-height: 0; }
+
+/* Que la máquina no quede pegada arriba ni corte el pie */
+.pas:has(.rec) { padding-top: 12px; padding-bottom: 12px; gap: 8px; }
+
+/* Móvil: se recortan los laterales del mueble (se ve de x 226 a 926
+   del PNG) para que la pantalla ocupe casi todo el ancho. */
+@media (max-width: 640px) {
+  .pas:has(.rec) { padding-inline: 6px; }
+  .rec__mueble { width: calc(100% * 1152 / 700); margin-left: calc(-100% * 226 / 700); }
+  .pas__cuerpo.rec__pantalla { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rec__pantalla .pas__boton:active { transform: none; }
+}

@@ -9977,3 +9977,28 @@ a.panel-chip:hover { text-decoration: underline; }
   .simd-fantasma { transform: translate(-50%, -50%); }
 }
 
+
+/* ============================================================
+   Pasos de un taller en fotos (08/12/2026, rama campus)
+   Fotos hechas con la IA de Canva, SIN texto dentro (lo que se lee
+   va en el <figcaption>, traducible). El número es el del paso de
+   la lista de arriba. Primer uso: inst-taller-conector-f.
+   <div class="fotos-pasos"><figure class="fotos-pasos__paso">
+     <img …><figcaption><span class="fotos-pasos__n">2</span>…</figcaption>
+   </figure>…</div>
+   ============================================================ */
+.leccion .fotos-pasos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  margin: 10px 0 18px; max-width: 1000px;
+}
+.leccion .fotos-pasos__paso {
+  margin: 0; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+}
+.leccion .fotos-pasos__paso img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 904; object-fit: cover; }
+.leccion .fotos-pasos__paso figcaption { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px 12px; font-size: 0.95rem; line-height: 1.4; }
+.leccion .fotos-pasos__n {
+  flex: none; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%;
+  background: linear-gradient(135deg, var(--asig-1), var(--asig-2)); color: var(--tile-texto);
+  font: 700 0.85rem var(--font-mono);
+}
