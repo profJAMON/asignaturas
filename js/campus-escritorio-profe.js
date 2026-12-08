@@ -118,6 +118,14 @@
   }
   if (window.ritmo) window.ritmo.alCambiar(pintarHoy);
 
+  /* Tablón de avisos de corcho (08/12/2026): los avisos en vigor. */
+  const nombreDe = id => { const a = ASIGNATURAS.find(x => x.id === id); return a ? a.corto || a.nombre : id; };
+  async function tablon(sb) {
+    const r = await sb.from('avisos').select('tipo, asignatura_id, titulo, dia, desde').gte('dia', HOY).order('dia');
+    if (r.error) throw r.error;
+    if (window.cuadernos) window.cuadernos.tablon($('tablon-profe'), r.data, nombreDe);
+  }
+  if (window.cuadernos) window.cuadernos.tablon($('tablon-profe'), [], nombreDe);
   function cifra(n, texto, href) {
     const c = el(href ? 'a' : 'div', 'esc-cifra');
     if (href) c.href = href;
@@ -164,6 +172,7 @@
       caja.appendChild(cifra('0', 'avisos pendientes', 'avisos.html'));
     }
     avisar('');
+    tablon(sb).catch(err => { console.warn('[campus tablón]', err); });
     resumen(sb).catch(err => { console.warn('[campus resumen]', err); });
   }
 

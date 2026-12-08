@@ -115,6 +115,7 @@
   /* ---------- 1. Cuadernos de sus asignaturas, con «N / M» ----------
      anillos[asig] = { h: entregadas, d: hechas } (de pintarPendientes). */
   const anillos = {};
+  if (window.cuadernos) window.cuadernos.tablon($('tablon'), [], nombreCorto);
   function pintarCarpetas() {
     /* Cuadernos (08/12/2026, modelo de Gemini): js/cuadernos.js. */
     if (!window.cuadernos) return;
@@ -444,9 +445,12 @@
     pintarMision();
   }).catch(() => {});
   campus.cliente()
-    .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia').order('dia'))
+    .then(sb => sb.from('avisos').select('id, tipo, asignatura_id, titulo, dia, desde').order('dia'))
     .then(r => {
-      if (r && !r.error) { avisos = r.data; pintarMes(); pintarMision(); }
+      if (r && !r.error) {
+        avisos = r.data; pintarMes(); pintarMision();
+        if (window.cuadernos) window.cuadernos.tablon($('tablon'), avisos, nombreCorto);
+      }
     })
     .catch(() => {});
   pintarNotas().catch(err => {

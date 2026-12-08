@@ -128,5 +128,35 @@
     });
   }
 
-  window.cuadernos = { pintar, actual, partesUnidad };
+  /* Tablón de avisos de corcho (08/12/2026, del mismo modelo de
+     Gemini), al lado de los cuadernos. lista: avisos de la tabla
+     «avisos» { tipo, asignatura_id, titulo, dia, desde }; salen los
+     que están en vigor (desde ≤ hoy ≤ dia), los 4 más próximos. */
+  function tablon(caja, lista, nombreDe) {
+    if (!caja) return;
+    const HOY = hoyIso();
+    const vivos = (lista || []).filter(a => a.dia >= HOY && (!a.desde || a.desde <= HOY))
+      .sort((x, y) => x.dia.localeCompare(y.dia)).slice(0, 4);
+    caja.textContent = '';
+    caja.appendChild(el('h2', 'tablon__titulo', 'Tablón de avisos'));
+    const ul = el('ul', 'tablon__notas');
+    if (!vivos.length) {
+      const li = el('li', 'tablon__nota tablon__nota--vacia');
+      li.appendChild(el('b', '', 'Nada nuevo por aquí'));
+      ul.appendChild(li);
+    }
+    vivos.forEach(a => {
+      const li = el('li', 'tablon__nota' + (a.tipo === 'examen' ? ' tablon__nota--examen' : ''));
+      const asig = a.asignatura_id ? (nombreDe ? nombreDe(a.asignatura_id) : a.asignatura_id) : '';
+      li.appendChild(el('b', '', a.tipo === 'examen' ? 'Examen' + (asig ? ' de ' + asig : '') : a.titulo));
+      const det = [];
+      if (a.tipo !== 'examen' && asig) det.push(asig);
+      det.push(a.dia === HOY ? 'hoy' : corta(a.dia));
+      li.appendChild(el('span', '', '(' + det.join(' · ') + ')'));
+      ul.appendChild(li);
+    });
+    caja.appendChild(ul);
+  }
+
+  window.cuadernos = { pintar, actual, partesUnidad, tablon };
 })();

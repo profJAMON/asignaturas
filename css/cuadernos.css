@@ -76,12 +76,13 @@
 /* ---------- Cuadernos ---------- */
 .cuads {
   display: grid; gap: 34px 30px; padding: 6px 10px 4px 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 330px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   justify-content: center;
 }
 .cuad {
   --c: var(--asig-op-1); --c2: var(--asig-op-2);
   display: grid; grid-template-rows: 1fr auto; gap: 26px; min-width: 0;
+  width: 100%; max-width: 340px; justify-self: center;
   color: var(--esc-texto); text-decoration: none;
 }
 .cuad--op { --c: var(--asig-op-1); --c2: var(--asig-op-2); }
@@ -176,6 +177,68 @@
   .cuad__tapa { transition: none; }
   .cuad:hover .cuad__tapa, .cuad:focus-visible .cuad__tapa { transform: none; }
 }
+
+/* ---------- Cuadernos + tablón de avisos de corcho ---------- */
+:root[data-escritorio] {
+  --tablon-madera: #8a5a2b;
+  --tablon-madera-2: #6b4220;
+  --tablon-madera-luz: #b07a42;
+  --tablon-corcho: #c9965f;
+  --tablon-corcho-mota: rgba(90, 55, 20, 0.35);
+  --tablon-corcho-mota-2: rgba(255, 230, 190, 0.25);
+  --tablon-placa: #e9c88f;
+  --tablon-placa-texto: #4a2e10;
+  --tablon-papel: #fbf3dc;
+  --tablon-papel-texto: #2a2216;
+  --tablon-papel-dim: #5a4c36;
+  --tablon-chincheta-1: #e0352b;
+  --tablon-chincheta-2: #f2b705;
+  --tablon-chincheta-3: #2f6fd6;
+  --tablon-examen: #c2185b;
+}
+.esc-abajo { display: grid; gap: 30px; align-items: start; min-width: 0; }
+@media (min-width: 1100px) {
+  .esc-abajo { grid-template-columns: minmax(0, 1fr) 290px; }
+  .esc-abajo .cuads { justify-content: start; }
+}
+.tablon {
+  position: relative; padding: 46px 18px 22px; border-radius: 10px; min-width: 0;
+  border: 12px solid var(--tablon-madera);
+  border-image: linear-gradient(135deg, var(--tablon-madera-luz), var(--tablon-madera) 40%, var(--tablon-madera-2)) 1;
+  background:
+    radial-gradient(circle at 20% 30%, var(--tablon-corcho-mota) 0 1.2px, transparent 1.6px) 0 0 / 9px 11px,
+    radial-gradient(circle at 70% 60%, var(--tablon-corcho-mota-2) 0 1px, transparent 1.4px) 0 0 / 13px 7px,
+    radial-gradient(circle at 40% 80%, var(--tablon-corcho-mota) 0 0.8px, transparent 1.2px) 3px 2px / 6px 8px,
+    var(--tablon-corcho);
+  box-shadow: inset 0 0 18px rgba(60, 30, 5, 0.45), 0 14px 30px var(--cuad-sombra-tapa);
+}
+.tablon__titulo {
+  position: absolute; left: 50%; top: -6px; transform: translateX(-50%); margin: 0; white-space: nowrap;
+  padding: 6px 16px; border-radius: 6px; background: var(--tablon-placa); color: var(--tablon-placa-texto);
+  border: 2px solid var(--tablon-madera-2); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  font: 800 0.95rem var(--font-titulo); text-transform: uppercase; letter-spacing: 0.04em;
+}
+.tablon__notas { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.tablon__nota {
+  position: relative; display: grid; gap: 4px; padding: 20px 16px 14px;
+  background: var(--tablon-papel); color: var(--tablon-papel-texto);
+  box-shadow: 0 6px 10px rgba(40, 20, 0, 0.35); transform: rotate(-1.5deg);
+}
+.tablon__nota:nth-child(2) { transform: rotate(1.8deg); }
+.tablon__nota:nth-child(3) { transform: rotate(-0.8deg); }
+.tablon__nota:nth-child(4) { transform: rotate(1.2deg); }
+.tablon__nota::before {
+  content: ""; position: absolute; left: 50%; top: -7px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px), var(--tablon-chincheta-1);
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.4);
+}
+.tablon__nota:nth-child(3n+2)::before { background-color: var(--tablon-chincheta-2); }
+.tablon__nota:nth-child(3n)::before { background-color: var(--tablon-chincheta-3); }
+.tablon__nota b { font: 800 1rem/1.2 var(--font-titulo); text-transform: uppercase; overflow-wrap: anywhere; }
+.tablon__nota span { font-size: 0.88rem; color: var(--tablon-papel-dim); }
+.tablon__nota--examen b { color: var(--tablon-examen); }
+.tablon__nota--vacia b { text-transform: none; font-family: var(--font-mano); font-weight: 400; font-size: 1.25rem; }
+@media (prefers-reduced-motion: reduce) { .tablon__nota { transform: none !important; } }
 
 /* ---------- Escritorio del profesor: consola (v2) ---------- */
 #zona-profe {
