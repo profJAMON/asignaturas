@@ -289,15 +289,64 @@
 
   /* ---------- Para el profesor ---------- */
 
+  /* «Ver como alumno» (08/12/2026, Carles): el profesor ve la sesión
+     con los cuadros, el botón de entregar y los marcadores de las
+     simulaciones, para comprobar que todo va bien. Es una PRUEBA: no
+     lee ni escribe nada en Supabase (cliente falso, abajo). Se queda
+     encendido en esta pestaña (sessionStorage) hasta que lo apaga. */
+  const CLAVE_PRUEBA = 'ob-campus-como-alumno';
+  function comoAlumno() {
+    try { return sessionStorage.getItem(CLAVE_PRUEBA) === '1'; } catch (e) { return false; }
+  }
+  function cambiarComoAlumno(si) {
+    try { if (si) sessionStorage.setItem(CLAVE_PRUEBA, '1'); else sessionStorage.removeItem(CLAVE_PRUEBA); } catch (e) { /* da igual */ }
+    location.reload();
+  }
+
+  /* Cliente de mentira: las lecturas devuelven vacío y las escrituras
+     dicen que sí. Así el resto del código funciona igual que con un
+     alumno, sin tocar la base de datos. */
+  function clientePrueba() {
+    const consulta = (vacio) => {
+      const q = {};
+      ['select', 'eq', 'order', 'limit', 'in'].forEach(m => { q[m] = () => q; });
+      q.maybeSingle = () => Promise.resolve({ data: null, error: null });
+      q.then = (ok, mal) => Promise.resolve({ data: vacio, error: null }).then(ok, mal);
+      return q;
+    };
+    return {
+      from: () => Object.assign(consulta([]), {
+        upsert: () => Promise.resolve({ error: null }),
+        insert: () => Promise.resolve({ error: null })
+      }),
+      rpc: (nombre, args) => Promise.resolve(nombre === 'dato_sim'
+        ? { data: args && args.p_propuesta, error: null }
+        : { data: null, error: null })
+    };
+  }
+
+  function botonModo(texto, si) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'campus-aviso__boton';
+    b.textContent = texto;
+    b.addEventListener('click', () => cambiarComoAlumno(si));
+    return b;
+  }
+
+  function enlaceRespuestas(sesionId) {
+    const a = document.createElement('a');
+    a.href = `revisar.html?s=${encodeURIComponent(sesionId)}`;
+    a.textContent = 'Ver las respuestas de esta sesión';
+    return a;
+  }
+
   function avisoProfesor(raiz, sesionId) {
     const primero = raiz.querySelector('.papel, .pregunta[data-n]');
     if (!primero) return;
     const aviso = document.createElement('p');
     aviso.className = 'campus-aviso';
-    const a = document.createElement('a');
-    a.href = `revisar.html?s=${encodeURIComponent(sesionId)}`;
-    a.textContent = 'Ver las respuestas de esta sesión';
-    aviso.append('Campus: ', a);
+    aviso.append('Campus: ', enlaceRespuestas(sesionId), ' · ', botonModo('👁 Ver como alumno', true));
     primero.before(aviso);
   }
 
@@ -309,18 +358,23 @@
     const yo = campus.sesion();
     if (!yo) return;
 
-    if (yo.rol === 'profesor') { avisoProfesor(raiz, sesionId); return; }
-    if (!(yo.asignaturas || []).includes(asignatura.id)) return;
+    const prueba = yo.rol === 'profesor' && comoAlumno();
+    if (yo.rol === 'profesor' && !prueba) { avisoProfesor(raiz, sesionId); return; }
+    if (!prueba && !(yo.asignaturas || []).includes(asignatura.id)) return;
 
     const preguntas = buscarPreguntas(raiz);
-    if (!preguntas.length) { if (campus.apuntarSinPreguntas) campus.apuntarSinPreguntas(sesionId); return; }
+    if (!preguntas.length) {
+      if (prueba) avisoProfesor(raiz, sesionId);
+      else if (campus.apuntarSinPreguntas) campus.apuntarSinPreguntas(sesionId);
+      return;
+    }
 
     let sb;
     let guardadas = [];
     let entregada = null;
     const simGuardadas = {};
     try {
-      sb = await campus.cliente();
+      sb = prueba ? clientePrueba() : await campus.cliente();
       const haySims = preguntas.some(p => p.sim);
       const [r, e, sc] = await Promise.all([
         sb.from('respuestas').select('pregunta, texto, intentos_pegar, cambios_pestana, segundos').eq('correo', yo.correo).eq('sesion_id', sesionId),
@@ -353,7 +407,7 @@
        guardarse en el campus, se borra. Si al volver a abrir la sesión
        hay algo que no llegó al campus, se recupera y se envía. */
     const CLAVE_BORR = 'ob-campus-borradores';
-    const kBorr = (d) => yo.correo + '|' + sesionId + '|' + d.clave;
+    const kBorr = (d) => (prueba ? 'prueba:' : '') + yo.correo + '|' + sesionId + '|' + d.clave;
     const leerBorr = () => { try { return JSON.parse(localStorage.getItem(CLAVE_BORR) || '{}') || {}; } catch (e) { return {}; } };
     const escribirBorr = (b) => { try { localStorage.setItem(CLAVE_BORR, JSON.stringify(b)); } catch (e) { /* lleno o bloqueado */ } };
     function guardarLocal(d) {
@@ -366,7 +420,7 @@
       if (b[k] && b[k].texto === texto) { delete b[k]; escribirBorr(b); }
     }
     function borrarLocalSesion() {
-      const b = leerBorr(), pre = yo.correo + '|' + sesionId + '|';
+      const b = leerBorr(), pre = (prueba ? 'prueba:' : '') + yo.correo + '|' + sesionId + '|';
       let cambia = false;
       Object.keys(b).forEach(k => { if (k.startsWith(pre)) { delete b[k]; cambia = true; } });
       if (cambia) escribirBorr(b);
@@ -403,7 +457,7 @@
       }
       borrarLocal(d, enviado);
       if (!d.pendiente) {
-        d.estado.textContent = 'Guardada';
+        d.estado.textContent = prueba ? 'Guardada (prueba: no se envía)' : 'Guardada';
         d.estado.dataset.tipo = 'ok';
       }
     }
@@ -512,6 +566,12 @@
     aviso.className = 'campus-aviso';
     aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado. Las de dibujar o hacer tablas, a mano en el cuaderno. Cuando acabes, pulsa «Entregar respuestas». Cada pregunta obligatoria en blanco te quita 1 punto.';
     primero.before(aviso);
+    if (prueba) {
+      const p = document.createElement('p');
+      p.className = 'campus-aviso campus-aviso--prueba';
+      p.append('👁 Vista de alumno (prueba): lo que escribas y entregues aquí no se guarda ni se envía. ', botonModo('Volver a la vista de profesor', false), ' · ', enlaceRespuestas(sesionId));
+      aviso.before(p);
+    }
 
     /* Botón de entregar, al final del último bloque de preguntas. */
     const ultimo = preguntas[preguntas.length - 1].ancla.closest('.papel, .pregunta') || preguntas[preguntas.length - 1].ancla;
@@ -578,6 +638,7 @@
       }
       cerrar(new Date().toISOString());
       borrarLocalSesion();
+      if (prueba) { nota.textContent = 'Prueba: así lo vería el alumno al entregar. No se ha enviado nada. Recarga la página para empezar otra vez.'; return; }
       if (campus.apuntarEntregada) campus.apuntarEntregada(sesionId);
     });
 

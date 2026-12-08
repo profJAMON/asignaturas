@@ -9385,6 +9385,10 @@ button.isim__trozo { cursor: pointer; }
 .leccion .campus-resp__estado[data-tipo="error"] { color: var(--hoja-rojo); }
 .leccion .campus-aviso { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-warm); margin: 1.2rem 0 0.4rem; }
 .leccion .campus-aviso--error { color: var(--error); }
+.leccion .campus-aviso__boton { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 0.35rem 0.8rem; min-height: 36px; cursor: pointer; }
+.leccion .campus-aviso__boton:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.leccion .campus-aviso__boton:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.leccion .campus-aviso--prueba { border: 2px dashed currentColor; border-radius: 10px; padding: 0.6rem 0.8rem; line-height: 1.9; }
 .leccion .campus-entrega { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0 2rem; }
 .leccion .campus-entrega .boton { min-height: 44px; margin-top: 0; }
 .leccion .campus-entrega__nota { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); flex: 1 1 260px; }
