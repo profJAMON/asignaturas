@@ -184,3 +184,62 @@ a.finder-asig:hover { background: var(--finder-hover); }
   :root[data-finder] .barra > .barra__nav { grid-column: 3; grid-row: 1; margin: 0; }
   :root[data-finder] .barra > .finder-derecha { grid-column: 4; grid-row: 1; justify-self: end; }
 }
+
+/* ------------------------------------------------------------
+   «Hoy damos esta sesión» (08/12/2026, js/ritmo.js): solo profesor.
+   Plegado en un botón pequeño «▶ Hoy» debajo de la fecha prevista,
+   para que no llame la atención en el proyector.
+   ------------------------------------------------------------ */
+:root {
+  --ritmo-fondo: rgba(20, 21, 26, 0.55);
+  --ritmo-texto: #f2f2f5;
+  --ritmo-dim: #c4c5cc;
+  --ritmo-borde: rgba(255, 255, 255, 0.28);
+  --ritmo-btn: #2f63c0;
+  --ritmo-btn-texto: #ffffff;
+  --ritmo-ok: #5bd46f;
+  --ritmo-enlace: #9cc3ff;
+}
+:root[data-tema="claro"] {
+  --ritmo-fondo: rgba(255, 255, 255, 0.9);
+  --ritmo-texto: #1d1d1f;
+  --ritmo-dim: #55555f;
+  --ritmo-borde: rgba(0, 0, 0, 0.14);
+  --ritmo-btn: #0a64d8;
+  --ritmo-btn-texto: #ffffff;
+  --ritmo-ok: #2a7a2e;
+  --ritmo-enlace: #0a58c2;
+}
+.ritmo { margin: 10px 0 0; font: 400 0.92rem var(--font-body); color: var(--ritmo-texto); }
+.ritmo__boton {
+  display: inline-flex; align-items: center; gap: 0.35em; list-style: none; cursor: pointer;
+  padding: 0.28em 0.8em; border-radius: 999px; border: 1px dashed var(--ritmo-borde);
+  background: var(--ritmo-fondo); color: var(--ritmo-texto); font-weight: 600; font-size: 0.8rem;
+}
+.ritmo__boton::-webkit-details-marker { display: none; }
+.ritmo__boton--hecho { color: var(--ritmo-ok); border-style: solid; border-color: var(--ritmo-ok); }
+.ritmo__boton:focus-visible { outline: 2px solid var(--ritmo-btn); outline-offset: 2px; }
+.ritmo__cuerpo {
+  margin-top: 8px; padding: 12px 14px; border-radius: 12px; max-width: 34rem;
+  background: var(--ritmo-fondo); border: 1px dashed var(--ritmo-borde);
+}
+.ritmo__etq { margin: 0 0 4px; font: 500 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ritmo-dim); }
+.ritmo__texto { margin: 0 0 10px; line-height: 1.4; }
+.ritmo__dim { color: var(--ritmo-dim); }
+.ritmo__fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.ritmo__btn {
+  border: 0; border-radius: 999px; padding: 0.45em 1em; min-height: 36px; cursor: pointer;
+  font: 600 0.88rem var(--font-body); background: var(--ritmo-btn); color: var(--ritmo-btn-texto);
+}
+.ritmo__btn:disabled { cursor: default; opacity: 0.75; }
+.ritmo__btn--hecho { background: transparent; color: var(--ritmo-ok); box-shadow: inset 0 0 0 1px var(--ritmo-ok); opacity: 1 !important; }
+.ritmo__nota, .ritmo__aviso { margin: 10px 0 0; font-size: 0.84rem; line-height: 1.4; }
+.ritmo__deshacer { border: 0; background: none; padding: 0; font: inherit; color: var(--ritmo-enlace); text-decoration: underline; cursor: pointer; }
+@media print { .ritmo { display: none !important; } }
+/* La cabecera de la sesión pinta su texto en blanco: aquí manda el del recuadro. */
+#ritmo, #ritmo p, #ritmo b, #ritmo summary { color: var(--ritmo-texto); }
+#ritmo .ritmo__etq, #ritmo .ritmo__dim { color: var(--ritmo-dim); }
+#ritmo .ritmo__boton--hecho { color: var(--ritmo-ok); }
+#ritmo .ritmo__btn { color: var(--ritmo-btn-texto); }
+#ritmo .ritmo__btn--hecho { color: var(--ritmo-ok); }
+#ritmo .ritmo__deshacer { color: var(--ritmo-enlace); }
