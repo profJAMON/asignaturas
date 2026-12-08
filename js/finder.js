@@ -11,8 +11,9 @@
    Qué cambia (css/finder.css, todo bajo :root[data-finder]):
      · Menú lateral como Finder: «Mis asignaturas», las tres como
        carpetas de su color (la tuya abierta, las otras son enlaces);
-       cada unidad, una subcarpeta; cada sesión, un archivo (círculo verde si ya
-       la has abierto). «Accesos»: Unidades y Calendario.
+       cada unidad, una subcarpeta con su dibujo; cada sesión, un archivo
+       (círculo verde si ya la has abierto). «Accesos»: Unidades y
+       Calendario. 08/12/2026: ver VARIANTE más abajo.
      · Barra de arriba como la del escritorio: en el centro, nombre
        corto de la asignatura, «Escritorio» (o «Entrar») y la lupa; a
        la derecha, 🌐 idioma (plegado), aspecto, nombre, Salir y hora.
@@ -29,9 +30,59 @@
   const CORTOS = { operaciones: 'Operaciones', instalaciones: 'Instalaciones', proyecto: 'Proyecto' };
   const CARPETA = '<svg viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path class="f-atras" d="M1 3.2C1 2 2 1 3.2 1h4.2c.6 0 1.1.2 1.5.7L10 3h6.8C18 3 19 4 19 5.2V6H1z"/><rect class="f-delante" x="1" y="4.6" width="18" height="10.4" rx="2"/></svg>';
 
+  /* Menú (08/12/2026, Carles): «Mis asignaturas» con la asignatura
+     abierta y TODAS sus unidades dentro, de «Antes de empezar» a la
+     última, cada una como carpeta de su color con el dibujo de la
+     unidad encima (js/iconos.js). Antes las unidades que llegaban tarde
+     (se cargan una a una) caían sueltas debajo de «Accesos».
+     Dos variantes (se elige con VARIANTE o ?menu=a / ?menu=b):
+       'a' → las tres asignaturas en «Mis asignaturas»; Accesos: Unidades y Calendario.
+       'b' → solo la abierta en «Mis asignaturas»; las otras dos, en Accesos
+             debajo de Unidades y Calendario. */
+  const VARIANTE = (['a', 'b'].includes(q.get('menu')) ? q.get('menu') : 'b');
+
+  function carpetaConDibujo(svgDibujo) {
+    return '<span class="finder-carpeta finder-carpeta--unidad">' + CARPETA +
+      '<span class="finder-emblema">' + (svgDibujo || '') + '</span></span>';
+  }
+
+  function filaAsignatura(a, i, abierta) {
+    const fila = document.createElement(abierta ? 'p' : 'a');
+    fila.className = 'finder-asig finder-asig--' + i + (abierta ? ' finder-asig--abierta' : '');
+    if (!abierta) fila.href = typeof urlAsignatura === 'function' ? urlAsignatura(a) : 'index.html?a=' + encodeURIComponent(a.id);
+    const flecha = document.createElement('span');
+    flecha.className = 'finder-flecha';
+    flecha.setAttribute('aria-hidden', 'true');
+    flecha.textContent = abierta ? '▾' : '▸';
+    const ic = document.createElement('span');
+    ic.className = 'finder-carpeta';
+    ic.innerHTML = CARPETA;
+    const t = document.createElement('span');
+    t.textContent = CORTOS[a.id] || a.nombre;
+    fila.title = a.nombre;
+    fila.append(flecha, ic, t);
+    return fila;
+  }
+
+  /* Mete en la carpeta de la asignatura las unidades que haya sueltas
+     y les pone su carpeta con dibujo. Se llama cada vez que el menú
+     cambia, porque las unidades llegan de una en una. */
+  function recoger(caja) {
+    const dentro = caja.querySelector('.finder-dentro');
+    if (!dentro) return;
+    caja.querySelectorAll(':scope > .unidad').forEach(u => dentro.appendChild(u));
+    dentro.querySelectorAll('.unidad__chip:not(.finder-hecho)').forEach(ch => {
+      ch.innerHTML = carpetaConDibujo(ch.querySelector('svg') ? ch.innerHTML : '');
+      ch.classList.remove('unidad__chip--icono');
+      ch.classList.add('finder-hecho');
+    });
+  }
+
   function arreglar() {
     const caja = document.getElementById('indice-temas');
-    if (!caja || caja.querySelector('.finder-arbol') || !caja.querySelector(':scope > .unidad')) return false;
+    if (!caja) return false;
+    if (caja.querySelector('.finder-arbol')) { recoger(caja); return true; }
+    if (!caja.querySelector(':scope > .unidad')) return false;
     const lista = typeof ASIGNATURAS !== 'undefined' ? ASIGNATURAS : [];
     const nombreActual = (caja.querySelector('.sidebar__asignatura-nombre') || {}).textContent || '';
     const actual = lista.find(a => a.nombre === nombreActual) || null;
@@ -48,27 +99,13 @@
 
     const arbol = document.createElement('div');
     arbol.className = 'finder-arbol';
+    const otras = [];
     lista.forEach((a, i) => {
-      const fila = document.createElement(a === actual ? 'p' : 'a');
-      fila.className = 'finder-asig finder-asig--' + i + (a === actual ? ' finder-asig--abierta' : '');
-      if (a !== actual) fila.href = typeof urlAsignatura === 'function' ? urlAsignatura(a) : 'index.html?a=' + encodeURIComponent(a.id);
-      const flecha = document.createElement('span');
-      flecha.className = 'finder-flecha';
-      flecha.setAttribute('aria-hidden', 'true');
-      flecha.textContent = a === actual ? '▾' : '▸';
-      const ic = document.createElement('span');
-      ic.className = 'finder-carpeta';
-      ic.innerHTML = CARPETA;
-      const t = document.createElement('span');
-      t.textContent = CORTOS[a.id] || a.nombre;
-      fila.title = a.nombre;
-      fila.append(flecha, ic, t);
-      arbol.appendChild(fila);
+      if (a !== actual && VARIANTE === 'b' && actual) { otras.push([a, i]); return; }
+      arbol.appendChild(filaAsignatura(a, i, a === actual));
       if (a === actual) {
-        /* Las unidades de siempre, dentro de su asignatura */
         const dentro = document.createElement('div');
         dentro.className = 'finder-dentro finder-asig--' + i;
-        caja.querySelectorAll(':scope > .unidad').forEach(u => dentro.appendChild(u));
         arbol.appendChild(dentro);
       }
     });
@@ -77,16 +114,17 @@
     caja.insertBefore(titulo, cab ? cab.nextSibling : null);
     caja.insertBefore(arbol, titulo.nextSibling);
 
-    /* «Accesos»: Unidades y Calendario, que ya no van en la barra de arriba. */
+    /* «Accesos»: Unidades y Calendario (y, en la variante b, las otras dos asignaturas). */
     if (actual) {
+      const accesos = document.createElement('div');
+      accesos.className = 'finder-accesos';
       const acc = document.createElement('p');
       acc.className = 'finder-seccion finder-seccion--accesos';
       acc.textContent = 'Accesos';
-      arbol.after(acc);
+      accesos.appendChild(acc);
       const enlaces = [['📂', 'Unidades', typeof urlPortadaAsignatura === 'function' ? urlPortadaAsignatura(actual) : 'index.html?a=' + encodeURIComponent(actual.id)]];
       const cal = window.calendarioRitmo;
       if (cal && cal.datos && cal.datos(actual.id)) enlaces.push(['📅', 'Calendario', 'calendario.html?a=' + encodeURIComponent(actual.id)]);
-      let ult = acc;
       enlaces.forEach(([ic, txt, href]) => {
         const l = document.createElement('a');
         l.className = 'finder-acceso';
@@ -95,13 +133,13 @@
         i.setAttribute('aria-hidden', 'true');
         i.textContent = ic;
         l.append(i, ' ' + txt);
-        ult.after(l);
-        ult = l;
+        accesos.appendChild(l);
       });
+      otras.forEach(([a, i]) => accesos.appendChild(filaAsignatura(a, i, false)));
+      arbol.after(accesos);
     }
 
-    /* Cada unidad, una carpeta */
-    arbol.querySelectorAll('.unidad__chip').forEach(ch => { ch.innerHTML = CARPETA; ch.classList.add('finder-carpeta'); });
+    recoger(caja);
     if (typeof retraducir === 'function') retraducir();
     return true;
   }
@@ -161,7 +199,11 @@
     const caja = document.getElementById('indice-temas');
     if (!caja) return;
     let t = null;
-    new MutationObserver(() => { clearTimeout(t); t = setTimeout(arreglar, 250); }).observe(caja, { childList: true });
+    new MutationObserver(() => {
+      /* Ya montado: cada unidad nueva entra en su carpeta al momento. */
+      if (caja.querySelector('.finder-arbol')) { recoger(caja); return; }
+      clearTimeout(t); t = setTimeout(arreglar, 250);
+    }).observe(caja, { childList: true });
     t = setTimeout(arreglar, 250);
     barra();
   }
