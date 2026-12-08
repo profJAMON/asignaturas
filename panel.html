@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/cuadernos.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -39,8 +40,6 @@
 
   <!-- ===== Escritorio del alumno ===== -->
   <div class="esc-zona" id="zona-alumno">
-    <nav class="esc-carpetas" id="carpetas" aria-label="Tus asignaturas"></nav>
-
     <div class="esc-col">
     <section class="esc-mision esc-cristal" aria-labelledby="mision-titulo">
       <p class="esc-etq" id="hola">Tu misión de hoy</p>
@@ -53,20 +52,24 @@
         <div class="panel-seguirs" id="seguir"></div>
       </details>
     </section>
+    <!-- Cuadernos de las asignaturas, DEBAJO (08/12/2026, js/cuadernos.js) -->
+    <nav class="cuads" id="carpetas" aria-label="Tus asignaturas"></nav>
       <section class="esc-semana esc-cristal" id="portada-semana" hidden></section>
     </div>
   </div>
 
   <!-- ===== Escritorio del profesor ===== -->
   <div class="esc-zona" id="zona-profe" hidden>
-    <nav class="esc-carpetas" id="carpetas-profe" aria-label="Asignaturas"></nav>
     <div class="esc-col">
     <section class="esc-mision esc-cristal" aria-labelledby="actividad-titulo">
       <p class="esc-etq" id="actividad-cuando">Hoy</p>
       <h1 class="esc-mision__titulo" id="actividad-titulo">Actividad de clase</h1>
+      <!-- «▶ Hoy damos esta sesión» en grande, solo lo ve el profesor (08/12/2026) -->
+      <div class="esc-hoys" id="hoy-profe"></div>
       <div class="esc-cifras" id="cifras"></div>
       <a class="esc-boton" href="revisar.html">Corregir y poner notas</a>
     </section>
+    <nav class="cuads" id="carpetas-profe" aria-label="Asignaturas"></nav>
     <!-- Resumen desde la última conexión (07/12/2026): js/campus-escritorio-profe.js -->
     <section class="esc-resumen esc-cristal" id="resumen" aria-labelledby="resumen-titulo" hidden>
       <p class="esc-etq" id="resumen-desde">Desde tu última conexión</p>
@@ -174,6 +177,7 @@
 <script src="js/campus-avisos.js"></script>
 <script src="js/barra.js"></script>
 <script src="js/escritorio.js"></script>
+<script src="js/cuadernos.js"></script>
 <script src="js/campus-panel.js"></script>
 <script src="js/campus-escritorio-profe.js"></script>
 <script src="js/main.js"></script>

@@ -466,6 +466,10 @@
   --cartel-manchas: 0.6;
   --resalte: #ffd54a;
   --resalte-raya: #ffcf3f;
+  /* Lo importante en caja ámbar tipo tecla (08/12/2026, Carles, campus) */
+  --resalte-caja: #ff9100;
+  --resalte-caja-borde: #ffb347;
+  --resalte-caja-texto: #1a0e00;
   --tinte-asig: 20%;
   --letra-asig-mezcla: #ffffff;
   --letra-asig: 42%;
@@ -871,6 +875,9 @@
   --cartel-manchas: 0.7;
   --resalte: #8f4a00;
   --resalte-raya: #f5b301;
+  --resalte-caja: #ffd08a;
+  --resalte-caja-borde: #c46a00;
+  --resalte-caja-texto: #2a1700;
   --tinte-asig: 10%;
   --letra-asig-mezcla: #000000;
   --letra-asig: 82%;
@@ -7030,15 +7037,21 @@ html { overflow-y: auto; }
   opacity: 0.85;
 }
 
-/* ---- Lo importante: color y raya ---- */
+/* ---- Lo importante: caja ámbar tipo tecla (08/12/2026, Carles) ----
+   Antes, ámbar con raya. Sigue sin ser solo color: negrita + caja
+   con borde (más grueso abajo, como una tecla de recreativa). Misma
+   regla de uso: solo lo de examen, una o dos veces por párrafo. */
 .leccion strong {
-  color: var(--resalte);
+  color: var(--resalte-caja-texto);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--resalte-raya);
-  text-decoration-thickness: 0.16em;
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: none;
+  text-decoration: none;
+  background: var(--resalte-caja);
+  border: 1.5px solid var(--resalte-caja-borde);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 0 0.28em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 /* Dentro de los objetos con aspecto propio (hoja, escritorio, «Toca y
    mira»…) y en los pasos de las actividades (ahí la negrita marca el
@@ -7047,14 +7060,24 @@ html { overflow-y: auto; }
 .leccion :is(.papel, .actividad, .lab, .probador, .pasos, .aviso-examen, .ejemplo-web, .subseccion--tarea, .h3--tarea, .salida, .instr, .instr-ojo) strong {
   color: var(--accent);
   text-decoration: none;
+  background: none; border: 0; padding: 0; border-radius: 0;
 }
 /* El resumen pone el color de cada bloque; aquí solo se quita la raya.
    Las diapositivas no se tocan: llevan su tiza amarilla ondulada. */
-.leccion .resumen strong { text-decoration: none; }
+/* Sin caja dentro de los objetos con aspecto propio (pizarra,
+   animaciones, escenas, simulaciones, «Toca y mira», Windows y Linux
+   de mentira, resúmenes) ni en la primera columna de las tablas: allí
+   cada uno tiene su manera de marcar. Solo se quita la caja; el color
+   lo pone la regla de cada objeto. */
+.leccion :is(.diapos, .diapo__texto, .anim, .escena, .sim, .simd, .isim, .tm, .w11, .mint, .rs-bloque, .rs-alcance, .rs-tabla, .lab, figure, code, pre, [translate="no"]) strong,
+.leccion table:not(.rs-tabla) td:first-child > strong:only-child {
+  background: none; border: 0; padding: 0; border-radius: 0;
+}
+.leccion .resumen strong { text-decoration: none; background: none; border: 0; padding: 0; color: inherit; }
 
 /* El título en negrita de un aviso («📋 Cómo trabajar esta sesión»)
    es un rótulo, no algo que estudiar: sin raya, en el rosa del aviso. */
-.leccion .nota > p:first-child > strong:only-child { color: var(--accent-warm); text-decoration: none; }
+.leccion .nota > p:first-child > strong:only-child { color: var(--accent-warm); text-decoration: none; background: none; border: 0; padding: 0; }
 
 /* ---- Tablas (17/11/2026, 20:40, Carles: las cabeceras aún no se veían) ----
    La fila de cabecera va en el degradado de la asignatura con letra blanca,

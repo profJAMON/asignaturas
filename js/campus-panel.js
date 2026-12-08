@@ -22,9 +22,9 @@
         avisos. Cada sesión abre sus apuntes.
 
    Desde el 03/12/2026 todo esto va en un ESCRITORIO (panel.html,
-   js/escritorio.js): las carpetas de sus asignaturas con un anillo
-   «entregadas de las que se han hecho» (un dato real, no un % de
-   avance), «Tu misión de hoy» (la sesión de hoy según el calendario
+   js/escritorio.js): los cuadernos de sus asignaturas (08/12/2026,
+   js/cuadernos.js) con «entregadas / hechas» (un dato real, no un %
+   de avance), «Tu misión de hoy» (la sesión de hoy según el calendario
    de su grupo, si no la última que abrió) con el próximo examen en un
    post-it, y un dock que abre cada bloque en una ventana: Mis notas
    (globo = notas nuevas, nunca una media), Avisos, Calendario,
@@ -112,40 +112,21 @@
   function enlace(asig, sesionId) { return urlSesion(sesionId) + '&a=' + encodeURIComponent(asig); }
   function nombreCorto(asig) { const a = asignaturaPorId(asig); return a ? (a.corto || a.nombre) : asig; }
 
-  /* ---------- 1. Carpetas de sus asignaturas, con su anillo ----------
+  /* ---------- 1. Cuadernos de sus asignaturas, con «N / M» ----------
      anillos[asig] = { h: entregadas, d: hechas } (de pintarPendientes). */
   const anillos = {};
-  function anillo(h, d) {
-    const r = 24, L = 2 * Math.PI * r, f = d ? Math.min(1, h / d) : 0;
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'esc-anillo'); svg.setAttribute('viewBox', '0 0 62 62'); svg.setAttribute('aria-hidden', 'true');
-    const c1 = document.createElementNS(ns, 'circle'), c2 = document.createElementNS(ns, 'circle'), t = document.createElementNS(ns, 'text');
-    [c1, c2].forEach(c => { c.setAttribute('cx', '31'); c.setAttribute('cy', '31'); c.setAttribute('r', String(r)); });
-    c1.setAttribute('class', 'fondo'); c2.setAttribute('class', 'valor');
-    c2.setAttribute('stroke-dasharray', (L * f).toFixed(1) + ' ' + L.toFixed(1));
-    t.setAttribute('x', '31'); t.setAttribute('y', '31');
-    t.textContent = d === undefined ? '…' : d ? h + '/' + d : '—';
-    if (f > 0) svg.append(c1, c2, t); else svg.append(c1, t);
-    return svg;
-  }
   function pintarCarpetas() {
-    const nav = $('carpetas');
-    nav.textContent = '';
-    misAsignaturas.forEach(asig => {
-      const a = asignaturaPorId(asig);
-      const x = el('a', 'esc-carpeta panel-asig--' + (CLASE_ASIG[asig] || 'op'));
-      x.href = urlPortadaAsignatura(a);
-      const ic = el('span', 'esc-carpeta__ic');
-      ic.setAttribute('aria-hidden', 'true');
-      if (typeof iconoDeAsignatura === 'function') ic.innerHTML = iconoDeAsignatura(asig);   // SVG propio de la web, no datos
-      x.appendChild(ic);
-      x.appendChild(el('span', 'esc-carpeta__t', nombreCorto(asig)));
+    /* Cuadernos (08/12/2026, modelo de Gemini): js/cuadernos.js. */
+    if (!window.cuadernos) return;
+    window.cuadernos.pintar($('carpetas'), misAsignaturas.map(asig => {
       const n = anillos[asig];
-      x.appendChild(anillo(n ? n.h : 0, n ? n.d : undefined));
-      x.setAttribute('aria-label', nombreCorto(asig) + (n ? (n.d ? ': has entregado ' + n.h + ' de las ' + n.d + ' sesiones que se han hecho' : ': todavía no hay sesiones hechas') : ''));
-      nav.appendChild(x);
-    });
+      const g = grupoDe(asig);
+      return {
+        asig, href: urlPortadaAsignatura(asignaturaPorId(asig)), nombre: nombreCorto(asig),
+        n: n ? n.h : 0, m: n ? n.d : undefined, que: 'entregadas', sinDatos: 'Aún no hay sesiones hechas',
+        grupos: cal && cal.tieneGrupos(asig) ? (g ? [g] : []) : [null]
+      };
+    }));
   }
 
   /* ---------- 1 bis. Tu misión de hoy ----------

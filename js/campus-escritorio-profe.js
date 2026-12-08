@@ -2,8 +2,11 @@
    Campus — el escritorio del profesor (panel.html, 03/12/2026)
    ============================================================
    «Modo profesor» del mismo escritorio que ve el alumno:
-     · Carpetas de las asignaturas con un anillo «corregidas de las
-       entregadas» (entregas con nota puesta / entregas).
+     · Cuadernos de las asignaturas (js/cuadernos.js) con «corregidas
+       / entregas» (entregas con nota puesta / entregas), debajo.
+     · «Hoy damos esta sesión» en grande y en ámbar (08/12/2026, v2 de
+       la estética recreativa): la sesión que toca hoy a cada grupo
+       según el calendario; al pulsar, se marca como en js/ritmo.js.
      · «Actividad de clase»: entregas sin corregir, notas puestas sin
        enviar y quién ha visto el próximo aviso. No hay «conectados»:
        el campus no lo apunta (decidido con Carles, 03/12/2026).
@@ -47,37 +50,74 @@
   const HOY = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
   $('actividad-cuando').textContent = 'Hoy · ' + DIAS[hoy.getDay()] + ' ' + hoy.getDate() + ' de ' + MESES[hoy.getMonth()];
 
-  function anillo(h, d) {
-    const r = 24, L = 2 * Math.PI * r, f = d ? Math.min(1, h / d) : 0;
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'esc-anillo'); svg.setAttribute('viewBox', '0 0 62 62'); svg.setAttribute('aria-hidden', 'true');
-    const c1 = document.createElementNS(ns, 'circle'), c2 = document.createElementNS(ns, 'circle'), t = document.createElementNS(ns, 'text');
-    [c1, c2].forEach(c => { c.setAttribute('cx', '31'); c.setAttribute('cy', '31'); c.setAttribute('r', String(r)); });
-    c1.setAttribute('class', 'fondo'); c2.setAttribute('class', 'valor');
-    c2.setAttribute('stroke-dasharray', (L * f).toFixed(1) + ' ' + L.toFixed(1));
-    t.setAttribute('x', '31'); t.setAttribute('y', '31');
-    t.textContent = d === undefined ? '…' : d ? h + '/' + d : '—';
-    if (f > 0) svg.append(c1, c2, t); else svg.append(c1, t);
-    return svg;
-  }
+  /* Cuadernos de las asignaturas (08/12/2026, js/cuadernos.js):
+     «corregidas / entregas». */
   function carpetas(cuentas) {
-    const nav = $('carpetas-profe');
-    nav.textContent = '';
-    ASIGNATURAS.forEach(a => {
-      const x = el('a', 'esc-carpeta panel-asig--' + (CLASE_ASIG[a.id] || 'op'));
-      x.href = urlPortadaAsignatura(a);
-      const ic = el('span', 'esc-carpeta__ic');
-      ic.setAttribute('aria-hidden', 'true');
-      if (typeof iconoDeAsignatura === 'function') ic.innerHTML = iconoDeAsignatura(a.id);   // SVG propio de la web
-      x.appendChild(ic);
-      x.appendChild(el('span', 'esc-carpeta__t', a.corto || a.nombre));
+    if (!window.cuadernos) return;
+    const cal = window.calendarioRitmo;
+    window.cuadernos.pintar($('carpetas-profe'), ASIGNATURAS.map(a => {
       const c = cuentas ? cuentas[a.id] || { h: 0, d: 0 } : null;
-      x.appendChild(anillo(c ? c.h : 0, c ? c.d : undefined));
-      x.setAttribute('aria-label', (a.corto || a.nombre) + (c ? ': ' + c.h + ' corregidas de ' + c.d + ' entregas' : ''));
-      nav.appendChild(x);
-    });
+      const d = cal && cal.datos(a.id);
+      return {
+        asig: a.id, href: urlPortadaAsignatura(a), nombre: a.corto || a.nombre,
+        n: c ? c.h : 0, m: c ? c.d : undefined, que: 'corregidas', sinDatos: 'Sin entregas todavía',
+        grupos: d && cal.tieneGrupos(a.id) ? d.grupos.map(g => g.id) : [null]
+      };
+    }));
   }
+  /* «▶ Hoy damos esta sesión», en grande (08/12/2026). Una fila por
+     sesión que toca hoy (asignatura y grupo) según el calendario, ya
+     recolocado con las marcas. Pulsar = la misma marca que el botón
+     pequeño de la sesión (js/ritmo.js); se puede deshacer. */
+  function pintarHoy() {
+    const caja = $('hoy-profe');
+    const cal = window.calendarioRitmo, r = window.ritmo;
+    if (!caja || !cal) return;
+    caja.textContent = '';
+    const lista = [];
+    ASIGNATURAS.forEach(a => {
+      const d = cal.datos(a.id);
+      if (!d || !d.sesiones) return;
+      const grupos = cal.tieneGrupos(a.id) ? d.grupos.map(g => g.id) : [null];
+      grupos.forEach(g => Object.keys(d.sesiones).forEach(id => {
+        if (cal.fechaSesion(a.id, id, g) === HOY) lista.push({ a, g, id, s: d.sesiones[id] });
+      }));
+    });
+    if (!lista.length) {
+      caja.appendChild(el('p', 'esc-hoy__nada', 'Hoy no tienes clase según el calendario.'));
+      return;
+    }
+    const ocupado = r ? r.ocupado() : false;
+    lista.forEach(x => {
+      const rg = x.g || 'unico';
+      const m = r ? r.ultima(x.a.id, rg) : null;
+      const hecho = !!(m && m.sesion_id === x.id && m.fecha === HOY);
+      const fila = el('div', 'esc-hoy__fila');
+      const b = el('button', 'esc-hoy' + (hecho ? ' esc-hoy--hecho' : ''));
+      b.type = 'button';
+      b.appendChild(el('b', '', hecho ? '✓ Hoy la das' : '▶ Hoy damos esta sesión'));
+      b.appendChild(el('span', '', (x.a.corto || x.a.nombre) + (x.g ? ' ' + x.g : '') + ' · ' + ((x.s && x.s.titulo) || x.id)));
+      b.disabled = !r || hecho || ocupado;
+      if (r) b.addEventListener('click', () => r.marcar(x.a.id, rg, x.id));
+      fila.appendChild(b);
+      const lado = el('span', 'esc-hoy__lado');
+      const ir = el('a', 'esc-hoy__ir', 'Abrir la sesión');
+      ir.href = urlSesion(x.id) + '&a=' + encodeURIComponent(x.a.id);
+      lado.appendChild(ir);
+      if (hecho && r) {
+        const d = el('button', 'esc-hoy__deshacer', 'Deshacer');
+        d.type = 'button'; d.disabled = ocupado;
+        d.addEventListener('click', () => r.deshacer(m));
+        lado.appendChild(d);
+      }
+      fila.appendChild(lado);
+      caja.appendChild(fila);
+    });
+    const aviso = r ? r.error() : '';
+    if (aviso) caja.appendChild(el('p', 'esc-hoy__nada', aviso));
+  }
+  if (window.ritmo) window.ritmo.alCambiar(pintarHoy);
+
   function cifra(n, texto, href) {
     const c = el(href ? 'a' : 'div', 'esc-cifra');
     if (href) c.href = href;
@@ -446,6 +486,7 @@
   }
 
   carpetas(null);
+  pintarHoy();
   avisar('Cargando…');
   cargar().catch(err => { console.warn('[campus escritorio]', err); avisar('No se ha podido cargar la actividad. Prueba a recargar.', 'error'); });
   fondo().catch(() => {});

@@ -163,9 +163,14 @@
     if (!r.ok) throw new Error('ritmo ' + r.status);
     return r.json();
   }
+  /* Quien quiera enterarse de los cambios (el «Hoy» grande del
+     escritorio del profesor, js/campus-escritorio-profe.js). */
+  const oyentes = [];
+  function avisarCambio() { oyentes.forEach(f => { try { f(); } catch (e) { console.warn('[ritmo]', e); } }); }
   function refrescar() {
     if (window.calendarioRitmo && window.calendarioRitmo.refrescarDecoraciones) window.calendarioRitmo.refrescarDecoraciones();
     pintarRecuadro();
+    avisarCambio();
   }
   async function actualizar() {
     const l = await pedir();
@@ -208,7 +213,7 @@
   let ocupado = false, aviso = '';
   async function marcar(a, g, id) {
     if (ocupado) return;
-    ocupado = true; aviso = 'Guardando…'; pintarRecuadro();
+    ocupado = true; aviso = 'Guardando…'; pintarRecuadro(); avisarCambio();
     try {
       const sb = await window.campus.cliente();
       const { error } = await sb.from('ritmo').insert({ asignatura: a, grupo: g, sesion_id: id, fecha: hoyIso() });
@@ -219,11 +224,12 @@
       aviso = 'No se ha podido guardar. Prueba otra vez.';
       console.warn('[ritmo]', e);
     }
-    ocupado = false; pintarRecuadro();
+    ocupado = false; pintarRecuadro(); avisarCambio();
+    return !aviso;
   }
   async function deshacer(m) {
     if (ocupado || !m || !m.id) return;
-    ocupado = true; aviso = 'Deshaciendo…'; pintarRecuadro();
+    ocupado = true; aviso = 'Deshaciendo…'; pintarRecuadro(); avisarCambio();
     try {
       const sb = await window.campus.cliente();
       const { error } = await sb.from('ritmo').delete().eq('id', m.id);
@@ -234,7 +240,8 @@
       aviso = 'No se ha podido deshacer. Prueba otra vez.';
       console.warn('[ritmo]', e);
     }
-    ocupado = false; pintarRecuadro();
+    ocupado = false; pintarRecuadro(); avisarCambio();
+    return !aviso;
   }
 
   function pintarRecuadro() {
@@ -307,5 +314,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
 
-  window.ritmo = { marcas: () => marcas.slice(), listo, aplicar, contar, mover };
+  window.ritmo = {
+    marcas: () => marcas.slice(), listo, aplicar, contar, mover,
+    /* Para el escritorio del profesor (08/12/2026). */
+    marcar, deshacer, ultima, ocupado: () => ocupado, error: () => aviso,
+    alCambiar: f => { oyentes.push(f); }
+  };
 })();
