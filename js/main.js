@@ -36,6 +36,8 @@ function arrancarPortada() {
     if (typeof pintarSelectorGrupo === 'function') pintarSelectorGrupo(_asignaturaPortada.id);
     pintarContinuarAsignatura(_asignaturaPortada);
     cargarUnidades(_asignaturaPortada);
+    /* Rama campus (08/12/2026): portada «panel» (js/portada-asig.js). */
+    if (typeof pintarPortadaRetro === 'function') pintarPortadaRetro(_asignaturaPortada);
   } else {
     pintarCabecera(
       'Material de clase',

@@ -164,6 +164,14 @@
     });
   });
 
+  /* panel.html?v=v-notas abre esa ventana al llegar (enlaces de las
+     «Herramientas» de la portada de cada asignatura, 08/12/2026). */
+  document.addEventListener('DOMContentLoaded', () => {
+    const v = new URLSearchParams(location.search).get('v');
+    const b = v && boton(v);
+    if (b && !b.hidden) abrir(v);
+  });
+
   esc.querySelectorAll('.esc-ventana').forEach(v => {
     v.querySelector('.esc-cerrar').addEventListener('click', () => cerrar(v));
     v.addEventListener('pointerdown', () => { v.style.zIndex = ++z; });

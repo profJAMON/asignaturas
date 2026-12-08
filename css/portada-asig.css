@@ -1,0 +1,201 @@
+/* ============================================================
+   Portada de cada asignatura como «panel» (08/12/2026, rama campus)
+   ============================================================
+   Modelo de Gemini de Carles. Lo pinta js/portada-asig.js y marca
+   <html data-portada-retro>. Colores de la asignatura de siempre
+   (--asig-1/2); ámbar = en curso, verde = hecho; sin %. Todo color,
+   variable en los dos temas.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+:root[data-portada-retro] {
+  --pa-panel: rgba(20, 27, 34, 0.72);
+  --pa-panel-borde: #2b3a4c;
+  --pa-filo: rgba(0, 229, 255, 0.28);
+  --pa-titulo: #e8eef5;
+  --pa-dim: #a9b6c6;
+  --pa-ok: #39d98a;
+  --pa-curso: #ffb13b;
+  --pa-nada: #8a98aa;
+  --pa-hueco: #243242;
+  --pa-boton-fondo: rgba(10, 14, 20, 0.6);
+  --pa-papel: #fbfaf5;
+  --pa-papel-raya: #c9d8ea;
+  --pa-papel-margen: #f1a3a3;
+  --pa-papel-texto: #1d2530;
+  --pa-papel-dim: #4c5868;
+  --pa-papel-ok: #13804a;
+  --pa-papel-curso: #b45f00;
+  --pa-espiral: #3a4757;
+  --pa-madera: #b98a50;
+  --pa-madera-2: #8a5f30;
+  --pa-corcho: #a9784a;
+  --pa-corcho-mota: rgba(70, 40, 15, 0.35);
+  --pa-corcho-texto: #fff6e6;
+  --pa-corcho-examen: #ffd0e4;
+}
+:root[data-portada-retro][data-tema="claro"] {
+  --pa-panel: rgba(255, 255, 255, 0.82);
+  --pa-panel-borde: #cfd9e4;
+  --pa-filo: rgba(0, 124, 138, 0.3);
+  --pa-titulo: #121a23;
+  --pa-dim: #3f4c5a;
+  --pa-ok: #0a7f4f;
+  --pa-curso: #b35c00;
+  --pa-nada: #56636f;
+  --pa-hueco: #dde5ee;
+  --pa-boton-fondo: rgba(255, 255, 255, 0.9);
+  --pa-papel: #ffffff;
+  --pa-papel-raya: #cfdcec;
+  --pa-papel-margen: #f0a0a0;
+  --pa-papel-texto: #1d2530;
+  --pa-papel-dim: #4c5868;
+  --pa-papel-ok: #0a7040;
+  --pa-papel-curso: #9a5000;
+  --pa-espiral: #56636f;
+  --pa-madera: #c79a5e;
+  --pa-madera-2: #946736;
+  --pa-corcho: #b58556;
+  --pa-corcho-mota: rgba(70, 40, 15, 0.3);
+  --pa-corcho-texto: #2a1a08;
+  --pa-corcho-examen: #8a0f45;
+}
+
+/* La lista de unidades sobra con el menú a la vista; vuelve si se esconde. */
+:root[data-portada-retro] #indice-portada { display: none; }
+:root[data-portada-retro][data-menu="oculto"] #indice-portada { display: block; margin-top: 28px; }
+:root[data-portada-retro][data-menu="oculto"] .pa-pista { display: none; }
+
+/* ---------- Cabecera: dibujo, nombre y anillo ---------- */
+:root[data-portada-retro] .card--asignatura .card__escena { display: none; }
+:root[data-portada-retro] .card--asignatura { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 28px; align-items: center; }
+:root[data-portada-retro] .card--asignatura > :not(.pa-dibujo):not(.pa-anillo):not(.card__icono-asig) { grid-column: 2; }
+:root[data-portada-retro][data-pagina] .main-content > .card h1 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.1; text-wrap: balance; }
+:root[data-portada-retro] .card--asignatura > :is(p, h1) { max-width: none; }
+.pa-dibujo {
+  grid-column: 1; grid-row: 1 / span 6; width: 150px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--asig-1) 70%, #fff), 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+.pa-anillo { grid-column: 3; grid-row: 1 / span 6; position: relative; width: 150px; height: 150px; }
+.pa-anillo svg { width: 100%; height: 100%; }
+.pa-anillo circle { fill: none; stroke-width: 11; }
+.pa-anillo .fondo { stroke: var(--pa-hueco); }
+.pa-anillo .valor { stroke: var(--asig-2); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--asig-2) 50%, transparent)); }
+.pa-anillo__t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; }
+.pa-anillo__t b { font: 800 1.7rem var(--font-titulo); color: var(--pa-titulo); }
+.pa-anillo__t span, .pa-anillo__t small { font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--pa-dim); }
+
+/* ---------- Tres paneles ---------- */
+.pa-zona { display: grid; gap: 22px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); align-items: stretch; }
+.pa-panel {
+  display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; min-width: 0;
+  background: var(--pa-panel); border: 1px solid var(--pa-panel-borde); border-radius: 16px;
+  box-shadow: inset 0 2px 0 var(--pa-filo), 0 10px 26px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.pa-panel__t { margin: 0; font: 800 1.05rem var(--font-titulo); text-transform: uppercase; letter-spacing: 0.03em; color: var(--pa-titulo); }
+
+/* Sigue tu camino: pantalla con marco de luz del color de la asignatura */
+.pa-camino__caja {
+  display: grid; gap: 10px; align-content: start; padding: 18px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--asig-2) 75%, #fff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--asig-2) 35%, transparent), inset 0 0 18px color-mix(in srgb, var(--asig-2) 15%, transparent);
+}
+.pa-camino__etq { margin: 0; color: var(--pa-dim); }
+.pa-camino__titulo { margin: 0; font: 700 1.3rem/1.2 var(--font-titulo); color: var(--pa-titulo); }
+.pa-estado { font-weight: 600; font-size: 0.92rem; }
+.pa-camino .pa-estado { margin: 0; }
+.pa-estado--ok { color: var(--pa-ok); }
+.pa-estado--curso { color: var(--pa-curso); }
+.pa-estado--nada { color: var(--pa-nada); }
+.pa-camino__boton {
+  justify-self: stretch; text-align: center; margin-top: 6px; padding: 12px 14px; border-radius: 10px;
+  font: 800 1.02rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
+  color: var(--pa-titulo); background: var(--pa-boton-fondo);
+  border: 2px solid color-mix(in srgb, var(--asig-1) 70%, #fff);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--asig-1) 45%, transparent);
+}
+.pa-camino__boton:hover { background: color-mix(in srgb, var(--asig-1) 22%, var(--pa-boton-fondo)); }
+.pa-camino__sig {
+  justify-self: center; padding: 5px 14px; border-radius: 999px; font-size: 0.88rem; text-align: center;
+  color: var(--pa-dim); background: var(--pa-hueco); text-decoration: none;
+}
+.pa-camino__sig b { font-weight: 600; }
+
+/* Tus unidades: hoja de cuaderno con espiral */
+.pa-unidades { grid-template-rows: auto 1fr auto; }
+.pa-hoja {
+  position: relative; border-radius: 6px; padding: 4px 0 4px 18px; min-height: 0; min-width: 0;
+  background: var(--pa-papel); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.pa-hoja::before {
+  content: ""; position: absolute; left: -7px; top: 10px; bottom: 10px; width: 14px;
+  background: radial-gradient(circle at 7px 7px, var(--pa-espiral) 0 4px, transparent 4.5px) 0 0 / 14px 22px repeat-y;
+}
+.pa-hoja__lista {
+  list-style: none; margin: 0; padding: 6px 14px 6px 22px; max-height: 260px; overflow-y: auto;
+  background:
+    linear-gradient(90deg, transparent 10px, var(--pa-papel-margen) 10px 11.5px, transparent 11.5px) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 27px, var(--pa-papel-raya) 27px 28px);
+  background-attachment: local;
+  color: var(--pa-papel-texto); font-family: 'Patrick Hand', var(--font-mano); font-size: 1.12rem; line-height: 28px;
+}
+.pa-hoja__u { padding-left: 12px; }
+.pa-hoja__u a { color: var(--pa-papel-texto); text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-hoja__u a::before { content: "• "; }
+.pa-hoja__u a:hover { text-decoration: underline; }
+.pa-hoja__u .pa-estado { display: block; padding-left: 0.9em; font: 1rem/28px 'Patrick Hand', var(--font-mano); }
+.pa-hoja .pa-estado--ok { color: var(--pa-papel-ok); }
+.pa-hoja .pa-estado--curso { color: var(--pa-papel-curso); }
+.pa-hoja .pa-estado--nada { color: var(--pa-papel-dim); }
+.pa-hoja__pie { margin: 0; display: grid; gap: 6px; color: var(--pa-dim); font-size: 0.9rem; }
+.pa-hoja__pie b { font: 700 1rem var(--font-mono); color: var(--pa-titulo); }
+.pa-barra { display: flex; gap: 3px; padding: 3px; border-radius: 6px; background: var(--pa-hueco); }
+.pa-barra i { flex: 1; height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--pa-dim) 22%, transparent); }
+.pa-barra i.si { background: linear-gradient(90deg, var(--asig-1), var(--asig-2)); }
+
+/* Herramientas */
+.pa-herr__lista { display: grid; gap: 12px; align-content: start; }
+.pa-herr__b {
+  display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 10px; text-decoration: none;
+  color: var(--pa-titulo); font-weight: 600; font-size: 1.02rem;
+  background: var(--pa-hueco); border: 1px solid var(--pa-panel-borde);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--pa-panel-borde) 80%, #000);
+}
+.pa-herr__b:hover { border-color: color-mix(in srgb, var(--asig-1) 60%, transparent); }
+.pa-herr__b:active { transform: translateY(2px); box-shadow: none; }
+.pa-herr__ic { font-size: 1.4rem; line-height: 1; }
+
+/* Avisos de la asignatura, en una tira de corcho */
+.pa-corcho {
+  position: relative; margin-top: 26px; padding: 16px 22px 18px;
+  border: 8px solid var(--pa-madera); border-image: linear-gradient(135deg, var(--pa-madera), var(--pa-madera-2)) 1;
+  background: radial-gradient(circle at 30% 40%, var(--pa-corcho-mota) 0 1px, transparent 1.5px) 0 0 / 8px 10px, var(--pa-corcho);
+  box-shadow: inset 0 0 14px rgba(50, 25, 5, 0.45), 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.pa-corcho[hidden] { display: none; }
+.pa-corcho__t { margin: 0 0 6px; font: 800 1rem var(--font-titulo); text-transform: uppercase; color: var(--pa-corcho-texto); }
+.pa-corcho__t::before { content: "📌 "; }
+.pa-corcho__texto { margin: 0; color: var(--pa-corcho-texto); font-size: 1.02rem; }
+.pa-corcho__examen { font-weight: 700; color: var(--pa-corcho-examen); }
+.pa-pista { margin: 22px 0 0; color: var(--pa-dim); font-size: 0.92rem; }
+
+:root[data-portada-retro] :is(.pa-camino__boton, .pa-herr__b, .pa-hoja__u a):focus-visible { outline: 3px solid var(--asig-2); outline-offset: 2px; }
+
+/* Por debajo de 1000 px el menú va debajo de todo: la lista de
+   unidades de siempre vuelve a salir. */
+@media (max-width: 999px) {
+  .pa-pista { display: none; }
+  :root[data-portada-retro] #indice-portada { display: block; margin-top: 28px; }
+}
+@media (max-width: 699px) {
+  :root[data-portada-retro] .card--asignatura { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+  :root[data-portada-retro] .card--asignatura > :not(.pa-dibujo):not(.pa-anillo):not(.card__icono-asig) { grid-column: 1 / -1; }
+  .pa-dibujo { grid-column: 1; grid-row: 1; width: 120px; }
+  .pa-anillo { grid-column: 2; grid-row: 1; width: 110px; height: 110px; }
+  .pa-anillo__t b { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-herr__b:active { transform: none; }
+}
