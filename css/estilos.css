@@ -17,6 +17,9 @@
   --fp-fondo: rgba(8, 14, 32, 0.86);
   --fp-texto: #ffffff;
   --fp-linea: #6fe6ff;
+  /* Fotos reales de objetos con fondo blanco (.fotos-fila, 09/12/2026):
+     el fondo de la tarjeta es blanco en los dos temas, como la foto. */
+  --foto-fondo: #ffffff;
 
   /* ----------------------------------------------------------
      Paleta oscura. 02/11/2026: escritorio tipo macOS (antes, el azul
@@ -500,6 +503,9 @@
   --fp-fondo: rgba(8, 14, 32, 0.86);
   --fp-texto: #ffffff;
   --fp-linea: #6fe6ff;
+  /* Fotos reales de objetos con fondo blanco (.fotos-fila, 09/12/2026):
+     el fondo de la tarjeta es blanco en los dos temas, como la foto. */
+  --foto-fondo: #ffffff;
 
   /* Los acentos bajan a su versión oscura para no caer por debajo de AA.
      Contrastes medidos sobre blanco (02/11/2026): azul 5,7:1 · rosa
@@ -9302,3 +9308,25 @@ button.isim__trozo { cursor: pointer; }
 .leccion figure.foto-partes figcaption {
   font-size: 0.82rem; color: var(--text-faint); margin-top: 0.35rem;
 }
+
+/* ------------------------------------------------------------------
+   Fila de fotos reales (09/12/2026, Instalaciones UT2 S4 y S8): objetos
+   de Wikimedia Commons con fondo blanco, cada uno con su nombre debajo.
+   <div class="fotos-fila"><figure><img …><figcaption>…</figcaption></figure>…</div>
+   y, si la licencia lo pide, <p class="fotos-fila__credito"> debajo.
+   ------------------------------------------------------------------ */
+.leccion .fotos-fila {
+  display: grid; gap: 0.7rem; margin: 0 0 0.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 13rem));
+  max-width: 900px;
+}
+.leccion .fotos-fila figure { margin: 0; }
+.leccion .fotos-fila img {
+  display: block; width: 100%; height: 9.5rem; object-fit: contain;
+  background: var(--foto-fondo); padding: 0.4rem; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: 6px;
+}
+.leccion .fotos-fila figcaption {
+  text-align: center; font-weight: 600; font-size: 0.9rem; margin-top: 0.3rem;
+}
+.leccion .fotos-fila__credito { font-size: 0.72rem; color: var(--text-faint); margin: 0 0 1.2rem; }
