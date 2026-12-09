@@ -9330,3 +9330,93 @@ button.isim__trozo { cursor: pointer; }
   text-align: center; font-weight: 600; font-size: 0.9rem; margin-top: 0.3rem;
 }
 .leccion .fotos-fila__credito { font-size: 0.72rem; color: var(--text-faint); margin: 0 0 1.2rem; }
+
+/* ============================================================
+   Barra de pasos fija en las simulaciones (09/12/2026, Carles)
+   ============================================================
+   js/pasos-sim.js mete los pasos de la actividad (ol.instr) dentro de
+   su simulación, en una barra pegada arriba que no se va al bajar.
+   Acento cian (actividad); ✍️ en magenta como en la lista de siempre.
+   Sin colores nuevos. */
+.leccion .pasos-sim {
+  position: sticky; top: calc(var(--alto-barra) + 6px); z-index: 20;
+  margin: 0 0 0.7rem; padding: 0.55rem 0.75rem 0.6rem;
+  background: var(--surface); border: 2px solid var(--accent); border-radius: 10px;
+  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.55);
+}
+.leccion .pasos-sim__fila { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
+.leccion .pasos-sim__titulo { margin: 0; font-family: var(--font-titulo); font-weight: 800; font-size: 1.05rem; color: var(--text); white-space: nowrap; }
+.leccion .pasos-sim__puntos { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1 1 auto; }
+.leccion .pasos-sim__punto {
+  width: 1.75rem; height: 1.75rem; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  font: 700 0.8rem/1 var(--font-titulo); color: var(--text);
+  background: var(--surface); border: 2px solid var(--accent);
+}
+.leccion .pasos-sim__punto--apunta { border-color: var(--accent-warm); }
+.leccion .pasos-sim__punto--hecho { background: var(--ok); border-color: var(--ok); color: var(--boton-texto); }
+.leccion .pasos-sim__punto--ahora { background: var(--accent); border-color: var(--accent); color: var(--boton-texto); outline: 2px solid var(--accent); outline-offset: 2px; }
+.leccion .pasos-sim__cuenta { font: 700 0.82rem/1.2 var(--font-titulo); padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
+.leccion .pasos-sim__cuenta--ok { border-color: var(--ok); color: var(--ok); }
+.leccion .pasos-sim__mandos { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+.leccion .pasos-sim__boton {
+  font: 600 0.88rem/1.2 var(--font-titulo); padding: 0.35rem 0.75rem; min-height: 2.1rem;
+  border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.leccion .pasos-sim__boton--si { background: var(--accent); color: var(--boton-texto); font-weight: 800; }
+.leccion .pasos-sim__boton:disabled { opacity: 0.45; cursor: default; }
+.leccion .pasos-sim__boton:focus-visible, .leccion .pasos-sim__punto:focus-visible, .leccion .pasos-sim__item-boton:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.leccion .pasos-sim__ahora { margin-top: 0.45rem; padding-left: 0.6rem; border-left: 4px solid var(--accent); }
+.leccion .pasos-sim__ahora[data-tipo="apunta"] { border-left-color: var(--accent-warm); }
+.leccion .pasos-sim__que { margin: 0; font-weight: 700; font-size: 1.08rem; color: var(--text); }
+.leccion .pasos-sim__ahora[data-tipo="apunta"] .pasos-sim__que::before { content: "✍️ "; }
+.leccion .pasos-sim__mas { margin: 0.15rem 0 0; color: var(--text-dim); font-size: 0.92rem; }
+.leccion .pasos-sim__solo { margin: 0.2rem 0 0; color: var(--text-faint); font-size: 0.82rem; }
+.leccion .pasos-sim__lista { list-style: none; margin: 0.55rem 0 0; padding: 0.5rem 0 0; border-top: 1px solid var(--border); display: grid; gap: 0.2rem; max-height: 40vh; overflow-y: auto; }
+.leccion .pasos-sim__lista[hidden] { display: none; }
+.leccion .pasos-sim__item-boton {
+  width: 100%; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0.5rem; align-items: start;
+  padding: 0.3rem 0.45rem; border: 0; border-radius: 6px; background: none; color: var(--text-dim);
+  font: inherit; font-size: 0.93rem; text-align: left; cursor: pointer;
+}
+.leccion .pasos-sim__n { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; border: 2px solid var(--accent); color: var(--text); }
+.leccion .pasos-sim__item[data-tipo="apunta"] .pasos-sim__n { border-color: var(--accent-warm); }
+.leccion .pasos-sim__item--ahora .pasos-sim__item-boton { background: var(--tarea-fondo); color: var(--text); font-weight: 700; }
+.leccion .pasos-sim__item--hecho .pasos-sim__item-texto { text-decoration: line-through; opacity: 0.7; }
+.leccion .pasos-sim__item--hecho .pasos-sim__n { background: var(--ok); border-color: var(--ok); color: var(--boton-texto); }
+.leccion .pasos-sim__aviso {
+  width: fit-content; max-width: 100%; margin: 0.2rem 0 0.9rem; padding: 0.4rem 0.9rem;
+  border: 2px solid var(--accent); border-radius: 1rem; background: var(--tarea-fondo);
+  color: var(--text); font-family: var(--font-titulo); font-weight: 700; font-size: 0.98rem;
+}
+/* la lista de siempre y el pósit, solo en papel */
+@media screen {
+  .leccion ol.instr.instr--en-sim { display: none; }
+  .leccion .lab .sim__mision--en-barra { display: none; }
+}
+@media screen and (min-width: 900px) {
+  .leccion .lab--con-pasos .sim:has(.sim__mision--en-barra) { grid-template-areas: "ventana registro"; grid-template-rows: auto; }
+  .leccion .lab--con-pasos .sim:has(.sim__mision--en-barra):has(.w11),
+  .leccion .lab--con-pasos .sim:has(.sim__mision--en-barra):has(.bios) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ventana" "registro"; }
+  .leccion .lab--con-pasos .sim:has(.sim__mision--en-barra):has(.w11) .sim__registro,
+  .leccion .lab--con-pasos .sim:has(.sim__mision--en-barra):has(.bios) .sim__registro { max-height: 9rem; }
+}
+@media print {
+  .leccion .pasos-sim, .leccion .pasos-sim__aviso { display: none; }
+}
+@media (max-width: 640px) {
+  .leccion .pasos-sim { padding: 0.45rem 0.55rem 0.5rem; top: calc(var(--alto-barra) + 4px); }
+  .leccion .pasos-sim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+  .leccion .pasos-sim__fila { display: contents; }
+  .leccion .pasos-sim__titulo { font-size: 0.95rem; order: 1; }
+  .leccion .pasos-sim__cuenta { order: 2; font-size: 0.75rem; padding: 0.15rem 0.45rem; }
+  .leccion .pasos-sim__puntos { display: none; }
+  .leccion .pasos-sim__ahora { order: 3; flex: 1 1 100%; margin-top: 0.1rem; }
+  .leccion .pasos-sim__mandos { order: 4; flex: 1 1 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.3rem; margin-left: 0; }
+  .leccion .pasos-sim__lista { order: 5; flex: 1 1 100%; }
+  .leccion .pasos-sim__boton { font-size: 0.8rem; padding: 0.25rem 0.6rem; min-height: 2rem; white-space: nowrap; }
+  .leccion .pasos-sim__boton { padding: 0.25rem 0.5rem; min-width: 2.1rem; overflow: hidden; text-overflow: ellipsis; }
+  .leccion .pasos-sim__que { font-size: 1rem; }
+  .leccion .pasos-sim__mas { font-size: 0.85rem; }
+  .leccion .pasos-sim__lista { max-height: 45vh; }
+}
