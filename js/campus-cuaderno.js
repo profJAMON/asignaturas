@@ -91,6 +91,15 @@
     const c = cal && cal.datos(asig);
     return c ? (c.unidades || []).filter(u => (u.sesiones || []).length) : [];
   }
+  /* Sesiones de una unidad que cuentan para la media: las del
+     calendario y, detrás de cada una, su quiz de repaso en directo si
+     alguien tiene nota en él (sesion_id 'quiz-<sesión>', quiz.html,
+     09/12/2026: cuenta como una actividad más). */
+  function sesionesNota(u) {
+    const q = (d && d.quizSids) || new Set();
+    return u.sesiones.flatMap(s => (q.has('quiz-' + s) ? [s, 'quiz-' + s] : [s]));
+  }
+  function etiquetaS(sid, i) { return sid.startsWith('quiz-') ? '🎮 Quiz' : 'S' + (i + 1); }
   /* Grupo del campus → grupo del calendario («2n»): por el id, por el
      nombre o, si no, el que el profesor elija aquí (se guarda en la
      tabla ajustes, clave grupos_calendario, y lo usa también el panel
@@ -264,10 +273,10 @@
       f.append(el('span', '', u.titulo), el('b', '', coma(trabajos(a.correo, u))));
       c.appendChild(f);
       const s = el('div', 'mac-sesiones');
-      u.sesiones.forEach((sid, i) => {
+      sesionesNota(u).forEach((sid, i, todas) => {
         if (!sesionCuenta(sid)) return;
         const x = valorSesion(a.correo, sid, u.id);
-        const chip = el('span', 'cuaderno__s cuaderno__s--' + x.estado, 'S' + (i + 1) + ' · ' + (x.v === null ? '?' : coma(x.v, 1)));
+        const chip = el('span', 'cuaderno__s cuaderno__s--' + x.estado, etiquetaS(sid, todas.slice(0, i).filter(t => !t.startsWith('quiz-')).length) + ' · ' + (x.v === null ? '?' : coma(x.v, 1)));
         chip.appendChild(el('small', '', TXT_CORTO[x.estado]));
         chip.title = TXT[x.estado];
         s.appendChild(chip);
@@ -311,7 +320,8 @@
     const entregas = {}, notas = {};
     en.data.filter(e => correos.includes(e.correo)).forEach(e => { entregas[e.correo + '|' + e.sesion_id] = e.entregada; });
     no.data.forEach(n => { if (n.nota !== null) notas[n.correo + '|' + n.sesion_id] = Number(n.nota); });
-    d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas };
+    const quizSids = new Set(no.data.filter(n => n.nota !== null && String(n.sesion_id).startsWith('quiz-')).map(n => n.sesion_id));
+    d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas, quizSids };
     if (!alumnos.some(a => a.correo === alumnoSel)) alumnoSel = null;
     marcarLado();
     if (!alumnos.length) avisar('No hay alumnos de este grupo matriculados en esta asignatura.');
@@ -433,7 +443,7 @@
     return { v: Math.min(5, n), estado: 'tarde' };
   }
   function trabajos(correo, u) {
-    const vals = u.sesiones.filter(sesionCuenta).map(s => valorSesion(correo, s, u.id)).filter(x => x.v !== null).map(x => x.v);
+    const vals = sesionesNota(u).filter(sesionCuenta).map(s => valorSesion(correo, s, u.id)).filter(x => x.v !== null).map(x => x.v);
     return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
   }
   function unidadesEv() {
@@ -443,7 +453,7 @@
   /* Media de la evaluación: todas las sesiones que cuentan, mismo peso. */
   function mediaEv(correo) {
     const vals = [];
-    unidadesEv().forEach(u => u.sesiones.filter(sesionCuenta).forEach(s => {
+    unidadesEv().forEach(u => sesionesNota(u).filter(sesionCuenta).forEach(s => {
       const x = valorSesion(correo, s, u.id);
       if (x.v !== null) vals.push(x.v);
     }));
@@ -632,13 +642,14 @@
     const info = cal.datos(d.asig).sesiones;
     const thead = el('thead'), f = el('tr');
     f.appendChild(el('th', '', 'Alumno'));
-    u.sesiones.forEach((s, i) => {
+    const lista = sesionesNota(u);
+    lista.forEach((s, i) => {
       const th = el('th');
       const cuenta = sesionCuenta(s);
-      th.appendChild(el('span', '', 'S' + (i + 1)));
+      th.appendChild(el('span', '', etiquetaS(s, lista.slice(0, i).filter(t => !t.startsWith('quiz-')).length)));
       const dia = cal.fechaSesion(d.asig, s, d.gcal);
       th.appendChild(el('small', '', (dia ? fechaCorta(dia) : '') + (cuenta ? '' : ' · no cuenta')));
-      th.title = (info[s] ? info[s].titulo : s) + (cuenta ? '' : ' (nadie la ha entregado: no cuenta)');
+      th.title = (s.startsWith('quiz-') ? 'Quiz en directo · ' + (info[s.slice(5)] ? info[s.slice(5)].titulo : s) : info[s] ? info[s].titulo : s) + (cuenta ? '' : ' (nadie la ha entregado: no cuenta)');
       if (!cuenta) th.classList.add('cuaderno__nocuenta');
       f.appendChild(th);
     });
@@ -650,7 +661,7 @@
       const tr = el('tr');
       filaAlumno(tr, a);
       tr.appendChild(el('th', '', a.nombre));
-      u.sesiones.forEach(s => {
+      lista.forEach(s => {
         if (!sesionCuenta(s)) { tr.appendChild(el('td', 'cuaderno__nocuenta', '·')); return; }
         const x = valorSesion(a.correo, s, u.id);
         const td = el('td', 'cuaderno__s cuaderno__s--' + x.estado, x.v === null ? '?' : coma(x.v, 1));

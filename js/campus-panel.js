@@ -284,7 +284,11 @@
     if (esc) esc.badge('badge-notas', n.data.filter(x => x.enviada_en && new Date(x.enviada_en).getTime() > semana).length);
     const lista = el('div', 'panel-notas');
     n.data.forEach(x => {
-      const info = sesionInfo(x.asignatura_id, x.sesion_id);
+      /* Quiz de repaso en directo (quiz.html, 09/12/2026): 'quiz-<sesión>'. */
+      const quiz = String(x.sesion_id).startsWith('quiz-');
+      const base = quiz ? x.sesion_id.slice(5) : x.sesion_id;
+      const info0 = sesionInfo(x.asignatura_id, base);
+      const info = info0 && quiz ? { titulo: '🎮 Quiz · ' + info0.titulo } : info0;
       const det = el('details', 'panel-nota');
       const sum = el('summary', 'panel-nota__fila');
       const txt = el('span', 'panel-nota__texto');
@@ -298,7 +302,7 @@
       det.appendChild(sum);
       const filas = (resp[x.sesion_id] || []).sort((p, q) => String(p.pregunta).localeCompare(String(q.pregunta), 'es', { numeric: true }));
       const cuerpo = el('div', 'panel-nota__cuerpo');
-      if (!filas.length) cuerpo.appendChild(el('p', 'panel__vacio', 'Esta la hiciste en papel.'));
+      if (!filas.length && !quiz) cuerpo.appendChild(el('p', 'panel__vacio', 'Esta la hiciste en papel.'));
       filas.forEach(f => {
         const b = el('div', 'panel-nota__preg');
         b.appendChild(el('p', 'panel-nota__enun', f.pregunta + '. ' + f.enunciado));
@@ -308,7 +312,7 @@
         cuerpo.appendChild(b);
       });
       const ir = el('a', 'panel-nota__ir', 'Abrir la sesión →');
-      ir.href = enlace(x.asignatura_id, x.sesion_id);
+      ir.href = enlace(x.asignatura_id, base);
       cuerpo.appendChild(ir);
       det.appendChild(cuerpo);
       lista.appendChild(det);
