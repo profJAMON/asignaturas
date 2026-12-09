@@ -144,23 +144,25 @@
     cab.appendChild(el('h2', '', u ? u.titulo : 'Sin unidades'));
     const cuenta = el('span', 'q-tag'); cab.appendChild(cuenta);
     const der = el('div', 'q-der');
-    der.appendChild(boton('⇣ Importar rondas rápidas', '', importar));
-    der.appendChild(boton('⇪ Cargar banco', '', cargarBanco));
-    const todas = boton('☑ Marcar todas', '', async () => {
-      const valor = !prof.preguntas.every(q => q.marcada);
-      todas.disabled = true;
-      const r = await sb.from('quiz_preguntas').update({ marcada: valor }).eq('asignatura_id', prof.asig).eq('unidad_id', prof.unidad);
-      if (r.error) { todas.disabled = false; mensaje(errorTexto(r.error), true); return; }
-      await pintarBanco();
-    });
-    der.appendChild(todas);
-    der.appendChild(boton('+ Pregunta', '', () => editar(null)));
+    der.appendChild(boton('⇣ Importar rondas rápidas', 'q-btn--cian', importar));
+    der.appendChild(boton('⇪ Cargar banco', 'q-btn--violeta', cargarBanco));
+    der.appendChild(boton('+ Pregunta', 'q-btn--linea-verde', () => editar(null)));
     const empezar = boton('▶ Empezar quiz', 'q-btn--ambar', crearPartida);
     der.appendChild(empezar);
     cab.appendChild(der);
     cuerpo.appendChild(cab);
     const msg = el('p', 'q-msg'); msg.id = 'mensaje'; msg.setAttribute('role', 'status'); cuerpo.appendChild(msg);
     const editor = el('div'); editor.id = 'editor'; cuerpo.appendChild(editor);
+    const filaTodas = el('label', 'q-todas'); filaTodas.hidden = true;
+    const todas = el('input'); todas.type = 'checkbox';
+    filaTodas.appendChild(todas); filaTodas.appendChild(el('span', '', 'Todas'));
+    todas.addEventListener('change', async () => {
+      todas.disabled = true;
+      const r = await sb.from('quiz_preguntas').update({ marcada: todas.checked }).eq('asignatura_id', prof.asig).eq('unidad_id', prof.unidad);
+      if (r.error) { todas.disabled = false; todas.checked = !todas.checked; mensaje(errorTexto(r.error), true); return; }
+      await pintarBanco();
+    });
+    cuerpo.appendChild(filaTodas);
     const lista = el('div', 'q-lista'); cuerpo.appendChild(lista);
     banco.appendChild(cuerpo);
     raiz.appendChild(banco);
@@ -176,8 +178,10 @@
       cuenta.textContent = n + ' de ' + prof.preguntas.length + ' marcadas para el quiz' + (n > MAX_PARTIDA ? ' · máximo ' + MAX_PARTIDA + ' por partida' : '');
       cuenta.classList.toggle('q-tag--mal', n > MAX_PARTIDA);
       empezar.disabled = !n || n > MAX_PARTIDA || !prof.grupo;
-      todas.textContent = prof.preguntas.length && n === prof.preguntas.length ? '☐ Desmarcar todas' : '☑ Marcar todas';
-      todas.disabled = !prof.preguntas.length;
+      filaTodas.hidden = !prof.preguntas.length;
+      todas.checked = !!n && n === prof.preguntas.length;
+      todas.indeterminate = !!n && n < prof.preguntas.length;
+      todas.setAttribute('aria-label', todas.checked ? 'Desmarcar todas' : 'Marcar todas');
     };
     contar();
     prof.preguntas.forEach(q => lista.appendChild(filaPregunta(q, contar)));

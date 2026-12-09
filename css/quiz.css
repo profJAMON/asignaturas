@@ -214,3 +214,11 @@ body:has(.esc-dock) .quiz-aviso { bottom: 118px; }
 }
 .q-oculto { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
 .q-tag--mal { color: var(--q-mal); border-color: var(--q-mal); }
+/* Botones del banco: cada uno con su color (09/12) */
+.q-btn--cian { color: var(--q-cian); border: 2px solid var(--q-cian); }
+.q-btn--violeta { color: var(--q-op-d); border: 2px solid var(--q-op-d); }
+.q-btn--linea-verde { color: var(--q-verde); border: 2px solid var(--q-verde); }
+.q-btn--cian:hover, .q-btn--violeta:hover, .q-btn--linea-verde:hover { background: var(--q-panel-2); }
+/* Casilla «Todas» encima de la primera pregunta */
+.q-todas { display: flex; align-items: center; gap: 12px; margin: 12px 0 -4px; padding: 0 0 0 17px; color: var(--q-dim); font-weight: 700; cursor: pointer; width: max-content; }
+.q-todas input { width: 18px; height: 18px; accent-color: var(--q-cian); margin: 0; }
