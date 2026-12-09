@@ -12,6 +12,12 @@
 :root {
   color-scheme: dark;
 
+  /* Etiquetas HTML sobre ilustraciones (.foto-partes, 09/12/2026): la
+     ilustración es oscura en los dos temas, así que van igual en los dos. */
+  --fp-fondo: rgba(8, 14, 32, 0.86);
+  --fp-texto: #ffffff;
+  --fp-linea: #6fe6ff;
+
   /* ----------------------------------------------------------
      Paleta oscura. 02/11/2026: escritorio tipo macOS (antes, el azul
      casi negro del estilo cyberpunk). Grises neutros de ventana y tres
@@ -502,6 +508,12 @@
 
 :root[data-tema="claro"] {
   color-scheme: light;
+
+  /* Etiquetas HTML sobre ilustraciones (.foto-partes, 09/12/2026): la
+     ilustración es oscura en los dos temas, así que van igual en los dos. */
+  --fp-fondo: rgba(8, 14, 32, 0.86);
+  --fp-texto: #ffffff;
+  --fp-linea: #6fe6ff;
 
   /* Los acentos bajan a su versión oscura para no caer por debajo de AA.
      Contrastes medidos sobre blanco (02/11/2026): azul 5,7:1 · rosa
@@ -9976,4 +9988,45 @@ a.panel-chip:hover { text-decoration: underline; }
   flex: none; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%;
   background: linear-gradient(135deg, var(--asig-1), var(--asig-2)); color: var(--tile-texto);
   font: 700 0.85rem var(--font-mono);
+/* ------------------------------------------------------------------
+   Ilustración con sus partes rotuladas en HTML (09/12/2026, UT4 S1).
+   La imagen (Canva) va sin texto; nombres y rayas van encima, en HTML
+   (se traducen con el widget). Posiciones en % de la imagen:
+   .foto-partes__et con --x / --y (sitio de la etiqueta) y las rayas en
+   un <svg> con viewBox 0 0 100 Alto (Alto = 100 · alto / ancho).
+   ------------------------------------------------------------------ */
+.leccion figure.foto-partes { margin: 0 0 1.2rem; }
+.leccion .foto-partes__lienzo {
+  position: relative;
+  max-width: min(100%, 900px);
+  container-type: inline-size;
+}
+.leccion .foto-partes__lienzo img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--border); border-radius: 6px;
+}
+.leccion .foto-partes__rayas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.leccion .foto-partes__rayas line { stroke: var(--fp-linea); stroke-width: 0.35; }
+.leccion .foto-partes__rayas circle { fill: var(--fp-linea); }
+.leccion .foto-partes__et {
+  position: absolute; left: var(--x); top: var(--y);
+  transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 0.3em;
+  padding: 0.2em 0.55em; border-radius: 999px;
+  background: var(--fp-fondo); color: var(--fp-texto);
+  border: 1px solid var(--fp-linea);
+  font-size: clamp(0.62rem, 2.3cqi, 1rem); font-weight: 600; line-height: 1.15;
+  white-space: nowrap;
+}
+.leccion .foto-partes__et b {
+  display: inline-grid; place-items: center;
+  width: 1.45em; height: 1.45em; border-radius: 50%;
+  background: var(--fp-linea); color: #06101f; font-size: 0.85em;
+}
+.leccion .foto-partes__et--izq { transform: translate(0, -50%); }
+.leccion figure.foto-partes figcaption {
+  font-size: 0.82rem; color: var(--text-faint); margin-top: 0.35rem;
 }
