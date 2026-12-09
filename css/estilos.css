@@ -9988,6 +9988,8 @@ a.panel-chip:hover { text-decoration: underline; }
   flex: none; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%;
   background: linear-gradient(135deg, var(--asig-1), var(--asig-2)); color: var(--tile-texto);
   font: 700 0.85rem var(--font-mono);
+}
+
 /* ------------------------------------------------------------------
    Ilustración con sus partes rotuladas en HTML (09/12/2026, UT4 S1).
    La imagen (Canva) va sin texto; nombres y rayas van encima, en HTML
