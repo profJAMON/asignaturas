@@ -25,8 +25,7 @@
    js/escritorio.js): los cuadernos de sus asignaturas (08/12/2026,
    js/cuadernos.js) con «entregadas / hechas» (un dato real, no un %
    de avance), «Tu misión de hoy» (la sesión de hoy según el calendario
-   de su grupo, si no la última que abrió) con el próximo examen en un
-   post-it, y un dock que abre cada bloque en una ventana: Mis notas
+   de su grupo, si no la última que abrió), y un dock que abre cada bloque en una ventana: Mis notas
    (globo = notas nuevas, nunca una media), Avisos, Calendario,
    Entregas (globo = lo que le falta) y Ajustes.
 
@@ -132,7 +131,7 @@
 
   /* ---------- 1 bis. Tu misión de hoy ----------
      La sesión de hoy (calendario de su grupo); si hoy no hay clase, la
-     última que abrió; si no, la próxima. Debajo, el próximo examen. */
+     última que abrió; si no, la próxima. */
   function sesionesDelDia(f) {
     const r = [];
     misAsignaturas.forEach(asig => {
@@ -185,16 +184,8 @@
         ir.href = 'index.html'; ir.textContent = 'Tus asignaturas →';
       }
     }
-    /* El próximo examen, en un post-it pequeño. */
-    const caja = $('mision-postit');
-    caja.textContent = '';
-    const mapa = eventos();
-    const dia = Object.keys(mapa).filter(f => f >= HOY && mapa[f].some(e => e.tipo === 'examen')).sort()[0];
-    if (dia) {
-      const ev = mapa[dia].find(e => e.tipo === 'examen');
-      const cuenta = window.campusAvisos && window.campusAvisos.cuenta ? window.campusAvisos.cuenta(dia) : '';
-      caja.appendChild(el('span', 'esc-mini-postit', ev.texto + ': ' + largo(dia) + (cuenta ? ' · ' + cuenta : '')));
-    }
+    /* El post-it pequeño «Examen …: fecha · Faltan N días» se quitó el
+       09/12/2026 (Carles): los exámenes se avisan en el tablón de avisos. */
     retraducir();
   }
 

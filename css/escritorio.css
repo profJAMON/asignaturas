@@ -188,10 +188,6 @@
 .esc-mision__titulo { margin: 0; font: 500 clamp(1.6rem, 3.2vw, 2.1rem)/1.15 var(--font-body); letter-spacing: -0.01em; color: var(--esc-texto); text-wrap: balance; }
 .esc-mision__texto { margin: 0; color: var(--esc-dim); font-size: 1.1rem; }
 .esc-mision__texto:empty { display: none; }
-.esc-mini-postit {
-  display: inline-block; padding: 8px 14px; background: var(--postit); color: var(--postit-tinta);
-  font: 1.25rem/1.15 var(--font-mano); transform: rotate(-1.5deg); box-shadow: var(--esc-sombra-chica);
-}
 .esc-boton {
   display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px;
   border-radius: 999px; background: var(--esc-azul); color: var(--esc-azul-texto); text-decoration: none;

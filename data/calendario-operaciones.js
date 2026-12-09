@@ -117,19 +117,14 @@
    (y las siguientes si el desfase se arrastra), o pide que se
    recalcule a partir de la fecha real en la que vais.
 
-   Aviso del examen en cada sesión (08/10/2026)
-   --------------------------------------------
-   Con "avisoExamen": true, cada sesión de una unidad con "examen"
-   empieza con un recuadro grande: «Examen de la Unidad N · jueves 22
-   de octubre · 19:10 · faltan N días» (js/calendario.js,
-   pintarAvisoExamen). Para mover un examen basta con cambiar aquí su
-   "examen": se actualiza solo en todas las sesiones de la unidad, en
-   la barra lateral y en el calendario. "horaExamen" es la hora que
-   sale en el aviso.
+   Aviso del examen en cada sesión: QUITADO el 09/12/2026 (Carles).
+   Los exámenes se avisan con los post-its del tablón de avisos del
+   campus. Para mover un examen basta con cambiar aquí su "examen": se
+   actualiza solo en la barra lateral y en el calendario.
+   "horaExamen" y "avisoExamenDe" ya no se usan.
    ============================================================ */
 const CALENDARIO_OPERACIONES = {
   "actualizado": "2026-11-16",
-  "avisoExamen": true,
   "horaExamen": "19:10",
   "nota": "Fechas calculadas a partir de las horas por unidad y el horario real (lunes 2 h + jueves 3 h), con el calendario escolar 2026-2027. Los exámenes son de 19:10 a 21:00, normalmente en jueves. Pueden retrasarse; sirven para saber si vas bien de tiempo, no como fecha exacta.",
   "unidades": [
