@@ -138,18 +138,15 @@
         k.nombre('noAgua', k.bocadillo(k.svg, 466, 150, 'Nunca en un fuego eléctrico', [372, 196]));
       },
       pasos: [
-        { texto: 'Para que haya fuego hacen falta <strong>tres cosas a la vez</strong>: combustible, oxígeno (el comburente) y calor.',
+        { texto: 'Para que haya fuego hacen falta <strong>tres cosas a la vez</strong>: combustible, oxígeno y calor.',
           ver: todos },
         { texto: '<strong>Eliminación</strong>: quitas el combustible. Apartas las cajas de cartón de lo que arde.',
           ver: ['sO', 'xC'] },
-        { texto: '<strong>Sofocación</strong>: quitas el oxígeno. Tapas con una manta ignífuga o usas un extintor de CO₂.',
+        { texto: '<strong>Sofocación</strong>: quitas el oxígeno. Tapas con una manta ignífuga o usas el extintor.',
           ver: ['sQ', 'manta', 'xO'] },
         { texto: '<strong>Enfriamiento</strong>: quitas el calor, con agua. Nunca en un fuego eléctrico: el agua conduce la corriente.',
           ver: ['sC', 'xQ', 'noAgua'],
-          paq: [{ id: 'agua', ruta: ruta([600, 110], [LLAMA[0] + 10, LLAMA[1] - 20]), chips: ['agua'], color: 'azul' }] },
-        { texto: '<strong>Inhibición</strong>: el extintor de polvo corta la reacción en cadena, aunque los tres lados sigan ahí.',
-          ver: ['sQ', 'sO', 'sC'],
-          paq: [{ id: 'polvo', ruta: ruta([40, 160], [LLAMA[0] - 10, LLAMA[1] - 20]), chips: ['polvo'], color: 'lima' }] }
+          paq: [{ id: 'agua', ruta: ruta([600, 110], [LLAMA[0] + 10, LLAMA[1] - 20]), chips: ['agua'], color: 'azul' }] }
       ]
     });
   })();
