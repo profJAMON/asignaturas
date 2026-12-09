@@ -120,9 +120,12 @@
   font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;
   background: var(--cuad-banda); border: 1px solid rgba(255, 255, 255, 0.35);
 }
+/* El nombre se ajusta al ancho de la tapa (no al de la pantalla), para
+   que «INSTALACIONES» quepa en una línea sin partirse (09/12/2026). */
+.cuad__tapa { container-type: inline-size; }
 .cuad__titulo {
-  font: 800 clamp(1.35rem, 2.2vw, 1.75rem)/1.1 var(--font-titulo); text-transform: uppercase; letter-spacing: 0.02em;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22); overflow-wrap: anywhere;
+  font: 800 clamp(0.95rem, 10cqi, 1.75rem)/1.1 var(--font-titulo); text-transform: uppercase; letter-spacing: 0.02em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22); max-width: 100%;
 }
 .cuad__tema { font-size: 0.95rem; line-height: 1.3; opacity: 0.92; text-wrap: balance; }
 .cuad__tema:empty { display: none; }
