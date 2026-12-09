@@ -50,12 +50,17 @@ create table if not exists public.quiz_partidas (
   unidad_id     text not null,
   sesion_id     text not null,
   grupo_id      text not null,
-  preguntas     bigint[] not null check (cardinality(preguntas) between 1 and 60),
+  preguntas     bigint[] not null check (cardinality(preguntas) between 1 and 100),
   estado        text not null default 'espera' check (estado in ('espera', 'pregunta', 'solucion', 'fin', 'cerrada')),
   indice        integer not null default -1,
   termina       timestamptz,
   creada        timestamptz not null default now()
 );
+
+-- Hasta 100 preguntas por partida (09/12/2026: una unidad entera).
+-- Si la tabla ya existía con el límite de 60, esto lo cambia.
+alter table public.quiz_partidas drop constraint if exists quiz_partidas_preguntas_check;
+alter table public.quiz_partidas add constraint quiz_partidas_preguntas_check check (cardinality(preguntas) between 1 and 100);
 
 create table if not exists public.quiz_jugadores (
   partida_id bigint not null references public.quiz_partidas (id) on delete cascade,

@@ -26,6 +26,7 @@
   const LETRAS = ['A', 'B', 'C', 'D'];
   const FORMAS = ['▲', '◆', '●', '■'];
   const SEG_VF = 20, SEG_ABCD = 30;
+  const MAX_PARTIDA = 100;          // lo que admite quiz_partidas.preguntas
   const ASIGS = [['instalaciones', 'Instalaciones'], ['operaciones', 'Operaciones'], ['proyecto', 'Proyecto']];
 
   let sb = null, yo = null;
@@ -145,6 +146,14 @@
     const der = el('div', 'q-der');
     der.appendChild(boton('⇣ Importar rondas rápidas', '', importar));
     der.appendChild(boton('⇪ Cargar banco', '', cargarBanco));
+    const todas = boton('☑ Marcar todas', '', async () => {
+      const valor = !prof.preguntas.every(q => q.marcada);
+      todas.disabled = true;
+      const r = await sb.from('quiz_preguntas').update({ marcada: valor }).eq('asignatura_id', prof.asig).eq('unidad_id', prof.unidad);
+      if (r.error) { todas.disabled = false; mensaje(errorTexto(r.error), true); return; }
+      await pintarBanco();
+    });
+    der.appendChild(todas);
     der.appendChild(boton('+ Pregunta', '', () => editar(null)));
     const empezar = boton('▶ Empezar quiz', 'q-btn--ambar', crearPartida);
     der.appendChild(empezar);
@@ -162,14 +171,16 @@
     if (r.error) { mensaje(errorTexto(r.error), true); return; }
     prof.preguntas = r.data;
     mensaje(prof.preguntas.length ? '' : 'Esta unidad aún no tiene preguntas. Pulsa «Importar rondas rápidas» o «+ Pregunta».');
-    const marcadas = prof.preguntas.filter(q => q.marcada).length;
-    cuenta.textContent = marcadas + ' marcadas para el quiz';
-    empezar.disabled = !marcadas || !prof.grupo;
-    prof.preguntas.forEach(q => lista.appendChild(filaPregunta(q, () => {
+    const contar = () => {
       const n = prof.preguntas.filter(x => x.marcada).length;
-      cuenta.textContent = n + ' marcadas para el quiz';
-      empezar.disabled = !n || !prof.grupo;
-    })));
+      cuenta.textContent = n + ' de ' + prof.preguntas.length + ' marcadas para el quiz' + (n > MAX_PARTIDA ? ' · máximo ' + MAX_PARTIDA + ' por partida' : '');
+      cuenta.classList.toggle('q-tag--mal', n > MAX_PARTIDA);
+      empezar.disabled = !n || n > MAX_PARTIDA || !prof.grupo;
+      todas.textContent = prof.preguntas.length && n === prof.preguntas.length ? '☐ Desmarcar todas' : '☑ Marcar todas';
+      todas.disabled = !prof.preguntas.length;
+    };
+    contar();
+    prof.preguntas.forEach(q => lista.appendChild(filaPregunta(q, contar)));
     if (prof.editando === 'nueva') editar(null);
   }
 

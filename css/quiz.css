@@ -213,3 +213,4 @@ body:has(.esc-dock) .quiz-aviso { bottom: 118px; }
   .q-vf { gap: 12px; }
 }
 .q-oculto { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+.q-tag--mal { color: var(--q-mal); border-color: var(--q-mal); }
