@@ -144,6 +144,7 @@
     const cuenta = el('span', 'q-tag'); cab.appendChild(cuenta);
     const der = el('div', 'q-der');
     der.appendChild(boton('⇣ Importar rondas rápidas', '', importar));
+    der.appendChild(boton('⇪ Cargar banco', '', cargarBanco));
     der.appendChild(boton('+ Pregunta', '', () => editar(null)));
     const empezar = boton('▶ Empezar quiz', 'q-btn--ambar', crearPartida);
     der.appendChild(empezar);
@@ -187,7 +188,7 @@
     const t = el('div', '', q.texto);
     const sub = el('small');
     sub.appendChild(el('span', 'q-preg__ok', '✓ ' + (q.opciones[q.correcta] || '')));
-    sub.appendChild(document.createTextNode(!q.origen ? ' · nueva' : q.origen.startsWith('img:') ? ' · con foto del temario' : ' · de ' + tituloSesion(prof.asig, q.origen.split('#')[0])));
+    sub.appendChild(document.createTextNode(!q.origen ? ' · nueva' : q.origen.startsWith('img:') ? ' · con foto del temario' : q.origen.startsWith('banco:') ? ' · del banco de la unidad' : ' · de ' + tituloSesion(prof.asig, q.origen.split('#')[0])));
     t.appendChild(sub);
     f.appendChild(t);
     f.appendChild(el('span', 'q-tag ' + (q.imagen ? 'q-tag--img' : q.tipo === 'vf' ? 'q-tag--vf' : 'q-tag--abcd'),
@@ -199,15 +200,54 @@
     return f;
   }
 
+  /* Pone el banco al día con una lista de preguntas (cada una con su
+     origen): añade las nuevas, cambia el texto de las que han cambiado
+     (sin tocar si están marcadas ni sus segundos) y quita las que ya no
+     están. enAmbito(fila) dice qué preguntas del banco cubre la lista.
+     No borra preguntas de una partida que aún no está cerrada. */
+  const CAMPOS = ['unidad_id', 'tipo', 'texto', 'imagen', 'opciones', 'correcta', 'porque'];
+  async function sincronizar(asig, nuevas, enAmbito) {
+    const r = await sb.from('quiz_preguntas').select('id,unidad_id,tipo,texto,imagen,opciones,correcta,porque,origen,orden')
+      .eq('asignatura_id', asig).neq('origen', '');
+    if (r.error) throw r.error;
+    const viejas = new Map(r.data.filter(enAmbito).map(q => [q.origen, q]));
+    const meter = [], cambiar = [];
+    for (const n of nuevas) {
+      const v = viejas.get(n.origen);
+      if (!v) { meter.push(n); continue; }
+      viejas.delete(n.origen);
+      const dif = {};
+      CAMPOS.forEach(c => { if (JSON.stringify(v[c]) !== JSON.stringify(n[c])) dif[c] = n[c]; });
+      if (Object.keys(dif).length) cambiar.push([v.id, dif]);
+    }
+    let quitar = [...viejas.values()].map(q => q.id);
+    if (quitar.length) {
+      const p = await sb.from('quiz_partidas').select('preguntas').eq('asignatura_id', asig).neq('estado', 'cerrada');
+      if (p.error) throw p.error;
+      const enJuego = new Set(p.data.flatMap(x => x.preguntas || []).map(Number));
+      quitar = quitar.filter(id => !enJuego.has(Number(id)));
+    }
+    if (meter.length) { const x = await sb.from('quiz_preguntas').insert(meter); if (x.error) throw x.error; }
+    for (const [id, dif] of cambiar) { const x = await sb.from('quiz_preguntas').update(dif).eq('id', id); if (x.error) throw x.error; }
+    if (quitar.length) { const x = await sb.from('quiz_preguntas').delete().in('id', quitar); if (x.error) throw x.error; }
+    return { nuevas: meter.length, cambiadas: cambiar.length, quitadas: quitar.length };
+  }
+  function resumenSinc(c) {
+    if (!c.nuevas && !c.cambiadas && !c.quitadas) return 'Ya estaba al día: no hay nada nuevo.';
+    const n = (k, uno, varios) => k && k + ' ' + (k === 1 ? uno : varios);
+    return [n(c.nuevas, 'nueva', 'nuevas'), n(c.cambiadas, 'cambiada', 'cambiadas'), n(c.quitadas, 'quitada', 'quitadas')]
+      .filter(Boolean).join(', ') + '.' + (c.nuevas ? ' Las nuevas salen sin marcar.' : '');
+  }
+
   /* Preguntas `.votacion` de las sesiones de la unidad (rondas rápidas
      de los repasos y de las sesiones de Instalaciones). origen =
-     «sesión#n» para no importar dos veces la misma. */
+     «sesión#n». Si una ronda cambia en la sesión, cambia en el banco;
+     si desaparece, se quita. */
   async function importar() {
     const u = unidad(prof.asig, prof.unidad);
     if (!u) return;
     mensaje('Buscando rondas rápidas en las sesiones de la unidad…');
-    const ya = new Set(prof.preguntas.map(q => q.origen).filter(Boolean));
-    const nuevas = [];
+    const nuevas = [], leidas = new Set();
     for (const sid of u.sesiones) {
       let html = '';
       try {
@@ -215,10 +255,10 @@
         if (!r.ok) continue;
         html = await r.text();
       } catch (e) { continue; }
+      leidas.add(sid);
       const doc = new DOMParser().parseFromString(html, 'text/html');
       doc.querySelectorAll('.votacion').forEach((v, n) => {
         const origen = sid + '#' + (n + 1);
-        if (ya.has(origen)) return;
         const texto = ((v.querySelector('.votacion__pregunta') || {}).textContent || '').replace(/\s+/g, ' ').trim();
         const lis = [...v.querySelectorAll('.votacion__opciones > li')];
         const correcta = lis.findIndex(li => li.hasAttribute('data-correcta'));
@@ -229,17 +269,58 @@
         const porque = ((v.querySelector('.votacion__porque') || {}).textContent || '').replace(/\s+/g, ' ').trim()
           .replace(/\s*\((Sesión|S)\s*\d+[^)]*\)\s*$/i, '');
         nuevas.push({
-          asignatura_id: prof.asig, unidad_id: u.id, tipo: vf ? 'vf' : 'abcd', texto: texto.slice(0, 400),
+          asignatura_id: prof.asig, unidad_id: u.id, tipo: vf ? 'vf' : 'abcd', texto: texto.slice(0, 400), imagen: '',
           opciones: opciones.map(o => o.slice(0, 200)), correcta, porque: porque.slice(0, 600),
           segundos: vf ? SEG_VF : SEG_ABCD, origen, marcada: false, orden: 1000 + nuevas.length
         });
       });
     }
-    if (!nuevas.length) { mensaje('No hay rondas rápidas nuevas en esta unidad.'); return; }
-    const r = await sb.from('quiz_preguntas').insert(nuevas);
-    if (r.error) { mensaje(errorTexto(r.error), true); return; }
-    await pintarBanco();
-    mensaje('Importadas ' + nuevas.length + ' preguntas. Marca las que quieras para el quiz.');
+    try {
+      const c = await sincronizar(prof.asig, nuevas, q => q.unidad_id === u.id && leidas.has(q.origen.split('#')[0]));
+      await pintarBanco();
+      mensaje('Rondas rápidas: ' + resumenSinc(c));
+    } catch (e) { mensaje(errorTexto(e), true); }
+  }
+
+  /* «Cargar banco»: archivo .json que entrego con las preguntas de una o
+     varias unidades (origen «banco:<unidad>#n»). Sustituye el banco de esas
+     unidades: añade, cambia y quita. Las rondas rápidas, las de foto y las
+     tuyas no se tocan. */
+  function cargarBanco() {
+    const inp = el('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      let d;
+      try { d = JSON.parse(await f.text()); } catch (e) { mensaje('Ese archivo no es un banco de preguntas (.json).', true); return; }
+      const asig = d && d.asignatura;
+      if (!ASIGS.some(([v]) => v === asig) || !Array.isArray(d.preguntas)) { mensaje('Ese archivo no es un banco de preguntas.', true); return; }
+      const uids = new Set(unidades(asig).map(u => u.id));
+      const nuevas = [], malas = [];
+      d.preguntas.forEach((q, n) => {
+        const ok = q && uids.has(q.unidad) && (q.tipo === 'vf' || q.tipo === 'abcd') && typeof q.texto === 'string' && q.texto.trim()
+          && Array.isArray(q.opciones) && q.opciones.length >= 2 && q.opciones.length <= 4
+          && Number.isInteger(q.correcta) && q.correcta >= 0 && q.correcta < q.opciones.length
+          && (!q.imagen || rutaOk(q.imagen)) && typeof q.origen === 'string' && q.origen.startsWith('banco:');
+        if (!ok) { malas.push(n + 1); return; }
+        nuevas.push({
+          asignatura_id: asig, unidad_id: q.unidad, tipo: q.tipo, texto: q.texto.trim().slice(0, 400), imagen: q.imagen || '',
+          opciones: q.opciones.map(o => String(o).slice(0, 200)), correcta: q.correcta, porque: String(q.porque || '').slice(0, 600),
+          segundos: q.tipo === 'vf' ? SEG_VF : SEG_ABCD, origen: q.origen.slice(0, 200), marcada: false, orden: 2000 + n
+        });
+      });
+      if (malas.length) { mensaje('El archivo tiene preguntas que no valen (n.º ' + malas.slice(0, 5).join(', ') + '). No he cargado nada.', true); return; }
+      const enArchivo = new Set(nuevas.map(q => q.unidad_id));
+      mensaje('Cargando el banco…');
+      try {
+        const c = await sincronizar(asig, nuevas, q => q.origen.startsWith('banco:') && enArchivo.has(q.unidad_id));
+        prof.asig = asig;
+        if (!enArchivo.has(prof.unidad)) prof.unidad = [...enArchivo][0];
+        await pintarBanco();
+        mensaje('Banco cargado (' + enArchivo.size + (enArchivo.size === 1 ? ' unidad' : ' unidades') + '): ' + resumenSinc(c));
+      } catch (e) { mensaje(errorTexto(e), true); }
+    });
+    inp.click();
   }
 
   /* Fotos de las sesiones de la unidad, para las preguntas con imagen. */
