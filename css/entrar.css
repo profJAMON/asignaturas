@@ -228,8 +228,8 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
   left: calc(100cqw * 240 / 1152); width: calc(100cqw * 672 / 1152);
   top: calc(100cqw * 76 / 1152); height: calc(100cqw * 82 / 1152);
   display: grid; place-items: center;
-  font: 400 clamp(1rem, 4.6cqw, 2.6rem)/1 'Press Start 2P', var(--font-mono);
-  color: var(--rec-titulo); letter-spacing: .06em;
+  font: 400 clamp(0.8rem, 4cqw, 2.3rem)/1 'Press Start 2P', var(--font-mono);
+  color: var(--rec-titulo); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
   text-shadow: 0 0 6px var(--rec-titulo-brillo), 0 0 18px var(--rec-titulo-brillo);
 }
 
@@ -340,4 +340,13 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
 @media (prefers-reduced-motion: reduce) {
   .rec__vidrio::after { animation: none; background: none; }
   .rec__pantalla > * { animation: none; }
+}
+
+/* «La Llorería» en la marquesina (11/12/2026): la Í de Press Start 2P
+   sale como una i pequeña; se pinta una I normal con la tilde encima. */
+.rec__tilde { position: relative; display: inline-block; }
+.rec__tilde::after {
+  content: ""; position: absolute; left: 50%; top: -0.32em; width: 0.42em; height: 0.18em;
+  background: currentColor; transform: translateX(-35%) skewX(-45deg);
+  box-shadow: 0 0 6px var(--rec-titulo-brillo);
 }
