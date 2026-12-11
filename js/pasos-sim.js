@@ -95,7 +95,11 @@
     const palabras = t => new Set((t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9ñ]{4,}/g)) || []);
     const comunes = (a, b) => { const pb = palabras(b); return Array.from(palabras(a)).filter(x => pb.has(x)).length; };
     const deCasillas = pasos.map(() => []);
-    if (casillas.length) {
+    /* Una simulación que ya dice en qué paso está (data-paso-sim, como
+       instala-windows o arranque-dual, 11/12/2026) no necesita enlazar
+       casillas con pasos: manda ella. */
+    const diceSuPaso = lab.dataset.pasoSim != null;
+    if (casillas.length && !diceSuPaso) {
       const noCuaderno = pasos.map((p, i) => i).filter(i => pasos[i].tipo !== 'apunta');
       /* los de mirar (👀) solo si no hay otros */
       const hacer = noCuaderno.filter(i => pasos[i].tipo !== 'mira');
@@ -123,7 +127,7 @@
     /* Las simulaciones sin misión (instalador, averías) dicen ellas en qué
        paso están con data-paso-sim (1, 2…, contando desde el primero). */
     const pasoDeLaSim = () => { const v = parseInt(lab.dataset.pasoSim, 10); return v > 0 ? v - 1 : -1; };
-    const sigueSim = /^(instalador|averias-instalacion)$/.test(lab.dataset.lab);
+    const sigueSim = diceSuPaso || /^(instalador|averias-instalacion)$/.test(lab.dataset.lab);
 
     const total = pasos.length;
     const hechoMano = pasos.map(() => false);
@@ -231,8 +235,21 @@
       else que.textContent = p.texto;
       ahora.appendChild(que);
       p.mas.forEach(m => { const c = m.cloneNode(true); c.className = 'pasos-sim__mas'; ahora.appendChild(c); });
+      /* Un paso con varias cosas que hacer («Arregla cada problema»): la
+         lista de esas cosas, con ✓ en las hechas (11/12/2026). */
+      const cs = deCasillas[ver];
+      if (cs.length > 1) {
+        const ul = el('ul', 'pasos-sim__sub');
+        cs.forEach(c => {
+          const li = el('li', marcada(c) ? 'pasos-sim__sub--hecha' : null);
+          li.appendChild(el('span', 'pasos-sim__sub-marca', marcada(c) ? '✓' : ''));
+          li.appendChild(el('span', 'solo-lector', marcada(c) ? 'Hecho: ' : 'Pendiente: '));
+          li.appendChild(document.createTextNode(c.textContent.replace(/^(Pendiente|Hecho): /, '')));
+          ul.appendChild(li);
+        });
+        ahora.appendChild(ul);
+      }
       if (comprobado(ver) && !hecho(ver)) {
-        const cs = deCasillas[ver];
         const llevas = cs.length > 1 ? ` Llevas ${cs.filter(marcada).length} de ${cs.length}.` : '';
         ahora.appendChild(el('p', 'pasos-sim__solo', (sigueSim ? 'Pasa solo al siguiente cuando lo hagas en la simulación.' : 'Se marca solo cuando lo hagas bien.') + llevas));
       }
