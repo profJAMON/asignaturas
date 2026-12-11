@@ -205,12 +205,12 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
   --rec-campo: rgba(8, 14, 30, 0.85);
   --rec-campo-borde: #2f4a7a;
   /* Efecto de pantalla de tubo (CRT), 11/12/2026 */
-  --rec-crt-raya: rgba(0, 0, 0, 0.45);          /* líneas de barrido */
-  --rec-crt-rejilla: rgba(120, 255, 255, 0.07); /* fósforo RGB */
-  --rec-crt-vineta: rgba(0, 0, 0, 0.8);         /* bordes oscuros del tubo */
-  --rec-crt-reflejo: rgba(160, 240, 255, 0.12);  /* brillo del cristal */
-  --rec-crt-barrido: rgba(150, 245, 255, 0.16);  /* franja que baja */
-  --rec-crt-halo: rgba(156, 246, 255, 0.6);     /* resplandor del texto */
+  --rec-crt-raya: rgba(0, 0, 0, 0.32);          /* líneas de barrido */
+  --rec-crt-rejilla: rgba(120, 255, 255, 0.045); /* fósforo RGB */
+  --rec-crt-vineta: rgba(0, 0, 0, 0.65);         /* bordes oscuros del tubo */
+  --rec-crt-reflejo: rgba(160, 240, 255, 0.09);  /* brillo del cristal */
+  --rec-crt-barrido: rgba(150, 245, 255, 0.1);  /* franja que baja */
+  --rec-crt-halo: rgba(156, 246, 255, 0.45);     /* resplandor del texto */
 }
 
 .rec { width: min(980px, 100%, calc((100svh - 80px) * 1.25)); min-width: min(560px, 100%); margin: 0 auto; align-self: center; overflow: hidden; }
@@ -288,40 +288,56 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
    que baja despacio y un parpadeo muy leve. El texto brilla un poco.
    Al cargar, la pantalla «se enciende» (raya que se abre).
    Con prefers-reduced-motion: sin movimiento, solo las capas quietas. */
-.pas__cuerpo.rec__pantalla { position: relative; isolation: isolate; border-radius: clamp(10px, 3.2cqw, 36px); }
-.pas__cuerpo.rec__pantalla::before,
-.pas__cuerpo.rec__pantalla::after {
-  content: ""; position: absolute; z-index: 5;
-  /* Por abajo se queda corto: el joystick del PNG asoma sobre el cristal. */
-  inset: calc(100cqw * -14 / 1152) calc(100cqw * -14 / 1152) calc(100cqw * 22 / 1152);
-  border-radius: inherit; pointer-events: none;
+/* El efecto va en una capa aparte (.rec__crt, encima de la pantalla)
+   recortada con la forma EXACTA del cristal del PNG: contorno de tubo
+   abombado, esquinas redondeadas y el hueco de la bola del joystick,
+   que en el dibujo tapa la esquina. La máscara va en tres franjas
+   (img/crt-arriba|medio|abajo.svg), igual que la máquina, para que
+   la del medio se estire con ella sin deformar las esquinas.
+   Cristal en píxeles del PNG: x 275-876, y 238-684. */
+.rec__crt {
+  grid-row: 1 / 4; grid-column: 1; z-index: 2; position: relative; pointer-events: none;
+  -webkit-mask-image: url("../img/crt-arriba.svg"), url("../img/crt-medio.svg"), url("../img/crt-abajo.svg");
+          mask-image: url("../img/crt-arriba.svg"), url("../img/crt-medio.svg"), url("../img/crt-abajo.svg");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% calc(100cqw * 360 / 1152), 100% calc(100% - 100cqw * 664 / 1152), 100% calc(100cqw * 304 / 1152);
+          mask-size: 100% calc(100cqw * 360 / 1152), 100% calc(100% - 100cqw * 664 / 1152), 100% calc(100cqw * 304 / 1152);
+  -webkit-mask-position: 0 0, 0 calc(100cqw * 360 / 1152), 0 100%;
+          mask-position: 0 0, 0 calc(100cqw * 360 / 1152), 0 100%;
 }
-.pas__cuerpo.rec__pantalla::before {
+.rec__vidrio {
+  position: absolute;
+  left: calc(100cqw * 275 / 1152); right: calc(100cqw * 276 / 1152);
+  top: calc(100cqw * 238 / 1152); bottom: calc(100cqw * 180 / 1152);
+}
+.rec__vidrio::before,
+.rec__vidrio::after { content: ""; position: absolute; inset: 0; }
+.rec__vidrio::before {
   background:
     radial-gradient(110% 85% at 50% 45%, transparent 48%, var(--rec-crt-vineta) 100%),
     linear-gradient(160deg, var(--rec-crt-reflejo) 0%, transparent 28%),
-    repeating-linear-gradient(180deg, transparent 0 2px, var(--rec-crt-raya) 2px 4px),
+    repeating-linear-gradient(180deg, transparent 0 2px, var(--rec-crt-raya) 2px 3px),
     repeating-linear-gradient(90deg, var(--rec-crt-rejilla) 0 1px, transparent 1px 3px);
 }
-.pas__cuerpo.rec__pantalla::after {
+.rec__vidrio::after {
   background: linear-gradient(180deg, transparent 0%, var(--rec-crt-barrido) 48%, transparent 52%, transparent 100%) 0 0 / 100% 300% no-repeat;
   animation: rec-barrido 5s linear infinite, rec-parpadeo 3s steps(1) infinite;
 }
 .rec__pantalla :is(.pas__titulo, .pas__hola, .pas__campo label, .pas__ayuda, .pas__enlaces button, .pas__sin) {
-  text-shadow: 0 0 4px var(--rec-crt-halo), 0 0 12px var(--rec-crt-halo);
+  text-shadow: 0 0 6px var(--rec-crt-halo);
 }
 .rec__pantalla > * { animation: rec-encender 0.7s ease-out both; }
-.rec__pantalla .pas__titulo { text-shadow: -1.5px 0 rgba(255, 60, 90, 0.55), 1.5px 0 rgba(60, 220, 255, 0.55), 0 0 12px var(--rec-titulo-brillo); }
+.rec__pantalla .pas__titulo { text-shadow: -1px 0 rgba(255, 60, 90, 0.4), 1px 0 rgba(60, 220, 255, 0.4), 0 0 12px var(--rec-titulo-brillo); }
 .rec__pantalla > :not(.pas__form) { animation: rec-encender 0.7s ease-out both, rec-temblor 6s steps(1) 1s infinite; }
 @keyframes rec-temblor { 0%, 100% { transform: none; } 62% { transform: translateX(1px); } 63% { transform: translateX(-1px); } 64% { transform: none; } }
 @keyframes rec-barrido { from { background-position: 0 100%; } to { background-position: 0 0%; } }
-@keyframes rec-parpadeo { 0%, 100% { opacity: 1; } 31% { opacity: 0.55; } 32% { opacity: 1; } 47% { opacity: 0.6; } 48% { opacity: 1; } 83% { opacity: 0.7; } 84% { opacity: 1; } }
+@keyframes rec-parpadeo { 0%, 100% { opacity: 1; } 47% { opacity: 0.7; } 48% { opacity: 1; } 83% { opacity: 0.8; } 84% { opacity: 1; } }
 @keyframes rec-encender {
   0% { opacity: 0; transform: scaleY(0.02) scaleX(0.6); filter: brightness(3); }
   45% { opacity: 1; transform: scaleY(0.02) scaleX(1); filter: brightness(3); }
   100% { opacity: 1; transform: none; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pas__cuerpo.rec__pantalla::after { animation: none; background: none; }
+  .rec__vidrio::after { animation: none; background: none; }
   .rec__pantalla > * { animation: none; }
 }
