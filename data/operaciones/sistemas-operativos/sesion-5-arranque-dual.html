@@ -78,13 +78,21 @@
 
 <h3>Actividad 1 — Linux y Windows en el mismo PC</h3>
 <p>Ahora tú, en el ordenador de casa de mentira. Tiene Windows 11 y tus archivos. Tú ya has hecho la copia de seguridad.</p>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Lo que ya sabes</p><ul>
+<li>Linux Mint necesita <strong>60 GB</strong> como mínimo: 60 × 1024 = <strong>61 440 MB</strong>.</li>
+<li>En la Sesión 3 elegiste «Borrar disco». <strong>Aquí no</strong>: borraría Windows y tus archivos.</li>
+<li>En el menú GRUB: <kbd>↑</kbd> y <kbd>↓</kbd> para elegir, <kbd>Intro</kbd> para arrancar.</li>
+</ul></div>
 <ol class="instr" start="1">
-<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
-<li data-tipo="toca"><p class="instr__que">Toca la partición Windows (C:) y pulsa «Reducir volumen…»</p></li>
-<li data-tipo="teclea"><p class="instr__que">Escribe cuántos MB quitas y pulsa «Reducir»</p><p>Al menos 60 GB, en MB (× 1024). Mira la tabla de arriba.</p></li>
-<li data-tipo="toca"><p class="instr__que">Arranca desde el USB e instala Linux Mint junto a Windows</p><p>Pulsa el botón azul, después «<span translate="no">Install Linux Mint</span>» y elige bien el tipo de instalación.</p></li>
-<li data-tipo="teclea"><p class="instr__que">En GRUB, elige Windows con <kbd>↓</kbd> e <kbd>Intro</kbd></p><p>Toca antes la pantalla negra para usar tu teclado, o usa los botones de debajo. Mira que siguen tus archivos.</p></li>
-<li data-tipo="teclea"><p class="instr__que">Reinicia y entra en Linux Mint</p><p>En GRUB, la primera línea.</p></li>
+<li data-tipo="toca"><p class="instr__que">Toca la partición «Windows (C:)» y pulsa «Reducir volumen…»</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe <code translate="no">61440</code> (o más) y pulsa «Reducir»</p><p>Son MB: 60 GB × 1024. No te pases del «espacio disponible para reducir».</p></li>
+<li data-tipo="toca"><p class="instr__que">Pulsa «Apagar y arrancar desde el USB de Linux Mint»</p><p>El trozo «No asignado» es el sitio para Linux.</p></li>
+<li data-tipo="toca"><p class="instr__que">Pulsa «<span translate="no">Install Linux Mint</span>»</p></li>
+<li data-tipo="toca"><p class="instr__que">Elige «Instalar Linux Mint junto a Windows Boot Manager»</p><p>⚠️ No elijas «Borrar disco».</p></li>
+<li data-tipo="mira"><p class="instr__que">Espera a que se instale</p><p>Mira la barra del disco: Windows se queda y Linux va en el espacio nuevo.</p></li>
+<li data-tipo="teclea"><p class="instr__que">En GRUB, baja con <kbd>↓</kbd> hasta «<span translate="no">Windows Boot Manager</span>» y pulsa <kbd>Intro</kbd></p><p>Tienes 10 segundos. Toca antes la pantalla negra para usar tu teclado, o usa los botones de debajo.</p></li>
+<li data-tipo="mira"><p class="instr__que">Mira que siguen tus archivos y pulsa «Reiniciar»</p></li>
+<li data-tipo="teclea"><p class="instr__que">En GRUB, deja «<span translate="no">Linux Mint 22 Xfce</span>» y pulsa <kbd>Intro</kbd></p><p>Es la primera línea.</p></li>
 <li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 13)</p><p>Cuando salga «¡Misión cumplida!»: cuántos MB redujiste C: y por qué no elegiste «Borrar disco», cómo se llama el menú que sale al encender y qué teclas usas para elegir.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="arranque-dual" aria-label="Linux y Windows en el mismo PC"></div>

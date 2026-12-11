@@ -127,7 +127,12 @@
       }
       const ir = f => { s.fase = f; aviso(''); pinta(); };
 
+      /* En qué paso de la actividad está (barra de pasos, 11/12/2026). */
+      const lab = ctx.pantalla.closest('.lab');
+      const PASO = { idioma: 1, instalar: 2, clave: 3, edicion: 4, licencia: 5, requisitos: 6, uefi: 7, tipo: 8, disco: 9, copiando: 10, region: 11, nombre: 12, cuenta: 13, privacidad: 15, fin: 16 };
+      const enPaso = n => { if (lab) lab.dataset.pasoSim = n; };
       function pinta() {
+        enPaso(PASO[s.fase]);
         ({ idioma, instalar, clave, edicion, licencia, requisitos, uefi, tipo, disco, copiando, region, nombre, cuenta, privacidad, fin })[s.fase]();
       }
       function idioma() {
@@ -375,6 +380,7 @@
           pie(d, [['Siguiente', () => { ctx.falla(`Cuenta Microsoft${i.value ? ' «' + i.value + '»' : ''}: la misión pide una cuenta local.`); aviso('Eso sería una cuenta Microsoft. La misión pide una cuenta local: mira «Opciones de inicio de sesión».'); }, 'isim__btn--azul']]);
           return;
         }
+        enPaso(14);
         const u = sinTraducir(entrada(s.usuario || ''));
         const p1 = entrada('', 'password');
         const p2 = entrada('', 'password');
@@ -442,7 +448,17 @@
       const aviso = (t, tipo) => { avisos.innerHTML = ''; if (t) avisos.appendChild(ctx.aviso(t, tipo)); };
       const GB = mb => (mb / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' GB';
       const ir = f => { clearInterval(s.timer); s.fase = f; aviso(''); pinta(); };
-      function pinta() { ({ discos, reducir, usb, linuxTipo, linuxInstala, grub, win, mint, borrado })[s.fase](); }
+      /* En qué paso de la actividad está (barra de pasos, 11/12/2026). */
+      const lab = ctx.pantalla.closest('.lab');
+      const PASO = {
+        discos: () => (s.libre ? 3 : 1), reducir: 2, usb: 4, linuxTipo: 5, borrado: 5, linuxInstala: 6,
+        grub: () => (s.vistoWin ? 9 : 7), win: 8, mint: () => (s.vistoWin ? 10 : 7),
+      };
+      function pinta() {
+        const n = PASO[s.fase];
+        if (lab) lab.dataset.pasoSim = typeof n === 'function' ? n() : n;
+        ({ discos, reducir, usb, linuxTipo, linuxInstala, grub, win, mint, borrado })[s.fase]();
+      }
 
       function ventanaWin(titulo) {
         caja.innerHTML = '';

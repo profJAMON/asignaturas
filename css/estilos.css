@@ -9389,6 +9389,11 @@ button.isim__trozo { cursor: pointer; }
   border: 2px solid var(--accent); border-radius: 1rem; background: var(--tarea-fondo);
   color: var(--text); font-family: var(--font-titulo); font-weight: 700; font-size: 0.98rem;
 }
+.leccion .pasos-sim__sub { list-style: none; margin: 0.35rem 0 0.1rem; padding: 0; display: grid; gap: 0.2rem; }
+.leccion .pasos-sim__sub li { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); gap: 0.45rem; align-items: start; font-size: 0.93rem; color: var(--text); }
+.leccion .pasos-sim__sub-marca { width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; border-radius: 4px; border: 2px solid var(--accent); display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; line-height: 1; }
+.leccion .pasos-sim__sub--hecha { color: var(--text-dim); text-decoration: line-through; }
+.leccion .pasos-sim__sub--hecha .pasos-sim__sub-marca { background: var(--ok); border-color: var(--ok); color: var(--boton-texto); text-decoration: none; }
 /* al pasar solo al paso siguiente, el paso nuevo se ilumina un momento */
 @media (prefers-reduced-motion: no-preference) {
   .leccion .pasos-sim--salta .pasos-sim__ahora { animation: pasos-sim-salta 1.2s ease-out; }
@@ -9428,4 +9433,11 @@ button.isim__trozo { cursor: pointer; }
   .leccion .pasos-sim__que { font-size: 1rem; }
   .leccion .pasos-sim__mas { font-size: 0.85rem; }
   .leccion .pasos-sim__lista { max-height: 45vh; }
+  .leccion .pasos-sim__sub { max-height: 28vh; overflow-y: auto; }
 }
+
+/* Simuladores de instalación (11/12/2026): la ayuda de la UEFI y de GRUB
+   se leía oscura sobre fondo oscuro (.leccion .isim .isim__ayuda ganaba),
+   y en el móvil los MB de «Reducir C:» se partían en tres líneas. */
+.leccion .isim--uefi .isim__ayuda, .leccion .isim--grub .isim__ayuda { color: var(--bios-texto); }
+.isim__req td:last-child { white-space: nowrap; }
