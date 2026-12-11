@@ -17,9 +17,17 @@
      SUSTITUYE al pósit «Tu misión»: los pasos que la simulación
      comprueba se marcan solos al cumplir la misión (se miran las
      casillas .sim__casilla--hecha, que siguen en la página, ocultas).
-     El paso «Mira tu misión» sobra y no sale. Si los pasos no casan
-     con la misión, el pósit se queda y la barra va a mano.
-   - Lo que no se puede comprobar (👀, ✍️) se marca con «Hecho».
+     El paso «Mira tu misión» sobra y no sale.
+   - 11/12/2026 (Carles: no sabían que había que pulsar los números):
+     la barra SIGUE A LA SIMULACIÓN. Cada casilla de la misión va con
+     el paso que más se le parece (en orden; un paso puede tener varias
+     o ninguna) y, al marcarse o desmarcarse una, la barra salta sola al
+     primer paso que falta (los de antes se dan por hechos). El
+     instalador y las averías, que no tienen misión, dicen en qué paso
+     están con data-paso-sim en su caja. Un paso de mirar (👀) sin
+     casilla se da por hecho al empezar a usar la pantalla.
+   - Lo que no se puede comprobar (👀, ✍️) se marca con «Hecho»; los
+     botones siguen para mirar otro paso.
    - En su sitio, la lista se cambia por una línea que dice dónde
      están los pasos. Al imprimir sale la lista de siempre.
    - No guarda nada en el navegador. Sin colores nuevos.
@@ -76,27 +84,46 @@
     });
 
     const casillas = Array.from(lab.querySelectorAll('.sim__casilla'));
-    let pasos = todos;
-    let enlace = null; // enlace[i] = casilla del paso i (o null)
-    if (casillas.length) {
-      const sinMira = todos.filter(p => !MIRA_MISION.test(p.texto));
-      const comprobables = sinMira.filter(p => p.tipo !== 'apunta');
-      /* se enlazan en orden solo si cada paso se parece a su casilla
-         (comparten alguna palabra de 4 letras o más) */
-      const palabras = t => new Set((t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9ñ]{4,}/g)) || []);
-      const parecido = (a, b) => { const pb = palabras(b); return Array.from(palabras(a)).some(x => pb.has(x)); };
-      if (comprobables.length === casillas.length &&
-          comprobables.every((p, k) => parecido(p.texto, casillas[k].textContent))) {
-        pasos = sinMira;
-        enlace = pasos.map(p => { const k = comprobables.indexOf(p); return k >= 0 ? casillas[k] : null; });
-      }
-    }
-    /* Si los pasos no casan uno a uno con la misión, la barra dice cuántas
-       cosas lleva comprobadas la simulación (🎯 2 de 5) y, al cumplirla
-       entera, da por hechos los pasos que no son del cuaderno. */
-    const contador = casillas.length && !enlace;
-    if (contador) pasos = todos.filter(p => !MIRA_MISION.test(p.texto));
+    /* Con misión, «Mira tu misión» sobra (el pósit se quita). */
+    const pasos = casillas.length ? todos.filter(p => !MIRA_MISION.test(p.texto)) : todos;
     if (!pasos.length) return;
+    /* Cada casilla de la misión va con un paso (11/12/2026): el que más
+       palabras comparte con ella, sin volver atrás (van en orden). Si no
+       se parece a ninguno, va con el mismo que la anterior o, si es la
+       primera, con el primer paso de hacer algo. Un paso puede tener
+       varias casillas («Arregla cada problema») o ninguna (👀, ✍️). */
+    const palabras = t => new Set((t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9ñ]{4,}/g)) || []);
+    const comunes = (a, b) => { const pb = palabras(b); return Array.from(palabras(a)).filter(x => pb.has(x)).length; };
+    const deCasillas = pasos.map(() => []);
+    if (casillas.length) {
+      const noCuaderno = pasos.map((p, i) => i).filter(i => pasos[i].tipo !== 'apunta');
+      /* los de mirar (👀) solo si no hay otros */
+      const hacer = noCuaderno.filter(i => pasos[i].tipo !== 'mira');
+      const candidatos = hacer.length ? hacer : noCuaderno;
+      const primeroHacer = candidatos[0];
+      let pos = candidatos.length ? candidatos[0] : 0;
+      let hayAlguna = false;
+      /* Si hay tantos pasos de hacer como casillas y cada uno se parece a
+         la suya, uno a uno (lo de siempre, 09/12/2026). */
+      const unoAUno = noCuaderno.length === casillas.length &&
+        noCuaderno.every((i, k) => comunes(pasos[i].texto, casillas[k].textContent) > 0);
+      if (unoAUno) noCuaderno.forEach((i, k) => deCasillas[i].push(casillas[k]));
+      else casillas.forEach(c => {
+        let mejor = -1, puntos = 0;
+        candidatos.filter(i => i >= pos).forEach(i => {
+          const v = comunes(pasos[i].texto + ' ' + pasos[i].mas.map(m => m.textContent).join(' '), c.textContent);
+          if (v > puntos) { puntos = v; mejor = i; }
+        });
+        if (mejor < 0) mejor = hayAlguna ? pos : (primeroHacer != null ? Math.max(pos, primeroHacer) : pos);
+        deCasillas[mejor].push(c);
+        pos = mejor;
+        hayAlguna = true;
+      });
+    }
+    /* Las simulaciones sin misión (instalador, averías) dicen ellas en qué
+       paso están con data-paso-sim (1, 2…, contando desde el primero). */
+    const pasoDeLaSim = () => { const v = parseInt(lab.dataset.pasoSim, 10); return v > 0 ? v - 1 : -1; };
+    const sigueSim = /^(instalador|averias-instalacion)$/.test(lab.dataset.lab);
 
     const total = pasos.length;
     const hechoMano = pasos.map(() => false);
@@ -150,15 +177,29 @@
       return li;
     });
 
-    const misionHecha = () => casillas.length > 0 && casillas.every(c => c.classList.contains('sim__casilla--hecha'));
-    const hecho = i => hechoMano[i] || !!(enlace && enlace[i] && enlace[i].classList.contains('sim__casilla--hecha')) ||
-      (contador && pasos[i].tipo !== 'apunta' && misionHecha());
-    const siguiente = desde => {
-      for (let k = desde; k < total; k++) if (!hecho(k)) return k;
-      for (let k = 0; k < total; k++) if (!hecho(k)) return k;
-      return -1;
+    const marcada = c => c.classList.contains('sim__casilla--hecha');
+    const misionHecha = () => casillas.length > 0 && casillas.every(marcada);
+    /* Un paso está hecho si: lo has marcado tú; o la simulación ya ha
+       pasado de él (una casilla de un paso de más abajo, o data-paso-sim
+       más adelante); o tiene casillas y están todas; o la misión está
+       cumplida (todos menos el del cuaderno). */
+    const hecho = i => {
+      if (hechoMano[i]) return true;
+      if (pasos[i].tipo !== 'apunta' && misionHecha()) return true;
+      if (deCasillas[i].length && deCasillas[i].every(marcada)) return true;
+      for (let j = i + 1; j < total; j++) if (deCasillas[j].some(marcada)) return true;
+      const ps = pasoDeLaSim();
+      return ps > i;
     };
-    const comprobado = i => !!(enlace && enlace[i]);
+    const comprobado = i => deCasillas[i].length > 0 || (sigueSim && !/^(apunta|mira)$/.test(pasos[i].tipo));
+    /* Dónde tiene que estar la barra: el primer paso que falta. */
+    const pasoActual = () => {
+      const ps = pasoDeLaSim();
+      if (ps >= 0 && !hecho(Math.min(ps, total - 1))) return Math.min(ps, total - 1);
+      for (let k = 0; k < total; k++) if (!hecho(k)) return k;
+      return total - 1;
+    };
+    const contador = casillas.length > 0;
     const cuenta = el('span', 'pasos-sim__cuenta');
     if (contador) fila.insertBefore(cuenta, mandos);
 
@@ -190,14 +231,21 @@
       else que.textContent = p.texto;
       ahora.appendChild(que);
       p.mas.forEach(m => { const c = m.cloneNode(true); c.className = 'pasos-sim__mas'; ahora.appendChild(c); });
-      if (comprobado(ver) && !hecho(ver)) ahora.appendChild(el('p', 'pasos-sim__solo', 'Se marca solo cuando lo hagas bien.'));
+      if (comprobado(ver) && !hecho(ver)) {
+        const cs = deCasillas[ver];
+        const llevas = cs.length > 1 ? ` Llevas ${cs.filter(marcada).length} de ${cs.length}.` : '';
+        ahora.appendChild(el('p', 'pasos-sim__solo', (sigueSim ? 'Pasa solo al siguiente cuando lo hagas en la simulación.' : 'Se marca solo cuando lo hagas bien.') + llevas));
+      }
       bAnt.disabled = ver === 0;
+      bHecho.classList.add('pasos-sim__boton--si');
       if (hecho(ver)) {
         bHecho.textContent = ver < total - 1 ? 'Siguiente ›' : '✓ Hecho';
         bHecho.disabled = ver === total - 1;
       } else if (comprobado(ver)) {
+        /* pasa solo: el botón, discreto, para que no se salten el paso */
         bHecho.textContent = 'Siguiente ›';
         bHecho.disabled = ver === total - 1;
+        bHecho.classList.remove('pasos-sim__boton--si');
       } else {
         bHecho.textContent = '✓ Hecho, siguiente ›';
         bHecho.disabled = false;
@@ -216,23 +264,40 @@
       bTodos.textContent = lista.hidden ? 'Ver todos ▾' : 'Ocultar ▴';
     });
 
-    /* La misión se cumple en la simulación: si el paso que se ve acaba
-       de hacerse, se pasa solo al siguiente que falte. */
+    /* La barra sigue a la simulación (11/12/2026, Carles: los alumnos no
+       sabían que había que pulsar los números). Cada vez que se marca o
+       desmarca una casilla, o la simulación cambia de pantalla, la barra
+       salta sola al primer paso que falta. Los botones siguen ahí por si
+       quieren mirar otro paso o marcar uno de 👀 a mano. */
+    let ultimo = -2;
+    const seguir = () => {
+      const ahoraEs = pasoActual();
+      const firma = ahoraEs + '|' + casillas.filter(marcada).length + '|' + (lab.dataset.pasoSim || '');
+      if (firma === ultimo) return;
+      const cambia = ultimo !== -2 && ver !== ahoraEs;
+      ultimo = firma;
+      ver = ahoraEs;
+      pintar();
+      /* que se note que ha cambiado de paso */
+      if (cambia) {
+        barra.classList.remove('pasos-sim--salta');
+        void barra.offsetWidth;
+        barra.classList.add('pasos-sim--salta');
+      }
+    };
+    const obs = new MutationObserver(seguir);
+    casillas.forEach(c => obs.observe(c, { attributes: true, attributeFilter: ['class'] }));
+    if (sigueSim) obs.observe(lab, { attributes: true, attributeFilter: ['data-paso-sim'] });
+    /* Un paso de mirar (👀) sin casilla se da por hecho en cuanto empiezan
+       a usar la pantalla de la simulación. */
+    const alUsar = e => {
+      if (!e.target.closest('.sim__ventana, .inst__ventana, .sim__pantalla')) return;
+      const i = pasoActual();
+      if (pasos[i].tipo === 'mira' && !deCasillas[i].length && !hecho(i)) { hechoMano[i] = true; ultimo = -2; seguir(); }
+    };
+    lab.addEventListener('pointerdown', alUsar);
+    lab.addEventListener('keydown', alUsar);
     if (casillas.length) {
-      const antes = pasos.map((p, i) => hecho(i));
-      const obs = new MutationObserver(() => {
-        let cambio = false;
-        pasos.forEach((p, i) => {
-          const h = hecho(i);
-          if (h !== antes[i]) {
-            cambio = true;
-            if (h && i === ver) { const s = siguiente(i + 1); if (s >= 0) ver = s; else ver = total - 1; }
-            antes[i] = h;
-          }
-        });
-        if (cambio || contador) pintar();
-      });
-      casillas.forEach(c => obs.observe(c, { attributes: true, attributeFilter: ['class'] }));
       const posit = lab.querySelector('.sim__mision');
       if (posit) posit.classList.add('sim__mision--en-barra');
     }
@@ -241,8 +306,8 @@
       const b = e.target.closest('button');
       if (b && /empezar otra vez/i.test(b.textContent)) {
         hechoMano.fill(false);
-        ver = 0;
-        setTimeout(pintar, 0);
+        ultimo = -2;
+        setTimeout(seguir, 0);
       }
     });
 
@@ -264,6 +329,7 @@
     const sub = lab.closest('.subseccion');
     const donde = sub && sub.querySelector('.tarea-donde');
     if (donde) donde.remove();
+    ver = pasoActual();
     pintar();
   }
 
