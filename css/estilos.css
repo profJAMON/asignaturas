@@ -10119,6 +10119,15 @@ a.panel-chip:hover { text-decoration: underline; }
   border: 2px solid var(--accent); border-radius: 1rem; background: var(--tarea-fondo);
   color: var(--text); font-family: var(--font-titulo); font-weight: 700; font-size: 0.98rem;
 }
+/* al pasar solo al paso siguiente, el paso nuevo se ilumina un momento */
+@media (prefers-reduced-motion: no-preference) {
+  .leccion .pasos-sim--salta .pasos-sim__ahora { animation: pasos-sim-salta 1.2s ease-out; }
+}
+@keyframes pasos-sim-salta {
+  0% { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  100% { background: transparent; }
+}
+.leccion .pasos-sim__ahora { border-radius: 0 6px 6px 0; padding-top: 0.1rem; padding-bottom: 0.1rem; }
 /* la lista de siempre y el pósit, solo en papel */
 @media screen {
   .leccion ol.instr.instr--en-sim { display: none; }

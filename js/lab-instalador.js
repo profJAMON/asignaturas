@@ -135,6 +135,7 @@
         instalado: false, post: { act: false, ctrl: false, inst: false }, averias: []
       };
       hechos.innerHTML = '';
+      caja.dataset.pasoSim = 1;
     }
     function apunta(t, mal) {
       const li = el('li', mal ? 'inst__mal' : null, t);
@@ -144,9 +145,22 @@
     function averia(t) {
       if (s.averias.indexOf(t) === -1) s.averias.push(t);
     }
+    /* En qué paso de la «Actividad 1» está, para la barra de pasos
+       (js/pasos-sim.js, 11/12/2026): 1 crear la máquina, 2 meter la ISO
+       e Iniciar, 3 instalar, 4 quitar la ISO y post-instalación, 5 mirar
+       la lista (al terminar). La barra lo lee de data-paso-sim. */
+    function pasoActividad() {
+      const p = s.paso;
+      if (s.terminado) return 5;
+      if (/^(inicio|nombre|memoria|disco|resumen)$/.test(p) || (p === 'lista' && !s.creada)) return 1;
+      if (/^(live|idioma|teclado|codecs|tipo|sinsitio|confirmar|zona|usuario|instalando)$/.test(p)) return 3;
+      if (s.instalado) return 4;
+      return 2;
+    }
     function ir(paso) {
       s.paso = paso;
       pintar();
+      caja.dataset.pasoSim = pasoActividad();
     }
     function cabeza(t, ventanaTitulo) {
       tituloVentana.textContent = ventanaTitulo || 'Oracle VirtualBox';
@@ -710,6 +724,8 @@
         const fin = el('div');
         pantalla.appendChild(fin);
         function final() {
+          s.terminado = true;
+          caja.dataset.pasoSim = pasoActividad();
           fin.innerHTML = '';
           fin.appendChild(aviso('¡Instalación terminada! Repasa en «Lo que has hecho» los pasos que has dado.', 'ok'));
           const notas = [];
@@ -776,6 +792,7 @@
     caja.appendChild(pie);
 
     let ultimo = -1;
+    const acertadas = new Set();
     function nueva() {
       let k;
       do { k = Math.floor(Math.random() * SINTOMAS.length); } while (k === ultimo && SINTOMAS.length > 1);
@@ -790,7 +807,10 @@
         const b = boton(CAUSAS[c]);
         b.addEventListener('click', () => {
           if (c === caso.c) {
-            estado.textContent = '✓ Eso es. ' + caso.e;
+            acertadas.add(k);
+            /* barra de pasos (js/pasos-sim.js): con tres distintas, al cuaderno */
+            caja.dataset.pasoSim = acertadas.size >= 3 ? 2 : 1;
+            estado.textContent = '✓ Eso es. ' + caso.e + (acertadas.size < 3 ? ` Llevas ${acertadas.size} de 3: pulsa «Otra avería ›».` : ' ¡Ya llevas tres!');
             estado.className = 'lab__estado lab__estado--bien';
             opciones.querySelectorAll('button').forEach(x => { x.disabled = x !== b; });
             b.classList.add('lab__boton--activo');
