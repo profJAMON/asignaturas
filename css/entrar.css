@@ -204,6 +204,13 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
   --rec-crt: #9cf6ff;               /* texto verde-cian de pantalla */
   --rec-campo: rgba(8, 14, 30, 0.85);
   --rec-campo-borde: #2f4a7a;
+  /* Efecto de pantalla de tubo (CRT), 11/12/2026 */
+  --rec-crt-raya: rgba(0, 0, 0, 0.45);          /* líneas de barrido */
+  --rec-crt-rejilla: rgba(120, 255, 255, 0.07); /* fósforo RGB */
+  --rec-crt-vineta: rgba(0, 0, 0, 0.8);         /* bordes oscuros del tubo */
+  --rec-crt-reflejo: rgba(160, 240, 255, 0.12);  /* brillo del cristal */
+  --rec-crt-barrido: rgba(150, 245, 255, 0.16);  /* franja que baja */
+  --rec-crt-halo: rgba(156, 246, 255, 0.6);     /* resplandor del texto */
 }
 
 .rec { width: min(980px, 100%, calc((100svh - 80px) * 1.25)); min-width: min(560px, 100%); margin: 0 auto; align-self: center; overflow: hidden; }
@@ -271,4 +278,48 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
 }
 @media (prefers-reduced-motion: reduce) {
   .rec__pantalla .pas__boton:active { transform: none; }
+}
+
+/* ---------- Efecto de pantalla retro (CRT), 11/12/2026 ----------
+   Pedido de Carles: que la pantalla de la recreativa parezca un tubo.
+   Dos capas encima del formulario que no se pueden tocar
+   (pointer-events: none): ::before = líneas de barrido, rejilla de
+   fósforo, viñeta y reflejo del cristal; ::after = una franja de luz
+   que baja despacio y un parpadeo muy leve. El texto brilla un poco.
+   Al cargar, la pantalla «se enciende» (raya que se abre).
+   Con prefers-reduced-motion: sin movimiento, solo las capas quietas. */
+.pas__cuerpo.rec__pantalla { position: relative; isolation: isolate; border-radius: clamp(10px, 3.2cqw, 36px); }
+.pas__cuerpo.rec__pantalla::before,
+.pas__cuerpo.rec__pantalla::after {
+  content: ""; position: absolute; inset: calc(100cqw * -14 / 1152); z-index: 5;
+  border-radius: inherit; pointer-events: none;
+}
+.pas__cuerpo.rec__pantalla::before {
+  background:
+    radial-gradient(110% 85% at 50% 45%, transparent 48%, var(--rec-crt-vineta) 100%),
+    linear-gradient(160deg, var(--rec-crt-reflejo) 0%, transparent 28%),
+    repeating-linear-gradient(180deg, transparent 0 2px, var(--rec-crt-raya) 2px 4px),
+    repeating-linear-gradient(90deg, var(--rec-crt-rejilla) 0 1px, transparent 1px 3px);
+}
+.pas__cuerpo.rec__pantalla::after {
+  background: linear-gradient(180deg, transparent 0%, var(--rec-crt-barrido) 48%, transparent 52%, transparent 100%) 0 0 / 100% 300% no-repeat;
+  animation: rec-barrido 5s linear infinite, rec-parpadeo 3s steps(1) infinite;
+}
+.rec__pantalla :is(.pas__titulo, .pas__hola, .pas__campo label, .pas__ayuda, .pas__enlaces button, .pas__sin) {
+  text-shadow: 0 0 4px var(--rec-crt-halo), 0 0 12px var(--rec-crt-halo);
+}
+.rec__pantalla > * { animation: rec-encender 0.7s ease-out both; }
+.rec__pantalla .pas__titulo { text-shadow: -1.5px 0 rgba(255, 60, 90, 0.55), 1.5px 0 rgba(60, 220, 255, 0.55), 0 0 12px var(--rec-titulo-brillo); }
+.rec__pantalla > :not(.pas__form) { animation: rec-encender 0.7s ease-out both, rec-temblor 6s steps(1) 1s infinite; }
+@keyframes rec-temblor { 0%, 100% { transform: none; } 62% { transform: translateX(1px); } 63% { transform: translateX(-1px); } 64% { transform: none; } }
+@keyframes rec-barrido { from { background-position: 0 100%; } to { background-position: 0 0%; } }
+@keyframes rec-parpadeo { 0%, 100% { opacity: 1; } 31% { opacity: 0.55; } 32% { opacity: 1; } 47% { opacity: 0.6; } 48% { opacity: 1; } 83% { opacity: 0.7; } 84% { opacity: 1; } }
+@keyframes rec-encender {
+  0% { opacity: 0; transform: scaleY(0.02) scaleX(0.6); filter: brightness(3); }
+  45% { opacity: 1; transform: scaleY(0.02) scaleX(1); filter: brightness(3); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pas__cuerpo.rec__pantalla::after { animation: none; background: none; }
+  .rec__pantalla > * { animation: none; }
 }
