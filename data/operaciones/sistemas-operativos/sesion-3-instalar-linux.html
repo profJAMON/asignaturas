@@ -49,16 +49,35 @@
 <div class="lab" data-lab="instalador" aria-label="Instala Linux Mint en una máquina virtual"></div>
 
 <h3>Actividad 1 — Tu primera instalación</h3>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Lo que ya sabes de la Sesión 2</p><ul>
+<li><strong>Tipo y versión:</strong> Linux, <code translate="no">Ubuntu (64-bit)</code>. Linux Mint está hecho a partir de Ubuntu.</li>
+<li><strong>Memoria:</strong> <code translate="no">2048 MB</code>. Es lo que pide Linux Mint. Tu PC tiene 8192 MB: a la máquina, como mucho, la mitad.</li>
+<li><strong>Procesadores:</strong> 1 o 2. Tu PC tiene 4: como mucho, la mitad.</li>
+<li><strong>Disco:</strong> <code translate="no">25 GB</code>. Linux Mint necesita unos 20 GB.</li>
+<li><strong>La ISO</strong> es el «DVD» con el sistema: <code translate="no">linuxmint-22-xfce-64bit.iso</code>.</li>
+</ul></div>
 <ol class="instr" start="1">
-<li data-tipo="toca"><p class="instr__que">En el simulador, pulsa «Nueva» y crea la máquina</p><p>Nombre, memoria en MB, procesadores y disco. Si no sabes qué memoria darle, abre la pista de abajo.</p></li>
-<li data-tipo="toca"><p class="instr__que">Mete la ISO de Linux Mint y pulsa «Iniciar»</p></li>
-<li data-tipo="toca"><p class="instr__que">Instala Linux Mint pantalla a pantalla</p><p>Si sale un aviso, léelo y corrígelo antes de seguir.</p></li>
-<li data-tipo="toca"><p class="instr__que">Quita la ISO al reiniciar y haz la post-instalación</p></li>
+<li data-tipo="toca"><p class="instr__que">Pulsa «Nueva»</p></li>
+<li data-tipo="teclea"><p class="instr__que">Nombre: <code translate="no">Mint</code>. Tipo: Linux. Versión: <code translate="no">Ubuntu (64-bit)</code></p><p>Pulsa «Siguiente».</p></li>
+<li data-tipo="toca"><p class="instr__que">Memoria: <code translate="no">2048 MB</code>. Procesadores: 1 o 2</p><p>Mueve las barras y pulsa «Siguiente».</p></li>
+<li data-tipo="toca"><p class="instr__que">Disco: <code translate="no">25 GB</code></p><p>Pulsa «Siguiente».</p></li>
+<li data-tipo="toca"><p class="instr__que">Mira el resumen y pulsa «Terminar»</p><p>Si algo está mal, «‹ Cambiar algo».</p></li>
+<li data-tipo="toca"><p class="instr__que">Mete la ISO: «⚙ Configuración» → «💿 Elegir un archivo de disco…» → <code translate="no">linuxmint-22-xfce-64bit.iso</code> → «Aceptar»</p></li>
+<li data-tipo="toca"><p class="instr__que">Pulsa «▶ Iniciar»</p></li>
+<li data-tipo="toca"><p class="instr__que">En el menú negro, elige la primera opción: «Start Linux Mint»</p></li>
+<li data-tipo="toca"><p class="instr__que">En el escritorio, pulsa «Install Linux Mint»</p><p>Ahora Linux funciona desde la ISO: todavía no está instalado.</p></li>
+<li data-tipo="toca"><p class="instr__que">Idioma: Español. Teclado: Español. Códecs: márcalos</p><p>Pulsa «Continuar» en cada pantalla.</p></li>
+<li data-tipo="toca"><p class="instr__que">Elige «Borrar disco e instalar Linux Mint» y pulsa «Instalar ahora»</p><p>Después, «Continuar»: el disco es virtual y está vacío.</p></li>
+<li data-tipo="toca"><p class="instr__que">Zona horaria: Madrid</p><p>Pulsa «Continuar».</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe tu alias, el nombre del equipo, el usuario y la contraseña dos veces</p><p>El usuario, en minúsculas y sin espacios. Pulsa «Continuar».</p></li>
+<li data-tipo="toca"><p class="instr__que">Espera a que se instale y pulsa «Reiniciar ahora»</p></li>
+<li data-tipo="toca"><p class="instr__que">Pulsa «Quitar la ISO y pulsar Intro»</p><p>Si no la quitas, vuelve a salir el instalador.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Entra con tu contraseña</p></li>
+<li data-tipo="toca"><p class="instr__que">Post-instalación: pulsa los tres botones</p><p>Actualizaciones, controladores e instantánea.</p></li>
 <li data-tipo="mira"><p class="instr__que">Mira la lista «Lo que has hecho»</p><p>No tiene que haber ninguna línea en rojo.</p></li>
 <li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 2)</p><p>El nombre de tu máquina, la memoria en MB, los procesadores y el tamaño del disco que elegiste.</p></li>
 </ol>
 <p><strong>Comprobación observable:</strong> al final sale «¡Instalación terminada!» y la lista «Lo que has hecho» no tiene ninguna línea en rojo.</p>
-<details><summary>Pista: no sé qué memoria darle</summary>Mira la Sesión 2: Linux Mint pide 2048 MB, y a la máquina, como mucho, la mitad de la RAM del PC (8192 MB).</details>
 
 <h2>Qué decides en cada pantalla</h2>
 
@@ -78,7 +97,7 @@
 <details><summary>Ver respuesta</summary>Porque en ese momento funciona desde la ISO, en la memoria. Si apagas, se pierde todo lo que hayas hecho. Al instalarlo, se copia al disco y se queda ahí para siempre.</details>
 
 <h3>Actividad 2 — Equivócate a propósito</h3>
-<ol class="instr" start="7">
+<ol class="instr" start="20">
 <li data-tipo="toca"><p class="instr__que">Crea la máquina <strong>sin meter la ISO</strong></p><p>Pulsa «Iniciar» y lee el mensaje.</p></li>
 <li data-tipo="toca"><p class="instr__que">Apágala, dale solo <strong>512 MB</strong> de memoria, mete la ISO e instala</p><p>Mira qué pasa.</p></li>
 <li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 9)</p><p>Qué pasa en cada caso y por qué.</p></li>
@@ -118,8 +137,8 @@
 <div class="lab" data-lab="averias-instalacion" aria-label="¿Qué ha fallado?"></div>
 
 <h3>Actividad 3 — Tres averías</h3>
-<ol class="instr" start="10">
-<li data-tipo="mira"><p class="instr__que">Resuelve averías en el recuadro hasta acertar tres distintas</p><p>Pulsa «Otra avería ›» para cambiar.</p></li>
+<ol class="instr" start="23">
+<li data-tipo="toca"><p class="instr__que">Resuelve averías en el recuadro hasta acertar tres distintas</p><p>Pulsa «Otra avería ›» para cambiar.</p></li>
 <li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 14)</p><p>Las tres averías: el síntoma y la causa.</p></li>
 </ol>
 <p><strong>Comprobación observable:</strong> al acertar sale «✓ Eso es» con la explicación.</p>

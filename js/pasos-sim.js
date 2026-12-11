@@ -291,6 +291,7 @@
     /* Un paso de mirar (👀) sin casilla se da por hecho en cuanto empiezan
        a usar la pantalla de la simulación. */
     const alUsar = e => {
+      if (sigueSim) return; // ahí la simulación ya dice en qué paso está
       if (!e.target.closest('.sim__ventana, .inst__ventana, .sim__pantalla')) return;
       const i = pasoActual();
       if (pasos[i].tipo === 'mira' && !deCasillas[i].length && !hecho(i)) { hechoMano[i] = true; ultimo = -2; seguir(); }
