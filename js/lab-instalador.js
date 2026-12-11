@@ -158,12 +158,17 @@
         const poca = s.averias.some(t => /muy poca/.test(t));
         return sinIso && poca ? 3 : sinIso ? 2 : 1;
       }
+      /* Un paso por pantalla (11/12/2026, Carles: los alumnos no sabían
+         qué hacer con «Instala pantalla a pantalla»). Los números son los
+         pasos de la «Actividad 1» de la U5 S3. */
       const p = s.paso;
-      if (s.terminado) return 5;
-      if (/^(inicio|nombre|memoria|disco|resumen)$/.test(p) || (p === 'lista' && !s.creada)) return 1;
-      if (/^(live|idioma|teclado|codecs|tipo|sinsitio|confirmar|zona|usuario|instalando)$/.test(p)) return 3;
-      if (s.instalado) return 4;
-      return 2;
+      if (s.terminado) return 18;
+      const tabla = { inicio: 1, nombre: 2, memoria: 3, disco: 4, resumen: 5, almacen: 6,
+        live: 9, idioma: 10, teclado: 10, codecs: 10, tipo: 11, sinsitio: 4, confirmar: 11,
+        zona: 12, usuario: 13, instalando: 14, quitar: 15, login: 16, escritorio: 17 };
+      if (p === 'lista') return !s.creada ? 1 : (s.iso ? 7 : 6);
+      if (p === 'arranque') return s.instalado ? 15 : (s.iso ? 8 : 6);
+      return tabla[p] || 1;
     }
     function ir(paso) {
       s.paso = paso;
