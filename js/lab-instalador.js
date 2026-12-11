@@ -144,12 +144,20 @@
     }
     function averia(t) {
       if (s.averias.indexOf(t) === -1) s.averias.push(t);
+      caja.dataset.pasoSim = pasoActividad();
     }
     /* En qué paso de la «Actividad 1» está, para la barra de pasos
        (js/pasos-sim.js, 11/12/2026): 1 crear la máquina, 2 meter la ISO
        e Iniciar, 3 instalar, 4 quitar la ISO y post-instalación, 5 mirar
        la lista (al terminar). La barra lo lee de data-paso-sim. */
     function pasoActividad() {
+      /* La copia de la «Actividad 2 — Equivócate a propósito»
+         (data-actividad="errores"): 1 sin ISO, 2 con 512 MB, 3 al cuaderno. */
+      if (caja.dataset.actividad === 'errores') {
+        const sinIso = s.averias.some(t => /sin ISO/.test(t));
+        const poca = s.averias.some(t => /muy poca/.test(t));
+        return sinIso && poca ? 3 : sinIso ? 2 : 1;
+      }
       const p = s.paso;
       if (s.terminado) return 5;
       if (/^(inicio|nombre|memoria|disco|resumen)$/.test(p) || (p === 'lista' && !s.creada)) return 1;
