@@ -1,5 +1,38 @@
 <p>Esta página no es una sesión: es material de <strong>consulta</strong>. No hace falta leerla entera ni estudiarla. Sirve para cuando estés trabajando y no recuerdes qué hacía algo. Entre paréntesis, la sesión donde se explica.</p>
 
+<h2>Palabras que se confunden</h2>
+<p>Estas parejas son la causa de muchos errores. Si te aclaras con ellas, entenderás mejor los enunciados.</p>
+
+<h3>Atributo, propiedad y valor</h3>
+<p>Es la confusión más habitual, porque las dos primeras palabras suenan parecidas pero viven en lenguajes distintos:</p>
+<table>
+<tr><th>Palabra</th><th>Dónde vive</th><th>Ejemplo</th></tr>
+<tr><td><strong>Atributo</strong></td><td>En HTML, dentro de una etiqueta</td><td><code>&lt;img src="foto.jpg"&gt;</code> → <code>src</code></td></tr>
+<tr><td><strong>Propiedad</strong></td><td>En CSS, dentro de una regla</td><td><code>color: red;</code> → <code>color</code></td></tr>
+<tr><td><strong>Valor</strong></td><td>En los dos: lo que va después del <code>=</code> o del <code>:</code></td><td><code>"foto.jpg"</code>, <code>red</code></td></tr>
+</table>
+<div class="nota">Regla rápida: si lo escribes <strong>dentro de una etiqueta</strong> y lleva <code>=</code> y comillas, es un <strong>atributo</strong>. Si lo escribes <strong>dentro de unas llaves</strong> y lleva <code>:</code> y punto y coma, es una <strong>propiedad</strong>.</div>
+
+<h3><code>padding</code> y <code>margin</code></h3>
+<p>Las dos crean espacio, pero en lados distintos del borde:</p>
+<table>
+<tr><th>Propiedad</th><th>Dónde crea el espacio</th><th>Efecto</th></tr>
+<tr><td><code>padding</code></td><td>Por <strong>dentro</strong> del borde</td><td>Aleja tu contenido del borde de su propia caja</td></tr>
+<tr><td><code>margin</code></td><td>Por <strong>fuera</strong> del borde</td><td>Aleja la caja entera de las cajas vecinas</td></tr>
+</table>
+<p>Truco: si el <strong>fondo de color</strong> del elemento crece, era <code>padding</code>. Si crece el hueco pero el fondo no, era <code>margin</code>.</p>
+
+<h3><code>width</code>: a veces atributo, a veces propiedad</h3>
+<p>La misma palabra aparece en los dos lenguajes y no son lo mismo:</p>
+<pre translate="no"><code><span class='co'>&lt;!-- En HTML: atributo, solo para imágenes --&gt;</span>
+<span class='et'>&lt;img</span> <span class='at'>src</span>=<span class='ca'>"foto.jpg"</span> <span class='at'>alt</span>=<span class='ca'>"..."</span> <span class='at'>width</span>=<span class='ca'>"220"</span><span class='et'>&gt;</span>
+
+<span class='co'>/* En CSS: propiedad, para cualquier caja */</span>
+<span class='et'>.tarjeta</span> {
+    <span class='at'>width</span>: <span class='ca'>300px</span>;
+}</code></pre>
+<div class="nota">Fíjate en la diferencia de escritura: en HTML va <strong>sin unidad</strong> y entre comillas (<code>width="220"</code>); en CSS va <strong>con unidad</strong> y sin comillas (<code>width: 300px;</code>).</div>
+
 <h2>Las palabras de la unidad</h2>
 
 <table>
