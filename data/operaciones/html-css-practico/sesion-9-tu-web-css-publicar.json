@@ -1,0 +1,14 @@
+{
+  "id": "sesion-9-tu-web-css-publicar",
+  "titulo": "Sesión 9. Tu web con CSS y publicada",
+  "fecha": "",
+  "descripcion": "Taller: pones CSS a tu web «Por qué tengo que aprobar el curso» con un único estilos.css (colores, menú en fila, tarjetas, tabla) y la publicas en Internet con Cloudflare Drop.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Cloudflare Drop: arrastra tu carpeta aquí",
+      "url": "https://www.cloudflare.com/drop/"
+    }
+  ],
+  "actividades": []
+}

@@ -1,0 +1,228 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Lee la sesión de arriba abajo, a tu ritmo. Los ejemplos se tocan: cambia el código y mira qué pasa en la página.</li>
+<li>Cuando llegues a un «🤔 Antes de seguir», piénsalo tú primero y luego abre la respuesta.</li>
+<li>Desde hoy, los ejercicios se hacen en tu ordenador, en VS Code de verdad: lo mismo que en la simulación, pero guardando en tu carpeta.</li>
+<li>Al final tienes las <strong>6 preguntas de la sesión</strong>. Contéstalas <strong>en el campus</strong>. Son obligatorias y van con nota.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 6 obligatorias.</li>
+<li>Si te atascas, abre las pistas. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
+<li>Al acabar, entrega el zip de tu carpeta de ejercicios en Classroom. El examen será así: una imagen y la haces en VS Code.</li>
+</ol>
+</div>
+
+<div class="palabras">
+<p><strong>📖 Palabras de hoy</strong></p>
+<dl>
+<dt>Live Server (Go Live)</dt><dd>El botón de VS Code que abre tu página en Chrome y la recarga sola cada vez que guardas.</dd>
+<dt>Enlace</dt><dd>Texto que se pulsa y te lleva a otro sitio: <code>&lt;a&gt;</code>.</dd>
+<dt><code>href</code></dt><dd>El atributo que dice <strong>adónde</strong> lleva el enlace.</dd>
+<dt>Menú</dt><dd>Los mismos enlaces en todas las páginas, para ir de una a otra.</dd>
+</dl>
+</div>
+
+<h2>Del VS Code de mentira al de verdad</h2>
+
+<p>En las sesiones 1 y 2 has escrito en un VS Code de mentira. Hoy pasas al de verdad. Es lo mismo: a la izquierda tus archivos, en el centro el código y Chrome al lado.</p>
+
+<h3>Tu carpeta de ejercicios</h3>
+<p>Todos los ejercicios de la unidad van en <strong>una sola carpeta</strong>. Créala ahora:</p>
+<ol>
+<li>Abre el <strong>Explorador de archivos</strong> con <kbd>Windows</kbd> + <kbd>E</kbd>.</li>
+<li>A la izquierda, pulsa <strong>Documentos</strong>.</li>
+<li>Botón derecho en un espacio en blanco → <strong>Nuevo</strong> → <strong>Carpeta</strong>. Escribe <code>ejercicios-html</code> e <kbd>Intro</kbd>.</li>
+<li>Entra en ella con doble clic y crea dentro otra carpeta: <code>img</code>.</li>
+</ol>
+<pre translate="no"><code>Documentos/
+└── ejercicios-html/
+    └── img/</code></pre>
+<div class="nota">⚠️ Nombres de archivos y carpetas: <strong>minúsculas, sin espacios, sin tildes, sin ñ</strong>. Si hace falta, guiones. Es lo que viste en la Unidad 1.</div>
+
+<h3>Abrir la carpeta en VS Code</h3>
+<ol>
+<li>Pulsa la tecla <kbd>Windows</kbd>, escribe <code>code</code> y abre <strong>Visual Studio Code</strong>.</li>
+<li>Si sale una pestaña de bienvenida (<em>Welcome</em>), ciérrala con su <strong>X</strong>.</li>
+<li>Menú <strong>File</strong> → <strong>Open Folder…</strong> (Archivo → Abrir carpeta). Ve a <strong>Documentos</strong>, pulsa <strong>una vez</strong> en <code>ejercicios-html</code> y pulsa <strong>Seleccionar carpeta</strong>.</li>
+<li>Si pregunta <em>«Do you trust the authors…?»</em>, pulsa <strong>Yes, I trust the authors</strong>: el autor eres tú.</li>
+<li>A la izquierda sale el panel <strong>Explorer</strong> con <code>EJERCICIOS-HTML</code> y, dentro, <code>img</code>. Es como el EXPLORER de la simulación.</li>
+</ol>
+
+<h3>Crear una página y verla en Chrome</h3>
+<ol>
+<li>Pasa el ratón por <code>EJERCICIOS-HTML</code> y pulsa el primer icono, <strong>New File…</strong> (una hoja con un +).</li>
+<li>Escribe el nombre del archivo, acabado en <code>.html</code>, e <kbd>Intro</kbd>. Tiene que quedar al lado de <code>img</code>, no dentro.</li>
+<li>En el archivo vacío, escribe <code>!</code> y pulsa <kbd>Tab</kbd>. Sale el esqueleto entero de la Sesión 1. Cambia el texto del <code>&lt;title&gt;</code>.</li>
+<li>Guarda con <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+<li>Abajo a la derecha, en la barra azul, pulsa <strong>Go Live</strong>. Se abre Chrome con tu página. La dirección empieza por <code>127.0.0.1:5500</code>: se ve desde tu ordenador, no está en Internet.</li>
+<li>Pon VS Code y Chrome lado a lado: <kbd>Windows</kbd> + <kbd>←</kbd> en uno y <kbd>Windows</kbd> + <kbd>→</kbd> en el otro.</li>
+</ol>
+<div class="nota">Si no ves <strong>Go Live</strong>: botón derecho dentro del código → <strong>Open with Live Server</strong>. Si tampoco sale, avísame. Y si Chrome no cambia al escribir, mira la pestaña del archivo: un punto <strong>●</strong> es que <strong>no has guardado</strong>.</div>
+
+<h3>Ejercicio 1 — Toby, de verdad</h3>
+<p>La página de la Actividad 3 de la Sesión 1, ahora en VS Code de verdad. Crea <code>toby.html</code> y haz que salga igual:</p>
+<div class="salida" translate="no">
+<p style="font-size:2em;font-weight:bold;margin:0.3em 0">Mi perro Toby</p>
+<p>Toby es un perro marrón de tres años.</p>
+<p style="font-size:1.5em;font-weight:bold;margin:0.4em 0">Lo que le gusta</p>
+<p>Correr por la playa y comer.</p>
+<p style="font-size:1.5em;font-weight:bold;margin:0.4em 0">Lo que no le gusta</p>
+<p>El agua de la bañera.</p>
+</div>
+<ul class="checklist">
+<li><code>toby.html</code> en <code>ejercicios-html</code>, con <code>!</code> + <kbd>Tab</kbd>.</li>
+<li>La pestaña dice «Toby».</li>
+<li>Un <code>&lt;h1&gt;</code>, dos <code>&lt;h2&gt;</code> y tres <code>&lt;p&gt;</code>, en el mismo orden.</li>
+<li>Abierta con Go Live.</li>
+</ul>
+<p><strong>Comprobación observable:</strong> cambias una palabra, guardas, y Chrome la cambia solo.</p>
+
+<h2>Enlaces</h2>
+
+<p>Un enlace se hace con <code>&lt;a&gt;</code>. El <code>href</code> dice <strong>adónde lleva</strong> y el texto de dentro es <strong>lo que se ve</strong> y se pulsa:</p>
+
+<div class="probador" aria-label="Un enlace a otra web" data-alto="80">
+<textarea data-lengua="html">
+<p>Mira <a href="https://es.wikipedia.org/wiki/Minecraft" target="_blank">qué es Minecraft</a> antes de jugar.</p>
+</textarea>
+<ul class="probador__prueba">
+<li>Pulsa el enlace del resultado: abajo te digo adónde iría.</li>
+<li>Cambia el texto de entre <code>&lt;a&gt;</code> y <code>&lt;/a&gt;</code>. ¿Cambia adónde lleva?</li>
+<li>Borra <code>https://</code> del <code>href</code> y vuelve a pulsar.</li>
+</ul>
+</div>
+
+<ul>
+<li>Un enlace a <strong>otra web</strong> empieza siempre por <code>https://</code>.</li>
+<li><code>target="_blank"</code> lo abre en una <strong>pestaña nueva</strong>.</li>
+<li>El enlace va <strong>dentro</strong> de un párrafo o de un <code>&lt;li&gt;</code>, como una palabra más.</li>
+</ul>
+<div class="nota">💡 Para no equivocarte con la dirección: abre la web en Chrome, pulsa en la barra de direcciones, <kbd>Ctrl</kbd> + <kbd>C</kbd>, y pégala en el <code>href</code> con <kbd>Ctrl</kbd> + <kbd>V</kbd>.</div>
+
+<h3>Ejercicio 2 — Webs útiles</h3>
+<p>Crea <code>s04-ej1.html</code> y haz que se vea como en la imagen. Paso a paso: después de cada paso, guarda y mira Chrome.</p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s04/ej1.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s04/ej1.webp" alt="Página Webs útiles para estudiar con una lista de tres elementos. Cada uno empieza por un enlace subrayado en azul (Wikipedia, RAE, Google Traductor) seguido de dos puntos y para qué sirve. El número 1 señala el primer elemento. Nota 2: cada enlace se abre en una pestaña nueva." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Crea <code>s04-ej1.html</code> con <code>!</code> + <kbd>Tab</kbd>, pon el <code>&lt;title&gt;</code> y el <code>&lt;h1&gt;</code> de la imagen. Ábrela con Go Live.<span class="mira">Sale el título.</span></li>
+<li>① Debajo, una lista <code>&lt;ul&gt;</code> con tres <code>&lt;li&gt;</code>.</li>
+<li>En el primer <code>&lt;li&gt;</code>: <code>&lt;a href="https://es.wikipedia.org"&gt;Wikipedia&lt;/a&gt;</code>. Después del <code>&lt;/a&gt;</code>, los dos puntos y la frase de la imagen.<span class="mira">«Wikipedia» sale en azul y subrayado; la frase, en negro.</span></li>
+<li>② Dentro del <code>&lt;a&gt;</code>, después del <code>href</code>, añade <code>target="_blank"</code>.<span class="mira">Wikipedia se abre en una pestaña nueva.</span></li>
+<li>Lo mismo con <code>https://www.rae.es</code> y <code>https://translate.google.com</code>.<span class="mira">Los tres enlaces abren su web en otra pestaña.</span></li>
+</ol>
+<details><summary>Pista</summary>
+<p>Solo la palabra azul va entre <code>&lt;a …&gt;</code> y <code>&lt;/a&gt;</code>. Los dos puntos y la frase van después, fuera del enlace.</p>
+</details>
+
+<h2>Una web de varias páginas</h2>
+
+<p>Cada página es un archivo <code>.html</code> distinto, en la misma carpeta. Para ir de una a otra, el <code>href</code> lleva <strong>el nombre del archivo</strong>, sin <code>https://</code>:</p>
+<pre translate="no"><code><span class="et">&lt;a</span> <span class="at">href</span>=<span class="ca">"horario.html"</span><span class="et">&gt;</span>Horario<span class="et">&lt;/a&gt;</span></code></pre>
+
+<p>El <strong>menú</strong> son los enlaces a todas las páginas. Va arriba, dentro de <code>&lt;nav&gt;</code>, y este dentro de <code>&lt;header&gt;</code>. Lo que cambia de una página a otra va en <code>&lt;main&gt;</code>:</p>
+
+<div class="probador" aria-label="Menú con header, nav y main" data-alto="140">
+<textarea data-lengua="html">
+<header>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="horario.html">Horario</a>
+    </nav>
+</header>
+<main>
+    <h1>Club de lectura</h1>
+    <p>Leemos un libro al mes.</p>
+</main>
+</textarea>
+<ul class="probador__prueba">
+<li>Pulsa <strong>Horario</strong> en el resultado.</li>
+<li>Añade un tercer enlace al menú: <code>libros.html</code>, con el texto Libros.</li>
+<li>Borra <code>&lt;nav&gt;</code> y <code>&lt;/nav&gt;</code>. ¿Cambia algo de lo que se ve?</li>
+</ul>
+</div>
+
+<table>
+<tr><th>Etiqueta</th><th>Qué es</th></tr>
+<tr><td><code>&lt;header&gt;</code></td><td>La cabecera: lo que se repite arriba en todas las páginas.</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>El menú: los enlaces a las páginas.</td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>El contenido: lo que cambia de una página a otra.</td></tr>
+</table>
+<p>No cambian lo que se ve, pero ordenan el código. Con CSS pondrás el menú en fila y con colores.</p>
+<div class="nota">⚠️ El menú tiene que ser <strong>el mismo en todas las páginas</strong>. Cuando esté bien en una, cópialo y pégalo en las demás.</div>
+
+<div class="nota">🤔 Antes de seguir: ¿qué diferencia hay entre <code>href="horario.html"</code> y <code>href="https://horario.com"</code>?</div>
+<details><summary>Ver respuesta</summary><p>El primero lleva a un archivo <strong>de tu carpeta</strong>. El segundo lleva a <strong>otra web</strong> de Internet.</p></details>
+
+<h3>Truco de VS Code: duplicar una página</h3>
+<ol>
+<li>En el panel de la izquierda, botón derecho sobre la página → <strong>Copy</strong>.</li>
+<li>Botón derecho en un espacio en blanco del panel → <strong>Paste</strong>. Sale una copia acabada en <code>copy.html</code>.</li>
+<li>Botón derecho sobre la copia → <strong>Rename…</strong>, el nombre nuevo (acabado en <code>.html</code>) e <kbd>Intro</kbd>.</li>
+<li>Ábrela y cambia el <code>&lt;title&gt;</code> y lo de dentro de <code>&lt;main&gt;</code>. El menú se queda igual.</li>
+</ol>
+
+<h3>Ejercicio 3 — Dos páginas con menú</h3>
+<p>Crea <code>s04-ej2.html</code> como en la imagen. Después, duplícala y llama a la copia <code>s04-ej2-horario.html</code>. En la copia, el <code>&lt;h1&gt;</code> dice «Horario» y el párrafo, «Nos vemos los martes en la biblioteca.»</p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s04/ej2.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s04/ej2.webp" alt="Página Club de lectura con dos partes numeradas: 1, un menú con dos enlaces, Inicio y Horario; 2, el contenido principal con el título Club de lectura y un párrafo. Nota 3: hay una segunda página, s04-ej2-horario.html, con el mismo menú." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ul class="checklist">
+<li>① Un <code>&lt;header&gt;</code> con un <code>&lt;nav&gt;</code> y 2 enlaces: a <code>s04-ej2.html</code> y a <code>s04-ej2-horario.html</code>.</li>
+<li>② El <code>&lt;h1&gt;</code> y el párrafo, dentro de <code>&lt;main&gt;</code>.</li>
+<li>③ La página <code>s04-ej2-horario.html</code>, con el mismo menú.</li>
+</ul>
+<details><summary>Pista: al pulsar un enlace sale «Cannot GET»</summary>
+<p>No hay ningún archivo con ese nombre. Compara letra a letra el <code>href</code> con el nombre del archivo en el panel de VS Code, con el <code>.html</code>.</p>
+</details>
+<p><strong>Comprobación observable:</strong> pasas de una página a la otra con el menú, y vuelves, todas las veces que quieras.</p>
+
+<h3>Arregla — El menú de BloqueCraft</h3>
+<p>Esta web viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Un fallo cada vez: cambias, guardas y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-html/descargas/s04-arregla.zip" download>📥 Descargar s04-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s04/arregla.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s04/arregla.webp" alt="Portada de BloqueCraft. 1, el menú con Inicio, Mobs y Biomas. 2, el enlace a la wiki de Minecraft. Notas: 3, el menú es el mismo en las tres páginas y sus tres enlaces llevan a una página que existe; 4, la wiki se abre en una pestaña nueva." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → <strong>Extraer todo</strong>) y mueve los tres archivos <strong>sueltos</strong> a <code>ejercicios-html</code>.</li>
+<li>Abre <code>s04-arregla.html</code> con Go Live y pulsa cada enlace del menú.<span class="mira">Dos enlaces llevan a «Cannot GET»: una página que no existe.</span></li>
+<li>① Arregla los dos <code>href</code> del menú que fallan.<span class="mira">Los tres enlaces llevan a su página.</span></li>
+<li>① Ve a la página Biomas.<span class="mira">Su menú es distinto: le falta un enlace. Déjalo igual que el de las otras dos.</span></li>
+<li>② Haz que el enlace a la wiki vaya a <code>https://minecraft.wiki</code> y se abra en una pestaña nueva.<span class="mira">Se abre la wiki en otra pestaña.</span></li>
+</ol>
+<details><summary>Pista 1: un enlace del menú da «Cannot GET»</summary>
+<p>Compara cada <code>href</code> con los nombres del panel de la izquierda: las mayúsculas y el <code>.html</code> cuentan.</p>
+</details>
+<details><summary>Pista 2: el menú de Biomas</summary>
+<p>Lo más rápido: copia el <code>&lt;nav&gt;</code> entero de una página buena y pégalo encima.</p>
+</details>
+
+<div class="papel">
+<p class="papel__titulo">Sesión 3 · 6 preguntas obligatorias — en el campus</p>
+<ol>
+<li>¿Qué hace el botón <strong>Go Live</strong>? ¿Qué pasa en Chrome cuando guardas?</li>
+<li>¿Qué escribes en un archivo vacío de VS Code para que salga el esqueleto de la página?</li>
+<li>Escribe el código de un enlace que diga «Diccionario» y lleve a <code>https://www.rae.es</code> en una pestaña nueva.</li>
+<li>¿Qué diferencia hay entre <code>href="horario.html"</code> y <code>href="https://www.horario.com"</code>?</li>
+<li>Al pulsar un enlace de tu menú sale «Cannot GET». ¿Qué ha pasado? ¿Qué miras para arreglarlo?</li>
+<li>¿Para qué sirven <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> y <code>&lt;main&gt;</code>?</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 3 · Sube nota</p>
+<p>Solo cuentan si tienes hechas las 6 obligatorias. Siguen la numeración: empiezan en la 7.</p>
+<ol start="7">
+<li>Escribe el menú entero (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> y los enlaces) de una web con tres páginas: <code>index.html</code>, <code>fotos.html</code> y <code>contacto.html</code>.</li>
+<li>¿Por qué el menú tiene que ser igual en todas las páginas de una web?</li>
+</ol>
+</div>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Todo guardado: ninguna pestaña con el punto ●.</li>
+<li>Las 6 preguntas entregadas en el campus.</li>
+<li>El zip de <code>ejercicios-html</code> entregado en Classroom.</li>
+</ul>
+
+<h3>Entregar el zip en Classroom</h3>
+<ol>
+<li>En el Explorador, ve a <strong>Documentos</strong>. Botón derecho sobre <code>ejercicios-html</code> → <strong>Comprimir en</strong> → <strong>Archivo ZIP</strong>. Sale al lado <code>ejercicios-html.zip</code>. Si pregunta si reemplazas el de otro día, di que sí.</li>
+<li>En Chrome, <code>classroom.google.com</code> con tu cuenta del instituto → la clase de Operaciones → la tarea que te diga.</li>
+<li><strong>+ Añadir o crear</strong> → <strong>Archivo</strong> → elige el <code>.zip</code> → <strong>Subir</strong> → <strong>Entregar</strong>.</li>
+</ol>
+<div class="nota">Entregas lo que tengas, <strong>aunque no hayas acabado</strong>. Lo que falte lo acabas otro día y vuelves a entregar el zip.</div>

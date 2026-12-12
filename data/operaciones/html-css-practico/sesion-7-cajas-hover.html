@@ -1,0 +1,396 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Lee la sesión de arriba abajo, a tu ritmo. Los ejemplos se tocan: cambia el código y mira qué pasa en la página.</li>
+<li>Lo primero de todo, descarga el zip de la sesión: los ejercicios empiezan con un HTML que te doy hecho. Tú escribes el CSS.</li>
+<li>Los ejercicios se hacen en tu ordenador, en VS Code, dentro de <code>ejercicios-html</code>. Una propiedad cada vez: guardas y miras Chrome.</li>
+<li>Al final tienes las <strong>6 preguntas de la sesión</strong>. Contéstalas <strong>en el campus</strong>. Son obligatorias y van con nota.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 6 obligatorias.</li>
+<li>Si te atascas, abre las pistas. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
+<li>Al acabar, entrega el zip de <code>ejercicios-html</code> en Classroom. </li>
+</ol>
+</div>
+
+<div class="nota" id="descarga-s09">
+<p><strong>📥 Lo primero de todo: descarga el HTML de hoy</strong></p>
+<p>Los ejercicios 1, 2, 3 y 4 empiezan con un HTML que te doy hecho.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-css/descargas/s09-ejercicios.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Pulsa el botón. El zip, <code>s09-ejercicios.zip</code>, se guarda en tu carpeta Descargas.</li>
+<li>Ve a Descargas, botón derecho sobre el zip → Extraer todo.</li>
+<li>Dentro hay cuatro archivos: <code>s09-ej1.html</code> a <code>s09-ej4.html</code>. Muévelos <strong>sueltos</strong> a <code>ejercicios-html</code> (no la carpeta <code>s09-ejercicios</code> entera).</li>
+<li>Abre <code>ejercicios-html</code> en VS Code: los cuatro tienen que salir en el panel de la izquierda.</li>
+</ol>
+</div>
+
+<div class="palabras">
+<p><strong>📖 Palabras de hoy</strong> (salen en todos los ejercicios)</p>
+<pre translate="no"><span class="et">.aviso</span> {
+    <span class="at">padding</span>: <span class="ca">15px</span>;
+}</pre>
+<dl>
+<dt>Regla</dt><dd>Todo el bloque: desde <code>.aviso</code> hasta la llave <code>}</code>.</dd>
+<dt>Selector</dt><dd>A quién le das el estilo. <code>.aviso</code> = a lo que tiene <code>class="aviso"</code>.</dd>
+<dt>Propiedad</dt><dd>Qué cambias. Va <strong>antes</strong> de los dos puntos: <code>padding</code>.</dd>
+<dt>Valor</dt><dd>Cuánto o cómo. Va <strong>después</strong> de los dos puntos y acaba en <code>;</code>: <code>15px</code>.</dd>
+<dt>px</dt><dd>Píxel, el puntito de la pantalla. <code>15px</code> es poco; <code>100px</code>, mucho.</dd>
+<dt><code>:hover</code></dt><dd>«Con el ratón encima». <code>.boton:hover</code> = el botón cuando pasas el ratón por encima. Va <strong>pegado</strong>, sin espacio.</dd>
+<dt>Dos valores</dt><dd><code>padding: 10px 20px;</code> = 10px arriba y abajo, 20px a los lados.</dd>
+<dt>Celda</dt><dd>Cada cuadrito de una tabla: <code>th</code> (encabezado, arriba) o <code>td</code> (dato).</dd>
+<dt>La coma</dt><dd><code>th, td</code> = la misma regla para los dos.</dd>
+</dl>
+</div>
+
+<h2>Todo es una caja</h2>
+<p>Para el navegador, <strong>cada etiqueta es una caja</strong>: un título, un párrafo, una lista. Cada caja tiene cuatro capas, de dentro hacia fuera:</p>
+<div class="salida">
+<svg viewBox="0 0 480 230" width="100%" role="img" aria-label="Modelo de caja: contenido en el centro, rodeado de padding, después el borde y por fuera el margin" style="max-width:100%;height:auto;">
+<rect x="20" y="15" width="440" height="200" rx="4" fill="none" stroke="#6a7280" stroke-dasharray="5 4"/>
+<text x="32" y="36" font-family="monospace" font-size="12" fill="#9099a6">margin (espacio por fuera)</text>
+<rect x="70" y="50" width="340" height="140" rx="4" fill="#252526" stroke="#ce9178" stroke-width="4"/>
+<text x="84" y="72" font-family="monospace" font-size="12" fill="#ce9178">border (el borde)</text>
+<rect x="120" y="85" width="240" height="75" rx="3" fill="#2d2d30" stroke="#4fc1ff" stroke-dasharray="3 3"/>
+<text x="132" y="102" font-family="monospace" font-size="11" fill="#4fc1ff">padding (relleno)</text>
+<rect x="170" y="110" width="140" height="38" rx="3" fill="#1e1e1e" stroke="#89d185"/>
+<text x="240" y="134" text-anchor="middle" font-family="monospace" font-size="12" fill="#89d185">contenido</text>
+</svg>
+<p class="pie-figura">El padding está dentro del borde; el margin, fuera.</p>
+</div>
+<table>
+<thead><tr><th>Capa</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><code>padding</code></td><td>Relleno: espacio entre el texto y el borde. Se pinta con el color de fondo.</td><td><code>padding: 15px;</code></td></tr>
+<tr><td><code>border</code></td><td>La línea que rodea la caja.</td><td><code>border: 2px solid orange;</code></td></tr>
+<tr><td><code>margin</code></td><td>Espacio por fuera, que separa la caja de las demás. Siempre transparente.</td><td><code>margin: 20px;</code></td></tr>
+</tbody>
+</table>
+<p>Mueve los mandos y mira qué capa crece. Hay <strong>dos cajas iguales</strong> para que veas el margen que las separa:</p>
+<div class="probador" aria-label="Laboratorio de la caja">
+<textarea data-lengua="html">
+<p class="caja">Caja 1</p>
+<p class="caja">Caja 2</p>
+</textarea>
+<textarea data-lengua="css">
+body {
+    background-color: #dfe7f5;
+    font-family: Arial, sans-serif;
+}
+
+.caja {
+    background-color: #fff3bf;
+    padding: 15px;
+    border: 4px solid orange;
+    margin: 20px;
+}
+</textarea>
+<input type="range" data-sel=".caja" data-prop="padding" data-unidad="px" min="0" max="60">
+<input type="range" data-sel=".caja" data-prop="margin" data-unidad="px" min="0" max="60">
+<ul class="probador__prueba">
+<li>Sube el <code>padding</code>: el fondo amarillo crece, porque el relleno está <strong>dentro</strong> del borde.</li>
+<li>Sube el <code>margin</code>: las cajas se separan, pero el espacio es del color de la página. El margen está <strong>fuera</strong>.</li>
+<li>Pon los dos a 0. ¿Qué queda?</li>
+</ul>
+</div>
+
+<h2>Relleno, borde y esquinas</h2>
+<div class="probador" aria-label="Relleno, borde y esquinas">
+<textarea data-lengua="html">
+<p class="aviso">Hoy el servidor está cerrado por mantenimiento.</p>
+</textarea>
+<textarea data-lengua="css">
+body {
+    font-family: Arial, sans-serif;
+}
+
+.aviso {
+    background-color: #fff3bf;
+    padding: 15px;
+    border: 2px solid orange;
+    border-radius: 10px;
+}
+</textarea>
+<input type="range" data-sel=".aviso" data-prop="border-radius" data-unidad="px" min="0" max="40">
+<select data-sel=".aviso" data-prop="border"><option>2px solid orange</option><option>2px dashed orange</option><option>2px dotted orange</option><option>6px solid orange</option><option>6px double orange</option></select>
+<ul class="probador__prueba">
+<li>Mueve las esquinas de 0 a 40.</li>
+<li>Elige otros bordes en el desplegable.</li>
+<li>Escribe tú <code>border: 2px orange;</code> (sin tipo de línea). ¿Sale el borde?</li>
+</ul>
+</div>
+<ul>
+<li><code>border</code> lleva tres valores, separados por espacios: <strong>grosor</strong>, <strong>tipo de línea</strong> (<code>solid</code>, <code>dashed</code>, <code>dotted</code>) y <strong>color</strong>.</li>
+<li><code>border-radius</code> redondea las esquinas. Cuanto más grande el número, más redondas.</li>
+</ul>
+<details><summary>🤔 Antes de seguir: escribes <code>border: 2px orange;</code> y no sale ningún borde. ¿Qué falta?</summary>
+<p>El tipo de línea: <code>border: 2px solid orange;</code>.</p>
+</details>
+
+<h3>Ejercicio 1 — Avisos del instituto</h3>
+<p>Mira la imagen: tu página se tiene que ver igual. Hazlo <strong>paso a paso</strong>. Después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong>. Si no cambia lo que dice el 👀, no sigas: arréglalo primero.</p>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej1.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej1.webp" alt="Página Avisos en letra Arial con dos avisos. 1, cada aviso es un recuadro amarillo claro con borde naranja, esquinas redondeadas y espacio entre el texto y el borde. Nota 2: los dos avisos tienen class aviso y una sola regla en el CSS." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Abre <code>s09-ej1.html</code>. En el <code>&lt;head&gt;</code>, debajo del <code>&lt;title&gt;</code>, escribe:<br><code translate="no">&lt;link rel="stylesheet" href="s09-ej1.css"&gt;</code><br>El resto del HTML no se toca.</li>
+<li>Crea el archivo <code>s09-ej1.css</code> (New File, como en la Sesión 6).<span class="mira">En el panel de la izquierda, <code>s09-ej1.css</code> está justo al lado de <code>s09-ej1.html</code>, no dentro de otra carpeta.</span></li>
+<li>Haz una regla para <code>body</code> con la letra (<code>font-family</code>): <code>Arial, sans-serif</code>.<span class="mira">La letra de toda la página cambia. Si no cambia, el <code>&lt;link&gt;</code> está mal escrito.</span></li>
+<li>Debajo, empieza la regla de los avisos: escribe <code>.aviso {</code>, pulsa Intro y cierra con <code>}</code>. Lo de los pasos 5 a 8 va <strong>dentro</strong> de las llaves.</li>
+<li>El fondo (<code>background-color</code>): <code>#fff3bf</code>.<span class="mira">Los dos avisos son amarillo claro.</span></li>
+<li>El relleno (<code>padding</code>): <code>15px</code>.<span class="mira">Lo amarillo crece y el texto se separa del borde de la caja.</span></li>
+<li>El borde (<code>border</code>): <code>2px solid orange</code>. Son tres valores separados por espacios: grosor, tipo de línea y color.<span class="mira">Hay una línea naranja alrededor de cada aviso.</span></li>
+<li>Las esquinas (<code>border-radius</code>): <code>10px</code>.<span class="mira">Las esquinas son redondas. Compara con la imagen: ① y ② tienen que estar.</span></li>
+</ol>
+<details><summary>Pista: no cambia nada al guardar</summary>
+<p>Mira tres cosas, en este orden: que la pestaña de VS Code no tenga el punto blanco (sin guardar); que <code>href</code> diga <code>s09-ej1.css</code> igual que el nombre del archivo; y que cada línea acabe en <code>;</code>.</p>
+</details>
+<p>Si lo has hecho bien: cambias el <code>padding</code> a <code>40px</code> y los recuadros se hacen más altos, pero el texto no cambia de tamaño. Después, déjalo en <code>15px</code>.</p>
+
+<h2>Tarjetas con &lt;div&gt;</h2>
+<p><code>&lt;div&gt;</code> es una <strong>caja vacía</strong> que no se ve. Sirve para <strong>agrupar</strong> varias etiquetas y darles estilo juntas. Con una clase, se convierte en una tarjeta:</p>
+<div class="probador" aria-label="Una tarjeta">
+<textarea data-lengua="html">
+<div class="tarjeta">
+    <h2>Creeper</h2>
+    <p>Explota si te acercas.</p>
+</div>
+</textarea>
+<textarea data-lengua="css">
+body {
+    background-color: #1b1b3a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.tarjeta {
+    background-color: #2a2a55;
+    width: 250px;
+    margin: 20px auto;
+    padding: 16px;
+    border: 2px solid #ffcc00;
+    border-radius: 10px;
+}
+</textarea>
+<input type="range" data-sel=".tarjeta" data-prop="width" data-unidad="px" min="100" max="300">
+<select data-sel=".tarjeta" data-prop="margin"><option>20px auto</option><option>20px</option><option>20px 0</option></select>
+<ul class="probador__prueba">
+<li>Cambia el ancho con el mando.</li>
+<li>En <code>margin</code>, elige <code>20px</code>: ¿sigue centrada?</li>
+<li>Borra la línea del <code>width</code> entera.</li>
+</ul>
+</div>
+<ul>
+<li><code>width</code> es el <strong>ancho</strong> de la caja. Sin él, la tarjeta ocupa todo el ancho de la página.</li>
+<li><code>margin: 20px auto;</code> tiene dos valores: <strong>20px arriba y abajo</strong> y <strong><code>auto</code> a los lados</strong>. <code>auto</code> = el mismo hueco a la izquierda que a la derecha. Por eso la caja queda <strong>en el centro</strong>.</li>
+<li>Para poner margen solo por un lado: <code>margin-bottom</code> (abajo), <code>margin-top</code> (arriba)… Igual con <code>padding</code>.</li>
+</ul>
+
+<h3>Truco de VS Code: la tarjeta en un segundo</h3>
+<p>En el HTML, escribe <code>.tarjeta</code> y pulsa <strong>Tab</strong>. VS Code escribe <code>&lt;div class="tarjeta"&gt;&lt;/div&gt;</code>. Pulsa <strong>Intro</strong> entre las dos etiquetas y escribe dentro. Funciona con cualquier nombre de clase: <code>.aviso</code> + Tab… Lo vas a usar en el ejercicio 5, en la sesión 9b.</p>
+
+<h3>Ejercicio 2 — La tarjeta de un libro</h3>
+<p>Igual que el 1, pero ahora los pasos los ordenas tú con la lista de debajo de la imagen.</p>
+<ol class="paso-a-paso">
+<li>Abre <code>s09-ej2.html</code> y escribe el <code>&lt;link&gt;</code> a <code>s09-ej2.css</code>. La tarjeta ya está hecha en el HTML: es el <code>&lt;div class="tarjeta"&gt;</code>.</li>
+<li>Crea <code>s09-ej2.css</code> al lado del <code>.html</code>.</li>
+<li>Haz la lista de abajo <strong>línea a línea</strong>. Una propiedad, guardas y miras Chrome.</li>
+</ol>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej2.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej2.webp" alt="Una tarjeta centrada en la página, en letra Georgia. 1, la tarjeta: fondo amarillo claro, borde azul grueso, esquinas muy redondeadas y espacio por dentro. 2, el título El faro perdido en azul. Debajo, los párrafos Autora: Marta Sol y Una niña descubre un faro que cambia de sitio cada noche. Nota 3: la tarjeta mide 300 píxeles de ancho y está centrada con margin 30px auto." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ul class="checklist">
+<li>El <code>&lt;link&gt;</code> a <code>s09-ej2.css</code>.</li>
+<li>Toda la página (<code>body</code>), con la letra (<code>font-family</code>) <code>Georgia, serif</code>.</li>
+<li>① La tarjeta (<code>.tarjeta</code>): fondo (<code>background-color</code>) <code>lightyellow</code>.</li>
+<li>① Relleno (<code>padding</code>) de <code>20px</code>.</li>
+<li>① Borde (<code>border</code>) de <code>3px</code>, sólido (<code>solid</code>), color <code>#4361ee</code>.</li>
+<li>① Esquinas (<code>border-radius</code>) de <code>15px</code>.</li>
+<li>② El título (<code>h2</code>): color (<code>color</code>) <code>#4361ee</code>.</li>
+<li>③ La tarjeta: ancho (<code>width</code>) de <code>300px</code>.</li>
+<li>③ Y centrada: <code>margin: 30px auto;</code>.</li>
+</ul>
+<details><summary>Pista 1: la tarjeta ocupa todo el ancho</summary>
+<p>Te falta el <code>width</code>. Solo se puede centrar una caja más estrecha que la página.</p>
+</details>
+<details><summary>Pista 2: la tarjeta no se centra</summary>
+<p>El valor del <code>margin</code> tiene dos partes: el número con <code>px</code> y la palabra <code>auto</code>, separados por un espacio.</p>
+</details>
+<p>Si lo has hecho bien: haces la ventana de Chrome más ancha y más estrecha, y la tarjeta sigue en el centro.</p>
+
+
+<h2>Cambiar al pasar el ratón: :hover</h2>
+<p><code>:hover</code> es el estilo que tiene una etiqueta <strong>mientras el ratón está encima</strong>. Se escribe pegado al selector, <strong>sin espacio</strong>, en una regla aparte:</p>
+<div class="probador" aria-label=":hover" data-alto="80">
+<textarea data-lengua="html">
+<a class="boton" href="juego.html">Jugar</a>
+</textarea>
+<textarea data-lengua="css">
+body {
+    background-color: #1b1b3a;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.boton {
+    background-color: #2a2a55;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.boton:hover {
+    background-color: #ffcc00;
+    color: #1b1b3a;
+}
+</textarea>
+<ul class="probador__prueba">
+<li>Pasa el ratón por encima de <strong>Jugar</strong>.</li>
+<li>Cambia los colores de <code>.boton:hover</code>.</li>
+<li>Pon un espacio: <code>.boton :hover</code>. ¿Sigue funcionando?</li>
+<li>Borra <code>text-decoration: none;</code>.</li>
+</ul>
+</div>
+<ul>
+<li>En <code>.boton:hover</code> solo pones lo que <strong>cambia</strong>. Lo demás (el relleno, las esquinas) se queda como en <code>.boton</code>.</li>
+<li><code>padding: 10px 20px;</code> con dos números: <strong>10px arriba y abajo</strong>, <strong>20px a los lados</strong>.</li>
+<li><code>text-decoration: none;</code> quita el <strong>subrayado</strong> de los enlaces.</li>
+</ul>
+<details><summary>🤔 Antes de seguir: escribes <code>.boton :hover</code>, con un espacio. ¿Funciona?</summary>
+<p>No. Con el espacio significa otra cosa. Tiene que ir pegado: <code>.boton:hover</code>.</p>
+</details>
+
+<h3>Ejercicio 3 — Los botones de un videojuego</h3>
+<p>Mira las dos imágenes: tu página se tiene que ver igual. Hazlo <strong>paso a paso</strong>. Después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong>. Si no pasa lo que dice el 👀, no sigas: arréglalo primero.</p>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej3.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej3.webp" alt="Página en letra Arial con todo centrado. 1, el título Space Cats en morado. 2, tres enlaces con forma de botón: fondo morado, texto blanco, sin subrayado y esquinas redondeadas. Nota 3: al pasar el ratón por encima de un botón, su fondo se vuelve rosa." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej3-raton.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej3-raton.webp" alt="La misma página con el ratón encima del botón Opciones, marcado con el número 3: su fondo es rosa, y los otros dos botones siguen morados." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Abre <code>s09-ej3.html</code>. Los tres botones son enlaces <code>&lt;a&gt;</code> con <code>class="boton"</code>. Su <code>href="#"</code> no lleva a ningún sitio: es para probar. En el <code>&lt;head&gt;</code>, debajo del <code>&lt;title&gt;</code>, escribe el <code>&lt;link&gt;</code> a <code>s09-ej3.css</code>.</li>
+<li>Crea <code>s09-ej3.css</code> al lado del <code>.html</code>.</li>
+<li>Regla para <code>body</code>: letra (<code>font-family</code>) <code>Arial, sans-serif</code> y texto centrado (<code>text-align</code>: <code>center</code>).<span class="mira">Todo sale en el centro y con otra letra.</span></li>
+<li>① Regla para <code>h1</code>: color (<code>color</code>) <code>#7209b7</code>.<span class="mira">El título es morado.</span></li>
+<li>② Regla para <code>.boton</code>. Dentro, el fondo (<code>background-color</code>) <code>#7209b7</code> y el color del texto (<code>color</code>) <code>white</code>.<span class="mira">Tres palabras blancas sobre morado, todavía subrayadas.</span></li>
+<li>② En la misma regla: sin subrayado (<code>text-decoration</code>: <code>none</code>).<span class="mira">Ya no hay rayas debajo.</span></li>
+<li>② En la misma regla: relleno (<code>padding</code>) <code>12px 25px</code>, margen (<code>margin</code>) <code>5px</code> y esquinas (<code>border-radius</code>) <code>8px</code>.<span class="mira">Ya parecen botones, separados y con esquinas redondas.</span></li>
+<li>③ Regla nueva <code>.boton:hover</code>, solo con lo que cambia: el fondo (<code>background-color</code>) <code>#f72585</code>.<span class="mira">Pasas el ratón por un botón y se vuelve rosa.</span></li>
+</ol>
+<details><summary>Pista 1: los botones siguen subrayados</summary>
+<p>Busca en la explicación de arriba la propiedad que quita el subrayado. Va en la regla de <code>.boton</code>.</p>
+</details>
+<details><summary>Pista 2: el ratón no cambia nada</summary>
+<p>Mira en F12 si tu regla <code>.boton:hover</code> aparece. Si no, revisa que el nombre de la clase sea igual que en el HTML y que <code>:hover</code> esté pegado.</p>
+</details>
+<p>Si lo has hecho bien: al pasar el ratón por cada botón, se vuelve rosa, y al quitarlo, vuelve a ser morado.</p>
+
+<h2>Bordes para las tablas</h2>
+<p>Las tablas que hiciste en HTML no tenían líneas. Con CSS se las pones:</p>
+<div class="probador" aria-label="Bordes de tabla">
+<textarea data-lengua="html">
+<table>
+    <tr><th>Mob</th><th>Vida</th></tr>
+    <tr><td>Zombi</td><td>20</td></tr>
+    <tr><td>Enderman</td><td>40</td></tr>
+</table>
+</textarea>
+<textarea data-lengua="css">
+body {
+    background-color: #1b1b3a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ffcc00;
+    padding: 8px 12px;
+}
+
+tr:hover {
+    background-color: #2a2a55;
+}
+</textarea>
+<select data-sel="table" data-prop="border-collapse"><option>collapse</option><option>separate</option></select>
+<input type="range" data-sel="th, td" data-prop="padding" data-unidad="px" min="0" max="30">
+<ul class="probador__prueba">
+<li>Pasa el ratón por las filas.</li>
+<li>Cambia <code>border-collapse</code> a <code>separate</code>: salen líneas dobles.</li>
+</ul>
+</div>
+<ul>
+<li><code>th, td</code> con una <strong>coma</strong>: la regla vale para los dos a la vez.</li>
+<li><code>border-collapse: collapse;</code> junta los bordes de las celdas en una sola línea. Sin él, salen líneas dobles.</li>
+<li><code>tr:hover</code>: la <strong>fila</strong> por la que pasa el ratón cambia de fondo. Así es más fácil leer una fila larga.</li>
+</ul>
+
+<h3>Ejercicio 4 — La clasificación de una liga</h3>
+<p>Solo la tabla, para practicar sus bordes antes del ejercicio grande. El HTML ya está hecho: tú pones el CSS. Hazlo <strong>paso a paso</strong>: después de cada paso, <strong>guarda (Ctrl + S) y mira Chrome</strong>.</p>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/ej4.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/ej4.webp" alt="Página en letra Arial con el título Liga de fútbol sala y una tabla de cuatro equipos con tres columnas: Equipo, Partidos y Puntos. 1, la tabla tiene líneas finas azules, simples y no dobles, y espacio entre el texto y las líneas. 2, la fila de encabezados tiene el fondo azul y las letras blancas. Nota 3: al pasar el ratón por una fila, su fondo se vuelve azul claro." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Abre <code>s09-ej4.html</code>. La tabla ya está hecha: en la primera fila (<code>tr</code>), las celdas son <code>th</code>; en las demás, <code>td</code>. En el <code>&lt;head&gt;</code>, debajo del <code>&lt;title&gt;</code>, escribe el <code>&lt;link&gt;</code> a <code>s09-ej4.css</code>.</li>
+<li>Crea <code>s09-ej4.css</code> al lado del <code>.html</code>.</li>
+<li>Regla para <code>body</code>: letra (<code>font-family</code>) <code>Arial, sans-serif</code>.<span class="mira">Todo sale con otra letra.</span></li>
+<li>① Regla para <code>th, td</code> (con la coma): borde (<code>border</code>) de <code>1px</code>, <code>solid</code>, <code>#4361ee</code>.<span class="mira">Cada celda tiene su cuadrito azul. Las líneas salen dobles: es normal.</span></li>
+<li>① Regla para <code>table</code>: sin líneas dobles (<code>border-collapse</code>: <code>collapse</code>).<span class="mira">Las líneas dobles se juntan en una.</span></li>
+<li>① En la regla de <code>th, td</code>: relleno (<code>padding</code>) <code>8px 15px</code>.<span class="mira">El texto ya no toca las líneas.</span></li>
+<li>② Regla para <code>th</code>: fondo (<code>background-color</code>) <code>#4361ee</code> y texto (<code>color</code>) <code>white</code>.<span class="mira">La fila de arriba es azul con letras blancas.</span></li>
+<li>③ Regla <code>tr:hover</code>: fondo <code>#e0e7ff</code>.<span class="mira">Pasas el ratón por una fila y se pone azul clarito.</span></li>
+</ol>
+<details><summary>Pista 1: siguen saliendo líneas dobles</summary>
+<p><code>border-collapse</code> va en la regla de <code>table</code>, no en la de <code>th, td</code>.</p>
+</details>
+<details><summary>Pista 2: solo tienen borde los encabezados (o solo los datos)</summary>
+<p>Mira el selector: tienen que estar los dos, <code>th, td</code>, separados por una coma.</p>
+</details>
+<p>Si lo has hecho bien: la tabla tiene líneas simples y, al pasar el ratón de arriba abajo, se ilumina una fila cada vez.</p>
+
+<h3>Arregla — La tarjeta, los botones y la tabla</h3>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-css/descargas/s09b-arregla.zip" download>📥 Descargar s09b-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-css/img/proy-s09/arregla-b.webp" target="_blank"><img src="data/proyecto/proy-css/img/proy-s09/arregla-b.webp" alt="Página en letra Arial. 1, una tarjeta con borde verde, esquinas redondeadas y espacio por dentro: Creeper, Explota si te acercas. 2, los botones verdes Jugar y Opciones. 3, una tabla Mob y Vidas con Zombi 20 y Esqueleto 20, con bordes marrones de una sola línea. Nota 4: al pasar el ratón por un botón, se vuelve verde oscuro." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s09b-arregla.html</code> y <code>s09b-arregla.css</code> <strong>sueltos</strong> a <code>ejercicios-html</code>.</li>
+<li>Abre <code>s09b-arregla.html</code> y pulsa <strong>Go Live</strong>. Ninguno de estos fallos da error: el navegador, simplemente, no aplica la regla.<span class="mira">La tarjeta sin borde y con el texto pegado.</span></li>
+<li>① Arregla el relleno de la tarjeta.<span class="mira">El texto se separa del borde.</span></li>
+<li>① Arregla el borde.<span class="mira">Sale un borde verde.</span></li>
+<li>② Pasa el ratón por los botones.<span class="mira">No cambian. Arréglalo hasta que se pongan verde oscuro.</span></li>
+<li>③ Mira la tabla.<span class="mira">Tiene líneas dobles. Déjalas en una sola.</span></li>
+</ol>
+<details><summary>Pista 1: el relleno o el borde no hacen nada</summary>
+<p>Mira cómo está escrito el número del <code>padding</code>: número y <code>px</code> van juntos. Y un <code>border</code> necesita tres cosas: grosor, tipo de línea y color.</p>
+</details>
+<details><summary>Pista 2: los botones no cambian</summary>
+<p>El <code>:hover</code> va pegado al nombre de la clase, sin espacio.</p>
+</details>
+<details><summary>Pista 3: las líneas dobles</summary>
+<p>Lo viste en el ejercicio 4: una propiedad en la regla de <code>table</code>.</p>
+</details>
+<p>Si lo has hecho bien: la página es igual que la captura y los botones cambian al pasar el ratón.</p>
+
+
+<div class="papel">
+<p class="papel__titulo">Sesión 7 · 6 preguntas obligatorias — en el campus</p>
+<ol>
+<li>Dibuja con palabras las capas de una caja, de dentro hacia fuera: contenido, <code>padding</code>, <code>border</code> y <code>margin</code>. ¿Qué es cada una?</li>
+<li>Escribe una regla para la clase <code>aviso</code> con un relleno de 15px, un borde de 2px sólido rojo y las esquinas redondeadas 10px.</li>
+<li>¿Para qué sirve un <code>&lt;div&gt;</code>? ¿Por qué se usa para hacer tarjetas?</li>
+<li>¿Qué hace <code>:hover</code>? Escribe una regla para que el botón <code>.boton</code> se ponga de fondo amarillo al pasar el ratón.</li>
+<li>¿Qué hace <code>border-collapse: collapse;</code> en una tabla?</li>
+<li>¿Cómo centras una caja en la página con <code>width</code> y <code>margin</code>?</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 7 · Sube nota</p>
+<p>Solo cuentan si tienes hechas las 6 obligatorias. Siguen la numeración: empiezan en la 7.</p>
+<ol start="7">
+<li>¿Qué significa <code>padding: 10px 20px;</code>?</li>
+<li>¿Qué diferencia hay entre <code>padding</code> y <code>margin</code>? Pon un ejemplo de cuándo usarías cada uno.</li>
+</ol>
+</div>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto ●.</li>
+<li>En <code>ejercicios-html</code>, del <code>s09-ej1</code> al <code>s09-ej4</code>, cada uno con su <code>.css</code>.</li>
+<li>Las 6 preguntas entregadas en el campus.</li>
+<li>El zip de <code>ejercicios-html</code> entregado en Classroom.</li>
+</ul>

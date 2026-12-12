@@ -1,0 +1,241 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Lee la sesión de arriba abajo, a tu ritmo. Los ejemplos se tocan: cambia el código y mira qué pasa en la página.</li>
+<li>Cuando llegues a un «🤔 Antes de seguir», piénsalo tú primero y luego abre la respuesta.</li>
+<li>Los ejercicios se hacen en tu ordenador, en VS Code, dentro de tu carpeta <code>ejercicios-html</code>.</li>
+<li>Al final tienes las <strong>6 preguntas de la sesión</strong>. Contéstalas <strong>en el campus</strong>. Son obligatorias y van con nota.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 6 obligatorias.</li>
+<li>Si te atascas, abre las pistas. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
+<li>Al acabar, entrega el zip de tu carpeta de ejercicios en Classroom, como en la Sesión 3.</li>
+</ol>
+</div>
+
+<div class="palabras">
+<p><strong>📖 Palabras de hoy</strong></p>
+<dl>
+<dt>Fila y celda</dt><dd>Una tabla tiene filas (<code>&lt;tr&gt;</code>) y cada fila, celdas: <code>&lt;th&gt;</code> (encabezado) o <code>&lt;td&gt;</code> (dato).</dd>
+<dt>Formulario</dt><dd>Preguntas con cajas para que el visitante escriba o elija algo.</dd>
+<dt><code>placeholder</code></dt><dd>El texto gris de ejemplo dentro de una caja vacía.</dd>
+</dl>
+</div>
+
+<h2>Tablas</h2>
+
+<p>Una tabla sirve para <strong>datos en filas y columnas</strong>, como un horario o una clasificación. Se escribe <strong>fila a fila</strong>:</p>
+
+<div class="diapos" aria-label="Una tabla, fila a fila">
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="la tabla entera"><rect x="60" y="20" width="240" height="120" rx="4" class="d-caja-act"/><text x="180" y="160" text-anchor="middle" class="d-c d-peq" translate="no">&lt;table&gt;</text></svg>
+<p class="diapo__texto">1. <code>&lt;table&gt;</code> es la tabla entera.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="tres filas"><rect x="60" y="20" width="240" height="120" rx="4" class="d-caja"/><rect x="66" y="26" width="228" height="34" rx="3" class="d-caja-act"/><rect x="66" y="64" width="228" height="34" rx="3" class="d-caja-on"/><rect x="66" y="102" width="228" height="34" rx="3" class="d-caja-on"/><text x="320" y="48" class="d-c d-peq" translate="no">&lt;tr&gt;</text><text x="320" y="86" class="d-c d-peq" translate="no">&lt;tr&gt;</text><text x="320" y="124" class="d-c d-peq" translate="no">&lt;tr&gt;</text></svg>
+<p class="diapo__texto">2. Dentro, cada <strong>fila</strong> es un <code>&lt;tr&gt;</code>. Aquí, tres filas.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="celdas"><rect x="60" y="20" width="240" height="120" rx="4" class="d-caja"/><rect x="66" y="26" width="110" height="34" rx="3" class="d-caja-act"/><rect x="184" y="26" width="110" height="34" rx="3" class="d-caja-act"/><text x="121" y="48" text-anchor="middle" class="d-c d-peq">Bioma (th)</text><text x="239" y="48" text-anchor="middle" class="d-c d-peq">Peligro (th)</text><rect x="66" y="64" width="110" height="34" rx="3" class="d-caja-on"/><rect x="184" y="64" width="110" height="34" rx="3" class="d-caja-on"/><text x="121" y="86" text-anchor="middle" class="d-d d-peq">Llanura (td)</text><text x="239" y="86" text-anchor="middle" class="d-d d-peq">Bajo (td)</text><rect x="66" y="102" width="110" height="34" rx="3" class="d-caja-on"/><rect x="184" y="102" width="110" height="34" rx="3" class="d-caja-on"/><text x="121" y="124" text-anchor="middle" class="d-d d-peq">Desierto (td)</text><text x="239" y="124" text-anchor="middle" class="d-d d-peq">Medio (td)</text></svg>
+<p class="diapo__texto">3. Dentro de cada fila, las <strong>celdas</strong>: <code>&lt;th&gt;</code> en la primera fila (los nombres de las columnas) y <code>&lt;td&gt;</code> en las demás.</p>
+</div>
+</div>
+
+<div class="probador" aria-label="Tabla" data-alto="120">
+<textarea data-lengua="html">
+<table border="1">
+    <tr>
+        <th>Bioma</th>
+        <th>Peligro</th>
+    </tr>
+    <tr>
+        <td>Llanura</td>
+        <td>Bajo</td>
+    </tr>
+    <tr>
+        <td>Desierto</td>
+        <td>Medio</td>
+    </tr>
+</table>
+</textarea>
+<ul class="probador__prueba">
+<li>Añade una fila: <code>Montaña</code> / <code>Alto</code>. Copia un <code>&lt;tr&gt;</code> entero, con su cierre.</li>
+<li>Borra un <code>&lt;td&gt;</code> de una fila. ¿Qué le pasa a la tabla?</li>
+<li>Quita <code>border="1"</code>.</li>
+</ul>
+</div>
+
+<table>
+<tr><th>Etiqueta</th><th>Qué es</th></tr>
+<tr><td><code>&lt;table&gt;</code></td><td>La tabla entera.</td></tr>
+<tr><td><code>&lt;tr&gt;</code></td><td><strong>Una fila</strong>.</td></tr>
+<tr><td><code>&lt;th&gt;</code></td><td>Celda de <strong>encabezado</strong>: el nombre de la columna. Sale en negrita.</td></tr>
+<tr><td><code>&lt;td&gt;</code></td><td>Celda <strong>normal</strong>, con un dato.</td></tr>
+</table>
+
+<ul>
+<li><strong>Todas las filas tienen las mismas celdas.</strong> Si una tiene menos, la tabla se descuadra.</li>
+<li><code>border="1"</code> dibuja los bordes. Es una forma antigua: con CSS lo harás mejor.</li>
+</ul>
+
+<div class="nota">💡 Truco de VS Code: escribe <code>table&gt;tr*3&gt;td*2</code> y pulsa <kbd>Tab</kbd>. Sale una tabla de 3 filas con 2 celdas cada una. Después cambia las de la primera fila de <code>td</code> a <code>th</code>.</div>
+
+<h3>Ejercicio 1 — La liga</h3>
+<p>Crea <code>s04-ej3.html</code> y haz que se vea como en la imagen.</p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s04/ej3.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s04/ej3.webp" alt="Página Liga de fútbol sala con una tabla con bordes de 3 columnas: Posición, Equipo y Puntos. El número 1 señala la fila de encabezado y el 2 la primera fila de datos (1, Los Rayos, 21). Debajo hay tres filas más: Los Tiburones 18, Los Cometas 12, Los Pingüinos 5. Nota 3: la tabla lleva border igual a 1." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ul class="checklist">
+<li>① Una fila de encabezado con 3 <code>&lt;th&gt;</code>.</li>
+<li>② 4 filas de datos, cada una con 3 <code>&lt;td&gt;</code>.</li>
+<li>③ La tabla lleva <code>border="1"</code>.</li>
+</ul>
+<details><summary>Pista: la tabla sale toda en una línea</summary>
+<p>Te falta abrir o cerrar algún <code>&lt;tr&gt;</code>. Cada fila empieza con <code>&lt;tr&gt;</code> y acaba con <code>&lt;/tr&gt;</code>.</p>
+</details>
+<p><strong>Comprobación observable:</strong> todas las columnas están alineadas y ninguna fila tiene un hueco al final.</p>
+
+<div class="nota">🤔 Antes de seguir: tu tabla tiene 4 columnas y añades una fila con 3 <code>&lt;td&gt;</code>. ¿Qué pasa?</div>
+<details><summary>Ver respuesta</summary><p>A esa fila le falta una celda: sale descuadrada, con un hueco al final.</p></details>
+
+<h2>Formularios</h2>
+
+<p>Un formulario son <strong>preguntas con cajas</strong>: un buscador, una encuesta, una reserva. Las piezas:</p>
+
+<div class="probador" aria-label="Las piezas de un formulario" data-alto="70">
+<textarea data-lengua="html">
+<form>
+    <label for="alias">Tu alias:</label>
+    <input type="text" id="alias" placeholder="Por ejemplo: RayoAzul">
+    <button type="button">Unirme</button>
+</form>
+</textarea>
+<ul class="probador__prueba">
+<li>Pulsa el texto «Tu alias:» del resultado. ¿Dónde aparece el cursor?</li>
+<li>Cambia el <code>for</code> por <code>for="nombre"</code> y vuelve a pulsar el texto.</li>
+<li>Cambia el <code>placeholder</code> por otro ejemplo.</li>
+</ul>
+</div>
+
+<table>
+<tr><th>Etiqueta</th><th>Para qué sirve</th></tr>
+<tr><td><code>&lt;form&gt;</code></td><td>Agrupa todo el formulario.</td></tr>
+<tr><td><code>&lt;label&gt;</code></td><td>El texto que dice qué hay que poner en la caja.</td></tr>
+<tr><td><code>&lt;input&gt;</code></td><td>Una caja para escribir. <strong>No se cierra.</strong></td></tr>
+<tr><td><code>&lt;button&gt;</code></td><td>Un botón. Lleva siempre <code>type="button"</code>.</td></tr>
+</table>
+
+<ul>
+<li>El <code>for</code> del <code>&lt;label&gt;</code> es <strong>igual</strong> que el <code>id</code> de su caja: así, si pulsas el texto, el cursor salta a la caja.</li>
+<li>El <code>id</code> es un nombre <strong>único</strong>: no puede haber dos iguales en una página.</li>
+</ul>
+
+<h3>Ejercicio 2 — Un buscador</h3>
+<p>Crea <code>s05-ej1.html</code> y haz que se vea como en la imagen. Paso a paso: guarda y mira Chrome.</p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s05/ej1.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s05/ej1.webp" alt="Página Buscador de recetas con un formulario en una línea: 1, el texto ¿Qué quieres cocinar?; 2, una caja de texto con el ejemplo gris Por ejemplo: tortilla; 3, un botón Buscar. Nota 4: al pulsar el texto, el cursor salta a la caja." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Crea <code>s05-ej1.html</code> con <code>!</code> + <kbd>Tab</kbd>, el <code>&lt;title&gt;</code> y el <code>&lt;h1&gt;</code> de la imagen. Go Live.<span class="mira">Sale el título.</span></li>
+<li>④ Debajo, <code>&lt;form&gt;</code> y <code>&lt;/form&gt;</code>. Lo de los pasos 3 a 5 va <strong>dentro</strong>.</li>
+<li>① El <code>&lt;label&gt;</code> con <code>for="buscar"</code> y el texto de la imagen.<span class="mira">Sale «¿Qué quieres cocinar?».</span></li>
+<li>② La caja: <code>&lt;input&gt;</code> con <code>type="text"</code>, <code>id="buscar"</code> y el <code>placeholder</code> de la imagen.<span class="mira">Al pulsar el texto, el cursor salta a la caja.</span></li>
+<li>③ El botón: <code>&lt;button type="button"&gt;Buscar&lt;/button&gt;</code>.<span class="mira">Sale el botón. Al pulsarlo no pasa nada: para eso haría falta JavaScript.</span></li>
+</ol>
+
+<h3>Más tipos de caja</h3>
+<p>El <code>type</code> del <code>&lt;input&gt;</code> cambia qué se puede escribir. Y hay dos etiquetas más:</p>
+<table>
+<tr><th>Código</th><th>Qué sale</th></tr>
+<tr><td><code>type="text"</code></td><td>Texto normal.</td></tr>
+<tr><td><code>type="number"</code></td><td>Solo números. Con <code>min</code> y <code>max</code> pones límites.</td></tr>
+<tr><td><code>type="date"</code></td><td>Una fecha, con calendario.</td></tr>
+<tr><td><code>&lt;select&gt;</code> con <code>&lt;option&gt;</code></td><td>Un desplegable: cada <code>&lt;option&gt;</code> es una opción.</td></tr>
+<tr><td><code>&lt;textarea&gt;&lt;/textarea&gt;</code></td><td>Una caja grande, de varias líneas. Esta sí se cierra.</td></tr>
+</table>
+
+<div class="probador" aria-label="Tipos de caja" data-alto="190">
+<script type="text/plain" data-lengua="html">
+<p>Niveles: <input type="number" min="1" max="10"></p>
+<p>Día de la partida: <input type="date"></p>
+<p>Mob favorito:
+    <select>
+        <option>Creeper</option>
+        <option>Zombi</option>
+    </select>
+</p>
+<p>Tu opinión: <textarea rows="3" cols="30"></textarea></p>
+</script>
+<ul class="probador__prueba">
+<li>Escribe letras en la caja de Niveles. ¿Las flechitas pasan de 10?</li>
+<li>Pulsa la caja del día: sale un calendario.</li>
+<li>Añade un tercer mob al desplegable y ábrelo.</li>
+</ul>
+</div>
+
+<p>Para que cada pregunta salga en su línea, mete cada <code>&lt;label&gt;</code> con su caja en un <code>&lt;p&gt;</code>.</p>
+
+<div class="nota">⚠️ Privacidad: en un formulario de una web publicada <strong>nunca se piden datos personales</strong> (nombre y apellidos, teléfono, dirección, DNI). Se piden alias, opiniones, gustos, cantidades…</div>
+
+<h3>Ejercicio 3 — Reservar una pista</h3>
+<p>Crea <code>s05-ej2.html</code> y haz que se vea como en la imagen.</p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s05/ej2.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s05/ej2.webp" alt="Página Reservar pista de pádel con un formulario de cuatro preguntas, cada una en su línea: 1, Tu alias con una caja de texto; 2, Día con una caja de fecha; 3, Jugadores con una caja de número; 4, Pista con un desplegable. Debajo, el botón Reservar. Notas: 5, en Jugadores solo se puede poner de 2 a 4; 6, cada label tiene un for igual al id de su caja." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ul class="checklist">
+<li>① Una caja <code>text</code> para el alias.</li>
+<li>② Una caja <code>date</code> para el día.</li>
+<li>③ Una caja <code>number</code> con <code>min="2"</code> y <code>max="4"</code>.</li>
+<li>④ Un <code>&lt;select&gt;</code> con 3 pistas.</li>
+<li>⑤ Cada pregunta en su <code>&lt;p&gt;</code>, y un botón al final.</li>
+<li>⑥ Cada <code>&lt;label&gt;</code> con su <code>for</code> igual al <code>id</code> de su caja.</li>
+</ul>
+<details><summary>Pista: todo sale en una sola línea</summary>
+<p>Faltan los <code>&lt;p&gt;</code>: cada <code>&lt;label&gt;</code> con su caja va en su propio <code>&lt;p&gt;</code>.</p>
+</details>
+<p><strong>Comprobación observable:</strong> en la caja del día sale un calendario y las flechitas de Jugadores no pasan de 4.</p>
+
+<h3>Arregla — El formulario del servidor</h3>
+<p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-html/descargas/s05-arregla.zip" download>📥 Descargar s05-arregla.zip</a></p>
+<figure class="captura"><a href="data/proyecto/proy-html/img/proy-s05/arregla.webp" target="_blank"><img src="data/proyecto/proy-html/img/proy-s05/arregla.webp" alt="Formulario Únete al servidor de BloqueCraft. 1, la caja del alias. 2, la caja de la edad. 3, el desplegable del modo de juego, con Supervivencia. Notas: 4, al pulsar Tu alias el cursor salta a su caja; 5, en la edad solo se pueden escribir números; 6, el desplegable tiene Supervivencia y Creativo." loading="lazy"></a><figcaption>Así tiene que quedar. Haz clic en la imagen para verla más grande.</figcaption></figure>
+<ol class="paso-a-paso">
+<li>Extrae el zip (botón derecho → Extraer todo) y mueve <code>s05-arregla.html</code> <strong>suelto</strong> a <code>ejercicios-html</code>.</li>
+<li>Ábrelo y pulsa Go Live. Compáralo con la captura.<span class="mira">Parece bien, pero hay tres fallos. Pruébalo: pulsa los textos, escribe y abre el desplegable.</span></li>
+<li>① Pulsa el texto «Tu alias:».<span class="mira">El cursor no salta a su caja. Arréglalo hasta que salte.</span></li>
+<li>② Escribe letras en la edad.<span class="mira">Se puede. Arréglalo para que solo deje escribir números.</span></li>
+<li>③ Abre el desplegable.<span class="mira">Está vacío. Arréglalo hasta que salgan Supervivencia y Creativo.</span></li>
+</ol>
+<details><summary>Pista 1: el cursor no salta</summary>
+<p>El <code>for</code> del <code>label</code> y el <code>id</code> de su caja tienen que ser iguales.</p>
+</details>
+<details><summary>Pista 2: la edad deja escribir letras</summary>
+<p>¿Qué <code>type</code> tiene una caja de números? Mira la tabla de «Más tipos de caja».</p>
+</details>
+<details><summary>Pista 3: el desplegable vacío</summary>
+<p>Dentro de un <code>&lt;select&gt;</code>, cada opción va en un <code>&lt;option&gt;</code>. Mira qué etiqueta tienen.</p>
+</details>
+<p>Si lo has hecho bien: pulsas cada texto y el cursor va a su caja, en la edad solo entran números y el desplegable tiene sus dos opciones.</p>
+
+
+<div class="papel">
+<p class="papel__titulo">Sesión 4 · 6 preguntas obligatorias — en el campus</p>
+<ol>
+<li>¿Qué es cada una de estas etiquetas: <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> y <code>&lt;td&gt;</code>?</li>
+<li>Escribe el código de una tabla con bordes de 2 columnas («Día» y «Deporte») y 2 filas de datos.</li>
+<li>Una fila de tu tabla sale descuadrada, con un hueco al final. ¿Qué le pasa?</li>
+<li>¿Para qué sirve que el <code>for</code> de un <code>&lt;label&gt;</code> sea igual que el <code>id</code> de su caja?</li>
+<li>Quieres que elijan su curso entre «1.º» y «2.º». ¿Qué etiquetas usas? Escribe el código.</li>
+<li>¿Qué datos no se pueden pedir nunca en el formulario de una web publicada? Di tres.</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 4 · Sube nota</p>
+<p>Solo cuentan si tienes hechas las 6 obligatorias. Siguen la numeración: empiezan en la 7.</p>
+<ol start="7">
+<li>Escribe el código de una caja para poner la edad que solo deje números del 12 al 99, con su <code>&lt;label&gt;</code>.</li>
+<li>¿Qué diferencia hay entre <code>&lt;input type="text"&gt;</code> y <code>&lt;textarea&gt;</code>?</li>
+</ol>
+</div>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Todo guardado: ninguna pestaña con el punto ●.</li>
+<li>Las 6 preguntas entregadas en el campus.</li>
+<li>El zip de <code>ejercicios-html</code> entregado en Classroom.</li>
+</ul>
+<p>La próxima sesión empiezas <strong>tu web</strong>.</p>

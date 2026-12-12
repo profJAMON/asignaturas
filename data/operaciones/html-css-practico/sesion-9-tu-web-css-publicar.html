@@ -1,0 +1,131 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Hoy no hay teoría nueva: le pones <strong>CSS a tu web</strong> con lo de las sesiones 6, 7 y 8, y al final la <strong>publicas en Internet</strong>.</li>
+<li>Sigue el plan en orden. Un paso, guardas (<kbd>Ctrl</kbd> + <kbd>S</kbd>) y miras Chrome. Si no pasa lo que dice el 👀, arréglalo antes de seguir.</li>
+<li>Trabajas en VS Code, en tu carpeta <code>mi-web</code> de la Sesión 5.</li>
+<li>Al final tienes las <strong>4 preguntas de la sesión</strong>. Contéstalas <strong>en el campus</strong>. Son obligatorias y van con nota.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 4 obligatorias.</li>
+<li>Si te atascas, mira «Si algo falla». Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>.</li>
+<li>Al acabar, entrega el zip de <code>mi-web</code> en Classroom.</li>
+</ol>
+</div>
+
+<h2>Un único estilos.css</h2>
+<p>En los ejercicios, cada página tenía su <code>.css</code>. En tu web hay <strong>uno solo</strong>, <code>estilos.css</code>, y <strong>todas las páginas</strong> lo usan. Cambias un color y cambia en toda la web.</p>
+<pre translate="no"><code>mi-web/
+├── index.html
+├── planes.html
+├── aprendido.html
+├── estilos.css      ← uno solo, para todas las páginas
+└── img/</code></pre>
+<p>En <strong>cada página</strong>, dentro del <code>&lt;head&gt;</code>:</p>
+<pre translate="no"><code><span class='et'>&lt;link</span> <span class='at'>rel</span>=<span class='ca'>"stylesheet"</span> <span class='at'>href</span>=<span class='ca'>"estilos.css"</span><span class='et'>&gt;</span></code></pre>
+
+<h2>El plan, paso a paso</h2>
+
+<h3>Ejercicio 1 — Conecta el CSS y elige colores</h3>
+<ol class="paso-a-paso">
+<li>Crea <code>estilos.css</code> <strong>al lado</strong> de <code>index.html</code> (no dentro de <code>img</code>). Pon el <code>&lt;link&gt;</code> en las 3 páginas.</li>
+<li>Prueba: escribe <code>body { background-color: yellow; }</code> y guarda. Ve de una página a otra con el menú.<span class="mira">Las 3 páginas, amarillas. Si una no, le falta el <code>&lt;link&gt;</code>. Después, borra el amarillo.</span></li>
+<li>En <code>body</code>: la letra (<code>font-family</code>), el color de fondo y el color del texto. Elige <strong>2 o 3 colores</strong> para toda la web.<span class="mira">Toda la web cambia a la vez y el texto se lee bien: claro sobre oscuro o al revés.</span></li>
+<li>Tu clase propia (por ejemplo <code>.importante</code>) en 2 etiquetas o más, como en el Ejercicio 4 de la <a href="tema.html?id=sesion-6-css-colores-clases">Sesión 6</a>.<span class="mira">Esas etiquetas se ven distintas de las demás.</span></li>
+</ol>
+
+<h3>Ejercicio 2 — El menú en fila</h3>
+<ol class="paso-a-paso">
+<li>El <code>header</code> con su fondo y su <code>padding</code>.</li>
+<li>El <code>nav</code> en fila con <code>display: flex</code>, <code>gap</code> y centrado; <code>nav a</code> sin subrayado. Copia de tu Ejercicio 3 de la <a href="tema.html?id=sesion-8-flexbox">Sesión 8</a> y cambia los colores.<span class="mira">El menú sale en fila en las 3 páginas.</span></li>
+<li>El <code>nav a:hover</code>.<span class="mira">Al pasar el ratón por un enlace, solo ese cambia.</span></li>
+</ol>
+
+<h3>Ejercicio 3 — Tres tarjetas</h3>
+<ol class="paso-a-paso">
+<li>En el HTML de una página, 3 tarjetas dentro de <code>&lt;div class="tarjetas"&gt;</code>. Cada una, un <code>&lt;div class="tarjeta"&gt;</code> con una imagen, un título y un texto. Por ejemplo, tus 3 motivos para aprobar.</li>
+<li>En el CSS, <code>.tarjeta</code>: fondo, <code>padding</code>, <code>border</code>, <code>border-radius</code> y <code>width</code>. Como la tarjeta del libro (Ejercicio 2 de la <a href="tema.html?id=sesion-7-cajas-hover">Sesión 7</a>).</li>
+<li>Para que la imagen no se salga: <code>.tarjeta img { width: 100%; }</code>.<span class="mira">Tres tarjetas, todavía en columna, con la imagen dentro.</span></li>
+<li><code>.tarjetas</code> con <code>display: flex</code>, <code>gap</code> y <code>flex-wrap: wrap</code>. Como el Ejercicio 4 de la <a href="tema.html?id=sesion-8-flexbox">Sesión 8</a>.<span class="mira">Las tres, una al lado de otra.</span></li>
+<li>El <code>.tarjeta:hover</code>.<span class="mira">Al pasar el ratón por una tarjeta, algo cambia.</span></li>
+</ol>
+<p><code>.tarjeta img</code> quiere decir «las imágenes que están <strong>dentro</strong> de una tarjeta». Las demás imágenes no cambian.</p>
+
+<h3>Ejercicio 4 — La tabla y el móvil</h3>
+<ol class="paso-a-paso">
+<li>Quita el <code>border="1"</code> de la tabla. En el CSS: borde en <code>th, td</code>, <code>padding</code> en las celdas y <code>border-collapse: collapse</code> en <code>table</code>. Como la liga (Ejercicio 4 de la <a href="tema.html?id=sesion-7-cajas-hover">Sesión 7</a>).<span class="mira">Líneas simples, no dobles, y el texto separado de las líneas.</span></li>
+<li>En Chrome, <strong>F12</strong> → icono del <strong>móvil</strong>.<span class="mira">Las tarjetas bajan una debajo de otra y nada se sale por la derecha.</span></li>
+</ol>
+
+<h2>Lo que tiene que tener</h2>
+<p>Todo es obligatorio.</p>
+<ul class="checklist">
+<li>Un único <code>estilos.css</code>, conectado en las 3 páginas.</li>
+<li>Una letra para toda la web y 2 o 3 colores; el texto se lee bien.</li>
+<li>Una clase tuya, usada en 2 etiquetas o más.</li>
+<li>El menú en fila, sin subrayados, igual en las 3 páginas y con <code>:hover</code>.</li>
+<li>3 tarjetas en fila, con imagen, fondo, borde, esquinas redondeadas y <code>:hover</code>.</li>
+<li>La tabla con bordes simples y espacio en las celdas.</li>
+<li>En el móvil (F12), nada se sale por la derecha.</li>
+</ul>
+
+<h2>Si algo falla</h2>
+<table>
+<tr><th>Lo que ves</th><th>Lo que suele ser</th></tr>
+<tr><td>Una página no tiene los estilos.</td><td>Le falta el <code>&lt;link&gt;</code> en el <code>&lt;head&gt;</code>.</td></tr>
+<tr><td>Ninguna página tiene los estilos.</td><td><code>estilos.css</code> está dentro de <code>img</code>, o no se llama igual que en el <code>href</code>.</td></tr>
+<tr><td>Las primeras reglas funcionan y las de debajo no.</td><td>Falta un <code>;</code> o una <code>}</code> justo antes de la primera que falla.</td></tr>
+<tr><td>Las tarjetas siguen en columna.</td><td>El <code>display: flex</code> va en <code>.tarjetas</code> (el contenedor), no en cada <code>.tarjeta</code>.</td></tr>
+<tr><td>La imagen se sale de la tarjeta.</td><td>Falta <code>.tarjeta img { width: 100%; }</code>.</td></tr>
+<tr><td>El <code>:hover</code> no hace nada.</td><td>Va pegado, sin espacio: <code>nav a:hover</code>.</td></tr>
+</table>
+<div class="nota">💡 Si algo no cambia: botón derecho encima → <strong>Inspeccionar</strong>, como en la Sesión 6. Verás si la regla llega o está mal escrita.</div>
+
+<h2>Publica tu web</h2>
+<p>Cuando tu web tenga lo de la lista, la subes a Internet con <strong>Cloudflare Drop</strong>: arrastras la carpeta y te da una dirección <code>https://</code> que cualquiera puede abrir. Sin cuenta, dura <strong>una hora</strong> y después se borra sola. Para hoy es suficiente.</p>
+
+<h3>Ejercicio 5 — Revisa antes de subir</h3>
+<p>Se publica <strong>toda</strong> la carpeta, también lo que no está enlazado. Abre cada archivo y comprueba:</p>
+<ul class="checklist">
+<li>No sale tu nombre real: solo tu alias (mira también el <code>&lt;title&gt;</code>).</li>
+<li>No hay fotos tuyas ni de nadie de clase.</li>
+<li>No sale el instituto, tu pueblo, tu teléfono, tu correo ni tus redes.</li>
+<li>Los nombres de los archivos tampoco dicen quién eres.</li>
+<li>Cada <code>src</code> y cada <code>href</code> escribe el nombre del archivo <strong>exactamente igual</strong>, mayúsculas incluidas. En tu ordenador <code>Meme.JPG</code> y <code>meme.jpg</code> son lo mismo; en Internet, no.</li>
+</ul>
+
+<h3>Ejercicio 6 — Súbela</h3>
+<ol class="paso-a-paso">
+<li>Abre <code>cloudflare.com/drop</code> (está en los materiales de arriba).</li>
+<li>Arrastra la carpeta <code>mi-web</code> entera al recuadro de la página.<span class="mira">En unos segundos sale una dirección nueva con <code>https://</code>.</span></li>
+<li>Ábrela en otra pestaña y pasa por las 3 páginas.<span class="mira">Se ve igual que con Go Live: colores, imágenes y menú.</span></li>
+<li>Pásale la dirección a un compañero para que la abra en su móvil.<span class="mira">Tu compañero ve tu web sin que le hayas pasado ningún archivo.</span></li>
+</ol>
+<details><summary>Pista: en Internet sale sin colores o sin imágenes</summary>
+<p>Has subido solo un archivo, o <code>estilos.css</code> y <code>img</code> no están dentro de <code>mi-web</code>. O un nombre con mayúsculas distintas. Arréglalo en VS Code y vuelve a arrastrar la carpeta.</p>
+</details>
+
+<div class="papel">
+<p class="papel__titulo">Sesión 9 · 4 preguntas obligatorias — en el campus</p>
+<ol>
+<li>Escribe aquí tu regla de <code>nav</code> y tu regla de <code>nav a:hover</code>. ¿Qué hace cada línea?</li>
+<li>Escribe aquí tu regla de <code>.tarjetas</code>. ¿Por qué el <code>display: flex</code> va ahí y no en <code>.tarjeta</code>?</li>
+<li>¿Por qué hay un solo <code>estilos.css</code> para las 3 páginas y no uno por página?</li>
+<li>¿Qué has revisado antes de publicar tu web y por qué?</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 9 · Sube nota</p>
+<p>Solo cuentan si tienes hechas las 4 obligatorias. Siguen la numeración: empiezan en la 5.</p>
+<ol start="5">
+<li>Ponle un <code>:hover</code> a la tabla para que se ilumine la fila del ratón. Escribe aquí la regla.</li>
+<li>Si en el HTML escribes <code>src="img/meme.jpg"</code> y el archivo se llama <code>Meme.jpg</code>, ¿qué pasa con Go Live y qué pasa en la web publicada? ¿Por qué?</li>
+</ol>
+</div>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Todo guardado: ninguna pestaña con el punto ●.</li>
+<li>Las 4 preguntas entregadas en el campus.</li>
+<li>El zip de <code>mi-web</code> entregado en Classroom.</li>
+</ul>

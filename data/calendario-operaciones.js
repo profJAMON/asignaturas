@@ -29,10 +29,10 @@
      - publicacion-web              → Unidad 3. Servicios de Internet
                                       (sin "Publicar de verdad", que pasa
                                       a la unidad de HTML)
-     - html-css-practico            → Unidad 9 (antes U1). Sus sesiones
-                                      están ocultas en curso-operaciones.json
-                                      hasta abril, por eso aquí va con
-                                      "sesiones": [].
+     - html-css-practico            → Unidad 9 (antes U1). Rehecha el
+                                      12/12/2026: 10 sesiones del 26/04 al
+                                      31/05 (25 h; el 3/5 es festivo) y
+                                      examen el jue 03/06.
    Unidad 4 (navegador-servicios-internet): creada el 01/10/2026, con
    3 sesiones (16/11, 19/11 y 23/11) + glosario; examen el jue 26/11.
    Unidades 5-8: aún no existen en la web; id y títulos provisionales.
@@ -289,9 +289,20 @@ const CALENDARIO_OPERACIONES = {
     },
     {
       "id": "html-css-practico",
-      "titulo": "Unidad 9. Crea y publica tu web: HTML y CSS",
-      "horas": 30,
-      "sesiones": [],
+      "titulo": "Unidad 9. Crea tu web: HTML y CSS",
+      "horas": 25,
+      "sesiones": [
+        "sesion-1-tu-primera-web",
+        "sesion-2-texto-listas-imagenes",
+        "sesion-3-vscode-enlaces",
+        "sesion-4-tablas-formularios",
+        "sesion-5-tu-web-html",
+        "sesion-6-css-colores-clases",
+        "sesion-7-cajas-hover",
+        "sesion-8-flexbox",
+        "sesion-9-tu-web-css-publicar",
+        "sesion-10-simulacro"
+      ],
       "fechas": {
         "inicio": "2027-04-26",
         "fin": "2027-06-03"
@@ -514,6 +525,56 @@ const CALENDARIO_OPERACIONES = {
       "titulo": "Sesión 5. Repaso de la unidad",
       "unidad": "redes-recursos-compartidos",
       "fecha": "2027-04-15"
+    },
+    "sesion-1-tu-primera-web": {
+      "titulo": "Sesión 1. Tu primera página web",
+      "unidad": "html-css-practico",
+      "fecha": "2027-04-26"
+    },
+    "sesion-2-texto-listas-imagenes": {
+      "titulo": "Sesión 2. Texto, listas e imágenes",
+      "unidad": "html-css-practico",
+      "fecha": "2027-04-29"
+    },
+    "sesion-3-vscode-enlaces": {
+      "titulo": "Sesión 3. VS Code y enlaces",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-06"
+    },
+    "sesion-4-tablas-formularios": {
+      "titulo": "Sesión 4. Tablas y formularios",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-10"
+    },
+    "sesion-5-tu-web-html": {
+      "titulo": "Sesión 5. Tu web con HTML",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-13"
+    },
+    "sesion-6-css-colores-clases": {
+      "titulo": "Sesión 6. CSS: colores, letras y clases",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-17"
+    },
+    "sesion-7-cajas-hover": {
+      "titulo": "Sesión 7. Cajas y hover",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-20"
+    },
+    "sesion-8-flexbox": {
+      "titulo": "Sesión 8. Flexbox",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-24"
+    },
+    "sesion-9-tu-web-css-publicar": {
+      "titulo": "Sesión 9. Tu web con CSS y publicada",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-27"
+    },
+    "sesion-10-simulacro": {
+      "titulo": "Sesión 10. Simulacro del examen",
+      "unidad": "html-css-practico",
+      "fecha": "2027-05-31"
     }
   }
 }
