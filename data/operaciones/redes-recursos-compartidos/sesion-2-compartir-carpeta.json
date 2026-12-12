@@ -1,0 +1,23 @@
+{
+  "id": "sesion-2-compartir-carpeta",
+  "titulo": "Sesión 2. Compartir una carpeta",
+  "fecha": "",
+  "descripcion": "Compartir una carpeta en la red con «Uso compartido avanzado», los permisos Leer, Cambiar y Control total, cómo se juntan con los permisos NTFS y las normas de seguridad.",
+  "materiales": [],
+  "actividades": [
+    {
+      "id": "u8s2-permiso",
+      "tipo": "generador",
+      "titulo": "¿Qué permiso le das?",
+      "generador": "permiso-compartido",
+      "n": 5
+    },
+    {
+      "id": "u8s2-final",
+      "tipo": "generador",
+      "titulo": "¿Qué puede hacer de verdad?",
+      "generador": "permiso-final",
+      "n": 5
+    }
+  ]
+}

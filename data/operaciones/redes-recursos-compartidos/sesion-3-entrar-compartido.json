@@ -1,0 +1,16 @@
+{
+  "id": "sesion-3-entrar-compartido",
+  "titulo": "Sesión 3. Entrar en lo compartido",
+  "fecha": "",
+  "descripcion": "La ruta de red \\\\equipo\\carpeta, tres formas de entrar, usuario y contraseña, conectar una unidad de red, los errores típicos y lo mismo desde Linux Mint (smb://).",
+  "materiales": [],
+  "actividades": [
+    {
+      "id": "u8s3-ruta",
+      "tipo": "generador",
+      "titulo": "Escribe la ruta de red",
+      "generador": "ruta-red",
+      "n": 5
+    }
+  ]
+}

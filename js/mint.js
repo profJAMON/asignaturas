@@ -1407,6 +1407,7 @@
           if (e.key === 'Enter') {
             e.preventDefault(); e.stopPropagation();
             hecho = true;
+            if (L.op.smb && /^smb:\/\//i.test(i.value.trim())) { L.op.smb(i.value.trim(), n => T.ir(n), () => T.pintar()); return; }
             const r = L.resolver(i.value.trim(), T.cwd);
             if (!r.nodo || !r.nodo.dir) { L.dialogo({ titulo: 'Error', icono: 'error', texto: 'No se ha encontrado la ubicación «' + i.value + '».' }); L.emit('thunar', { tipo: 'ruta', ok: false, texto: i.value }); T.pintar(); return; }
             L.emit('thunar', { tipo: 'ruta', ok: true, texto: i.value, ruta: ruta(r.nodo) });
@@ -1478,7 +1479,7 @@
           lado.appendChild(fila);
         }
         seccion('Red');
-        sitio('red', 'Explorar la red', null, () => L.notificacion('Simulación', 'La red se ve en la unidad de Redes.'));
+        sitio('red', 'Explorar la red', null, () => (L.op.explorarRed ? L.op.explorarRed(T) : L.notificacion('Simulación', 'La red se ve en la unidad de Redes.')));
         // contenido
         lista.innerHTML = '';
         const items = visibles().slice().sort((a, b) => (b.dir - a.dir) || a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }));
