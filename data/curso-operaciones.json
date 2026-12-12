@@ -112,6 +112,24 @@
         "resumen-redes-recursos-compartidos",
         "glosario-redes-recursos-compartidos"
       ]
+    },
+    {
+      "id": "html-css-practico",
+      "titulo": "Unidad 9. Crea tu web: HTML y CSS",
+      "descripcion": "Hacer páginas web con HTML y darles estilo con CSS: títulos, párrafos, listas, imágenes, enlaces, tablas, colores, cajas y Flexbox. Primero en un VS Code de mentira y después en VS Code de verdad.",
+      "sesiones": [
+        "sesion-1-tu-primera-web",
+        "sesion-2-texto-listas-imagenes",
+        "sesion-3-vscode-enlaces",
+        "sesion-4-tablas-formularios",
+        "sesion-5-tu-web-html",
+        "sesion-6-css-colores-clases",
+        "sesion-7-cajas-hover",
+        "sesion-8-flexbox",
+        "sesion-9-tu-web-css-publicar",
+        "sesion-10-simulacro",
+        "glosario-html-css"
+      ]
     }
   ]
 }

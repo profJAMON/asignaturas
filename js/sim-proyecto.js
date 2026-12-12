@@ -864,9 +864,17 @@
           area.setAttribute('aria-label', 'Código de ' + abierto);
           resaltar();
         }
+        let espera = null;
         area.addEventListener('input', () => {
           const antes = sucio(abierto);
           texto[abierto] = area.value;
+          /* def.inmediato (U9 de Operaciones): sin guardar, la página
+             se repinta sola al escribir, como el «Toca y mira». */
+          if (def.inmediato) {
+            guardado[abierto] = texto[abierto];
+            clearTimeout(espera);
+            espera = setTimeout(() => { if (live) recargar(); }, 350);
+          }
           resaltar();
           if (antes !== sucio(abierto)) { pintarArbol(); cab.textContent = abierto + (sucio(abierto) ? ' ●  (sin guardar)' : ''); }
         });
@@ -881,7 +889,9 @@
           ctx.apunta(`Ctrl + S: ${abierto} guardado.`);
           aviso();
           pintarArbol(); pintarEditor();
-          if (live) recargar(true);
+          /* def.alGuardar: comprueba la misión al guardar, como Live
+             Server, que recarga solo al guardar. */
+          if (live) recargar(!def.alGuardar);
         }
         bGuardar.addEventListener('click', guardar);
 
@@ -955,9 +965,18 @@
         });
         pintarArbol();
         pintarEditor();
+        /* def.enVivo: Chrome ya abierto al empezar (sin Go Live).
+           def.inmediato: además, sin Guardar ni Recargar. */
+        if (def.enVivo || def.inmediato) {
+          live = true; zonaChrome.style.display = ''; bLive.textContent = '⟳ Recargar en Chrome';
+          recargar(true);
+        }
+        if (def.inmediato) { bGuardar.hidden = true; bLive.hidden = true; }
+        if (def.sinF12) bF12.hidden = true;
       },
     });
   }
+  window.simCodigo = simCodigo;
   /* ---------- Ayudas para comprobar el código guardado ---------- */
   const regla = (css, sel) => {
     const re = new RegExp('(^|[}\\s])' + sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{([^}]*)\\}', 'm');

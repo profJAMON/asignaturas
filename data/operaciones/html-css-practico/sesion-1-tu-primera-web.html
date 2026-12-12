@@ -1,0 +1,219 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Lee la sesión de arriba abajo, a tu ritmo. Los ejemplos se tocan: cambia el código y mira qué pasa en la página.</li>
+<li>Cuando llegues a un «🤔 Antes de seguir», piénsalo tú primero y luego abre la respuesta.</li>
+<li>Las actividades se hacen en el ordenador, en el VS Code de mentira de la simulación: escribes el código y la página cambia al momento. Cada punto de la misión se marca solo cuando está bien.</li>
+<li>Al final tienes las <strong>6 preguntas de la sesión</strong>. Contéstalas <strong>en el campus</strong>. Son obligatorias y van con nota. Las que dicen «(Actividad N)» se puntúan solas con lo que hayas hecho en la simulación.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 6 obligatorias.</li>
+<li>Si te atascas, mira la pista de la simulación. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
+<li>El examen de la unidad es práctico: te daré la imagen de una página y la tendrás que hacer igual en VS Code. La Actividad 3 de hoy es así.</li>
+</ol>
+</div>
+
+<div class="palabras">
+<p><strong>📖 Palabras de hoy</strong></p>
+<dl>
+<dt>HTML</dt><dd>El idioma en el que se escriben las páginas web.</dd>
+<dt>Etiqueta</dt><dd>Una orden entre <code>&lt; &gt;</code>, como <code>&lt;h1&gt;</code>. Casi todas se abren (<code>&lt;h1&gt;</code>) y se cierran con una barra (<code>&lt;/h1&gt;</code>).</dd>
+<dt>VS Code</dt><dd>El programa donde escribes el código.</dd>
+<dt>Navegador</dt><dd>El programa que lee el código y lo enseña como una página: Chrome, Edge, Firefox…</dd>
+</dl>
+</div>
+
+<h2>Qué es una página web</h2>
+
+<p>Una página web es <strong>un archivo de texto</strong>. Dentro hay instrucciones que el navegador sabe leer. El navegador las lee y pinta la página.</p>
+
+<div class="diapos" aria-label="Del código a la página">
+<div class="diapo">
+<svg viewBox="0 0 360 180" role="img" aria-label="código en VS Code"><rect x="20" y="16" width="200" height="140" rx="6" class="d-caja"/><rect x="20" y="16" width="200" height="22" rx="6" class="d-caja-act"/><text x="120" y="32" text-anchor="middle" class="d-c d-peq" translate="no">index.html</text><text x="34" y="64" class="d-d d-peq" translate="no">&lt;h1&gt;Hola&lt;/h1&gt;</text><text x="34" y="88" class="d-d d-peq" translate="no">&lt;p&gt;Mi primera web&lt;/p&gt;</text><text x="290" y="92" text-anchor="middle" class="d-c d-peq">solo texto</text></svg>
+<p class="diapo__texto">1. En <strong>VS Code</strong> escribes el código. Es solo texto.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 180" role="img" aria-label="se guarda un archivo"><rect x="140" y="30" width="80" height="100" rx="6" class="d-caja-act"/><path d="M196 30 L220 54 L196 54 Z" class="d-caja"/><text x="180" y="96" text-anchor="middle" class="d-c d-peq" translate="no">index.html</text><text x="180" y="160" text-anchor="middle" class="d-c d-peq">un archivo de texto</text></svg>
+<p class="diapo__texto">2. Lo guardas en un archivo que acaba en <code translate="no">.html</code>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 180" role="img" aria-label="Chrome pinta la página"><rect x="60" y="16" width="240" height="140" rx="6" class="d-caja"/><rect x="60" y="16" width="240" height="22" rx="6" class="d-caja-on"/><text x="180" y="32" text-anchor="middle" class="d-d d-peq">Chrome</text><text x="80" y="78" class="d-c d-grande">Hola</text><text x="80" y="108" class="d-d d-peq">Mi primera web</text></svg>
+<p class="diapo__texto">3. <strong>Chrome</strong> lee el archivo y lo pinta: el título grande y el párrafo normal.</p>
+</div>
+</div>
+
+<div class="nota">🤔 Haz la prueba: en cualquier web, pulsa <kbd>Ctrl</kbd> + <kbd>U</kbd>. Sale su código HTML. Todas las webs del mundo están hechas de texto así.</div>
+
+<h2>Las etiquetas: se abren y se cierran</h2>
+
+<p>El HTML marca cada trozo de texto con una <strong>etiqueta</strong>. La etiqueta dice qué es ese texto: un título, un párrafo…</p>
+
+<pre translate="no"><code><span class="et">&lt;h1&gt;</span>Mi perro Toby<span class="et">&lt;/h1&gt;</span></code></pre>
+
+<ul>
+<li><code>&lt;h1&gt;</code> <strong>abre</strong> el título.</li>
+<li>Después va el texto que se ve: <em>Mi perro Toby</em>.</li>
+<li><code>&lt;/h1&gt;</code> <strong>cierra</strong> el título. Es igual, pero con una barra <code>/</code> delante.</li>
+</ul>
+
+<p>Las dos primeras que vas a usar:</p>
+
+<table>
+<tr><th>Etiqueta</th><th>Qué es</th><th>Cómo sale</th></tr>
+<tr><td><code>&lt;h1&gt;</code> … <code>&lt;/h1&gt;</code></td><td>Título principal</td><td>Muy grande y en negrita</td></tr>
+<tr><td><code>&lt;p&gt;</code> … <code>&lt;/p&gt;</code></td><td>Párrafo</td><td>Letra normal</td></tr>
+</table>
+
+<p>Toca el código y mira cómo cambia la página:</p>
+
+<div class="probador" aria-label="Un título y un párrafo" data-alto="110">
+<textarea data-lengua="html">
+<h1>Mi perro Toby</h1>
+<p>Toby tiene tres años y le encanta correr.</p>
+</textarea>
+<ul class="probador__prueba">
+<li>Cambia «Toby» por el nombre de otro animal.</li>
+<li>Añade otro párrafo debajo, con su <code>&lt;p&gt;</code> y su <code>&lt;/p&gt;</code>.</li>
+<li>Borra el <code>&lt;/h1&gt;</code>. ¿Qué le pasa al párrafo? Después, vuelve a escribirlo.</li>
+</ul>
+</div>
+
+<div class="nota">🤔 Antes de seguir: si borras el <code>&lt;/h1&gt;</code>, ¿por qué el párrafo también sale grande?</div>
+<details><summary>Ver respuesta</summary><p>Porque el navegador no sabe dónde acaba el título: piensa que todo lo de debajo también es título. Por eso <strong>toda etiqueta que se abre se tiene que cerrar</strong>.</p></details>
+
+<h3>Actividad 1 — Tu primera página</h3>
+<p>En un VS Code de mentira: escribe en el código y mira la página de abajo. Cambia sola mientras escribes.</p>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
+<li>Lo que escribas tiene que ir entre <code>&lt;body&gt;</code> y <code>&lt;/body&gt;</code>: hay líneas en blanco preparadas.</li>
+<li>Los símbolos <code>&lt;</code> y <code>&gt;</code> están en la tecla de al lado de la <kbd>Z</kbd>. El <code>&gt;</code>, con <kbd>Mayús</kbd>. La barra <code>/</code>, con <kbd>Mayús</kbd> + <kbd>7</kbd>.</li>
+</ul></div>
+<ol class="instr" start="1">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe un título con &lt;h1&gt; dentro de &lt;body&gt;</p><p>Por ejemplo: <code>&lt;h1&gt;Hola, soy yo&lt;/h1&gt;</code>.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Debajo del título, escribe un párrafo con &lt;p&gt;</p><p>Una frase sobre ti, sin tu nombre.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Cambia el &lt;title&gt;: que la pestaña ponga «Por qué tengo que aprobar»</p><p>Está arriba, dentro de <code>&lt;head&gt;</code>. Mira la barra de Chrome: ahí sale.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 1 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos. No hay que escribir nada.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-primera" data-pregunta="1" aria-label="Tu primera página"></div>
+<p><strong>Comprobación observable:</strong> en la página sale tu título muy grande, debajo tu frase normal, y la pestaña dice «Por qué tengo que aprobar».</p>
+
+<h2>Cómo es una página entera</h2>
+
+<p>En la Actividad 1 ya había más código que tu título y tu párrafo. Es el <strong>esqueleto</strong>: lo lleva toda página web, y siempre igual.</p>
+
+<pre translate="no"><code>&lt;!DOCTYPE html&gt;
+<span class="et">&lt;html</span> <span class="at">lang</span>=<span class="ca">"es"</span><span class="et">&gt;</span>
+<span class="et">&lt;head&gt;</span>
+    <span class="et">&lt;meta</span> <span class="at">charset</span>=<span class="ca">"UTF-8"</span><span class="et">&gt;</span>
+    <span class="et">&lt;title&gt;</span>Mi perro Toby<span class="et">&lt;/title&gt;</span>
+<span class="et">&lt;/head&gt;</span>
+<span class="et">&lt;body&gt;</span>
+    <span class="et">&lt;h1&gt;</span>Mi perro Toby<span class="et">&lt;/h1&gt;</span>
+    <span class="et">&lt;p&gt;</span>Toby tiene tres años.<span class="et">&lt;/p&gt;</span>
+<span class="et">&lt;/body&gt;</span>
+<span class="et">&lt;/html&gt;</span></code></pre>
+
+<table>
+<tr><th>Parte</th><th>Para qué sirve</th></tr>
+<tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Avisa al navegador: «esto es una página web». Siempre la primera línea.</td></tr>
+<tr><td><code>&lt;html&gt;</code> … <code>&lt;/html&gt;</code></td><td>Lo abarca todo.</td></tr>
+<tr><td><code>&lt;head&gt;</code> … <code>&lt;/head&gt;</code></td><td>Datos <strong>sobre</strong> la página. <strong>No se ven dentro de la página.</strong></td></tr>
+<tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Para que salgan bien las tildes y la ñ. No se cierra.</td></tr>
+<tr><td><code>&lt;title&gt;</code> … <code>&lt;/title&gt;</code></td><td>El texto de la <strong>pestaña</strong> del navegador.</td></tr>
+<tr><td><code>&lt;body&gt;</code> … <code>&lt;/body&gt;</code></td><td><strong>Lo que se ve</strong> en la página: títulos, párrafos, imágenes…</td></tr>
+</table>
+
+<div class="nota">💡 No hace falta aprendértelo de memoria: en VS Code de verdad, escribes <code>!</code> y pulsas <kbd>Tab</kbd>, y sale el esqueleto entero. Lo verás en la Sesión 3.</div>
+
+<h2>Títulos de seis tamaños</h2>
+
+<p>Hay seis etiquetas de título: de <code>&lt;h1&gt;</code> (la más grande) a <code>&lt;h6&gt;</code> (la más pequeña). La <em>h</em> viene de <em>heading</em>, «título» en inglés.</p>
+
+<ul>
+<li><code>&lt;h1&gt;</code>: el título principal. <strong>Solo uno por página.</strong></li>
+<li><code>&lt;h2&gt;</code>: los subtítulos, uno por cada parte de la página.</li>
+<li><code>&lt;h3&gt;</code> a <code>&lt;h6&gt;</code>: casi no se usan.</li>
+</ul>
+
+<div class="probador" aria-label="Los seis títulos" data-alto="260">
+<textarea data-lengua="html">
+<h1>Título h1</h1>
+<h2>Título h2</h2>
+<h3>Título h3</h3>
+<h4>Título h4</h4>
+<h5>Título h5</h5>
+<h6>Título h6</h6>
+<p>Esto es un párrafo.</p>
+</textarea>
+<ul class="probador__prueba">
+<li>Cambia el <code>&lt;h4&gt;</code> por <code>&lt;h1&gt;</code>. Ojo: cambia también el cierre.</li>
+<li>Abre con <code>&lt;h2&gt;</code> y cierra con <code>&lt;/h3&gt;</code>. ¿Se nota? Déjalo bien después.</li>
+</ul>
+</div>
+
+<h3>Actividad 2 — Arregla la página de recetas</h3>
+<p>Esta página tiene tres fallos. Mira qué sale raro en la página y búscalo en el código.</p>
+<ol class="instr" start="6">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p></li>
+<li data-tipo="teclea"><p class="instr__que">Haz que solo «Recetas fáciles» salga como título grande</p><p>¿Dónde acaba el título? Ahí falta algo.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Haz que «Tostadas con tomate» salga como subtítulo y los ingredientes, normales</p><p>Fíjate en la etiqueta del final de esa línea.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Que no salga ningún trozo de etiqueta en la página</p><p>Busca en la página un «p&gt;» suelto.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 4 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-arregla-recetas" data-pregunta="4" aria-label="Arregla la página de recetas"></div>
+<p><strong>Comprobación observable:</strong> solo «Recetas fáciles» sale muy grande; «Tostadas con tomate», un poco menos; el resto, con letra normal y sin ningún «p&gt;».</p>
+
+<h3>Actividad 3 — Haz esta página</h3>
+<p>Como en el examen: te doy la página hecha y tú escribes el código para que salga igual. La pestaña dice «Toby».</p>
+
+<div class="salida" translate="no">
+<p style="font-size:2em;font-weight:bold;margin:0.3em 0">Mi perro Toby</p>
+<p>Toby es un perro marrón de tres años.</p>
+<p style="font-size:1.5em;font-weight:bold;margin:0.4em 0">Lo que le gusta</p>
+<p>Correr por la playa y comer.</p>
+<p style="font-size:1.5em;font-weight:bold;margin:0.4em 0">Lo que no le gusta</p>
+<p>El agua de la bañera.</p>
+</div>
+<p class="pie-figura">La página que tienes que hacer.</p>
+
+<details><summary>Pista: ¿qué es cada cosa?</summary>
+<p>Lo más grande es el <code>&lt;h1&gt;</code>. Los dos títulos medianos son <code>&lt;h2&gt;</code>. Las frases de letra normal son <code>&lt;p&gt;</code>. Escríbelos en el mismo orden en que salen.</p>
+</details>
+
+<ol class="instr" start="11">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe el título principal: «Mi perro Toby»</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe los dos subtítulos, con &lt;h2&gt;</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe un párrafo debajo de cada título (3 párrafos)</p></li>
+<li data-tipo="teclea"><p class="instr__que">Haz que la pestaña diga «Toby»</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 6 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-copia-toby" data-pregunta="6" aria-label="Haz la página de Toby"></div>
+<p><strong>Comprobación observable:</strong> tu página se ve igual que la de arriba y la pestaña dice «Toby».</p>
+
+<div class="papel">
+<p class="papel__titulo">Sesión 1 · 6 preguntas obligatorias — en el campus</p>
+<ol>
+<li><strong>(Actividad 1)</strong> Tu primera página: un título, un párrafo y la pestaña «Por qué tengo que aprobar». Se puntúa sola.</li>
+<li>¿Qué es una etiqueta? Escribe una etiqueta que se abre y la etiqueta que la cierra.</li>
+<li>¿Qué va dentro de <code>&lt;head&gt;</code> y qué va dentro de <code>&lt;body&gt;</code>? ¿Cuál de los dos se ve en la página?</li>
+<li><strong>(Actividad 2)</strong> Arregla la página de recetas. Se puntúa sola.</li>
+<li>Escribe el código HTML de esto: un título principal que diga «Mis series» y, debajo, un párrafo que diga «Me gustan las series de miedo.»</li>
+<li><strong>(Actividad 3)</strong> Haz la página de Toby. Se puntúa sola.</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 1 · Sube nota</p>
+<p>Solo cuentan si tienes hechas las 6 obligatorias. Siguen la numeración: empiezan en la 7.</p>
+<ol start="7">
+<li>¿Por qué, si te olvidas de cerrar un <code>&lt;h1&gt;</code>, toda la página sale grande?</li>
+<li>Escribe una página entera (con <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code>) cuya pestaña diga «Recetas», con un <code>&lt;h1&gt;</code>, un <code>&lt;h2&gt;</code> y dos párrafos.</li>
+</ol>
+</div>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Las tres actividades con «¡Misión cumplida!».</li>
+<li>Las 6 preguntas contestadas y entregadas en el campus.</li>
+</ul>
+<p>Hoy no hace falta guardar nada: las simulaciones no se guardan en tu ordenador. La próxima sesión ya trabajas como en VS Code de verdad, guardando.</p>

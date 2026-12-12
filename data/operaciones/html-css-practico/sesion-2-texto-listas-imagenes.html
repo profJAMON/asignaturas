@@ -1,0 +1,256 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Lee la sesión de arriba abajo, a tu ritmo. Los ejemplos se tocan: cambia el código y mira qué pasa en la página.</li>
+<li>Cuando llegues a un «🤔 Antes de seguir», piénsalo tú primero y luego abre la respuesta.</li>
+<li>Las actividades se hacen en el ordenador, en el VS Code de mentira de la simulación. Hoy, como en el de verdad: para ver los cambios en Chrome, guarda con Ctrl + S.</li>
+<li>Al final tienes las <strong>7 preguntas de la sesión</strong>. Contéstalas <strong>en el campus</strong>. Son obligatorias y van con nota. Las que dicen «(Actividad N)» se puntúan solas con lo que hayas hecho en la simulación.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 7 obligatorias.</li>
+<li>Si te atascas, mira la pista de la simulación. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
+<li>El examen de la unidad es práctico: te daré la imagen de una página y la tendrás que hacer igual en VS Code. La Actividad 4 de hoy es así.</li>
+</ol>
+</div>
+
+<div class="palabras">
+<p><strong>📖 Palabras de hoy</strong></p>
+<dl>
+<dt>Guardar</dt><dd><kbd>Ctrl</kbd> + <kbd>S</kbd>. Chrome solo enseña lo que está guardado.</dd>
+<dt>Lista</dt><dd>Varias cosas una debajo de otra, con puntos (<code>&lt;ul&gt;</code>) o con números (<code>&lt;ol&gt;</code>).</dd>
+<dt>Atributo</dt><dd>Un dato que va dentro de una etiqueta: <code>src="img/toby.jpg"</code>.</dd>
+<dt>Ruta</dt><dd>El camino desde la página hasta un archivo: <code>img/toby.jpg</code>.</dd>
+</dl>
+</div>
+
+<h2>Guardar para ver los cambios</h2>
+
+<p>En la Sesión 1 la página cambiaba sola mientras escribías. En VS Code de verdad no: <strong>Chrome enseña lo que está guardado</strong>.</p>
+
+<div class="diapos" aria-label="Escribir, guardar y mirar">
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="pestaña con un punto"><rect x="40" y="20" width="280" height="120" rx="6" class="d-caja"/><rect x="40" y="20" width="120" height="24" rx="4" class="d-caja-act"/><text x="92" y="37" text-anchor="middle" class="d-c d-peq" translate="no">index.html</text><circle cx="148" cy="32" r="5" class="d-caja-on"/><text x="60" y="80" class="d-d d-peq" translate="no">&lt;h1&gt;Hola de nuevo&lt;/h1&gt;</text><text x="180" y="160" text-anchor="middle" class="d-c d-peq">● = sin guardar</text></svg>
+<p class="diapo__texto">1. Escribes. En la pestaña sale un <strong>punto ●</strong>: hay cambios <strong>sin guardar</strong>. Chrome todavía no los ve.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="Ctrl más S"><rect x="90" y="50" width="70" height="60" rx="8" class="d-caja-act"/><text x="125" y="88" text-anchor="middle" class="d-c d-grande">Ctrl</text><text x="180" y="88" text-anchor="middle" class="d-d d-grande">+</text><rect x="200" y="50" width="70" height="60" rx="8" class="d-caja-act"/><text x="235" y="88" text-anchor="middle" class="d-c d-grande">S</text></svg>
+<p class="diapo__texto">2. Pulsas <kbd>Ctrl</kbd> + <kbd>S</kbd>. El punto desaparece: ya está <strong>guardado</strong>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="Chrome actualizado"><rect x="60" y="16" width="240" height="130" rx="6" class="d-caja"/><rect x="60" y="16" width="240" height="22" rx="6" class="d-caja-on"/><text x="180" y="32" text-anchor="middle" class="d-d d-peq">Chrome</text><text x="80" y="82" class="d-c d-grande">Hola de nuevo</text></svg>
+<p class="diapo__texto">3. Chrome se actualiza solo y enseña la página nueva. Si no cambia, casi siempre es que <strong>no has guardado</strong>.</p>
+</div>
+</div>
+
+<h2>Negrita, cursiva, saltos y líneas</h2>
+
+<p>Dentro de un párrafo puedes marcar unas palabras, partirlo en líneas o separar partes con una raya.</p>
+
+<table>
+<tr><th>Etiqueta</th><th>Qué hace</th><th>¿Se cierra?</th></tr>
+<tr><td><code>&lt;strong&gt;</code></td><td>Palabras importantes: salen en <strong>negrita</strong>.</td><td>Sí: <code>&lt;/strong&gt;</code></td></tr>
+<tr><td><code>&lt;em&gt;</code></td><td>Palabras con énfasis: salen en <em>cursiva</em>.</td><td>Sí: <code>&lt;/em&gt;</code></td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td>Salto de línea <strong>dentro</strong> del mismo párrafo.</td><td>No</td></tr>
+<tr><td><code>&lt;hr&gt;</code></td><td>Una línea horizontal para separar partes.</td><td>No</td></tr>
+</table>
+
+<div class="probador" aria-label="Negrita, cursiva, saltos y líneas" data-alto="150">
+<textarea data-lengua="html">
+<p>El mob más peligroso es el <strong>creeper</strong>, porque <em>no hace ruido</em>.</p>
+<hr>
+<p>Bioma del desierto<br>3 aldeas<br>Peligro medio</p>
+</textarea>
+<ul class="probador__prueba">
+<li>Pon en negrita «Bioma del desierto».</li>
+<li>Borra el <code>&lt;/strong&gt;</code>. ¿Hasta dónde llega la negrita?</li>
+<li>Quita los <code>&lt;br&gt;</code>. ¿Qué pasa con las tres líneas?</li>
+</ul>
+</div>
+
+<div class="nota">🤔 Antes de seguir: en el código pulsas <kbd>Intro</kbd> en medio de un párrafo. ¿Sale en dos líneas en la página?</div>
+<details><summary>Ver respuesta</summary><p>No. El navegador <strong>no hace caso de los saltos de línea del código</strong>. Para partir una línea dentro del párrafo, <code>&lt;br&gt;</code>; para otro párrafo, otro <code>&lt;p&gt;</code>.</p></details>
+
+<h3>Actividad 1 — La noticia del torneo</h3>
+<p>En el VS Code de mentira, como en el de verdad: abre la página con Go Live y guarda con <kbd>Ctrl</kbd> + <kbd>S</kbd> cada vez que cambies algo.</p>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
+<li>La misión se comprueba al guardar. Si escribes y no guardas, no se marca nada.</li>
+</ul></div>
+<ol class="instr" start="1">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p></li>
+<li data-tipo="toca"><p class="instr__que">Abre la página en Chrome con Go Live</p><p>El botón ▶ Go Live, debajo del código.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Pon en negrita «gran final» con &lt;strong&gt;</p><p>Y guarda: <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Pon en cursiva «sin perder ningún partido» con &lt;em&gt;</p></li>
+<li data-tipo="teclea"><p class="instr__que">Pon «Pabellón municipal», «Jueves a las 17:00» y «Entrada gratis» en tres líneas, en el mismo párrafo</p><p>Con <code>&lt;br&gt;</code>.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Separa la firma con una línea &lt;hr&gt;</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 1 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-noticia" data-pregunta="1" aria-label="La noticia del torneo"></div>
+<p><strong>Comprobación observable:</strong> en Chrome, «gran final» sale en negrita, «sin perder ningún partido» en cursiva, el lugar y la hora en tres líneas y una raya encima de la firma.</p>
+
+<h2>Listas</h2>
+
+<p>Una lista son varias cosas una debajo de otra. Hay dos:</p>
+
+<table>
+<tr><th>Lista</th><th>Para qué</th><th>Sale con</th></tr>
+<tr><td><code>&lt;ul&gt;</code> … <code>&lt;/ul&gt;</code></td><td>Cosas <strong>sin orden</strong>: ingredientes, gustos…</td><td>Puntos ●</td></tr>
+<tr><td><code>&lt;ol&gt;</code> … <code>&lt;/ol&gt;</code></td><td>Cosas <strong>en orden</strong>: pasos, un ranking…</td><td>Números 1, 2, 3</td></tr>
+</table>
+
+<p>Dentro de las dos, <strong>cada cosa va en un <code>&lt;li&gt;</code></strong>:</p>
+
+<div class="probador" aria-label="Las dos listas" data-alto="200">
+<textarea data-lengua="html">
+<h2>Lo que le gusta a Toby</h2>
+<ul>
+    <li>Correr</li>
+    <li>Comer</li>
+    <li>Dormir en el sofá</li>
+</ul>
+<h2>Cómo bañarlo</h2>
+<ol>
+    <li>Llena la bañera.</li>
+    <li>Cógelo fuerte.</li>
+    <li>Sécalo con una toalla.</li>
+</ol>
+</textarea>
+<ul class="probador__prueba">
+<li>Añade un cuarto <code>&lt;li&gt;</code> a la primera lista.</li>
+<li>Cambia <code>ul</code> por <code>ol</code> (arriba y abajo). ¿Qué pasa con los puntos?</li>
+<li>Cambia de sitio dos pasos. ¿Los números se mueven con ellos?</li>
+</ul>
+</div>
+
+<div class="nota">⚠️ Dentro de <code>&lt;ul&gt;</code> y <code>&lt;ol&gt;</code> solo van <code>&lt;li&gt;</code>. El título de la lista va <strong>antes</strong>, fuera de ella, en un <code>&lt;h2&gt;</code>. Y los números <strong>no los escribes tú</strong>: los pone el navegador.</div>
+
+<h3>Actividad 2 — El bocadillo</h3>
+<p>Hoy Chrome ya está abierto. Escribe las dos listas y guarda.</p>
+<ol class="instr" start="8">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p></li>
+<li data-tipo="teclea"><p class="instr__que">Debajo de «Qué necesitas», escribe una lista con viñetas &lt;ul&gt; de 4 ingredientes</p></li>
+<li data-tipo="teclea"><p class="instr__que">Debajo de «Pasos», escribe una lista numerada &lt;ol&gt; de 4 pasos</p></li>
+<li data-tipo="mira"><p class="instr__que">Comprueba que los números de los pasos no los escribes tú</p><p>Si salen dos veces («1. 1.»), bórralos del código.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 4 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-bocadillo" data-pregunta="4" aria-label="El bocadillo"></div>
+<p><strong>Comprobación observable:</strong> cuatro ingredientes con puntos y cuatro pasos con 1, 2, 3 y 4 delante.</p>
+
+<h2>Imágenes</h2>
+
+<p>Una imagen es un archivo aparte (<code>toby.jpg</code>). La página no la lleva dentro: dice <strong>dónde está</strong> con la etiqueta <code>&lt;img&gt;</code>.</p>
+
+<pre translate="no"><code><span class="et">&lt;img</span> <span class="at">src</span>=<span class="ca">"img/toby.jpg"</span> <span class="at">alt</span>=<span class="ca">"Un perro marrón tumbado en el sofá"</span><span class="et">&gt;</span></code></pre>
+
+<ul>
+<li><code>&lt;img&gt;</code> <strong>no se cierra</strong>: no existe <code>&lt;/img&gt;</code>.</li>
+<li><code>src</code> es la <strong>ruta</strong>: dónde está la imagen.</li>
+<li><code>alt</code> dice con palabras <strong>lo que se ve</strong>. Lo leen los programas para personas ciegas, y sale si la imagen no carga. Siempre se pone.</li>
+</ul>
+
+<p><code>src</code> y <code>alt</code> son <strong>atributos</strong>: datos que van dentro de la etiqueta, con la forma <code>nombre="valor"</code>.</p>
+
+<h3>La ruta: el camino hasta la imagen</h3>
+
+<p>Las imágenes se guardan en una carpeta <code>img</code>, al lado de la página:</p>
+
+<pre translate="no"><code>mi-web/
+├── index.html
+└── img/
+    ├── tierra.png
+    └── luna.png</code></pre>
+
+<p>Desde <code>index.html</code>, la ruta es <code>img/tierra.png</code>: la carpeta, una barra <code>/</code> y el nombre del archivo.</p>
+
+<table>
+<tr><th>Escribes</th><th>Qué pasa</th></tr>
+<tr><td><code>src="img/tierra.png"</code></td><td>✅ Se ve.</td></tr>
+<tr><td><code>src="tierra.png"</code></td><td>❌ Falta la carpeta: la busca al lado de la página y no está.</td></tr>
+<tr><td><code>src="img/Tierra.png"</code></td><td>❌ Mayúscula de más: tiene que ser <strong>letra a letra</strong>.</td></tr>
+<tr><td><code>src="img/tierra.jpg"</code></td><td>❌ La extensión también cuenta: es <code>.png</code>.</td></tr>
+</table>
+
+<p>Rómpelo tú. Esta página está al lado de una carpeta <code>img</code> con <code>tierra.png</code> y <code>luna.png</code>:</p>
+
+<div class="probador" aria-label="Rutas de imágenes" data-base="data/proyecto/proy-html/img/proy-s03/probador/" data-alto="120">
+<textarea data-lengua="html">
+<h2>La Tierra</h2>
+<img src="img/tierra.png" alt="La Tierra vista desde el espacio">
+</textarea>
+<ul class="probador__prueba">
+<li>Cambia <code>tierra</code> por <code>luna</code>.</li>
+<li>Borra <code>img/</code>. ¿Qué sale en lugar de la imagen?</li>
+<li>Escribe <code>Tierra</code> con mayúscula. Después, <code>.jpg</code> en lugar de <code>.png</code>.</li>
+</ul>
+</div>
+
+<div class="nota">🤔 Antes de seguir: la imagen no sale y en su lugar sale el texto del <code>alt</code>. ¿Qué miras primero?</div>
+<details><summary>Ver respuesta</summary><p>La <strong>ruta</strong> del <code>src</code>, letra a letra: la carpeta, la barra, el nombre, las mayúsculas y la extensión. Compárala con el nombre del archivo de verdad.</p></details>
+
+<h3>Actividad 3 — Las fotos de Toby</h3>
+<p>La foto de Toby no sale. Arréglala y pon la de la pelota. Con <strong>F12 → Red</strong> ves qué archivos ha pedido la página: <code>200</code> = encontrado, <code>404</code> = no existe.</p>
+<ol class="instr" start="13">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p></li>
+<li data-tipo="teclea"><p class="instr__que">Haz que salga la foto de Toby</p><p>Mira en el EXPLORER en qué carpeta está.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Ponle un alt que diga lo que se ve</p><p>Tres palabras o más.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Debajo de «Su juguete favorito», pon la foto de la pelota, con su alt</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 6 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-fotos-toby" data-pregunta="6" aria-label="Las fotos de Toby"></div>
+<p><strong>Comprobación observable:</strong> salen las dos imágenes y en F12 → Red las dos dan <code>200</code>.</p>
+
+<h3>Actividad 4 — Haz esta página</h3>
+<p>Como en el examen: escribe el código para que salga igual. La pestaña dice «Batido» y la foto está en <code>img/batido.jpg</code>.</p>
+
+<div class="salida" translate="no">
+<p style="font-size:2em;font-weight:bold;margin:0.3em 0">Batido de plátano</p>
+<p style="display:inline-block;padding:1.2em 2em;border:2px dashed currentColor;margin:0">🍌🥛 foto del batido</p>
+<p>Se hace en <strong>5 minutos</strong>.</p>
+<p style="font-size:1.5em;font-weight:bold;margin:0.4em 0">Ingredientes</p>
+<ul><li>Un plátano</li><li>Un vaso de leche</li><li>Una cucharada de miel</li></ul>
+<p style="font-size:1.5em;font-weight:bold;margin:0.4em 0">Pasos</p>
+<ol><li>Pela el plátano.</li><li>Ponlo todo en la batidora.</li><li>Bátelo un minuto.</li></ol>
+</div>
+<p class="pie-figura">La página que tienes que hacer.</p>
+
+<details><summary>Pista: el orden</summary>
+<p>De arriba abajo: <code>h1</code>, <code>img</code>, <code>p</code> (con un <code>strong</code> dentro), <code>h2</code>, <code>ul</code>, <code>h2</code>, <code>ol</code>. Guarda después de cada cosa y compara.</p>
+</details>
+
+<ol class="instr" start="18">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe el título «Batido de plátano» y cambia la pestaña a «Batido»</p></li>
+<li data-tipo="teclea"><p class="instr__que">Pon la foto del batido, con su alt</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe el párrafo con «5 minutos» en negrita</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe los ingredientes con viñetas y los pasos con números</p><p>Cada lista debajo de su <code>&lt;h2&gt;</code>.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Pregunta 7 del campus</p><p>Se puntúa sola con los puntos de la misión que tengas hechos.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="html-copia-batido" data-pregunta="7" aria-label="Haz la página del batido"></div>
+<p><strong>Comprobación observable:</strong> tu página tiene lo mismo y en el mismo orden que la de arriba.</p>
+
+<div class="papel">
+<p class="papel__titulo">Sesión 2 · 7 preguntas obligatorias — en el campus</p>
+<ol>
+<li><strong>(Actividad 1)</strong> La noticia del torneo. Se puntúa sola.</li>
+<li>Cambias el código, miras Chrome y no ha cambiado nada. ¿Qué es lo más probable que hayas olvidado? ¿Cómo lo arreglas?</li>
+<li>¿Qué diferencia hay entre <code>&lt;br&gt;</code> y empezar otro <code>&lt;p&gt;</code>?</li>
+<li><strong>(Actividad 2)</strong> El bocadillo. Se puntúa sola.</li>
+<li>Escribe el código de una lista numerada con tres pasos para hacer un cola cao.</li>
+<li><strong>(Actividad 3)</strong> Las fotos de Toby. Se puntúa sola.</li>
+<li><strong>(Actividad 4)</strong> Haz la página del batido. Se puntúa sola.</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 2 · Sube nota</p>
+<p>Solo cuentan si tienes hechas las 7 obligatorias. Siguen la numeración: empiezan en la 8.</p>
+<ol start="8">
+<li>La imagen está en la carpeta <code>img</code> y se llama <code>Gato.PNG</code>. Escribe la etiqueta <code>&lt;img&gt;</code> entera para que salga, con un buen <code>alt</code>.</li>
+<li>¿Para qué sirve el <code>alt</code> de una imagen? Di dos cosas.</li>
+</ol>
+</div>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Las cuatro actividades con «¡Misión cumplida!».</li>
+<li>Las 7 preguntas contestadas y entregadas en el campus.</li>
+</ul>
+<p>La próxima sesión ya trabajas en <strong>VS Code de verdad</strong>, en tu ordenador.</p>
