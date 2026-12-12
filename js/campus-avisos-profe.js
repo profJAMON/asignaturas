@@ -7,6 +7,10 @@
    · Ventana estilo Mail (04/12/2026): buzones «Próximos», «Ya
      pasados» y por asignatura; lista; y el aviso abierto con «Visto
      por 7 de 9», quién lo ha visto y quién no. Se pueden borrar.
+   · Para quién (12/12/2026): «Todo el grupo» o «Algunos alumnos»,
+     marcados en un desplegable con los alumnos de la asignatura y
+     el grupo elegidos. Tabla avisos_para (supabase/17-avisos-
+     alumnos.sql): cada alumno solo ve los post-its que le tocan.
    · Tablas en supabase/06-avisos.sql. Nombres de alumnos: solo los
      ve el profesor (RLS) y se pintan con textContent.
    ============================================================ */
@@ -38,6 +42,46 @@
 
   /* ---------- Formulario ---------- */
   function tipo() { return document.querySelector('input[name="tipo"]:checked').value; }
+  function algunos() { return document.querySelector('input[name="para"]:checked').value === 'algunos'; }
+  const marcados = new Set();   // correos marcados en «Algunos alumnos»
+  let hayTablaPara = true;      // false si falta ejecutar 17-avisos-alumnos.sql
+
+  /* Alumnos que puede elegir: los de la asignatura y el grupo del formulario. */
+  function candidatos() {
+    return destinatarios({ asignatura_id: $('asignatura').value || null, grupo_id: $('grupo').value || null })
+      .slice().sort((x, y) => (x.grupo_id || '').localeCompare(y.grupo_id || '') || x.nombre.localeCompare(y.nombre, 'es'));
+  }
+  function pintarAlumnos() {
+    $('alumnos-caja').hidden = !algunos();
+    const lista = candidatos();
+    const validos = new Set(lista.map(a => a.correo));
+    [...marcados].forEach(c => { if (!validos.has(c)) marcados.delete(c); });
+    const caja = $('alumnos-lista');
+    caja.textContent = '';
+    if (!lista.length) caja.appendChild(el('p', '', 'No hay alumnos en esa asignatura y grupo.'));
+    let grupo = null;
+    const varios = !$('grupo').value;
+    lista.forEach(al => {
+      if (varios && al.grupo_id !== grupo) { grupo = al.grupo_id; caja.appendChild(el('h3', '', nombreGrupo[grupo] || grupo || 'Sin grupo')); }
+      const l = el('label');
+      const c = el('input');
+      c.type = 'checkbox';
+      c.value = al.correo;
+      c.checked = marcados.has(al.correo);
+      c.addEventListener('change', () => { if (c.checked) marcados.add(al.correo); else marcados.delete(al.correo); resumenAlumnos(); });
+      l.append(c, el('span', '', al.nombre));
+      caja.appendChild(l);
+    });
+    resumenAlumnos();
+  }
+  function resumenAlumnos() {
+    const n = marcados.size;
+    $('alumnos-resumen').textContent = n ? (n === 1 ? '1 alumno marcado' : n + ' alumnos marcados') : 'Elige los alumnos';
+  }
+  document.querySelectorAll('input[name="para"]').forEach(r => r.addEventListener('change', pintarAlumnos));
+  $('asignatura').addEventListener('change', pintarAlumnos);
+  $('grupo').addEventListener('change', pintarAlumnos);
+
   function leerForm() {
     return {
       id: 'prueba',
@@ -47,7 +91,8 @@
       dia: $('dia').value || HOY,
       desde: $('desde').value || HOY,
       titulo: $('titulo').value.trim() || ($('titulo').placeholder),
-      texto: $('texto').value.trim()
+      texto: $('texto').value.trim(),
+      personal: algunos()
     };
   }
   function previa() {
@@ -69,12 +114,23 @@
     if (!$('dia').value) { avisar('Falta el día.', 'error'); $('dia').focus(); return; }
     if (a.dia < HOY) { avisar('Ese día ya ha pasado.', 'error'); $('dia').focus(); return; }
     if (a.desde > a.dia) { avisar('«Sale a partir del» no puede ser después del día.', 'error'); $('desde').focus(); return; }
+    if (a.personal && !hayTablaPara) { avisar('Para elegir alumnos, falta ejecutar supabase/17-avisos-alumnos.sql en Supabase.', 'error'); return; }
+    if (a.personal && !marcados.size) { avisar('Marca al menos un alumno.', 'error'); $('alumnos-caja').open = true; return; }
     $('publicar').disabled = true;
     try {
       delete a.id;
-      const r = await sb.from('avisos').insert(a);
+      if (!a.personal) delete a.personal;   // así funciona aunque no se haya ejecutado el 17
+      const r = await sb.from('avisos').insert(a).select('id').single();
       if (r.error) throw r.error;
+      if (a.personal) {
+        /* Mientras no hay filas en avisos_para, nadie lo ve: es seguro hacerlo en dos pasos. */
+        const p = await sb.from('avisos_para').insert([...marcados].map(correo => ({ aviso_id: r.data.id, correo })));
+        if (p.error) { await sb.from('avisos').delete().eq('id', r.data.id); throw p.error; }
+      }
       $('titulo').value = ''; $('texto').value = '';
+      marcados.clear();
+      document.querySelector('input[name="para"][value="todos"]').checked = true;
+      pintarAlumnos();
       previa();
       avisar('Aviso publicado.', 'ok');
       abierto = null; buzon = 'proximos';
@@ -88,6 +144,7 @@
 
   /* ---------- Para quién es ---------- */
   function destinatarios(a) {
+    if (a.personal && a.id !== undefined && paraDe[a.id]) return datos.alumnos.filter(al => paraDe[a.id].has(al.correo));
     return datos.alumnos.filter(al =>
       (!a.grupo_id || al.grupo_id === a.grupo_id) &&
       (!a.asignatura_id || datos.matriculas.some(m => m.correo === al.correo && m.asignatura_id === a.asignatura_id))
@@ -99,15 +156,19 @@
      la lista en medio y, a la derecha, el aviso abierto con
      «Visto por N de M» y quién lo ha visto, o el formulario. */
   const COLOR = { instalaciones: 'mac-c-instalaciones', operaciones: 'mac-c-operaciones', proyecto: 'mac-c-proyecto' };
-  let todos = [], vistos = {}, buzon = 'proximos', abierto = null;
+  let todos = [], vistos = {}, paraDe = {}, buzon = 'proximos', abierto = null;
 
   async function pintarLista() {
-    const [av, vi] = await Promise.all([
+    const [av, vi, pa] = await Promise.all([
       sb.from('avisos').select('*').order('dia'),
-      sb.from('avisos_vistos').select('aviso_id, correo')
+      sb.from('avisos_vistos').select('aviso_id, correo'),
+      sb.from('avisos_para').select('aviso_id, correo')
     ]);
     if (av.error) throw av.error;
     if (vi.error) throw vi.error;
+    hayTablaPara = !pa.error;
+    paraDe = {};
+    (pa.data || []).forEach(p => { (paraDe[p.aviso_id] = paraDe[p.aviso_id] || new Set()).add(p.correo); });
     vistos = {};
     vi.data.forEach(v => { (vistos[v.aviso_id] = vistos[v.aviso_id] || new Set()).add(v.correo); });
     todos = av.data;
@@ -152,6 +213,11 @@
     return { quien, vis, n: quien.filter(al => vis.has(al.correo)).length };
   }
   function paraQuien(a) {
+    if (a.personal) {
+      const n = destinatarios(a).map(al => String(al.nombre).split(/\s+/)[0]);
+      return (a.asignatura_id ? (nombreAsig[a.asignatura_id] || a.asignatura_id) + ' · ' : '') +
+        'Solo para ' + (n.length > 3 ? n.slice(0, 3).join(', ') + ' y ' + (n.length - 3) + ' más' : n.join(', ') || 'nadie');
+    }
     return [a.asignatura_id ? (nombreAsig[a.asignatura_id] || a.asignatura_id) : 'Todas las asignaturas',
       a.grupo_id ? (nombreGrupo[a.grupo_id] || a.grupo_id) : 'todos los grupos'].join(' · ');
   }
@@ -258,6 +324,7 @@
     gr.data.forEach(g => { nombreGrupo[g.id] = g.nombre; $('grupo').appendChild(Object.assign(el('option', '', g.nombre), { value: g.id })); });
     $('desde').value = HOY;
     previa();
+    pintarAlumnos();
     await pintarLista();
     $('contenido').hidden = false;
     avisar('');

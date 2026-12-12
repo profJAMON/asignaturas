@@ -37,6 +37,7 @@ Mientras `js/campus-config.js` esté vacío, el campus está apagado y la web fu
 
 - Ejecutar `06-avisos.sql` una vez (SQL Editor → Run). Crea `avisos` y `avisos_vistos`.
 - El profesor los pone en `avisos.html` (enlace «Avisos» en la barra). Examen (post-it amarillo) o aviso (azul); asignatura y grupo vacíos = para todos; «Sale a partir del» para dejarlo preparado.
+- **Para algunos alumnos (12/12/2026):** ejecutar `17-avisos-alumnos.sql` una vez (después del 06) y sustituir `copia-drive` en **Copia campus** por el nuevo. En el formulario, «Para quién»: «Todo el grupo» o «Algunos alumnos» (se marcan en un desplegable con los alumnos de la asignatura y grupo elegidos). Cada alumno solo ve los post-its que le tocan y no sabe a quién más le han salido.
 - Al alumno le tapa la pantalla (portada, sesiones y calendario) hasta que pulsa «Vale»; después sigue en pequeño en la portada hasta que pasa el día. El profesor ve «lo han visto 7 de 9» y quién falta.
 - Copia semanal: `copia-drive.gs` ya incluye las dos tablas; en el proyecto de Apps Script hay que cambiar la línea `TABLAS` igual.
 

@@ -139,7 +139,7 @@
     const [e, n, av, vi, li, ma] = await Promise.all([
       sb.from('entregas').select('correo, asignatura_id, sesion_id'),
       sb.from('notas').select('correo, sesion_id, nota, enviada'),
-      sb.from('avisos').select('id, tipo, asignatura_id, grupo_id, titulo, dia').gte('dia', HOY).order('dia').limit(1),
+      sb.from('avisos').select('*').gte('dia', HOY).order('dia').limit(1),
       sb.from('avisos_vistos').select('aviso_id, correo'),
       sb.from('lista_clase').select('correo, rol, grupo_id'),
       sb.from('matriculas').select('correo, asignatura_id')
@@ -163,7 +163,13 @@
     caja.appendChild(cifra(String(sinEnviar), sinEnviar === 1 ? 'nota puesta sin enviar' : 'notas puestas sin enviar', 'revisar.html'));
     const a = av && !av.error && av.data[0];
     if (a) {
-      const alumnos = (li.data || []).filter(x => x.rol === 'alumno' &&
+      /* Post-it solo para algunos (17-avisos-alumnos.sql): cuentan solo esos. */
+      let solo = null;
+      if (a.personal) {
+        const pa = await sb.from('avisos_para').select('correo').eq('aviso_id', a.id);
+        if (!pa.error) solo = new Set(pa.data.map(x => x.correo));
+      }
+      const alumnos = (li.data || []).filter(x => x.rol === 'alumno' && (!solo || solo.has(x.correo)) &&
         (!a.grupo_id || x.grupo_id === a.grupo_id) &&
         (!a.asignatura_id || (ma.data || []).some(m => m.correo === x.correo && m.asignatura_id === a.asignatura_id)));
       const vistos = new Set((vi.data || []).filter(v => v.aviso_id === a.id && alumnos.some(x => x.correo === v.correo)).map(v => v.correo));

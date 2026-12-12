@@ -10171,3 +10171,15 @@ a.panel-chip:hover { text-decoration: underline; }
    y en el móvil los MB de «Reducir C:» se partían en tres líneas. */
 .leccion .isim--uefi .isim__ayuda, .leccion .isim--grub .isim__ayuda { color: var(--bios-texto); }
 .isim__req td:last-child { white-space: nowrap; }
+
+/* Campus: post-it para algunos alumnos (avisos.html, 12/12/2026).
+   Desplegable con casillas de los alumnos del grupo elegido. */
+.campus-avisos__alumnos { border: 1px solid var(--mac-borde, var(--border)); border-radius: 10px; background: var(--mac-campo, var(--bg)); color: var(--mac-texto, var(--text)); }
+.campus-avisos__alumnos[hidden] { display: none; }
+.campus-avisos__alumnos summary { cursor: pointer; padding: 0.6rem 0.8rem; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.campus-avisos__alumnos[open] summary { border-bottom: 1px solid var(--mac-borde, var(--border)); }
+.campus-avisos__alumnos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 0.2rem 0.6rem; padding: 0.5rem 0.8rem 0.7rem; max-height: 260px; overflow-y: auto; }
+.campus-avisos__alumnos-lista h3 { grid-column: 1 / -1; margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--mac-dim, var(--text-dim)); }
+.campus-avisos__alumnos-lista label { display: flex; gap: 0.5rem; align-items: center; min-height: 36px; font-weight: 500; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.mac-leer .campus-form .campus-avisos__alumnos-lista input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent-warm); flex: none; }
+.campus-avisos__alumnos-lista p { grid-column: 1 / -1; margin: 0.3rem 0; color: var(--mac-dim, var(--text-dim)); }

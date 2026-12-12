@@ -69,6 +69,15 @@
           <label>Asignatura<select id="asignatura"><option value="">Todas</option></select></label>
           <label>Grupo<select id="grupo"><option value="">Todos</option></select></label>
         </div>
+        <fieldset class="campus-avisos__tipo" id="para">
+          <legend>Para quién</legend>
+          <label><input type="radio" name="para" value="todos" checked> Todo el grupo</label>
+          <label><input type="radio" name="para" value="algunos"> Algunos alumnos</label>
+        </fieldset>
+        <details class="campus-avisos__alumnos" id="alumnos-caja" hidden open>
+          <summary id="alumnos-resumen">Elige los alumnos</summary>
+          <div id="alumnos-lista" class="campus-avisos__alumnos-lista"></div>
+        </details>
         <div class="campus-avisos__dos">
           <label><span id="etq-dia">Día del examen</span><input id="dia" type="date" required></label>
           <label>Sale a partir del<input id="desde" type="date" required></label>
