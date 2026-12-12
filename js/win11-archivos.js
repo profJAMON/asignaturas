@@ -89,6 +89,9 @@
   function rutaReal(n) {
     if (!n || n.raiz) return 'Este equipo';
     if (n.papelera) return 'Papelera de reciclaje';
+    if (n.red) return 'Red';
+    const cr = cadena(n), ir = cr.findIndex(x => x.red);
+    if (ir !== -1) return '\\\\' + cr.slice(ir + 1).map(x => x.n).join('\\');
     const c = cadena(n).filter(x => !x.raiz);
     return c[0].n + '\\' + c.slice(1).map(x => x.n).join('\\');
   }
@@ -99,6 +102,19 @@
     const ctx = W.ctx;
     const raiz = enlazar(op.fs);
     const PAPELERA = { n: 'Papelera de reciclaje', carpeta: true, papelera: true, hijos: [] };
+    /* Red (12/12/2026, Operaciones U8): op.red = { equipos: [carpeta('RECEPCION', [recursos…], { pc: true })],
+       descubrir() → true si se ven los equipos, activar(privada) }. Un recurso compartido es una
+       carpeta con recurso: true, permisoRed: 'leer' | 'cambiar' y, si pide contraseña, credencial: { u, c }. */
+    const RED = op.red ? enlazar({ n: 'Red', carpeta: true, red: true, hijos: op.red.equipos || [] }) : null;
+    const enRed = n => !!n && cadena(n).some(x => x.red);
+    const recursoDe = n => cadena(n).find(x => x.recurso) || null;
+    const sinPermisoRed = n => { const r = recursoDe(n); return !!r && r.permisoRed !== 'cambiar' && r.permisoRed !== 'control'; };
+    const descubre = () => !!(op.red && (!op.red.descubrir || op.red.descubrir()));
+    function denegadoRed(n, que) {
+      W.dialogo({ titulo: 'Acceso denegado a la carpeta', icono: 'error', texto: ['Necesitas permiso para realizar esta acción.', `Solicita permiso de la carpeta compartida ${rutaReal(recursoDe(n))} para realizar cambios.`] });
+      ctx.apunta(`Intentar ${que} en ${rutaReal(n)}: acceso denegado.`);
+      fs('error', { error: 'permiso-red', nodo: n, que });
+    }
     const exploradores = [];
     let port = null;          // portapapeles: { nodos, cortar }
     const deshacer = [];
@@ -116,15 +132,16 @@
     const carpetaUsuario = sub => buscar(usuarioRuta.concat(sub ? [sub] : []));
     const escritorioNodo = () => carpetaUsuario('Desktop');
     const visto = n => {
-      if (n.papelera) return n.n;
+      if (n.papelera || n.red || n.pc) return n.n;
+      if (n.unidad && n.redDe) return `${n.etiqueta} (${n.n})`;
       if (n.unidad) return `${n.etiqueta || 'Unidad'} (${n.n})`;
       if (VISTA[n.n] && n._p && (n._p.n === 'Users' || (n._p._p && n._p._p.n === 'Users') || n._p.unidad)) return VISTA[n.n];
       if (n.carpeta || W.est.verExt || !/\.[^.]+$/.test(n.n)) return n.n;
       return n.n.replace(/\.[^.]+$/, '');
     };
-    const iconoDe = n => n.papelera ? (n.hijos.length ? 'papelera-llena' : 'papelera') : n.unidad ? (n.usb ? 'usb' : n.sistema ? 'sistema' : 'disco') : n.raiz ? 'equipo'
-      : n.acceso ? iconoDe(destinoDe(n) || { n: '' }) : n.carpeta ? 'carpeta' : (ICONO_EXT[ext(n.n)] || 'documento');
-    const tipoDe = n => n.unidad ? (n.usb ? 'Unidad USB' : 'Disco local') : n.acceso ? 'Acceso directo' : n.carpeta ? 'Carpeta de archivos' : (TIPO_EXT[ext(n.n)] || 'Archivo ' + ext(n.n).toUpperCase());
+    const iconoDe = n => n.papelera ? (n.hijos.length ? 'papelera-llena' : 'papelera') : n.red ? 'red' : n.pc ? 'equipo' : n.unidad && n.redDe ? 'unidad-red' : n.unidad ? (n.usb ? 'usb' : n.sistema ? 'sistema' : 'disco') : n.raiz ? 'equipo'
+      : n.accesoRed ? 'carpeta' : n.acceso ? iconoDe(destinoDe(n) || { n: '' }) : n.carpeta ? 'carpeta' : (ICONO_EXT[ext(n.n)] || 'documento');
+    const tipoDe = n => n.pc ? 'Equipo' : n.recurso ? 'Carpeta compartida' : n.unidad && n.redDe ? 'Unidad de red' : n.unidad ? (n.usb ? 'Unidad USB' : 'Disco local') : n.acceso ? 'Acceso directo' : n.carpeta ? 'Carpeta de archivos' : (TIPO_EXT[ext(n.n)] || 'Archivo ' + ext(n.n).toUpperCase());
     function destinoDe(n) { if (!n.acceso) return null; const d = buscar(n.acceso); return d && !d.expulsado ? d : null; }
     const fs = (tipo, d) => { W.emit('fs', Object.assign({ tipo }, d || {})); };
     function cambio() { repintar(); W.emit('cambio', {}); }
@@ -162,6 +179,10 @@
     function meter(dest, nodos, cortar, origen) {
       if (dest.papelera) { eliminar(nodos); return true; }
       if (dest.raiz) { W.aviso('No se pueden guardar archivos directamente en «Este equipo». Entra en una unidad o carpeta.', 'cuidado'); return false; }
+      if (dest.red || dest.pc) { W.aviso('Aquí no se pueden guardar archivos: entra en una de sus carpetas compartidas.', 'cuidado'); return false; }
+      if (dest.redDe) dest = dest.redDe;
+      if (enRed(dest) && sinPermisoRed(dest)) { denegadoRed(dest, nodos.length === 1 ? `guardar «${nodos[0].n}»` : 'guardar archivos'); return false; }
+      if (cortar === true && nodos.some(n => enRed(n) && sinPermisoRed(n))) { denegadoRed(nodos[0]._p, `mover «${nodos[0].n}»`); return false; }
       if (nodos.some(n => n === dest || cadena(dest).indexOf(n) !== -1)) { W.dialogo({ titulo: 'Interrumpir acción', icono: 'error', texto: 'La carpeta de destino es una subcarpeta de la carpeta de origen.' }); return false; }
       const u = unidadDe(dest);
       if (cortar === 'auto') cortar = nodos.every(n => unidadDe(n) === u);
@@ -205,9 +226,10 @@
       if (!mover) { const u = unidadDe(p); if (u && !p.papelera) u.libre += peso(n); }
     }
     function eliminar(nodos, permanente) {
-      nodos = nodos.filter(n => !n.unidad && !n.raiz && !n.papelera);
+      nodos = nodos.filter(n => !n.unidad && !n.raiz && !n.papelera && !n.red && !n.pc && !n.recurso);
       if (!nodos.length) return;
-      const enUsb = nodos.some(n => { const u = unidadDe(n); return u && u.usb; });
+      if (nodos.some(n => enRed(n) && sinPermisoRed(n))) { denegadoRed(nodos[0]._p, `eliminar «${nodos[0].n}»`); return; }
+      const enUsb = nodos.some(n => { const u = unidadDe(n); return (u && u.usb) || enRed(n); });
       const enPapelera = nodos.some(n => n._p && n._p.papelera);
       if (nodos.some(n => n.soloLectura) && !permanente) { /* Windows avisa al borrar uno de solo lectura */
         W.dialogo({ titulo: 'Eliminar archivo', icono: 'aviso', texto: [`«${nodos.find(n => n.soloLectura).n}» es de solo lectura.`, '¿Seguro que quieres moverlo a la Papelera de reciclaje?'], botones: [{ t: 'Sí', primario: true, f: () => { nodos.forEach(n => { n.soloLectura = false; }); hacer(); nodos.forEach(n => { n.soloLectura = true; }); } }, { t: 'No' }] });
@@ -268,6 +290,8 @@
       } }, { t: 'No' }] });
     }
     function nueva(dest, tipo, E) {
+      if (dest.red || dest.pc) return null;
+      if (enRed(dest) && sinPermisoRed(dest)) { denegadoRed(dest, tipo === 'txt' ? 'crear un documento' : 'crear una carpeta'); return null; }
       const base = tipo === 'txt' ? 'Nuevo documento de texto.txt' : 'Nueva carpeta';
       const nombre = nombreLibre(dest, base).replace(' - copia', ' ').replace(/\s+\(/, ' (');
       const n = tipo === 'txt' ? archivo(nombre, 0, { contenido: '' }) : carpeta(nombre);
@@ -293,6 +317,8 @@
     function renombrarNodo(n, nuevo) {
       nuevo = nuevo.trim();
       if (!nuevo || nuevo === n.n) return true;
+      if (n.red || n.pc || n.recurso) return false;
+      if (enRed(n) && sinPermisoRed(n)) { denegadoRed(n._p, `cambiar el nombre de «${n.n}»`); return false; }
       if (/[\\/:*?"<>|]/.test(nuevo)) { W.dialogo({ titulo: 'Cambiar nombre', icono: 'error', texto: 'Un nombre de archivo no puede contener ninguno de estos caracteres: \\ / : * ? " < > |' }); return false; }
       if (n._p && n._p.hijos.some(x => x !== n && x.n.toLowerCase() === nuevo.toLowerCase())) { W.dialogo({ titulo: 'Cambiar nombre', icono: 'error', texto: `Ya hay un elemento llamado «${nuevo}» en esta ubicación.` }); return false; }
       if (n.unidad) { const v = n.etiqueta; n.etiqueta = nuevo; ctx.apunta(`Cambiar el nombre de la unidad ${n.n}: «${v}» → «${nuevo}».`); fs('renombrar', { nodo: n, antes: v }); cambio(); return true; }
@@ -314,6 +340,9 @@
 
     /* ---- abrir ---- */
     function abrirNodo(n, E, nuevaVentana) {
+      if (n.redDe) { fs('abrir', { nodo: n }); return abrirNodo(n.redDe, E, nuevaVentana); }
+      if (n.accesoRed) { ctx.apunta(`Abrir el acceso directo «${n.n}»: lleva a ${rutaReal(n.accesoRed)}.`); return abrirNodo(n.accesoRed, null, true); }
+      if (n.carpeta && pideClave(n)) { pedirClave(recursoDe(n), () => abrirNodo(n, E, nuevaVentana)); return; }
       if (n.acceso) {
         const d = destinoDe(n);
         fs('abrir', { nodo: n, acceso: true, destino: d });
@@ -578,6 +607,22 @@
         W.menu(x, y, [{ t: 'Abrir', f: () => abrirNodo(n) }, { t: 'Vaciar Papelera de reciclaje', icono: 'eliminar', off: !PAPELERA.hijos.length, f: vaciar }, { sep: true }, { t: 'Crear acceso directo', icono: 'acceso', off: true }]);
         return;
       }
+      if (n.red || n.pc) {
+        W.menu(x, y, [{ t: 'Abrir', f: () => abrirNodo(n, E) }, { t: 'Abrir en una ventana nueva', f: () => abrirNodo(n, E, true) }, { sep: true }, { t: 'Conectar a unidad de red…', icono: 'unidad-red', f: () => conectarUnidad(n.pc ? rutaReal(n) + '\\' : '') }]);
+        return;
+      }
+      if (n.recurso) {
+        W.menu(x, y, [{ t: 'Abrir', f: () => abrirNodo(n, E) }, { t: 'Abrir en una ventana nueva', f: () => abrirNodo(n, E, true) }, { sep: true },
+          { t: 'Conectar a unidad de red…', icono: 'unidad-red', f: () => conectarUnidad(rutaReal(n)) },
+          { t: 'Copiar como ruta de acceso', atajo: 'Ctrl+Shift+C', f: () => { ctx.apunta(`Copiar como ruta: "${rutaReal(n)}".`); W.notificacion('Ruta copiada', rutaReal(n), 'copiar'); fs('ruta-copiada', { nodo: n }); } },
+          { t: 'Crear acceso directo', icono: 'acceso', f: () => crearAccesoRed(n) },
+          { sep: true }, { t: 'Propiedades', icono: 'propiedades', f: () => propiedades(n) }]);
+        return;
+      }
+      if (n.unidad && n.redDe) {
+        W.menu(x, y, [{ t: 'Abrir', f: () => abrirNodo(n, E) }, { t: 'Abrir en una ventana nueva', f: () => abrirNodo(n, E, true) }, { sep: true }, { t: 'Desconectar', icono: 'expulsar', f: () => desconectar(n) }]);
+        return;
+      }
       if (n.unidad) {
         W.menu(x, y, [
           { t: 'Abrir', f: () => abrirNodo(n, E) },
@@ -715,7 +760,7 @@
     W.iconosEscritorio = () => {
       const esc = escritorioNodo();
       const lista = [{ n: 'Papelera de reciclaje', icono: PAPELERA.hijos.length ? 'papelera-llena' : 'papelera', nodo: PAPELERA }];
-      (esc ? esc.hijos : []).filter(h => !h.oculto || W.est.verOcultos).forEach(h => lista.push({ n: visto(h), icono: iconoDe(h), acceso: !!h.acceso, nodo: h, oculto: h.oculto }));
+      (esc ? esc.hijos : []).filter(h => !h.oculto || W.est.verOcultos).forEach(h => lista.push({ n: visto(h), icono: iconoDe(h), acceso: !!(h.acceso || h.accesoRed), nodo: h, oculto: h.oculto }));
       return lista.map(it => Object.assign(it, {
         elegido: it.nodo === elegidoEsc,
         elegir: () => { elegidoEsc = it.nodo; },
@@ -748,7 +793,7 @@
       if (!n.carpeta && /\./.test(n.n)) i.setSelectionRange(0, n.n.lastIndexOf('.')); else i.select();
       let hecho = false;
       const fin = ok => { if (hecho) return; hecho = true; if (ok) renombrarNodo(n, i.value); W.pintarIconos(); };
-      i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); });
+      i.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); });
       i.addEventListener('blur', () => fin(true));
       i.addEventListener('click', e => e.stopPropagation());
     }
@@ -858,9 +903,13 @@
         let hecho = false;
         const fin = ir => {
           if (hecho) return; hecho = true;
+          const valor = i.value;
+          i.remove(); // vuelve la barra de migas al repintar
           if (ir) {
-            const txt = i.value.trim().replace(/[\\/]+$/, '');
+            const txt = valor.trim().replace(/[\\/]+$/, '');
             ctx.apunta(`Escribir la ruta en la barra de direcciones: ${txt}`);
+            if (RED && /^(\\\\|\/\/)/.test(txt)) { const r = resolverRed(txt); fs('ruta', { texto: txt, nodo: r.nodo || null, red: true }); if (r.nodo) E.ir(r.nodo); else errorRed(txt, r); E.pintar(); return; }
+            if (RED && txt.toLowerCase() === 'red') { E.ir(RED); return; }
             const n = rutaANodo(txt);
             fs('ruta', { texto: txt, nodo: n });
             if (n) { E.ir(n); return; }
@@ -868,7 +917,7 @@
           }
           E.pintar();
         };
-        i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); });
+        i.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); });
         i.addEventListener('blur', () => fin(false));
       }
       function rutaANodo(txt) {
@@ -884,6 +933,8 @@
         return n && n.carpeta && !n.expulsado ? n : null;
       }
       E.ir = (n, sinHistoria) => {
+        if (n && n.redDe) n = n.redDe;
+        if (n && pideClave(n)) { pedirClave(recursoDe(n), () => E.ir(n, sinHistoria)); return; }
         if (!n || n === actual) { E.pintar(); return; }
         if (!sinHistoria) { E.historia.push(actual); E.futuro = []; }
         actual = n; E.sel = []; E.q = ''; if (busca) busca.value = '';
@@ -894,10 +945,12 @@
       function cambioLigero() { E.pintar(); W.emit('cambio', {}); }
       function atras() { const p = E.historia.pop(); if (p) { E.futuro.push(actual); E.ir(p, true); } }
       function adelante() { const p = E.futuro.pop(); if (p) { E.historia.push(actual); E.ir(p, true); } }
-      function subir() { if (actual.papelera || actual.raiz) { if (!actual.raiz) E.ir(raiz); return; } E.ir(actual.unidad ? raiz : actual._p || raiz); }
+      function subir() { if (actual.papelera || actual.raiz || actual.red) { if (!actual.raiz) E.ir(raiz); return; } E.ir(actual.unidad ? raiz : actual._p || raiz); }
       E.elegir = nodos => { E.sel = nodos.slice(); E.pintar(); };
       function contenido() {
         if (actual.raiz) return actual.hijos.filter(u => !u.expulsado);
+        if (actual.red) return descubre() ? actual.hijos.filter(p => !p.apagado) : [];
+        if (actual.pc) return actual.hijos.filter(h => !/\$$/.test(h.n));
         const hijos = actual.zipHijos && !actual.carpeta ? actual.zipHijos : actual.hijos;
         return hijos.filter(h => !h.oculto || W.est.verOcultos);
       }
@@ -943,7 +996,8 @@
         if (actual.raiz && !q) {
           lista.classList.add('w11-exp__lista--unidades');
           lista.appendChild(el('p', 'w11-exp__grupo', 'Dispositivos y unidades'));
-          items.forEach(u => lista.appendChild(filaUnidad(u)));
+          items.filter(u => !u.redDe).forEach(u => lista.appendChild(filaUnidad(u)));
+          if (items.some(u => u.redDe)) { lista.appendChild(el('p', 'w11-exp__grupo', 'Ubicaciones de red')); items.filter(u => u.redDe).forEach(u => lista.appendChild(filaUnidad(u))); }
         } else {
           lista.classList.remove('w11-exp__lista--unidades');
           const cab = el('div', 'w11-exp__cabecera');
@@ -959,6 +1013,16 @@
             const bx = boton('Extraer todo', 'w11-btn w11-btn--primario');
             bx.addEventListener('click', () => { const z = actual; E.ir(z._p); extraer(z, E); });
             ban.appendChild(bx);
+            lista.appendChild(ban);
+          }
+          if (actual.red && !descubre() && !q) {
+            const ban = el('div', 'w11-exp__banner w11-exp__banner--red');
+            ban.appendChild(el('span', null, 'La detección de redes está desactivada. No se pueden ver los equipos y dispositivos de red. Haz clic para cambiar…'));
+            ban.tabIndex = 0;
+            ban.setAttribute('role', 'button');
+            const abre = ev => { const r = ban.getBoundingClientRect(); W.menu(ev && ev.clientX ? ev.clientX : r.left + 20, r.bottom, [{ t: 'Activar la detección de redes y el uso compartido de archivos', icono: 'escudo', f: activarDeteccion }]); };
+            ban.addEventListener('click', abre);
+            ban.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.stopPropagation(); abre(); } });
             lista.appendChild(ban);
           }
           if (!items.length) lista.appendChild(el('p', 'w11-exp__vacia', q ? 'Ningún elemento coincide con la búsqueda.' : actual.papelera ? 'La Papelera de reciclaje está vacía.' : 'Esta carpeta está vacía.'));
@@ -994,7 +1058,7 @@
         if (n.carpeta || n.acceso) f.dataset.destino = '1';
         const c1 = el('span', 'w11-exp__c w11-exp__c--nombre');
         const ic = icono(iconoDe(n));
-        if (n.acceso) ic.appendChild(icono('acceso', 'w11-ico__acceso'));
+        if (n.acceso || n.accesoRed) ic.appendChild(icono('acceso', 'w11-ico__acceso'));
         c1.appendChild(ic);
         const nm = el('span', 'w11-exp__n', visto(n));
         nm.setAttribute('translate', 'no');
@@ -1015,12 +1079,14 @@
         return f;
       }
       function eventosFila(f, n) {
-        let ult = 0;
+        /* El primer clic repinta la lista y cambia la fila por otra nueva:
+           la hora del último clic se guarda en E (no en la fila), para que
+           el segundo clic del doble clic la encuentre. */
         f.addEventListener('click', e => {
           if (f._arrastrado && Date.now() - f._arrastrado < 300) return;
-          const ahora = Date.now();
-          if (ahora - ult < 450) { ult = 0; abrir([n]); return; }
-          ult = ahora;
+          const ahora = Date.now(), u = E._ultClic;
+          if (u && u.n === n && ahora - u.t < 450) { E._ultClic = null; abrir([n]); return; }
+          E._ultClic = { n, t: ahora };
           if (e.ctrlKey || e.metaKey) E.sel = E.sel.indexOf(n) !== -1 ? E.sel.filter(x => x !== n) : E.sel.concat(n);
           else E.sel = [n];
           E.pintar();
@@ -1065,7 +1131,7 @@
           b('Vaciar Papelera de reciclaje', 'eliminar', vaciar, !PAPELERA.hijos.length);
           b(sel.length ? 'Restaurar los elementos seleccionados' : 'Restaurar todos los elementos', 'restaurar', () => restaurar(sel.length ? sel : PAPELERA.hijos.slice()), !PAPELERA.hijos.length);
           sep();
-        } else if (!actual.raiz) {
+        } else if (!actual.raiz && !actual.red && !actual.pc) {
           b('Nuevo', 'nuevo', x => { const r = x.getBoundingClientRect(); W.menu(r.left, r.bottom, [{ t: 'Carpeta', icono: 'carpeta', atajo: 'Ctrl+Shift+N', f: () => nueva(actual, 'carpeta', E) }, { t: 'Documento de texto', icono: 'texto', f: () => nueva(actual, 'txt', E) }]); });
           sep();
           b('Cortar', 'cortar', () => portapapeles(sel, true), !sel.length, true);
@@ -1090,7 +1156,11 @@
         b('Ver más', 'mas', x => { const r = x.getBoundingClientRect(); W.menu(r.left, r.bottom, [
           { t: 'Deshacer', atajo: 'Ctrl+Z', off: !deshacer.length, f: deshacerUltimo },
           { t: 'Seleccionar todo', atajo: 'Ctrl+A', f: () => E.elegir(contenido()) },
-          { t: 'Propiedades', icono: 'propiedades', off: !sel.length && actual.raiz, f: () => propiedades(sel[0] || actual) },
+          RED && (actual.raiz || actual.red || actual.pc || actual.recurso) ? { sep: true } : null,
+          RED && (actual.raiz || actual.red || actual.pc || actual.recurso) ? { t: 'Conectar a unidad de red', icono: 'unidad-red', f: () => conectarUnidad(actual.recurso ? rutaReal(actual) : '') } : null,
+          RED && actual.raiz && raiz.hijos.some(u => u.redDe) ? { t: 'Desconectar unidad de red', f: () => { const u = raiz.hijos.filter(x => x.redDe); W.menu(200, 120, u.map(x => ({ t: visto(x), noTraducir: true, f: () => desconectar(x) }))); } } : null,
+          { sep: true },
+          { t: 'Propiedades', icono: 'propiedades', off: (!sel.length && (actual.raiz || actual.red || actual.pc)), f: () => propiedades(sel[0] || actual) },
         ]); }, false, true);
       }
       function vista(k) {
@@ -1122,9 +1192,13 @@
         item(raiz, 'Este equipo', 'equipo');
         raiz.hijos.filter(u => !u.expulsado).forEach(u => item(u, visto(u), iconoDe(u), 1));
         (op.panelExtra || []).forEach(p => item(buscar(p.ruta), p.t, 'carpeta', 1));
+        if (RED) {
+          item(RED, 'Red', 'red');
+          if (descubre()) RED.hijos.filter(p => !p.apagado).forEach(p => item(p, p.n, 'equipo', 1));
+        }
       }
       function menuFondo(x, y) {
-        if (actual.raiz) { W.menu(x, y, [{ t: 'Actualizar', icono: 'recargar', f: () => E.pintar() }]); return; }
+        if (actual.raiz || actual.red || actual.pc) { W.menu(x, y, [{ t: 'Actualizar', icono: 'recargar', f: () => E.pintar() }].concat(RED ? [{ t: 'Conectar a unidad de red…', icono: 'unidad-red', f: () => conectarUnidad('') }] : [])); return; }
         if (actual.papelera) { W.menu(x, y, [{ t: 'Vaciar Papelera de reciclaje', icono: 'eliminar', off: !PAPELERA.hijos.length, f: vaciar }, { t: 'Restaurar todos los elementos', icono: 'restaurar', off: !PAPELERA.hijos.length, f: () => restaurar(PAPELERA.hijos.slice()) }, { t: 'Actualizar', icono: 'recargar', f: () => E.pintar() }]); return; }
         W.menu(x, y, [
           { t: 'Ver', icono: 'ver', sub: [{ t: 'Detalles', marca: true }] },
@@ -1154,7 +1228,7 @@
         if (!n.carpeta && !n.unidad && /\./.test(n.n)) i.setSelectionRange(0, n.n.lastIndexOf('.')); else i.select();
         let hecho = false;
         const fin = ok => { if (hecho) return; hecho = true; if (ok) { if (!renombrarNodo(n, i.value)) return E.pintar(); } E.pintar(); };
-        i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); });
+        i.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') fin(true); if (e.key === 'Escape') fin(false); });
         i.addEventListener('blur', () => fin(true));
         i.addEventListener('click', e => e.stopPropagation());
         i.addEventListener('dblclick', e => e.stopPropagation());
@@ -1208,6 +1282,158 @@
       return E;
     }
 
+    /* ---- la red (12/12/2026) ---- */
+    function pideClave(n) { const r = RED && recursoDe(n); return !!(r && r.credencial && !r._autenticado); }
+    function resolverRed(txt) {
+      const p = String(txt).split(/[\\/]+/).filter(Boolean);
+      if (!RED || !p.length) return { error: 'pc' };
+      const pc = RED.hijos.find(x => x.n.toLowerCase() === p[0].toLowerCase() || (x.ip && x.ip === p[0]));
+      if (!pc || pc.apagado) return { error: 'pc', nombre: p[0] };
+      let n = pc;
+      for (const x of p.slice(1)) {
+        const h = (n.hijos || []).find(y => y.n.toLowerCase() === x.toLowerCase());
+        if (!h) return { error: n === pc ? 'recurso' : 'carpeta', nombre: x, pc };
+        n = h;
+      }
+      return { nodo: n };
+    }
+    function errorRed(txt, r) {
+      if (r.error === 'pc') {
+        W.dialogo({ titulo: 'Error de red', icono: 'error', texto: [`Windows no puede tener acceso a \\\\${r.nombre || ''}`, 'Comprueba la ortografía del nombre. De lo contrario, puede haber un problema con la red.', 'Código de error: 0x80070035. No se encuentra la ruta de acceso de la red.'] });
+      } else {
+        W.dialogo({ titulo: 'Explorador de archivos', icono: 'error', texto: [`Windows no puede encontrar «${txt}». Comprueba la ortografía e inténtalo de nuevo.`] });
+      }
+      fs('error', { error: 'ruta-red', texto: txt, falla: r.error });
+    }
+    function pedirClave(r, seguir) {
+      const pc = r._p;
+      let iu, ic;
+      W.dialogo({ titulo: 'Seguridad de Windows', icono: 'escudo', texto: ['Escribir credenciales de red', `Escribe tus credenciales para conectarte a: ${pc.n}`], crear: txt => {
+        const campo = (ph, tipo) => {
+          const i = document.createElement('input');
+          i.className = 'w11-dlg__campo';
+          i.type = tipo; i.placeholder = ph; i.setAttribute('aria-label', ph); i.spellcheck = false; i.autocomplete = 'off';
+          i.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') { const b = txt.closest('.w11-dlg').querySelector('.w11-btn--primario'); if (b) b.click(); } });
+          txt.appendChild(i);
+          return i;
+        };
+        iu = campo('Nombre de usuario', 'text');
+        ic = campo('Contraseña', 'password');
+        const l = el('label', 'w11-dlg__check');
+        const cb = document.createElement('input'); cb.type = 'checkbox';
+        l.append(cb, el('span', null, 'Recordar mis credenciales'));
+        txt.appendChild(l);
+        setTimeout(() => iu.focus({ preventScroll: true }), 0);
+      }, botones: [{ t: 'Aceptar', primario: true, f: txt => {
+        const u = iu.value.trim().replace(/^.*\\/, ''), c = ic.value;
+        if (u.toLowerCase() === String(r.credencial.u).toLowerCase() && c === r.credencial.c) {
+          r._autenticado = true;
+          ctx.apunta(`Escribir usuario y contraseña para ${rutaReal(r)}: ${u}.`);
+          fs('clave', { recurso: r, ok: true, usuario: u });
+          setTimeout(seguir, 0);
+          return true;
+        }
+        let m = txt.querySelector('.w11-dlg__error');
+        if (!m) { m = el('p', 'w11-dlg__error'); txt.appendChild(m); }
+        m.textContent = 'El nombre de usuario o la contraseña no son correctos.';
+        ic.value = ''; ic.focus();
+        ctx.apunta(`Usuario o contraseña incorrectos para ${rutaReal(r)}.`);
+        fs('clave', { recurso: r, ok: false, usuario: u });
+        return false;
+      } }, { t: 'Cancelar', cancelar: true, f: () => { fs('clave', { recurso: r, cancelar: true }); } }] });
+    }
+    function activarDeteccion() {
+      W.dialogo({ titulo: 'Detección de redes y uso compartido de archivos', icono: 'escudo', texto: ['¿Quieres activar la detección de redes y el uso compartido de archivos para todas las redes públicas?'], botones: [
+        { t: 'No, convertir la red a la que estoy conectado en una red privada', primario: true, f: () => { ctx.apunta('Activar la detección de redes: la red pasa a ser privada.'); if (op.red.activar) op.red.activar(true); fs('deteccion', { privada: true }); cambio(); } },
+        { t: 'Sí, activar la detección de redes y el uso compartido de archivos para todas las redes públicas', f: () => { ctx.apunta('Activar la detección de redes en TODAS las redes públicas.'); if (op.red.activar) op.red.activar(false); fs('deteccion', { privada: false }); cambio(); } },
+      ] });
+    }
+    function conectarUnidad(ruta) {
+      const usadas = raiz.hijos.map(u => u.n);
+      const letras = 'ZYXWVUTSRQPONMLKJIHG'.split('').map(l => l + ':').filter(l => usadas.indexOf(l) === -1);
+      fs('conectar-abrir', {});
+      return W.abrir({ app: 'conectar', titulo: 'Conectar a unidad de red', icono: 'unidad-red', rect: { x: 18, y: 8, w: 64, h: 76 }, crear: (c, v) => {
+        c.classList.add('w11-conectar');
+        c.appendChild(el('p', 'w11-conectar__t', '¿A qué carpeta de red quieres conectarte?'));
+        c.appendChild(el('p', 'w11-nota', 'Especifica la letra de unidad para la conexión y la carpeta a la que deseas conectarte:'));
+        const f1 = el('label', 'w11-conectar__fila');
+        f1.appendChild(el('span', null, 'Unidad:'));
+        const sel = document.createElement('select');
+        letras.forEach(l => { const o = document.createElement('option'); o.textContent = l; sel.appendChild(o); });
+        sel.addEventListener('keydown', e => e.stopPropagation());
+        f1.appendChild(sel);
+        const f2 = el('label', 'w11-conectar__fila');
+        f2.appendChild(el('span', null, 'Carpeta:'));
+        const i = document.createElement('input');
+        i.value = ruta || ''; i.spellcheck = false; i.setAttribute('translate', 'no');
+        i.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') fin(); });
+        f2.appendChild(i);
+        c.append(f1, f2, el('p', 'w11-nota', 'Ejemplo: \\\\servidor\\recurso'));
+        const ch = (t, on) => { const l = el('label', 'w11-dlg__check'); const x = document.createElement('input'); x.type = 'checkbox'; x.checked = on; l.append(x, el('span', null, t)); c.appendChild(l); return x; };
+        const re = ch('Conectar de nuevo al iniciar sesión', true);
+        ch('Conectar con otras credenciales', false);
+        const pie = el('div', 'w11-prop__pie');
+        const bF = boton('Finalizar', 'w11-btn w11-btn--primario'), bC = boton('Cancelar', 'w11-btn');
+        bF.addEventListener('click', fin); bC.addEventListener('click', () => v.cerrar());
+        pie.append(bF, bC);
+        c.appendChild(pie);
+        setTimeout(() => i.focus({ preventScroll: true }), 0);
+        function fin() {
+          const txt = i.value.trim().replace(/[\\/]+$/, '');
+          const r = /^(\\\\|\/\/)/.test(txt) ? resolverRed(txt) : { error: 'formato' };
+          if (r.error === 'formato') { W.dialogo({ titulo: 'Conectar a unidad de red', icono: 'error', texto: ['La ruta de acceso a la carpeta no es válida. Escríbela así: \\\\servidor\\recurso'] }); fs('error', { error: 'ruta-red', texto: txt, falla: 'formato' }); return; }
+          if (!r.nodo || r.nodo.pc) { errorRed(txt, r.nodo ? { error: 'recurso', nombre: '' } : r); return; }
+          const hacer = () => {
+            const rec = r.nodo;
+            const u = { n: sel.value, carpeta: true, unidad: true, redDe: rec, reconectar: re.checked, etiqueta: `${rec.n} (\\\\${recursoDe(rec)._p.n})`, capacidad: 500 * GB, libre: 312 * GB, fs: 'NTFS', hijos: [] };
+            raiz.hijos.push(u); enlazar(u, raiz);
+            ctx.apunta(`Conectar a unidad de red: ${u.n} → ${rutaReal(rec)}${re.checked ? ', conectar de nuevo al iniciar sesión' : ''}.`);
+            fs('unidad-red', { unidad: u, recurso: rec, reconectar: re.checked });
+            v.cerrar();
+            cambio();
+            abrirExplorador(rec);
+          };
+          if (pideClave(r.nodo)) pedirClave(recursoDe(r.nodo), hacer); else hacer();
+        }
+      } });
+    }
+    function desconectar(u) {
+      raiz.hijos.splice(raiz.hijos.indexOf(u), 1);
+      ctx.apunta(`Desconectar la unidad de red ${u.n} (${rutaReal(u.redDe)}).`);
+      fs('desconectar', { unidad: u });
+      exploradores.forEach(E => { if (E.aqui() === u) E.ir(raiz); });
+      cambio();
+    }
+    function crearAccesoRed(n) {
+      const dest = escritorioNodo();
+      const a = archivo(nombreLibre(dest, n.n + ' - Acceso directo'), KB, { accesoRed: n });
+      dest.hijos.push(a); enlazar(a, dest);
+      ctx.apunta(`Crear acceso directo a ${rutaReal(n)} en el Escritorio.`);
+      fs('acceso', { nodo: a, a: n, dest, red: true });
+      cambio();
+    }
+    if (RED) {
+      W.ejecutar = () => {
+        let i;
+        W.dialogo({ titulo: 'Ejecutar', icono: 'explorador', texto: ['Escribe el nombre del programa, carpeta, documento o recurso de Internet que quieres abrir con Windows.'], crear: txt => {
+          i = document.createElement('input');
+          i.className = 'w11-dlg__campo'; i.setAttribute('aria-label', 'Abrir'); i.spellcheck = false; i.setAttribute('translate', 'no');
+          i.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') { const b = txt.closest('.w11-dlg').querySelector('.w11-btn--primario'); if (b) b.click(); } });
+          txt.appendChild(i);
+          setTimeout(() => i.focus({ preventScroll: true }), 0);
+        }, botones: [{ t: 'Aceptar', primario: true, f: () => {
+          const txt = i.value.trim().replace(/[\\/]+$/, '');
+          ctx.apunta(`Ejecutar (Windows + R): ${txt}`);
+          W.emit('ejecutar', { texto: txt });
+          if (/^(\\\\|\/\/)/.test(txt)) { const r = resolverRed(txt); fs('ruta', { texto: txt, nodo: r.nodo || null, red: true, ejecutar: true }); if (r.nodo) setTimeout(() => abrirNodo(r.nodo), 0); else setTimeout(() => errorRed(txt, r), 0); return true; }
+          if (/^cmd$/i.test(txt) && W.apps.terminal) { setTimeout(() => W.abrirApp('terminal', { origen: 'ejecutar' }), 0); return true; }
+          if (/^explorer$/i.test(txt)) { setTimeout(() => abrirExplorador(raiz), 0); return true; }
+          setTimeout(() => W.dialogo({ titulo: txt, icono: 'error', texto: [`Windows no puede encontrar «${txt}». Asegúrate de que el nombre es correcto e inténtalo de nuevo.`] }), 0);
+          return true;
+        } }, { t: 'Cancelar', cancelar: true }] });
+      };
+    }
+
     /* ---- lo que se exporta en W ---- */
     function aLaPapelera(n, ruta) { n._origen = ruta; n._p = PAPELERA; PAPELERA.hijos.push(n); enlazar(n, PAPELERA); n._p = PAPELERA; repintar(); }
     Object.assign(W, {
@@ -1215,6 +1441,7 @@
       abrirExplorador, abrirNodo, propiedades, eliminar, restaurar, vaciar, meter, crearAcceso, formatear, expulsar,
       comprimir, extraer, renombrarNodo, carpetaUsuario, repintar, exploradores: () => exploradores.slice(),
       deshacer: deshacerUltimo,
+      RED, resolverRed, conectarUnidad, desconectar, recursoDe,
     });
     W.apps.explorador.abrir = (W2, o) => abrirExplorador(o && o.ruta ? o.ruta : (op.inicioExplorador || raiz), { max: o && o.max });
     W.apps.papelera = { id: 'papelera', n: 'Papelera de reciclaje', icono: 'papelera', abrir: () => abrirExplorador(PAPELERA) };

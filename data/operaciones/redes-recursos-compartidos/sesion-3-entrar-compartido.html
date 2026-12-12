@@ -1,0 +1,180 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo trabajar esta sesión</strong></p>
+<ol>
+<li>Lee la sesión de arriba abajo, a tu ritmo. Mira bien los dibujos y las tablas. Las diapositivas se pasan con los botones ‹ ›: míralas paso a paso.</li>
+<li>Cuando llegues a un «🤔 Antes de seguir», piénsalo tú primero y luego abre la respuesta.</li>
+<li>Las actividades se hacen en el ordenador en el momento en que aparecen: hoy, en el Windows y en el Linux Mint de mentira de las simulaciones. Lo que te piden apuntar es una de las preguntas de la sesión.</li>
+<li>Al final tienes las <strong>15 preguntas de la sesión</strong>. Contéstalas <strong>a mano en tu cuaderno</strong>, con el número de cada pregunta. Son obligatorias y van con nota. Todas se contestan con lo que hay en esta página o en sesiones anteriores.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 15 obligatorias. No salen en el examen.</li>
+<li>Si te atascas, vuelve al dibujo. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
+<li>Cuando las corrijamos, arregla en tu cuaderno las que tengas mal. <strong>El examen de la unidad se hace con las 15 preguntas de cada sesión</strong>: tal cual, parecidas o juntando varias.</li>
+</ol>
+</div>
+
+<h2>La ruta de red</h2>
+
+<p>Una carpeta compartida tiene su dirección, la <strong>ruta de red</strong>. Se parece a las rutas de la Unidad 1 (<span translate="no">C:\Users\alumno\Documentos</span>), pero empieza con <strong>dos barras invertidas</strong> y el nombre del ordenador:</p>
+
+<table>
+<tr><th>Parte</th><th translate="no">\\SERVIDOR\ventas\pedidos</th></tr>
+<tr><td><span translate="no">\\</span></td><td>«Esto está en otro ordenador de la red»</td></tr>
+<tr><td><span translate="no">SERVIDOR</span></td><td>El <strong>nombre del ordenador</strong> (o su IP: <span translate="no">\\192.168.1.10</span>)</td></tr>
+<tr><td><span translate="no">\ventas</span></td><td>El nombre de la <strong>carpeta compartida</strong></td></tr>
+<tr><td><span translate="no">\pedidos</span></td><td>Una subcarpeta de dentro, como en cualquier ruta</td></tr>
+</table>
+
+<p>La barra invertida <span translate="no">\</span> se escribe con <kbd>AltGr</kbd> + <kbd>º</kbd> (la tecla de arriba a la izquierda, debajo de <kbd>Esc</kbd>). No vale la barra normal de las páginas web.</p>
+
+<p>Practica: escribe la ruta de red.</p>
+
+<div data-actividad="u8s3-ruta"></div>
+
+<h2>Tres formas de entrar</h2>
+
+<table>
+<tr><th>Forma</th><th>Cómo</th></tr>
+<tr><td><strong>Desde «Red»</strong></td><td>Explorador → Red → doble clic en el ordenador → doble clic en la carpeta (Sesión 1)</td></tr>
+<tr><td><strong>Barra de direcciones</strong></td><td>Clic en la barra de direcciones del Explorador, escribes la ruta y <kbd>Intro</kbd></td></tr>
+<tr><td><strong>Ejecutar</strong></td><td><kbd>Windows</kbd> + <kbd>R</kbd>, escribes la ruta y Aceptar</td></tr>
+</table>
+
+<p>Escribir la ruta funciona aunque el ordenador no salga en «Red». Si no sabes su nombre, vale su IP.</p>
+
+<h2>Usuario y contraseña</h2>
+
+<p>Algunas carpetas compartidas piden <strong>usuario y contraseña</strong>. Sale la ventana «Seguridad de Windows» con «Escribir credenciales de red».</p>
+
+<ul>
+<li>La cuenta es la del <strong>otro ordenador</strong> (el que comparte), no la tuya. Te la tiene que dar quien comparte la carpeta.</li>
+<li>«<strong>Recordar mis credenciales</strong>» guarda la contraseña en tu ordenador para no escribirla cada vez. Márcalo solo en <strong>tu</strong> ordenador, nunca en uno que usa más gente.</li>
+<li>En un dominio (Sesión 1) casi nunca la pide: ya entraste con tu cuenta del dominio.</li>
+</ul>
+
+<h2>Conectar a unidad de red</h2>
+
+<p>Si entras cada día en la misma carpeta compartida, puedes ponerle una <strong>letra</strong>, como si fuera un disco más: <span translate="no">Z:</span>. Eso es una <strong>unidad de red</strong>.</p>
+
+<div class="diapos" aria-label="Conectar a unidad de red">
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="este equipo"><rect x="30" y="20" width="300" height="150" rx="4" class="d-caja"/><text x="46" y="44" class="d-c d-peq">Este equipo</text><text x="250" y="44" class="d-a d-peq">⋯ Ver más</text><rect x="196" y="56" width="124" height="26" rx="3" class="d-caja-act"/><text x="258" y="73" text-anchor="middle" class="d-c d-peq">Conectar a unidad de red</text><text x="46" y="110" class="d-d d-peq">💽 Disco local (C:)</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">Este equipo → ⋯ → Conectar a unidad de red</text></svg>
+<p class="diapo__texto">1. En el Explorador, entra en <strong>Este equipo</strong>, pulsa <strong>⋯ (Ver más)</strong> → <strong>Conectar a unidad de red</strong>. También sale con clic derecho en la carpeta compartida.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="unidad y carpeta"><rect x="30" y="20" width="300" height="150" rx="4" class="d-caja"/><text x="46" y="48" class="d-d d-peq">Unidad:</text><rect x="110" y="34" width="50" height="22" rx="3" class="d-caja-act"/><text x="135" y="49" text-anchor="middle" class="d-c d-peq">Z:</text><text x="46" y="84" class="d-d d-peq">Carpeta:</text><rect x="110" y="70" width="200" height="22" rx="3" class="d-caja-act"/><text x="118" y="85" class="d-c d-peq" translate="no">\\SERVIDOR\ventas</text><text x="46" y="122" class="d-c d-peq">☑ Conectar de nuevo al iniciar sesión</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">letra + ruta de red</text></svg>
+<p class="diapo__texto">2. Eliges la <strong>letra</strong>, escribes la <strong>ruta de red</strong> y dejas marcado «<strong>Conectar de nuevo al iniciar sesión</strong>»: así vuelve cada vez que enciendes. Finalizar.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="ubicaciones de red"><rect x="30" y="20" width="300" height="150" rx="4" class="d-caja"/><text x="46" y="44" class="d-d d-peq">Dispositivos y unidades</text><text x="46" y="66" class="d-d d-peq">💽 Disco local (C:)</text><text x="46" y="100" class="d-c d-peq">Ubicaciones de red</text><rect x="46" y="110" width="250" height="28" rx="3" class="d-caja-act"/><text x="56" y="129" class="d-c d-peq" translate="no">ventas (\\SERVIDOR) (Z:)</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">sale en Este equipo</text></svg>
+<p class="diapo__texto">3. En Este equipo sale en «<strong>Ubicaciones de red</strong>». Se usa como un disco: guardar, abrir, copiar… pero los archivos están en el SERVIDOR.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="desconectar"><rect x="46" y="60" width="250" height="28" rx="3" class="d-caja"/><text x="56" y="79" class="d-d d-peq" translate="no">ventas (\\SERVIDOR) (Z:)</text><rect x="180" y="92" width="120" height="26" rx="3" class="d-caja-act"/><text x="240" y="109" text-anchor="middle" class="d-c d-peq">Desconectar</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">quitar la letra no borra nada</text></svg>
+<p class="diapo__texto">4. Para quitarla: clic derecho → <strong>Desconectar</strong>. Solo quitas la letra de tu ordenador: <strong>los archivos siguen en el SERVIDOR</strong>.</p>
+</div>
+</div>
+
+<h2>Cuando no funciona</h2>
+
+<table>
+<tr><th>Lo que sale</th><th>Qué pasa</th><th>Qué miras</th></tr>
+<tr><td>«No se encuentra la ruta de acceso de la red» (<span translate="no">0x80070035</span>)</td><td>Windows no encuentra ese ordenador</td><td>Que el nombre esté bien escrito, que el otro ordenador esté <strong>encendido</strong> y que tú tengas red</td></tr>
+<tr><td>«Windows no puede encontrar…»</td><td>El ordenador existe, pero esa carpeta compartida no</td><td>El nombre de la carpeta compartida</td></tr>
+<tr><td>«El nombre de usuario o la contraseña no son correctos»</td><td>Credenciales equivocadas</td><td>La cuenta del otro ordenador; mayúsculas y minúsculas</td></tr>
+<tr><td>«Necesitas permiso para realizar esta acción»</td><td>Entras, pero solo tienes permiso de <strong>Leer</strong></td><td>Copia el archivo a tu ordenador o pide «Cambiar» (Sesión 2)</td></tr>
+<tr><td>«Red» sale vacía</td><td>Tu red está como pública</td><td>El tipo de perfil de red (Sesión 1)</td></tr>
+</table>
+
+<h3>Actividad 1 — El servidor de la oficina</h3>
+<p>En un Windows 11 de mentira: el ordenador OFICINA-03 de BloqueCraft.</p>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
+<li>La barra invertida: <kbd>AltGr</kbd> + <kbd>º</kbd> en tu teclado, o en el teclado de debajo de la pantalla.</li>
+<li>Para copiar a Documentos: clic derecho → Copiar, y luego Pegar en Documentos (o <kbd>Ctrl</kbd> + <kbd>C</kbd> y <kbd>Ctrl</kbd> + <kbd>V</kbd>).</li>
+</ul></div>
+<ol class="instr" start="1">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Abre la carpeta compartida comun del SERVIDOR escribiendo su ruta de red</p></li>
+<li data-tipo="toca"><p class="instr__que">Copia catalogo-2027.pdf de comun a tu carpeta Documentos</p></li>
+<li data-tipo="teclea"><p class="instr__que">Entra en ventas del SERVIDOR y guarda allí presupuesto-cliente.docx</p><p>El usuario y la contraseña están en la nota del escritorio. El presupuesto está en tus Documentos.</p></li>
+<li data-tipo="toca"><p class="instr__que">Conecta ventas como unidad Z:</p><p>Que se vuelva a conectar cada vez que inicies sesión.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 12)</p><p>Cuando salga «¡Misión cumplida!»: la ruta de red que escribiste para comun, por qué no podías guardar nada en comun, los pasos para entrar en ventas y para conectarla como Z:, y cómo sale Z: en «Este equipo».</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="r-entrar" aria-label="El servidor de la oficina"></div>
+<p><strong>Comprobación observable:</strong> en Este equipo sale «ventas (\\SERVIDOR) (Z:)» en «Ubicaciones de red».</p>
+
+<h2>Desde Linux Mint</h2>
+
+<p>Linux también entra en las carpetas compartidas de Windows (lo hace con un programa que se llama <strong>Samba</strong>). La dirección se escribe de otra forma:</p>
+
+<table>
+<tr><th></th><th>Windows</th><th>Linux Mint</th></tr>
+<tr><td><strong>Dirección</strong></td><td translate="no">\\SERVIDOR\comun</td><td translate="no">smb://servidor/comun</td></tr>
+<tr><td><strong>Barras</strong></td><td>Invertidas <span translate="no">\</span></td><td>Normales <span translate="no">/</span>, como en Linux</td></tr>
+<tr><td><strong>Delante</strong></td><td>Dos barras</td><td><span translate="no">smb://</span></td></tr>
+<tr><td><strong>Dónde se escribe</strong></td><td>Barra de direcciones del Explorador</td><td>Gestor de archivos → <kbd>Ctrl</kbd> + <kbd>L</kbd></td></tr>
+</table>
+
+<p>Al conectarte, Linux Mint pregunta <strong>cómo</strong>:</p>
+<ul>
+<li><strong>Anónimo</strong>: sin cuenta. Vale para las carpetas abiertas a Todos.</li>
+<li><strong>Usuario registrado</strong>: con el usuario y la contraseña del ordenador que comparte, como en Windows.</li>
+</ul>
+
+<div class="nota">🤔 Antes de seguir: en Linux escribes <span translate="no">smb://servidor/comun</span> y sale «no se ha encontrado el servidor». En Windows, el mismo error sería el 0x80070035. ¿Qué tres cosas miras?</div>
+<details><summary>Ver respuesta</summary>Que el nombre del ordenador esté <strong>bien escrito</strong>, que el SERVIDOR esté <strong>encendido</strong> y que tu ordenador tenga <strong>red</strong>.</details>
+
+<h3>Actividad 2 — Lo mismo, desde Linux</h3>
+<p>En un Linux Mint de mentira, conectado a la misma red de la oficina.</p>
+<ol class="instr" start="7">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Abre el Gestor de archivos y entra en comun del SERVIDOR</p><p>Escribe su dirección con <kbd>Ctrl</kbd> + <kbd>L</kbd>.</p></li>
+<li data-tipo="toca"><p class="instr__que">Copia catalogo-2027.pdf de comun a tu carpeta Documentos</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 15)</p><p>Cuando salga «¡Misión cumplida!»: la dirección que escribiste, en qué se parece y en qué se diferencia de la ruta de Windows y qué tuviste que contestar al conectarte.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="r-mint" aria-label="Lo mismo, desde Linux"></div>
+<p><strong>Comprobación observable:</strong> en Documentos de Linux Mint está catalogo-2027.pdf.</p>
+
+<div class="papel">
+<p class="papel__titulo">Sesión 3 · 15 preguntas obligatorias — a mano, en el cuaderno</p>
+<p><strong>(V/F)</strong>: escribe V o F. Si es falsa, cópiala corregida para que diga la verdad. <strong>(ABC)</strong>: escribe la letra y la respuesta entera, no solo la letra.</p>
+<ol>
+<li>Escribe las partes de la ruta <span translate="no">\\SERVIDOR\ventas\pedidos</span> y qué es cada una.</li>
+<li>¿Cómo se escribe la barra invertida <span translate="no">\</span> en el teclado español?</li>
+<li>(ABC) Para abrir la carpeta compartida fotos del ordenador ALMACEN escribes:
+  <ul>
+    <li>a) <span translate="no">ALMACEN:\fotos</span></li>
+    <li>b) <span translate="no">\\ALMACEN\fotos</span></li>
+    <li>c) <span translate="no">C:\ALMACEN\fotos</span></li>
+  </ul>
+</li>
+<li>Escribe tres formas de abrir una carpeta compartida en Windows.</li>
+<li>(V/F) En la ruta de red se puede escribir la IP del ordenador en lugar de su nombre.</li>
+<li>Al entrar en una carpeta compartida, Windows te pide usuario y contraseña. ¿De qué ordenador es esa cuenta? ¿Cuándo marcarías «Recordar mis credenciales»?</li>
+<li>¿Qué es una unidad de red? ¿Para qué sirve?</li>
+<li>Escribe los pasos para conectar una carpeta compartida como unidad Z:.</li>
+<li>¿Para qué sirve «Conectar de nuevo al iniciar sesión»?</li>
+<li>(V/F) Si desconectas la unidad Z:, se borran los archivos de la carpeta compartida.</li>
+<li>Sale el error «No se encuentra la ruta de acceso de la red» (0x80070035). Escribe tres causas posibles.</li>
+<li><strong>(Actividad 1)</strong> En la simulación: ¿qué ruta de red escribiste para comun? ¿Por qué no podías guardar nada en comun? ¿Qué pasos seguiste para entrar en ventas y para conectarla como Z:? ¿Cómo sale Z: en «Este equipo»?</li>
+<li>(ABC) Entras en una carpeta compartida, pero al guardar un archivo sale «Necesitas permiso para realizar esta acción». ¿Qué pasa?
+  <ul>
+    <li>a) El otro ordenador está apagado</li>
+    <li>b) Solo tienes permiso de Leer</li>
+    <li>c) La ruta está mal escrita</li>
+  </ul>
+</li>
+<li>¿Cómo se escribe en Linux Mint la dirección de la carpeta comun del SERVIDOR? ¿Dónde se escribe?</li>
+<li><strong>(Actividad 2)</strong> En la simulación de Linux Mint: ¿qué dirección escribiste? ¿En qué se parece y en qué se diferencia de la ruta de Windows? ¿Qué tuviste que contestar al conectarte?</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 3 · Sube nota — no entran en el examen</p>
+<p>Solo cuentan si tienes hechas las 15 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 16.</p>
+<ol start="16">
+<li>Busca qué hace la orden <span translate="no">net use</span> en la terminal de Windows. Escribe un ejemplo que conecte <span translate="no">\\SERVIDOR\ventas</span> como Z:.</li>
+<li>Busca qué es SMB y por qué no hay que usar la versión 1 (SMBv1).</li>
+<li>Muchos routers de casa tienen un puerto USB para enchufar un disco. Busca cómo se entra en ese disco desde Windows.</li>
+<li>¿Qué diferencia hay entre una unidad de red y un acceso directo a una carpeta compartida? Escribe una ventaja de cada uno.</li>
+</ol>
+</div>

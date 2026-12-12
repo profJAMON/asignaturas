@@ -1,0 +1,16 @@
+{
+  "id": "sesion-1-equipo-en-red",
+  "titulo": "Sesión 1. Tu ordenador en la red de la oficina",
+  "fecha": "",
+  "descripcion": "El nombre del equipo, grupo de trabajo y dominio, red pública y red privada, la detección de redes y la carpeta «Red» del Explorador.",
+  "materiales": [],
+  "actividades": [
+    {
+      "id": "u8s1-perfil",
+      "tipo": "generador",
+      "titulo": "¿Red pública o privada?",
+      "generador": "perfil-red",
+      "n": 5
+    }
+  ]
+}

@@ -111,6 +111,15 @@
    examen jue 18/03. La U8 (Redes) se queda sin hueco: si se da, habría
    que recortar en otra unidad.
 
+   Unidad 8 creada (12/12/2026, Carles)
+   ------------------------------------
+   U8 «La red de la oficina» (redes-recursos-compartidos), enfoque de
+   usuario de oficina para no repetir Instalaciones: S1 lun 22/03, S2 lun
+   05/04, S3 jue 08/04, S4 lun 12/04, repaso + dossier jue 15/04,
+   corrección lun 19/04 y EXAMEN DE LA U8 EL JUEVES 22/04, 19:10. Cuenta
+   en la 3ª evaluación. La U9 (HTML y CSS) empieza el lun 26/04 (30 h) y
+   su examen sigue el jue 03/06.
+
    Cómo actualizar
    ---------------
    Si el ritmo real se desvía: edita las fechas de la unidad afectada
@@ -128,7 +137,7 @@
    sale en el aviso.
    ============================================================ */
 const CALENDARIO_OPERACIONES = {
-  "actualizado": "2026-11-16",
+  "actualizado": "2026-12-12",
   "avisoExamen": true,
   "horaExamen": "19:10",
   "nota": "Fechas calculadas a partir de las horas por unidad y el horario real (lunes 2 h + jueves 3 h), con el calendario escolar 2026-2027. Los exámenes son de 19:10 a 21:00, normalmente en jueves. Pueden retrasarse; sirven para saber si vas bien de tiempo, no como fecha exacta.",
@@ -268,21 +277,28 @@ const CALENDARIO_OPERACIONES = {
     },
     {
       "id": "redes-recursos-compartidos",
-      "titulo": "Unidad 8. Redes",
-      "horas": 13,
-      "sesiones": [],
+      "titulo": "Unidad 8. La red de la oficina",
+      "horas": 15,
+      "sesiones": [
+        "sesion-1-equipo-en-red",
+        "sesion-2-compartir-carpeta",
+        "sesion-3-entrar-compartido",
+        "sesion-4-impresoras-bluetooth",
+        "resumen-redes-recursos-compartidos"
+      ],
       "fechas": {
         "inicio": "2027-03-22",
-        "fin": "2027-03-22"
-      }
+        "fin": "2027-04-22"
+      },
+      "examen": "2027-04-22"
     },
     {
       "id": "html-css-practico",
       "titulo": "Unidad 9. Crea y publica tu web: HTML y CSS",
-      "horas": 45,
+      "horas": 30,
       "sesiones": [],
       "fechas": {
-        "inicio": "2027-04-05",
+        "inicio": "2027-04-26",
         "fin": "2027-06-03"
       },
       "examen": "2027-06-03"
@@ -478,6 +494,31 @@ const CALENDARIO_OPERACIONES = {
       "titulo": "Sesión 7. Repaso de la unidad",
       "unidad": "linux",
       "fecha": "2027-03-11"
+    },
+    "sesion-1-equipo-en-red": {
+      "titulo": "Sesión 1. Tu ordenador en la red de la oficina",
+      "unidad": "redes-recursos-compartidos",
+      "fecha": "2027-03-22"
+    },
+    "sesion-2-compartir-carpeta": {
+      "titulo": "Sesión 2. Compartir una carpeta",
+      "unidad": "redes-recursos-compartidos",
+      "fecha": "2027-04-05"
+    },
+    "sesion-3-entrar-compartido": {
+      "titulo": "Sesión 3. Entrar en lo compartido",
+      "unidad": "redes-recursos-compartidos",
+      "fecha": "2027-04-08"
+    },
+    "sesion-4-impresoras-bluetooth": {
+      "titulo": "Sesión 4. Impresoras y dispositivos inalámbricos",
+      "unidad": "redes-recursos-compartidos",
+      "fecha": "2027-04-12"
+    },
+    "resumen-redes-recursos-compartidos": {
+      "titulo": "Sesión 5. Repaso de la unidad",
+      "unidad": "redes-recursos-compartidos",
+      "fecha": "2027-04-15"
     }
   }
 }

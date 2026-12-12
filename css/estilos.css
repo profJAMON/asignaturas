@@ -9441,3 +9441,51 @@ button.isim__trozo { cursor: pointer; }
    y en el móvil los MB de «Reducir C:» se partían en tres líneas. */
 .leccion .isim--uefi .isim__ayuda, .leccion .isim--grub .isim__ayuda { color: var(--bios-texto); }
 .isim__req td:last-child { white-space: nowrap; }
+
+/* Red de la oficina en el Windows 11 de mentira (12/12/2026, Operaciones U8):
+   Red en el Explorador, credenciales, conectar unidad de red, Compartir,
+   perfil de red, impresoras, cola de impresión y Bluetooth (js/sim-redes.js).
+   Solo colores --w11-* que ya existen (iguales en los dos temas). */
+.w11-dlg__campo { width: 100%; min-height: 30px; padding: 0 8px; border: 1px solid var(--w11-borde); border-bottom: 2px solid var(--w11-acento); border-radius: 4px; background: var(--w11-blanco); color: var(--w11-texto); font: inherit; }
+.w11-dlg__campo:focus { outline: 2px solid var(--w11-acento); outline-offset: -1px; }
+.w11-dlg__check { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.w11-dlg__check input { width: 16px; height: 16px; accent-color: var(--w11-acento); }
+.w11-dlg__error { color: var(--w11-rojo); font-size: 12px; }
+.w11-exp__banner--red { justify-content: flex-start; font-size: 12px; cursor: pointer; }
+.w11-exp__banner--red:focus-visible { outline: 2px solid var(--w11-acento); }
+.w11-conectar { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; overflow: auto; }
+.w11-conectar > * { flex: none; }
+.w11-conectar__t { font-size: 15px; font-weight: 600; }
+.w11-conectar__fila { display: grid; grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); align-items: center; gap: 8px; font-size: 12px; }
+.w11-conectar__fila input, .w11-conectar__fila select { min-width: 0; min-height: 28px; padding: 0 6px; border: 1px solid var(--w11-borde); border-radius: 4px; background: var(--w11-blanco); color: var(--w11-texto); font: inherit; }
+.w11-red__nombre { font-size: 15px; font-weight: 600; color: var(--w11-texto); }
+.w11-red__vinculo { padding: 2px 0; border: 0; background: none; color: var(--w11-enlace); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.w11-red__perfiles { display: flex; flex-direction: column; gap: 6px; }
+.w11-red__perfil { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; background: var(--w11-blanco); border: 1px solid var(--w11-borde); border-radius: 6px; cursor: pointer; }
+.w11-red__perfil input { flex: none; width: 16px; height: 16px; margin-top: 2px; accent-color: var(--w11-acento); }
+.w11-red__ptexto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.leccion .w11 .w11-red__ptexto strong { color: var(--w11-texto); font-weight: 600; text-decoration: none; background: none; }
+.w11-red__titulo { font-size: 15px; font-weight: 600; }
+.w11-red__encontradas { display: flex; flex-direction: column; gap: 4px; }
+.w11-red__ruta { padding: 6px 8px; border: 1px solid var(--w11-borde); border-radius: 4px; background: var(--w11-blanco); font-family: Consolas, monospace; overflow-wrap: anywhere; }
+.w11-red__fila2 { grid-template-columns: minmax(0, 1fr) minmax(7rem, 45%); }
+.w11-red__fila2 select { min-height: 26px; font: inherit; font-size: 12px; }
+.w11-red__ajustes { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+.w11-red__ajustes:disabled { opacity: 0.55; }
+.w11-red__corto { max-width: 4rem; }
+.w11-cola { display: flex; flex-direction: column; min-height: 0; }
+.w11-cola__menu { flex: none; display: flex; gap: 2px; padding: 2px 6px; border-bottom: 1px solid var(--w11-borde); }
+.w11-cola__m { padding: 3px 8px; border: 0; border-radius: 4px; background: transparent; color: inherit; font: inherit; font-size: 12px; }
+.w11-cola__m:hover { background: var(--w11-hover); }
+.w11-cola__lista { flex: 1; min-height: 0; overflow: auto; padding: 4px; }
+.w11-cola__lista > * { flex: none; }
+.w11-cola__fila { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1fr) 3.5rem 4.5rem; gap: 6px; align-items: center; min-height: 28px; padding: 0 6px; border: 1px solid transparent; border-radius: 4px; font-size: 12px; user-select: none; }
+.w11-cola__fila > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w11-cola__fila:hover { background: var(--w11-hover); }
+.w11-cola__fila--cab { font-weight: 600; color: var(--w11-tenue); border-bottom-color: var(--w11-borde); border-radius: 0; }
+.w11-cola__fila--cab:hover { background: none; }
+.w11-cola__fila--error > span:nth-child(2) { color: var(--w11-rojo); font-weight: 600; }
+@media (max-width: 520px) {
+  .w11-cola__fila { grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+  .w11-cola__fila > span:nth-child(n+4) { display: none; }
+}

@@ -99,6 +99,19 @@
         "resumen-linux",
         "glosario-linux"
       ]
+    },
+    {
+      "id": "redes-recursos-compartidos",
+      "titulo": "Unidad 8. La red de la oficina",
+      "descripcion": "Usar la red de una oficina: el nombre del ordenador, grupo de trabajo y dominio, red pública y privada, compartir carpetas con sus permisos, entrar en lo compartido desde Windows y Linux, unidades de red, impresoras de red y compartidas, la cola de impresión y el Bluetooth.",
+      "sesiones": [
+        "sesion-1-equipo-en-red",
+        "sesion-2-compartir-carpeta",
+        "sesion-3-entrar-compartido",
+        "sesion-4-impresoras-bluetooth",
+        "resumen-redes-recursos-compartidos",
+        "glosario-redes-recursos-compartidos"
+      ]
     }
   ]
 }
