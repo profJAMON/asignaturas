@@ -3,7 +3,8 @@
    ============================================================
    En el escritorio (panel.html) y en las sesiones (tema.html), si el
    profesor ha abierto un quiz para el grupo del alumno, sale abajo un
-   botón ámbar que lleva a quiz.html. Se mira al entrar y cada 15 s.
+   botón ámbar que lleva a quiz.html (o a control.html, ver abajo).
+   Se mira al entrar y cada 15 s.
    Solo alumnos con sesión; sin campus no hace nada.
    Estilos en css/quiz.css (.quiz-aviso); tablas en supabase/16-quiz.sql.
    ============================================================ */
@@ -19,20 +20,32 @@
     document.head.appendChild(l);
   }
 
-  let aviso = null;
+  /* 14/12/2026: también el control de entrada (control.html,
+     supabase/18-control.sql) mientras no lo haya terminado. Si hay los
+     dos, el control va primero. */
+  let aviso = null, destino = '';
   async function mirar() {
     try {
       const sb = await campus.cliente();
-      const r = await sb.rpc('quiz_activa');
-      const hay = !r.error && r.data && r.data.length;
-      if (hay && !aviso) {
+      let ir = '';
+      const c = await sb.rpc('control_activo');
+      const ctl = !c.error && c.data && c.data[0];
+      if (ctl && ctl.hechas < ctl.total) ir = 'control.html';
+      else {
+        const r = await sb.rpc('quiz_activa');
+        if (!r.error && r.data && r.data.length) ir = 'quiz.html';
+      }
+      if (ir !== destino && aviso) { aviso.remove(); aviso = null; }
+      destino = ir;
+      if (ir && !aviso && !location.pathname.endsWith('/' + ir)) {
         aviso = document.createElement('a');
         aviso.className = 'quiz-aviso';
-        aviso.href = 'quiz.html';
-        const b = document.createElement('b'); b.textContent = '🎮 QUIZ EN DIRECTO';
-        aviso.append(b, document.createTextNode(' Entra ya →'));
+        aviso.href = ir;
+        const b = document.createElement('b');
+        b.textContent = ir === 'control.html' ? '📝 CONTROL DE ENTRADA' : '🎮 QUIZ EN DIRECTO';
+        aviso.append(b, document.createTextNode(ir === 'control.html' ? ' Hazlo ya →' : ' Entra ya →'));
         document.body.appendChild(aviso);
-      } else if (!hay && aviso) { aviso.remove(); aviso = null; }
+      }
     } catch (e) { /* sin red o sin la tabla: nada */ }
   }
   mirar();

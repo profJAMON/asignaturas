@@ -320,6 +320,15 @@
     const entregas = {}, notas = {};
     en.data.filter(e => correos.includes(e.correo)).forEach(e => { entregas[e.correo + '|' + e.sesion_id] = e.entregada; });
     no.data.forEach(n => { if (n.nota !== null) notas[n.correo + '|' + n.sesion_id] = Number(n.nota); });
+    /* Control de entrada (control.html, 14/12/2026, decisión de Carles):
+       la nota de la sesión es 70 % cuaderno + 30 % control
+       ('control-<sesión>'). Sin nota de cuaderno, no se toca (la no
+       entregada sigue contando 0, como antes). */
+    Object.keys(notas).filter(k => k.includes('|control-')).forEach(k => {
+      const [c, sid] = k.split('|');
+      const ses = c + '|' + sid.slice(8);
+      if (notas[ses] !== undefined) notas[ses] = Math.round((0.7 * notas[ses] + 0.3 * notas[k]) * 100) / 100;
+    });
     const quizSids = new Set(no.data.filter(n => n.nota !== null && String(n.sesion_id).startsWith('quiz-')).map(n => n.sesion_id));
     d = { asig, grupo, gcal, alumnos, examenes: ex.data, entregas, notas, quizSids };
     if (!alumnos.some(a => a.correo === alumnoSel)) alumnoSel = null;

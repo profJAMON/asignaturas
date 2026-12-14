@@ -222,3 +222,16 @@ body:has(.esc-dock) .quiz-aviso { bottom: 118px; }
 /* Casilla «Todas» encima de la primera pregunta */
 .q-todas { display: flex; align-items: center; gap: 12px; margin: 12px 0 -4px; padding: 0 0 0 17px; color: var(--q-dim); font-weight: 700; cursor: pointer; width: max-content; }
 .q-todas input { width: 18px; height: 18px; accent-color: var(--q-cian); margin: 0; }
+
+/* ---------- Control de entrada (control.html, 14/12/2026) ---------- */
+.c-preparar { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.c-preparar h2 { margin: 0; font: 800 26px/1.15 'Bricolage Grotesque', system-ui, sans-serif; }
+.c-banco { margin: 0; font-weight: 700; font-size: 17px; }
+.c-ojo { color: var(--q-ambar); }
+.c-cuenta { font-weight: 700; margin: 6px 0 10px; }
+.c-tabla td:last-child, .c-tabla th:last-child { text-align: center; width: 70px; }
+.c-tabla input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--q-magenta); }
+.c-estado--sin { color: var(--q-dim); }
+.c-estado--haciendo { color: var(--q-ambar); }
+.c-estado--fin { color: var(--q-verde); font-weight: 700; }
+.c-reglas { text-align: left; font-size: 18px; line-height: 1.5; margin: 0; padding-left: 1.2em; }

@@ -203,7 +203,7 @@
     const t = el('div', '', q.texto);
     const sub = el('small');
     sub.appendChild(el('span', 'q-preg__ok', '✓ ' + (q.opciones[q.correcta] || '')));
-    sub.appendChild(document.createTextNode(!q.origen ? ' · nueva' : q.origen.startsWith('img:') ? ' · con foto del temario' : q.origen.startsWith('banco:') ? ' · del banco de la unidad' : ' · de ' + tituloSesion(prof.asig, q.origen.split('#')[0])));
+    sub.appendChild(document.createTextNode(!q.origen ? ' · nueva' : q.origen.startsWith('img:') ? ' · con foto del temario' : q.origen.startsWith('banco:') ? ' · del banco de la unidad' : q.origen.startsWith('control:') ? ' · control de ' + tituloSesion(prof.asig, q.origen.slice(8).split('#')[0]) : ' · de ' + tituloSesion(prof.asig, q.origen.split('#')[0])));
     t.appendChild(sub);
     f.appendChild(t);
     f.appendChild(el('span', 'q-tag ' + (q.imagen ? 'q-tag--img' : q.tipo === 'vf' ? 'q-tag--vf' : 'q-tag--abcd'),
@@ -298,7 +298,8 @@
   }
 
   /* «Cargar banco»: archivo .json que entrego con las preguntas de una o
-     varias unidades (origen «banco:<unidad>#n»). Sustituye el banco de esas
+     varias unidades (origen «banco:<unidad>#n»; desde el 14/12/2026
+     también el banco del control de entrada, «control:<sesión>#n»). Sustituye el banco de esas
      unidades: añade, cambia y quita. Las rondas rápidas, las de foto y las
      tuyas no se tocan. */
   function cargarBanco() {
@@ -316,7 +317,7 @@
         const ok = q && uids.has(q.unidad) && (q.tipo === 'vf' || q.tipo === 'abcd') && typeof q.texto === 'string' && q.texto.trim()
           && Array.isArray(q.opciones) && q.opciones.length >= 2 && q.opciones.length <= 4
           && Number.isInteger(q.correcta) && q.correcta >= 0 && q.correcta < q.opciones.length
-          && (!q.imagen || rutaOk(q.imagen)) && typeof q.origen === 'string' && q.origen.startsWith('banco:');
+          && (!q.imagen || rutaOk(q.imagen)) && typeof q.origen === 'string' && /^(banco|control):/.test(q.origen);
         if (!ok) { malas.push(n + 1); return; }
         nuevas.push({
           asignatura_id: asig, unidad_id: q.unidad, tipo: q.tipo, texto: q.texto.trim().slice(0, 400), imagen: q.imagen || '',
@@ -328,7 +329,8 @@
       const enArchivo = new Set(nuevas.map(q => q.unidad_id));
       mensaje('Cargando el banco…');
       try {
-        const c = await sincronizar(asig, nuevas, q => q.origen.startsWith('banco:') && enArchivo.has(q.unidad_id));
+        const tipos = new Set(nuevas.map(q => q.origen.split(':')[0]));
+        const c = await sincronizar(asig, nuevas, q => tipos.has(q.origen.split(':')[0]) && /^(banco|control):/.test(q.origen) && enArchivo.has(q.unidad_id));
         prof.asig = asig;
         if (!enArchivo.has(prof.unidad)) prof.unidad = [...enArchivo][0];
         await pintarBanco();

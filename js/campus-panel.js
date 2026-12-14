@@ -283,12 +283,20 @@
     const semana = Date.now() - 7 * 86400000;
     if (esc) esc.badge('badge-notas', n.data.filter(x => x.enviada_en && new Date(x.enviada_en).getTime() > semana).length);
     const lista = el('div', 'panel-notas');
+    /* Control de entrada (14/12/2026): 'control-<sesión>' sale como una
+       línea propia y la nota de esa sesión pasa a 70 % cuaderno + 30 %
+       control. */
+    const controles = {};
+    n.data.forEach(x => { if (String(x.sesion_id).startsWith('control-') && x.nota !== null) controles[x.sesion_id.slice(8)] = Number(x.nota); });
     n.data.forEach(x => {
       /* Quiz de repaso en directo (quiz.html, 09/12/2026): 'quiz-<sesión>'. */
       const quiz = String(x.sesion_id).startsWith('quiz-');
-      const base = quiz ? x.sesion_id.slice(5) : x.sesion_id;
+      const control = String(x.sesion_id).startsWith('control-');
+      const base = quiz ? x.sesion_id.slice(5) : control ? x.sesion_id.slice(8) : x.sesion_id;
       const info0 = sesionInfo(x.asignatura_id, base);
-      const info = info0 && quiz ? { titulo: '🎮 Quiz · ' + info0.titulo } : info0;
+      const info = info0 && quiz ? { titulo: '🎮 Quiz · ' + info0.titulo } : info0 && control ? { titulo: '📝 Control · ' + info0.titulo } : info0;
+      const conControl = !quiz && !control && x.nota !== null && controles[base] !== undefined;
+      const notaVer = conControl ? Math.round((0.7 * Number(x.nota) + 0.3 * controles[base]) * 100) / 100 : x.nota;
       const det = el('details', 'panel-nota');
       const sum = el('summary', 'panel-nota__fila');
       const txt = el('span', 'panel-nota__texto');
@@ -297,12 +305,13 @@
       txt.appendChild(t);
       txt.appendChild(el('span', 'panel-nota__meta', nombreCorto(x.asignatura_id)));
       if (x.comentario) txt.appendChild(el('span', 'panel-nota__coment', x.comentario));
+      if (conControl) txt.appendChild(el('span', 'panel-nota__meta', 'Cuaderno ' + String(x.nota).replace('.', ',') + ' · control ' + String(controles[base]).replace('.', ',') + ' (70 % + 30 %)'));
       sum.appendChild(txt);
-      sum.appendChild(el('span', 'panel-nota__sello', String(x.nota).replace('.', ',')));
+      sum.appendChild(el('span', 'panel-nota__sello', String(notaVer).replace('.', ',')));
       det.appendChild(sum);
       const filas = (resp[x.sesion_id] || []).sort((p, q) => String(p.pregunta).localeCompare(String(q.pregunta), 'es', { numeric: true }));
       const cuerpo = el('div', 'panel-nota__cuerpo');
-      if (!filas.length && !quiz) cuerpo.appendChild(el('p', 'panel__vacio', 'Esta la hiciste en papel.'));
+      if (!filas.length && !quiz && !control) cuerpo.appendChild(el('p', 'panel__vacio', 'Esta la hiciste en papel.'));
       filas.forEach(f => {
         const b = el('div', 'panel-nota__preg');
         b.appendChild(el('p', 'panel-nota__enun', f.pregunta + '. ' + f.enunciado));
