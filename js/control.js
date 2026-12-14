@@ -245,6 +245,19 @@
       } catch (e) { b.disabled = false; mensaje(errorTexto(e), true); }
     });
     m.appendChild(cerrar);
+    /* Por si se abrió sin querer: se borra el control entero (hojas y
+       respuestas incluidas) y no se pone ninguna nota. */
+    const anular = boton('✕ Cancelar sin poner notas', 'q-btn--linea-mal', async ev => {
+      const b = ev.currentTarget;
+      if (b.dataset.seguro !== '1') { b.dataset.seguro = '1'; b.textContent = '¿Seguro? Se borra sin notas. Pulsa otra vez'; return; }
+      b.disabled = true;
+      const r = await sb.from('control_partidas').delete().eq('id', p.id);
+      if (r.error) { b.disabled = false; mensaje(errorTexto(r.error), true); return; }
+      parar(); prof.partida = null; prof.faltan = new Set();
+      await pintarPreparar();
+      mensaje('Control cancelado. No se ha puesto ninguna nota.');
+    });
+    m.appendChild(anular);
     const msg = el('p', 'q-msg'); msg.id = 'mensaje'; msg.setAttribute('role', 'status'); msg.hidden = true; m.appendChild(msg);
     caja.appendChild(m);
     raiz.appendChild(caja);
