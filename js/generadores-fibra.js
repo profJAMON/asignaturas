@@ -56,7 +56,6 @@
     ['Fibra para un enlace de 25 km entre dos pueblos', 'monomodo'],
     ['Fibra que llega a casa en una instalación FTTH', 'monomodo'],
     ['Fibra con núcleo de 9 µm', 'monomodo'],
-    ['Latiguillo con conectores SC de cuerpo verde (APC)', 'monomodo'],
     ['Latiguillo con el texto OM3', 'multimodo']
   ];
 
