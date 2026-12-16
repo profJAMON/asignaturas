@@ -223,6 +223,7 @@ const CALENDARIO_INSTALACIONES = {
         "inst-u4-que-es-la-fibra",
         "inst-u4-monomodo-multimodo",
         "inst-u4-conectores-empalmes",
+        "inst-u4-empalmes-equipos",
         "inst-u4-perdidas-y-medidas",
         "inst-u4-hoja-practica",
         "inst-u4-repaso"
@@ -234,7 +235,7 @@ const CALENDARIO_INSTALACIONES = {
         },
         "2n": {
           "inicio": "2026-12-14",
-          "fin": "2026-12-21"
+          "fin": "2026-12-22"
         }
       }
     },
@@ -594,28 +595,34 @@ const CALENDARIO_INSTALACIONES = {
       "2n": "2026-12-14"
     },
     "inst-u4-conectores-empalmes": {
-      "titulo": "Sesión 3 — Conectores, empalmes y equipos",
+      "titulo": "Sesión 3 — Conectores de fibra",
       "unidad": "fibra-optica",
       "1r": "2027-01-22",
-      "2n": "2026-12-15"
-    },
-    "inst-u4-perdidas-y-medidas": {
-      "titulo": "Sesión 4 — Pérdidas, margen y aparatos de medida",
-      "unidad": "fibra-optica",
-      "1r": "2027-01-26",
       "2n": "2026-12-16"
     },
-    "inst-u4-hoja-practica": {
-      "titulo": "Sesión 5 — Práctica en papel: inventario y cálculo de enlaces",
+    "inst-u4-empalmes-equipos": {
+      "titulo": "Sesión 4 — Empalmes, enlace y equipos",
       "unidad": "fibra-optica",
       "1r": "2027-01-26",
       "2n": "2026-12-18"
     },
-    "inst-u4-repaso": {
-      "titulo": "Sesión 6 — Repaso de la unidad",
+    "inst-u4-perdidas-y-medidas": {
+      "titulo": "Sesión 5 — Pérdidas, margen y aparatos de medida",
+      "unidad": "fibra-optica",
+      "1r": "2027-01-26",
+      "2n": "2026-12-21"
+    },
+    "inst-u4-hoja-practica": {
+      "titulo": "Sesión 6 — Práctica en papel: inventario y cálculo de enlaces",
       "unidad": "fibra-optica",
       "1r": "2027-01-29",
-      "2n": "2026-12-21"
+      "2n": "2026-12-22"
+    },
+    "inst-u4-repaso": {
+      "titulo": "Sesión 7 — Repaso de la unidad",
+      "unidad": "fibra-optica",
+      "1r": "2027-02-02",
+      "2n": "2026-12-22"
     },
     "inst-u5-acceso-internet": {
       "titulo": "Sesión 1 — Cómo llega Internet a casa",
