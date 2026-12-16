@@ -55,6 +55,16 @@
 <figcaption>Un enlace de fibra entre dos edificios. El otro armario es igual, como en un espejo.</figcaption>
 </figure>
 
+<p>Y uno de los dos armarios, de cerca:</p>
+<figure class="foto-partes">
+<div class="foto-partes__lienzo">
+<img src="data/instalaciones/fibra-optica/img/u4/armario-fibra.webp" width="900" height="506" alt="Ilustración de un solo armario de red abierto, visto de frente y de cerca. Arriba, un switch con muchos puertos y un módulo enchufado a la derecha; de él baja un latiguillo amarillo de dos fibras a una bandeja sacada hacia fuera. Dentro de la bandeja, las fibras enrolladas y una pieza magenta brillante en el centro. Por abajo, un cable negro grueso entra desde el suelo y sube hasta la bandeja" loading="lazy">
+<svg class="foto-partes__rayas" viewBox="0 0 100 56.28" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="9.6" x2="82" y2="5.6"/><circle cx="57" cy="9.6" r="0.7"/><line x1="58" y1="16.9" x2="84" y2="14.6"/><circle cx="58" cy="16.9" r="0.7"/><line x1="50" y1="23.1" x2="82" y2="23.6"/><circle cx="50" cy="23.1" r="0.7"/><line x1="35" y1="27.0" x2="14" y2="27.0"/><circle cx="35" cy="27.0" r="0.7"/><line x1="49" y1="45.0" x2="18" y2="46.1"/><circle cx="49" cy="45.0" r="0.7"/></svg>
+<span class="foto-partes__et" style="--x:82%;--y:10%"><b>1</b>Módulo SFP</span><span class="foto-partes__et" style="--x:84%;--y:26%"><b>2</b>Latiguillo</span><span class="foto-partes__et" style="--x:82%;--y:42%"><b>3</b>Empalme</span><span class="foto-partes__et" style="--x:14%;--y:48%"><b>4</b>Bandeja</span><span class="foto-partes__et" style="--x:18%;--y:82%"><b>5</b>Cable troncal</span>
+</div>
+<figcaption>Un solo armario, de cerca: el latiguillo va del SFP a la bandeja, donde está el empalme con el troncal.</figcaption>
+</figure>
+
 <div class="diapos" aria-label="Enlace de fibra entre dos edificios, paso a paso">
 <div class="diapo">
 <svg viewBox="0 0 360 150" role="img" aria-label="Dos armarios en dos edificios, cada uno con un switch con módulo SFP. Entre ellos, 2 km sin unir"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-act"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-act"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><text x="180" y="66" text-anchor="middle" class="d-d">? ? ?</text><text x="180" y="134" text-anchor="middle" class="d-d d-peq">2 km</text></svg>
@@ -122,6 +132,16 @@
 </div>
 
 <h2>La electrónica: el módulo SFP y la ONT</h2>
+<p>Así va el <strong>módulo SFP</strong> en el switch:</p>
+<figure class="foto-partes">
+<div class="foto-partes__lienzo">
+<img src="data/instalaciones/fibra-optica/img/u4/switch-sfp.webp" width="900" height="506" alt="Ilustración de un switch visto de frente y un poco desde arriba. A la izquierda, una fila de puertos de red con cables grises enchufados. A la derecha, cuatro huecos pequeños: dos vacíos, uno con un módulo plateado medio sacado con su asa de alambre, y otro con un módulo enchufado del que sale un latiguillo amarillo de dos fibras" loading="lazy">
+<svg class="foto-partes__rayas" viewBox="0 0 100 56.28" preserveAspectRatio="none" aria-hidden="true"><line x1="25" y1="21.4" x2="26" y2="5.6"/><circle cx="25" cy="21.4" r="0.7"/><line x1="62" y1="28.1" x2="58" y2="7.9"/><circle cx="62" cy="28.1" r="0.7"/><line x1="68" y1="34.9" x2="52" y2="49.5"/><circle cx="68" cy="34.9" r="0.7"/><line x1="79" y1="34.9" x2="86" y2="46.1"/><circle cx="79" cy="34.9" r="0.7"/></svg>
+<span class="foto-partes__et" style="--x:26%;--y:10%"><b>1</b>Puertos de cobre</span><span class="foto-partes__et" style="--x:58%;--y:14%"><b>2</b>Huecos SFP</span><span class="foto-partes__et" style="--x:52%;--y:88%"><b>3</b>Módulo SFP</span><span class="foto-partes__et" style="--x:86%;--y:82%"><b>4</b>Latiguillo LC</span>
+</div>
+<figcaption>Un switch con huecos SFP: el módulo se mete y se saca sin apagar, y en él se enchufa el latiguillo de fibra.</figcaption>
+</figure>
+
 <p>Así es un <strong>módulo SFP</strong> de verdad:</p>
 <div class="diapos" aria-label="El módulo SFP: así es de verdad">
 <div class="diapo">
