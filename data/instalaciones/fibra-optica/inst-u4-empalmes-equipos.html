@@ -1,0 +1,170 @@
+<div class="nota" id="como-trabajar">
+<p><strong>📋 Cómo va esta sesión</strong></p>
+<ol>
+<li>La explicación la hacemos juntos, en la pantalla grande. Mira la proyección mientras explico.</li>
+<li>En las escenas y en las diapositivas, antes de que destape nada, di qué ves. Primero habla la clase; después lo explico yo.</li>
+<li>En las preguntas de votación, levanta la mano a la vez que todos, cuando te lo diga. Con los dedos: 1 = A, 2 = B, 3 = C, 4 = D. Pulgar arriba, verdadero; abajo, falso.</li>
+<li>Si algo no lo entiendes, dilo en ese momento. Que te lo explique un compañero que lo haya entendido; si seguís igual, pregúntamelo.</li>
+<li>Al final tienes las <strong>preguntas obligatorias</strong>. Contéstalas a mano en tu cuaderno, con su número. Van con nota.</li>
+<li>Después vienen las <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas todas las obligatorias. No salen en el examen.</li>
+<li>Cuando las corrijamos, arregla las que tengas mal. <strong>El examen de la unidad se hace con las preguntas obligatorias de cada sesión</strong> y las de repaso: tal cual, parecidas o juntando varias.</li>
+</ol>
+</div>
+
+<p>En la sesión anterior viste cómo se une la fibra con un <strong>conector</strong>. Hoy: por qué van en parejas, cómo es un enlace entero, el <strong>empalme</strong> por fusión y los aparatos que pasan de luz a electricidad.</p>
+
+<h2>TX y RX: la fibra va en parejas</h2>
+<p>Una fibra normalmente lleva la luz <strong>en un solo sentido</strong>. Por eso un enlace de red usa <strong>dos fibras</strong>: una para transmitir (TX) y otra para recibir (RX). Es la misma idea del cable cruzado de la Unidad 3: el TX de un extremo tiene que llegar al RX del otro.</p>
+<p>Si montas un enlace y el puerto no enciende, una de las primeras pruebas es <strong>dar la vuelta a la pareja</strong> en uno de los extremos: se abre el clip del dúplex y se intercambian las dos fibras.</p>
+<details>
+<summary>Para saber más: las marcas A y B</summary>
+<p>Los latiguillos dúplex LC vienen marcados A y B, y están hechos para que la A de un extremo sea la B del otro. A esto se le llama polaridad A-B.</p>
+</details>
+<div class="diapos" aria-label="TX y RX: la fibra va en parejas">
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="Dos switches: el TX de cada uno llega al RX del otro; las fibras se cruzan y funciona"><rect x="15" y="35" width="85" height="80" rx="4" class="d-caja-on"/><rect x="260" y="35" width="85" height="80" rx="4" class="d-caja-on"/><text x="57" y="28" text-anchor="middle" class="d-d d-peq">switch 1</text><text x="302" y="28" text-anchor="middle" class="d-d d-peq">switch 2</text><text x="88" y="64" text-anchor="end" class="d-t">TX</text><text x="88" y="99" text-anchor="end" class="d-t">RX</text><text x="272" y="64" text-anchor="start" class="d-t">TX</text><text x="272" y="99" text-anchor="start" class="d-t">RX</text><line x1="100" y1="60" x2="260" y2="95" class="d-linea-a d-trazo-2"/><line x1="260" y1="60" x2="100" y2="95" class="d-linea-a d-trazo-2"/><text x="180" y="140" text-anchor="middle" class="d-a">✓ TX con RX</text></svg>
+<p class="diapo__texto">Un enlace usa dos fibras: lo que sale por el <strong>TX</strong> de un lado entra por el <strong>RX</strong> del otro.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="Las dos fibras van rectas: TX llega a TX y RX a RX; el puerto no enciende"><rect x="15" y="35" width="85" height="80" rx="4" class="d-caja-on"/><rect x="260" y="35" width="85" height="80" rx="4" class="d-caja-on"/><text x="57" y="28" text-anchor="middle" class="d-d d-peq">switch 1</text><text x="302" y="28" text-anchor="middle" class="d-d d-peq">switch 2</text><text x="88" y="64" text-anchor="end" class="d-t">TX</text><text x="88" y="99" text-anchor="end" class="d-t">RX</text><text x="272" y="64" text-anchor="start" class="d-t">TX</text><text x="272" y="99" text-anchor="start" class="d-t">RX</text><line x1="100" y1="60" x2="260" y2="60" class="d-linea-c d-trazo-2"/><line x1="100" y1="95" x2="260" y2="95" class="d-linea-c d-trazo-2"/><text x="180" y="140" text-anchor="middle" class="d-c">✗ TX con TX: no enciende</text></svg>
+<p class="diapo__texto">Si las dos van rectas, TX llega a TX: el puerto <strong>no enciende</strong>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="Solución: en un extremo se intercambian las dos fibras del clip y TX vuelve a llegar a RX"><rect x="15" y="35" width="85" height="80" rx="4" class="d-caja-on"/><rect x="260" y="35" width="85" height="80" rx="4" class="d-caja-on"/><text x="57" y="28" text-anchor="middle" class="d-d d-peq">switch 1</text><text x="302" y="28" text-anchor="middle" class="d-d d-peq">switch 2</text><text x="88" y="64" text-anchor="end" class="d-t">TX</text><text x="88" y="99" text-anchor="end" class="d-t">RX</text><text x="272" y="64" text-anchor="start" class="d-t">TX</text><text x="272" y="99" text-anchor="start" class="d-t">RX</text><line x1="100" y1="60" x2="220" y2="60" class="d-linea-a d-trazo-2"/><line x1="100" y1="95" x2="220" y2="95" class="d-linea-a d-trazo-2"/><line x1="220" y1="60" x2="260" y2="95" class="d-linea-c d-trazo-2"/><line x1="220" y1="95" x2="260" y2="60" class="d-linea-c d-trazo-2"/><rect x="212" y="50" width="56" height="56" rx="6" class="d-linea-c"/><text x="180" y="140" text-anchor="middle" class="d-c">da la vuelta en un extremo</text></svg>
+<p class="diapo__texto">Solución: en un extremo, abre el clip del LC dúplex y <strong>da la vuelta</strong> a las dos fibras.</p>
+</div>
+</div>
+<p>Míralo en marcha: te ayuda con la <strong>pregunta 1</strong>.</p>
+<div class="anim" data-anim="fibra-polaridad" aria-label="TX y RX: dar la vuelta a la pareja"></div>
+<div class="votacion">
+<p class="votacion__pregunta">Montas un enlace de fibra y el puerto no enciende. ¿Qué pruebas primero?</p>
+<ol class="votacion__opciones"><li>Cambiar el switch</li><li data-correcta>Dar la vuelta a la pareja del LC en un extremo</li><li>Doblar el cable para que haga contacto</li></ol>
+<div class="votacion__porque"><p><strong>Dar la vuelta a la pareja</strong>: si TX llega a TX, no hay enlace.</p></div>
+</div>
+
+<h2>El enlace de punta a punta</h2>
+<p>Así es un enlace de fibra típico entre los armarios de dos edificios. Te va a hacer falta en la sesión siguiente para calcular pérdidas. Pasa las diapositivas: te ayudan con la <strong>pregunta 2</strong>.</p>
+<figure class="foto-partes">
+<div class="foto-partes__lienzo">
+<img src="data/instalaciones/fibra-optica/img/u4/enlace-dos-armarios.webp" width="900" height="508" alt="Ilustración de dos edificios con la pared cortada, uno a cada lado, cada uno con un armario de red. En cada armario, arriba, un switch con un módulo enchufado; de él baja un latiguillo amarillo a una bandeja de empalmes, donde un punto magenta marca la unión. Bajo tierra, un cable negro grueso va por un tubo de un edificio al otro y entra en las dos bandejas" loading="lazy">
+<svg class="foto-partes__rayas" viewBox="0 0 100 56.4" preserveAspectRatio="none" aria-hidden="true"><line x1="22" y1="17.8" x2="44" y2="6.8"/><circle cx="22" cy="17.8" r="0.7"/><line x1="21.3" y1="20.9" x2="44" y2="13.5"/><circle cx="21.3" cy="20.9" r="0.7"/><line x1="16" y1="23.1" x2="44" y2="20.3"/><circle cx="16" cy="23.1" r="0.7"/><line x1="19" y1="25.1" x2="44" y2="27.1"/><circle cx="19" cy="25.1" r="0.7"/><line x1="50" y1="37.8" x2="50" y2="49.6"/><circle cx="50" cy="37.8" r="0.7"/></svg>
+<span class="foto-partes__et" style="--x:44%;--y:12%"><b>1</b>Módulo SFP</span><span class="foto-partes__et" style="--x:44%;--y:24%"><b>2</b>Latiguillo</span><span class="foto-partes__et" style="--x:44%;--y:36%"><b>3</b>Bandeja</span><span class="foto-partes__et" style="--x:44%;--y:48%"><b>4</b>Empalme</span><span class="foto-partes__et" style="--x:50%;--y:88%"><b>5</b>Cable troncal</span>
+</div>
+<figcaption>Un enlace de fibra entre dos edificios. El otro armario es igual, como en un espejo.</figcaption>
+</figure>
+
+<div class="diapos" aria-label="Enlace de fibra entre dos edificios, paso a paso">
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="Dos armarios en dos edificios, cada uno con un switch con módulo SFP. Entre ellos, 2 km sin unir"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-act"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-act"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><text x="180" y="66" text-anchor="middle" class="d-d">? ? ?</text><text x="180" y="134" text-anchor="middle" class="d-d d-peq">2 km</text></svg>
+<p class="diapo__texto">Dos armarios en dos edificios, a <strong>2 km</strong>. En cada uno, un switch con un módulo <strong>SFP</strong>: el «enchufe» de fibra del switch. ¿Cómo los unimos?</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="Entre los dos armarios va el cable troncal, de estructura holgada"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="110" y="67.5" width="140" height="5" class="d-relleno-c"/><text x="180" y="58" text-anchor="middle" class="d-c d-peq">troncal holgado</text><text x="180" y="134" text-anchor="middle" class="d-d d-peq">por la canalización</text></svg>
+<p class="diapo__texto">Por la canalización va el <strong>cable troncal</strong>, de estructura <strong>holgada</strong> (aguanta fuera). Se instala una vez y <strong>no se toca</strong>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="En la bandeja de cada armario, el troncal se empalma por fusión a un trozo de fibra que acaba en un conector en el frontal de la bandeja"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="110" y="67.5" width="140" height="5" class="d-a"/><text x="180" y="58" text-anchor="middle" class="d-t d-peq">troncal holgado</text><rect x="72" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="86" y="68.5" width="19" height="3" class="d-relleno-c"/><rect x="78" y="61" width="8" height="18" class="d-relleno-c"/><circle cx="110" cy="70" r="5" class="d-relleno-c"/><text x="96" y="104" text-anchor="middle" class="d-c d-peq">bandeja</text><rect x="240" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="255" y="68.5" width="19" height="3" class="d-relleno-c"/><rect x="274" y="61" width="8" height="18" class="d-relleno-c"/><circle cx="250" cy="70" r="5" class="d-relleno-c"/><text x="264" y="104" text-anchor="middle" class="d-c d-peq">bandeja</text><text x="180" y="90" text-anchor="middle" class="d-c d-peq">● = empalme</text></svg>
+<p class="diapo__texto">En la <strong>bandeja</strong> de cada armario, el troncal se <strong>empalma por fusión</strong> (el círculo) a un <strong>trozo de fibra con conector</strong> en un solo extremo. Ese conector se queda en el <strong>frontal</strong> de la bandeja.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 150" role="img" aria-label="Del frontal de la bandeja al SFP va un latiguillo. Entre los dos frontales hay dos conectores y dos empalmes"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="110" y="67.5" width="140" height="5" class="d-a"/><text x="180" y="58" text-anchor="middle" class="d-t d-peq">troncal holgado</text><rect x="72" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="86" y="68.5" width="19" height="3" class="d-a"/><rect x="78" y="61" width="8" height="18" class="d-a"/><circle cx="110" cy="70" r="5" class="d-a"/><text x="96" y="104" text-anchor="middle" class="d-t d-peq">bandeja</text><rect x="240" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="255" y="68.5" width="19" height="3" class="d-a"/><rect x="274" y="61" width="8" height="18" class="d-a"/><circle cx="250" cy="70" r="5" class="d-a"/><text x="264" y="104" text-anchor="middle" class="d-t d-peq">bandeja</text><rect x="44" y="68.5" width="34" height="3" class="d-relleno-c"/><rect x="282" y="68.5" width="34" height="3" class="d-relleno-c"/><text x="61" y="44" text-anchor="middle" class="d-c d-peq">latiguillo</text><text x="299" y="44" text-anchor="middle" class="d-c d-peq">latiguillo</text><path d="M82 124 V130 H278 V124" class="d-linea-a"/><text x="180" y="145" text-anchor="middle" class="d-a d-peq">2 conectores + 2 empalmes</text></svg>
+<p class="diapo__texto">Del frontal al SFP, un <strong>latiguillo</strong>: lo único que se enchufa y desenchufa. Entre los dos frontales hay <strong>2 conectores y 2 empalmes</strong>. Te hará falta en la sesión siguiente para calcular pérdidas.</p>
+</div>
+</div>
+
+<h2>Empalmes</h2>
+<p>El empalme profesional se hace <strong>por fusión</strong>: una máquina alinea las dos fibras y las suelda. Pierde muy poca luz.</p>
+<p>Así se hace, en cuatro pasos:</p>
+<div class="diapos" aria-label="El empalme por fusión, paso a paso">
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/fusion-1-pelar.webp" width="900" height="506" alt="Dibujo: dos manos con guantes; una sujeta un cable amarillo y la otra, con unas peladoras naranjas, quita el plástico de la punta de la fibra y deja el vidrio al aire" loading="lazy">
+<p class="diapo__texto">Paso 1. <strong>Pelar</strong>: con la peladora se quita el plástico de la punta y queda el <strong>vidrio</strong> al aire.</p>
+</div>
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/fusion-2-cortar.webp" width="900" height="506" alt="Dibujo: una cortadora de fibra con la fibra apoyada y la cuchilla redonda; el trocito cortado cae a una cajita" loading="lazy">
+<p class="diapo__texto">Paso 2. <strong>Cortar</strong>: la cortadora deja la punta del vidrio <strong>perfectamente recta</strong>. El trocito sobrante va a su cajita: pincha como un cristal.</p>
+</div>
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/fusion-3-soldar.webp" width="900" height="506" alt="Dibujo: dentro de la fusionadora, dos fibras punta con punta entre dos electrodos que sueltan una chispa azul; abajo, una pantalla muestra las dos fibras alineadas" loading="lazy">
+<p class="diapo__texto">Paso 3. <strong>Soldar</strong>: la fusionadora alinea las dos puntas (se ve en la pantalla) y las <strong>suelda con una chispa</strong>.</p>
+</div>
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/fusion-4-manguito.webp" width="900" height="506" alt="Dibujo: la fibra soldada con un manguito transparente dentro del horno naranja de la fusionadora; al lado, una bandeja de empalmes con varios manguitos en fila" loading="lazy">
+<p class="diapo__texto">Paso 4. <strong>Proteger</strong>: se pone un <strong>manguito</strong> encima de la soldadura y el horno lo encoge. Después se guarda en la <strong>bandeja</strong>.</p>
+</div>
+</div>
+<p>Y así son las máquinas de verdad:</p>
+<div class="diapos" aria-label="El empalme por fusión: así son de verdad">
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/cortadora.webp" width="532" height="900" alt="Cortadora de precisión de fibra, una máquina pequeña metálica con la tapa abierta, el carril donde se apoya la fibra y la cuchilla redonda" loading="lazy">
+<p class="diapo__texto">La <strong>cortadora</strong> de precisión: deja la punta del vidrio perfectamente recta. <small>Foto: Wikimedia Commons.</small></p>
+</div>
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/fusionadora.webp" width="900" height="809" alt="Fusionadora abierta en una terraza: máquina negra y azul con botones SET, RESET y HEAT, una fibra roja puesta y herramientas al lado" loading="lazy">
+<p class="diapo__texto">La <strong>fusionadora</strong>: alinea las dos fibras con cámaras y las suelda. <small>Foto: Asurnipal, Wikimedia Commons.</small></p>
+</div>
+<div class="diapo">
+<img src="data/instalaciones/fibra-optica/img/u4/fusionadora-dentro.webp" width="900" height="598" alt="Fusionadora vista desde arriba con dos fibras rojas colocadas una frente a otra en el centro, entre los electrodos" loading="lazy">
+<p class="diapo__texto">Por dentro: las dos fibras, punta con punta, recién <strong>soldadas</strong> con el arco. <small>Foto: Jérôme Nicolle, Wikimedia Commons.</small></p>
+</div>
+</div>
+<details>
+<summary>Para saber más: el empalme mecánico</summary>
+<p>Hay también empalmes <strong>mecánicos</strong>: una pieza con gel alinea y sujeta las dos puntas a presión, sin máquina. Pierden más luz que los de fusión y se usan para reparaciones rápidas.</p>
+</details>
+
+<div class="votacion">
+<p class="votacion__pregunta">¿Qué pierde menos luz?</p>
+<ol class="votacion__opciones"><li data-correcta>Un empalme por fusión</li><li>Un par de conectores</li></ol>
+<div class="votacion__porque"><p>El <strong>empalme por fusión</strong>: pierde muy poco. Un par de conectores, bastante más.</p></div>
+</div>
+
+<h2>La electrónica: el módulo SFP y la ONT</h2>
+<p>Pasa las diapositivas: te ayudan con la <strong>pregunta 3</strong>.</p>
+<div class="diapos" aria-label="Los aparatos que pasan de luz a cobre">
+<div class="diapo">
+<svg viewBox="0 0 360 145" role="img" aria-label="Un switch con huecos y un módulo SFP que entra en uno de ellos, con su latiguillo LC dúplex"><rect x="15" y="40" width="170" height="60" rx="4" class="d-caja"/><rect x="30" y="58" width="28" height="22" rx="2" class="d-caja-on"/><rect x="65" y="58" width="28" height="22" rx="2" class="d-caja-on"/><rect x="100" y="58" width="28" height="22" rx="2" class="d-caja-on"/><rect x="135" y="58" width="28" height="22" rx="2" class="d-caja-on"/><rect x="150" y="64" width="70" height="14" rx="2" class="d-caja-act"/><line x1="220" y1="68" x2="300" y2="68" class="d-linea-c"/><line x1="220" y1="75" x2="300" y2="75" class="d-linea-c"/><text x="100" y="125" text-anchor="middle" class="d-d d-peq">switch</text><text x="185" y="55" class="d-c">SFP</text><text x="260" y="95" text-anchor="middle" class="d-t d-peq">LC dúplex</text></svg>
+<p class="diapo__texto"><strong>Módulo SFP</strong>: se mete en un hueco del switch y pasa de electricidad a luz. Se cambia sin apagar.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 145" role="img" aria-label="La ONT de casa: entra la fibra con conector SC/APC verde y salen cables de red y wifi"><rect x="140" y="50" width="110" height="60" rx="4" class="d-caja-on"/><line x1="160" y1="50" x2="150" y2="22" class="d-linea-d d-trazo-2"/><line x1="230" y1="50" x2="240" y2="22" class="d-linea-d d-trazo-2"/><line x1="20" y1="80" x2="122" y2="80" class="d-linea-d d-trazo-2"/><rect x="122" y="72" width="18" height="16" rx="2" class="d-apc"/><line x1="250" y1="65" x2="330" y2="65" class="d-linea-a"/><line x1="250" y1="80" x2="330" y2="80" class="d-linea-a"/><line x1="250" y1="95" x2="330" y2="95" class="d-linea-a"/><text x="60" y="70" text-anchor="middle" class="d-c d-peq">fibra SC/APC</text><text x="195" y="135" text-anchor="middle" class="d-a">ONT</text><text x="295" y="115" text-anchor="middle" class="d-t d-peq">red y wifi</text></svg>
+<p class="diapo__texto"><strong>ONT</strong>: la caja de la fibra de casa. Le llega la fibra con conector SC/APC verde y da red y wifi.</p>
+</div>
+</div>
+
+<p>¿Y en tu casa? Busca estas cuatro piezas:</p>
+<figure class="foto-partes">
+<div class="foto-partes__lienzo">
+<img src="data/instalaciones/fibra-optica/img/u4/fibra-de-casa.webp" width="900" height="506" alt="Dibujo de la fibra de una casa: en la pared, una cajita blanca abierta con la fibra enrollada dentro; de ella baja un cable blanco fino con conectores verdes hasta una caja blanca (la ONT) en una balda; de la ONT, un cable de red gris va a un router negro con dos antenas y ondas de wifi" loading="lazy">
+<svg class="foto-partes__rayas" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><line x1="17" y1="12.4" x2="33" y2="5.6"/><circle cx="17" cy="12.4" r="0.7"/><line x1="18" y1="30.9" x2="22" y2="49.5"/><circle cx="18" cy="30.9" r="0.7"/><line x1="40" y1="41.1" x2="50" y2="51.8"/><circle cx="40" cy="41.1" r="0.7"/><line x1="74" y1="39.4" x2="74" y2="51.8"/><circle cx="74" cy="39.4" r="0.7"/></svg>
+<span class="foto-partes__et" style="--x:33%;--y:10%"><b>1</b>Roseta óptica</span><span class="foto-partes__et" style="--x:22%;--y:88%"><b>2</b>Latiguillo SC/APC verde</span><span class="foto-partes__et" style="--x:50%;--y:92%"><b>3</b>ONT</span><span class="foto-partes__et" style="--x:74%;--y:92%"><b>4</b>Router wifi</span>
+</div>
+<figcaption>La fibra de tu casa. La operadora la trae hasta la roseta; de ahí, un latiguillo verde a la ONT, y la ONT da red al router.</figcaption>
+</figure>
+
+<details>
+<summary>Para saber más: el conversor de medios</summary>
+<p>Si un switch no tiene huecos SFP, se usa un <strong>conversor de medios</strong>: una cajita con cobre por un lado y fibra por el otro.</p>
+</details>
+
+<p>Así va un módulo SFP en el hueco del switch, con su latiguillo LC. Toca cada pieza.</p>
+<div class="lab" data-lab="piezas" data-figura="sfp" aria-label="Un módulo SFP con su latiguillo LC"></div>
+
+<h2>Preguntas de la sesión</h2>
+<div class="papel">
+<p class="papel__titulo">Sesión 4 · Preguntas obligatorias — a mano, en el cuaderno</p>
+<ol>
+<li><strong>(Animación)</strong> Mira la animación de TX y RX. ¿Por qué un enlace de fibra suele necesitar dos fibras? ¿Qué haces si el puerto no enciende?</li>
+<li data-campus="cuaderno">Dibuja un enlace de fibra entre dos armarios y nombra: SFP, latiguillo, empalme y cable troncal.</li>
+<li>¿Qué es un módulo <strong>SFP</strong>? ¿Y una <strong>ONT</strong>?</li>
+</ol>
+</div>
+
+<h2>⭐ Sube nota</h2>
+<div class="papel papel--extra">
+<p class="papel__titulo">Sesión 4 · Sube nota — no entran en el examen</p>
+<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 4.</p>
+<ol start="4">
+<li>Busca qué es un transceptor <strong>BiDi</strong> y dónde se usa.</li>
+</ol>
+</div>
