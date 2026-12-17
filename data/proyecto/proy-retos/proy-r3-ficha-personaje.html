@@ -1,0 +1,64 @@
+<div class="nota">Hoy: la <strong>primera hora</strong>, un reto como los del examen del 25/02, más corto. Lo haces <strong>tú solo</strong>. La <strong>segunda hora</strong>, en pareja, aplicáis lo mismo a vuestra web.</div>
+
+<h2>Cómo va la tarde</h2>
+<table>
+<thead><tr><th>Hora</th><th>Qué haces</th></tr></thead>
+<tbody><tr><td>15:55</td><td>Bajas el zip y preparas tu carpeta.</td></tr><tr><td>16:00</td><td>Reto 3, tú solo en tu ordenador.</td></tr><tr><td>16:50</td><td>Entregas el zip del reto en Classroom.</td></tr><tr><td>16:55</td><td>En pareja: vuestra web.</td></tr><tr><td>17:35</td><td>Subís la web a GitHub.</td></tr></tbody>
+</table>
+
+<h2>Primera hora: reto 3</h2>
+
+<p><strong>La ficha de un personaje.</strong> Primero lo intentas <strong>tú solo</strong> 20 minutos. Después lo acabamos <strong>juntos</strong> en el proyector.</p>
+
+<div class="nota" id="descarga-r3">
+<p><strong>📥 Lo primero: baja los recursos del reto</strong></p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-retos/descargas/reto3-recursos.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Ve a Descargas, botón derecho sobre <code>reto3-recursos.zip</code> → Extraer todo. Dentro hay imágenes y un <code>textos.txt</code> con los textos. <strong>Hay más de los que necesitas</strong>: coge solo los que salen en la imagen.</li>
+<li>En Documentos, crea la carpeta <code>reto3-tualias</code> (con tu alias) y, dentro, la carpeta <code>img</code>. Copia en <code>img</code> solo las imágenes que usas.</li>
+<li>Abre la carpeta en VS Code y crea <code>index.html</code> y <code>estilos.css</code>.</li>
+</ol>
+</div>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r3/reto.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r3/reto.webp" alt="Página Torre de Piedra con fondo azul muy claro. El título azul, grande y centrado. 1, el menú en fila y en negrita. El subtítulo Personaje de la semana. 2, una caja blanca centrada con borde azul y esquinas redondeadas; dentro, 3, el gólem de 80px, el nombre Rocky, el gólem, la frase y, 4, el botón naranja Ver más. Debajo, el pie. Notas: 5, la caja mide 300px y está centrada; 6, con el ratón encima el botón se vuelve azul y los enlaces del menú, naranja." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p>Hazlo <strong>línea a línea</strong>: una línea, guardas (Ctrl + S) y miras Chrome. Si no cambia nada, arréglalo antes de seguir.</p>
+
+<ul class="checklist">
+<li>En el HTML: el título, el menú, el subtítulo y un <code>&lt;div&gt;</code> con la clase <code>caja</code>; dentro, la imagen, el nombre (<code>h3</code>), la frase y un enlace con la clase <code>boton</code>. Al final, el pie.</li>
+<li>Toda la página: fondo <code>#e0fbfc</code>, texto <code>#253237</code> y letra Arial. El <code>h1</code>: color <code>#3d5a80</code>, <code>40px</code> y centrado.</li>
+<li>① El menú como el del reto 2: en fila, centrado, hueco <code>15px</code>; enlaces color <code>#3d5a80</code>, negrita y sin subrayado; con el ratón encima, texto <code>#ee6c4d</code>.</li>
+<li>② La <code>.caja</code>: fondo <code>white</code>, borde de <code>3px</code> <code>solid</code> <code>#3d5a80</code>, esquinas <code>12px</code> y relleno <code>20px</code>.</li>
+<li>② La <code>.caja</code>: ancho <code>300px</code>, centrada (<code>margin: 30px auto</code>) y texto centrado.</li>
+<li>③ La imagen de la caja (<code>.caja img</code>): <code>80px</code> de ancho.</li>
+<li>④ El <code>.boton</code>: fondo <code>#ee6c4d</code>, texto <code>white</code>, relleno <code>10px 20px</code>, esquinas <code>8px</code> y sin subrayado. Con el ratón encima: fondo <code>#3d5a80</code>.</li>
+<li>El <code>footer</code>, como en el reto 2.</li>
+</ul>
+
+<details><summary>Pista: la caja no se centra</summary>
+<p><code>margin: 30px auto</code> solo centra si la caja tiene <code>width</code>. Como en la tarjeta del libro de la <a href="tema.html?id=proy-s09-caja">sesión 9a</a>.</p>
+</details>
+
+<p>Si lo has hecho bien: haces la ventana más ancha y la caja sigue en el centro; el botón cambia de color con el ratón encima.</p>
+
+<h3>Entrega del reto</h3>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto blanco de «sin guardar».</li>
+<li>Comprime la carpeta <code>reto3-tualias</code> (botón derecho → Comprimir en archivo ZIP) y súbela a Classroom.</li>
+</ul>
+
+<h2>Segunda hora: vuestra web</h2>
+<p>En pareja, con <strong>un ordenador</strong> y la web bajada de GitHub, como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>. Conductor y copiloto, y cambio a mitad. Hoy: <strong>una caja destacada con botón</strong>, lo mismo que habéis practicado en el reto pero con los colores y el tema de vuestra web.</p>
+
+<ul class="checklist">
+<li>En <code>index.html</code>, una caja (<code>&lt;div class="caja"&gt;</code>) con lo más importante de vuestro tema: una imagen pequeña, un título, una frase y un botón.</li>
+<li>La caja con fondo, borde, esquinas, relleno, <code>width</code> y centrada, como la del reto de hoy.</li>
+<li>El botón (<code>class="boton"</code>) lleva a otra página de vuestra web y cambia de color con el ratón encima.</li>
+<li>Vuestra clase propia usada en 2 etiquetas o más (por ejemplo, <code>destacado</code>).</li>
+</ul>
+
+<p>Si está bien: Haced la ventana más ancha: la caja sigue en el centro.</p>
+
+<ul class="checklist">
+<li>A las 17:35, subid la web a GitHub. Sube <strong>quien ha conducido menos</strong>.</li>
+</ul>

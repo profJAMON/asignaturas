@@ -93,6 +93,7 @@ const ICONOS_UNIDAD = {
   /* Llaves de código con un rayo. */
   'proy-javascript': _SVG('<path d="M14 8c-5 0-5 4-5 8s-3 8-5 8c2 0 5 4 5 8s0 8 5 8M34 8c5 0 5 4 5 8s3 8 5 8c-2 0-5 4-5 8s0 8-5 8"></path><path d="M26 12l-6 13h8l-6 13" opacity="0.8"></path>'),
   /* Bandera de meta. */
+  'proy-retos': _SVG('<circle cx="24" cy="27" r="15"></circle><path d="M24 27v-8"></path><path d="M24 27l6 4"></path><path d="M19 5h10"></path><path d="M24 5v7"></path>'),
   'proy-impresora-3d': _SVG('<path d="M6 42h36"></path><path d="M9 42V8h30v34"></path><path d="M9 26h30"></path><path d="M20 22h8v8h-8z"></path><path d="M24 30v3"></path><path d="M15 38h18"></path>'),
   'proy-cierre': _SVG('<path d="M10 44V6"></path><path d="M10 7h28l-5 8 5 8H10"></path>'),
 };

@@ -1,0 +1,42 @@
+body {
+    background-color: #fdf0d5;
+    color: #222222;
+    font-family: Verdana, sans-serif;
+}
+
+h1 {
+    color: #780000;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: #c1121f;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: #ffd166;
+}
+
+h2 {
+    color: #780000;
+}
+
+img {
+    width: 120px;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 14px;
+}

@@ -1,0 +1,66 @@
+<div class="nota">Hoy: la <strong>primera hora</strong>, un reto como los del examen del 25/02, más corto. Lo haces <strong>tú solo</strong>. La <strong>segunda hora</strong>, en pareja, aplicáis lo mismo a vuestra web.</div>
+
+<h2>Cómo va la tarde</h2>
+<table>
+<thead><tr><th>Hora</th><th>Qué haces</th></tr></thead>
+<tbody><tr><td>15:55</td><td>Bajas el zip y preparas tu carpeta.</td></tr><tr><td>16:00</td><td>Reto 6, tú solo en tu ordenador.</td></tr><tr><td>16:50</td><td>Entregas el zip del reto en Classroom.</td></tr><tr><td>16:55</td><td>En pareja: vuestra web.</td></tr><tr><td>17:35</td><td>Subís la web a GitHub.</td></tr></tbody>
+</table>
+
+<h2>Primera hora: reto 6</h2>
+
+<p><strong>Un gimnasio con dos páginas.</strong> Como en el examen: datos en tabla y <strong>dos páginas</strong> enlazadas. Lo haces <strong>tú solo</strong>. Al final miramos juntos lo que más ha fallado.</p>
+
+<div class="nota" id="descarga-r6">
+<p><strong>📥 Lo primero: baja los recursos del reto</strong></p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-retos/descargas/reto6-recursos.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Ve a Descargas, botón derecho sobre <code>reto6-recursos.zip</code> → Extraer todo. Dentro hay imágenes y un <code>textos.txt</code> con los textos. <strong>Hay más de los que necesitas</strong>: coge solo los que salen en la imagen.</li>
+<li>En Documentos, crea la carpeta <code>reto6-tualias</code> (con tu alias) y, dentro, la carpeta <code>img</code>. Copia en <code>img</code> solo las imágenes que usas.</li>
+<li>Abre la carpeta en VS Code y crea <code>index.html</code> y <code>inscripcion.html</code> y <code>estilos.css</code>.</li>
+</ol>
+</div>
+
+<p><code>index.html</code> tiene que verse así:</p>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r6/index.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r6/index.webp" alt="index.html del Gimnasio Fuerza Pixel. Título verde azulado y centrado. 1, menú Inicio e Inscripción en fila. 2, la pesa de 120px. El subtítulo Nuestras clases y la lista Pesas, Boxeo, Zumba. 3, una caja salmón claro centrada con borde salmón y la frase La primera semana es gratis; 4, el botón verde azulado Apúntate. El pie. Notas: 5, a dónde lleva cada enlace; 6, cambios de color con el ratón." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p><code>inscripcion.html</code> tiene que verse así:</p>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r6/inscripcion.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r6/inscripcion.webp" alt="inscripcion.html con el mismo título y menú. El subtítulo Inscripción. 1, el formulario con Nombre (texto), Edad (número) y, 2, Clase (desplegable con Pesas). 3, el botón Enviar verde azulado, con letra blanca y sin borde. 4, el enlace Volver al inicio. El pie. Nota 5: usa el mismo estilos.css." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p>Los datos de cada parte, <strong>como vienen en el examen</strong>. Los números de la imagen te dicen dónde está cada cosa.</p>
+
+<table>
+<thead><tr><th>Qué</th><th>Datos</th></tr></thead>
+<tbody><tr><td>Toda la página</td><td>fondo #edf6f9 · texto #212529 · letra Arial</td></tr><tr><td>Título</td><td>color #006d77 · centrado</td></tr><tr><td>Menú</td><td>en fila con Flexbox, centrado, hueco 15px · enlaces en negrita, color #006d77, sin subrayado · al pasar el ratón, texto #e29578 · «Inicio» lleva a index.html e «Inscripción» a inscripcion.html</td></tr><tr><td>Imagen</td><td>pesa.png · 120px de ancho</td></tr><tr><td>Caja (clase caja)</td><td>fondo #ffddd2 · borde de 3px color #e29578 · esquinas 10px · espacio interior 20px · 350px de ancho · centrada (30px arriba y abajo) · texto centrado</td></tr><tr><td>Botón (clase boton)</td><td>fondo #006d77 · letra blanca · espacio interior 10px arriba y abajo y 20px a los lados · esquinas 8px · sin subrayado · al pasar el ratón, fondo #e29578 · lleva a inscripcion.html</td></tr><tr><td>inscripcion.html</td><td>mismo estilos.css · formulario con nombre (texto), edad (número) y clase (desplegable con Pesas, Boxeo y Zumba), cada uno con su etiqueta, y el botón «Enviar» · abajo, «Volver al inicio»</td></tr><tr><td>Botón Enviar (button)</td><td>fondo #006d77 · letra blanca · sin borde · espacio interior 10px y 20px · esquinas 8px</td></tr><tr><td>Pie</td><td>en las dos páginas: 40px separado · centrado · letra de 14px · con tu alias</td></tr></tbody>
+</table>
+
+<details><summary>Pista: de dónde copiar</summary>
+<p>El formulario, de tu ejercicio de la <a href="tema.html?id=proy-s05-formularios">sesión 5</a>. La caja y el botón, de tu reto 3. Las dos páginas usan el <strong>mismo</strong> <code>estilos.css</code>: el <code>&lt;link&gt;</code> va en las dos.</p>
+</details>
+
+<p>Si lo has hecho bien: desde el botón «Apúntate» llegas a la inscripción y con «Volver al inicio» vuelves; las dos páginas tienen el mismo aspecto.</p>
+
+<h3>Entrega del reto</h3>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto blanco de «sin guardar».</li>
+<li>Comprime la carpeta <code>reto6-tualias</code> (botón derecho → Comprimir en archivo ZIP) y súbela a Classroom.</li>
+</ul>
+
+<h2>Segunda hora: vuestra web</h2>
+<p>En pareja, con <strong>un ordenador</strong> y la web bajada de GitHub, como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>. Conductor y copiloto, y cambio a mitad. Hoy: <strong>la página de contacto</strong>, lo mismo que habéis practicado en el reto pero con los colores y el tema de vuestra web.</p>
+
+<ul class="checklist">
+<li>Una página <code>contacto.html</code> (o la que tenga el formulario) con el mismo <code>estilos.css</code> y el mismo menú.</li>
+<li>El formulario con al menos 3 campos, cada uno con su <code>label</code>, y el botón con el mismo aspecto que los botones de vuestra web.</li>
+<li>En el menú de <strong>todas</strong> las páginas, el enlace a la página de contacto.</li>
+<li>Repasad la lista de la <a href="tema.html?id=proy-s11-revision-1">sesión 11</a>: lo que falte, ahora.</li>
+</ul>
+
+<p>Si está bien: Desde cualquier página llegáis a contacto con el menú, y desde contacto volvéis al inicio.</p>
+
+<ul class="checklist">
+<li>A las 17:35, subid la web a GitHub. Sube <strong>quien ha conducido menos</strong>.</li>
+</ul>
+
+<div class="nota">📢 El jueves que viene (18/02) son las <strong>presentaciones</strong>: la web que haya en GitHub al empezar esa clase es la que evalúo. Mirad la <a href="tema.html?id=proy-s20-presentaciones">sesión 20</a>.</div>

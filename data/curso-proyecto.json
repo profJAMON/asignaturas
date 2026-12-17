@@ -46,9 +46,23 @@
       ]
     },
     {
+      "id": "proy-retos",
+      "titulo": "Bloque 3. Retos de examen y vuestra web",
+      "descripcion": "Cada jueves, la primera hora, un reto individual como los del examen práctico del 25/02, cada vez más difícil. La segunda hora, en pareja, aplicáis lo mismo a vuestra web.",
+      "sesiones": [
+        "proy-r1-grupo-musica",
+        "proy-r2-hamburgueseria",
+        "proy-r3-ficha-personaje",
+        "proy-r4-liga-tabla",
+        "proy-r5-tienda-tarjetas",
+        "proy-r6-gimnasio-formulario",
+        "proy-r7-mini-examen"
+      ]
+    },
+    {
       "id": "proy-javascript",
-      "titulo": "Bloque 3. JavaScript (extra)",
-      "descripcion": "Extra, si da tiempo al final del curso: variables, botones, leer formularios, decisiones con if y cambiar el aspecto. Después, taller: vuestra web hace cosas.",
+      "titulo": "Extra. JavaScript (el curso que viene)",
+      "descripcion": "Este curso no se da: el curso que viene. Variables, botones, leer formularios, decisiones con if y cambiar el aspecto.",
       "sesiones": [
         "proy-s12-js-variables",
         "proy-s13-botones",
@@ -60,8 +74,8 @@
     },
     {
       "id": "proy-impresora-3d",
-      "titulo": "Bloque 3b. Impresora 3D",
-      "descripcion": "La impresora 3D por dentro y trabajar seguros, Tinkercad, el producto de vuestra empresa diseñado e impreso, cuánto cuesta y la foto en vuestra web.",
+      "titulo": "Extra. Impresora 3D (el curso que viene)",
+      "descripcion": "Este curso no se da: el curso que viene. La impresora 3D por dentro y trabajar seguros, Tinkercad, diseñar e imprimir una pieza.",
       "sesiones": [
         "proy-3d-s1-llavero",
         "proy-3d-s2-producto",
@@ -71,7 +85,7 @@
     {
       "id": "proy-cierre",
       "titulo": "Bloque 4. Cierre",
-      "descripcion": "Revisión final de la web, prueba individual, presentaciones y cierre del curso.",
+      "descripcion": "Presentaciones de las webs (18/02) y examen práctico de HTML y CSS (25/02). Las sesiones 18, 19 y 21 eran del plan con JavaScript y quedan para el curso que viene.",
       "sesiones": [
         "proy-s18-revision-final",
         "proy-s19-prueba",

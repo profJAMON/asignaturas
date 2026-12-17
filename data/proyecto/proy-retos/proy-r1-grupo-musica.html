@@ -1,0 +1,67 @@
+<div class="nota">Hoy: la <strong>primera hora</strong>, un reto como los del examen del 25/02, más corto. Lo haces <strong>tú solo</strong>. La <strong>segunda hora</strong>, en pareja, aplicáis lo mismo a vuestra web.</div>
+
+<h2>Cómo va la tarde</h2>
+<table>
+<thead><tr><th>Hora</th><th>Qué haces</th></tr></thead>
+<tbody><tr><td>15:55</td><td>Bajas el zip y preparas tu carpeta.</td></tr><tr><td>16:00</td><td>Reto 1, tú solo en tu ordenador.</td></tr><tr><td>16:50</td><td>Entregas el zip del reto en Classroom.</td></tr><tr><td>16:55</td><td>En pareja: vuestra web.</td></tr><tr><td>17:35</td><td>Subís la web a GitHub.</td></tr></tbody>
+</table>
+
+<h2>Primera hora: reto 1</h2>
+
+<p><strong>La página de un grupo de música.</strong> Lo hacemos <strong>juntos</strong>: yo voy paso a paso en el proyector y tú lo haces a la vez en tu ordenador. Si te quedas atrás, levanta la mano.</p>
+
+<div class="nota" id="descarga-r1">
+<p><strong>📥 Lo primero: baja los recursos del reto</strong></p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-retos/descargas/reto1-recursos.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Ve a Descargas, botón derecho sobre <code>reto1-recursos.zip</code> → Extraer todo. Dentro hay imágenes y un <code>textos.txt</code> con los textos. <strong>Hay más de los que necesitas</strong>: coge solo los que salen en la imagen.</li>
+<li>En Documentos, crea la carpeta <code>reto1-tualias</code> (con tu alias) y, dentro, la carpeta <code>img</code>. Copia en <code>img</code> solo las imágenes que usas.</li>
+<li>Abre la carpeta en VS Code y crea <code>index.html</code> y <code>estilos.css</code>.</li>
+</ol>
+</div>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r1/reto.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r1/reto.webp" alt="Página Los Pixel con fondo crema y letra Arial. 1, el título Los Pixel grande, rojo y centrado. Debajo, la frase Somos un grupo de rock de clase. 3, la guitarra de 150px. 2, los subtítulos Nuestras canciones y Próximo concierto en azul oscuro, con la lista de tres canciones y la frase del concierto. 4, el enlace Qué es el rock en naranja. Nota 5: todo el texto va en Arial." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p>Hazlo <strong>línea a línea</strong>: una línea, guardas (Ctrl + S) y miras Chrome. Si no cambia nada, arréglalo antes de seguir.</p>
+
+<ul class="checklist">
+<li>En el HTML: el título grande, el párrafo, la imagen <code>img/guitarra.png</code>, el subtítulo, la lista de canciones, el otro subtítulo, el párrafo del concierto y el enlace, en ese orden.</li>
+<li>El <code>&lt;link&gt;</code> a <code>estilos.css</code>, dentro del <code>&lt;head&gt;</code>.</li>
+<li>Toda la página (<code>body</code>): fondo <code>#fff8e7</code>, texto <code>#333333</code> y letra <code>Arial, sans-serif</code>.</li>
+<li>① El <code>h1</code>: color <code>#d62828</code>, tamaño <code>40px</code> y centrado.</li>
+<li>② Los <code>h2</code>: color <code>#003049</code>.</li>
+<li>③ La imagen: <code>150px</code> de ancho.</li>
+<li>④ El enlace: color <code>#f77f00</code>. Lleva a la página de Wikipedia del rock (está en <code>textos.txt</code>).</li>
+</ul>
+
+<details><summary>Pista 1: qué etiqueta es cada cosa</summary>
+<p>Los Pixel es un <code>h1</code>. Nuestras canciones y Próximo concierto, <code>h2</code>. Las canciones, un <code>ul</code> con tres <code>li</code> (<strong>ul&gt;li*3 + Tab</strong>). La imagen: <code>&lt;img src="img/guitarra.png" alt="Guitarra eléctrica"&gt;</code>.</p>
+</details>
+
+<details><summary>Pista 2: la imagen no sale</summary>
+<p>Mira que <code>guitarra.png</code> está dentro de la carpeta <code>img</code>, al lado de <code>index.html</code>, y que en el <code>src</code> pone <code>img/guitarra.png</code>, sin mayúsculas.</p>
+</details>
+
+<p>Si lo has hecho bien: pasas el ratón por el enlace y se abre la Wikipedia; el título es rojo y grande, y la guitarra mide lo mismo que en la imagen.</p>
+
+<h3>Entrega del reto</h3>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto blanco de «sin guardar».</li>
+<li>Comprime la carpeta <code>reto1-tualias</code> (botón derecho → Comprimir en archivo ZIP) y súbela a Classroom.</li>
+</ul>
+
+<h2>Segunda hora: vuestra web</h2>
+<p>En pareja, con <strong>un ordenador</strong> y la web bajada de GitHub, como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>. Conductor y copiloto, y cambio a mitad. Hoy: <strong>un solo estilos.css y los colores de vuestro boceto</strong>, lo mismo que habéis practicado en el reto pero con los colores y el tema de vuestra web.</p>
+
+<ul class="checklist">
+<li>Cread <code>estilos.css</code> al lado de <code>index.html</code> y poned el <code>&lt;link&gt;</code> en <strong>todas</strong> las páginas. Comprobad con el fondo amarillo, como en la <a href="tema.html?id=proy-s11-revision-1">sesión 11</a>, y después borradlo.</li>
+<li>En <code>body</code>: la letra, el color de fondo y el color del texto del boceto. Igual que en el reto de hoy.</li>
+<li>Color (y tamaño, si queréis) de los títulos <code>h1</code> y <code>h2</code>.</li>
+<li>Las imágenes de vuestra web, con un ancho que quede bien.</li>
+</ul>
+
+<p>Si está bien: Pasáis de una página a otra con el menú y todas tienen los mismos colores y la misma letra.</p>
+
+<ul class="checklist">
+<li>A las 17:35, subid la web a GitHub. Sube <strong>quien ha conducido menos</strong>.</li>
+</ul>

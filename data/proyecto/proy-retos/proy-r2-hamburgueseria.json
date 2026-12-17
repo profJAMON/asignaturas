@@ -1,0 +1,13 @@
+{
+  "id": "proy-r2-hamburgueseria",
+  "titulo": "Sesión R2 — Reto 2: la web de una hamburguesería",
+  "fecha": "",
+  "descripcion": "Reto individual (guiado): menú en fila con Flexbox y :hover, dos imágenes y pie. En pareja: el menú y el pie en todas las páginas de vuestra web.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Chuleta de CSS",
+      "url": "tema.html?id=proy-web-ejemplo-css#chuleta-css"
+    }
+  ]
+}

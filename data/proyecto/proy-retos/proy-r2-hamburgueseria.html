@@ -1,0 +1,70 @@
+<div class="nota">Hoy: la <strong>primera hora</strong>, un reto como los del examen del 25/02, más corto. Lo haces <strong>tú solo</strong>. La <strong>segunda hora</strong>, en pareja, aplicáis lo mismo a vuestra web.</div>
+
+<h2>Cómo va la tarde</h2>
+<table>
+<thead><tr><th>Hora</th><th>Qué haces</th></tr></thead>
+<tbody><tr><td>15:55</td><td>Bajas el zip y preparas tu carpeta.</td></tr><tr><td>16:00</td><td>Reto 2, tú solo en tu ordenador.</td></tr><tr><td>16:50</td><td>Entregas el zip del reto en Classroom.</td></tr><tr><td>16:55</td><td>En pareja: vuestra web.</td></tr><tr><td>17:35</td><td>Subís la web a GitHub.</td></tr></tbody>
+</table>
+
+<h2>Primera hora: reto 2</h2>
+
+<p><strong>La web de una hamburguesería.</strong> Lo hacemos <strong>juntos</strong>, como el jueves pasado, pero hoy <strong>escribes tú primero</strong> cada paso y después lo hago yo en el proyector para que compares.</p>
+
+<div class="nota" id="descarga-r2">
+<p><strong>📥 Lo primero: baja los recursos del reto</strong></p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-retos/descargas/reto2-recursos.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Ve a Descargas, botón derecho sobre <code>reto2-recursos.zip</code> → Extraer todo. Dentro hay imágenes y un <code>textos.txt</code> con los textos. <strong>Hay más de los que necesitas</strong>: coge solo los que salen en la imagen.</li>
+<li>En Documentos, crea la carpeta <code>reto2-tualias</code> (con tu alias) y, dentro, la carpeta <code>img</code>. Copia en <code>img</code> solo las imágenes que usas.</li>
+<li>Abre la carpeta en VS Code y crea <code>index.html</code> y <code>estilos.css</code>.</li>
+</ol>
+</div>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r2/reto.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r2/reto.webp" alt="Página Hamburguesería El Bloque con fondo crema y letra Verdana. El título granate y centrado. 1, el menú Inicio, Carta, Dónde estamos en fila, centrado, en negrita, rojo y sin subrayado. La frase, 2, el subtítulo Carta granate y la lista con los tres precios. 3, la hamburguesa y las patatas, de 120px. 4, el pie Hecho por ProfesorCabron, centrado y pequeño. Notas: 5, con el ratón encima de un enlace del menú, su fondo se vuelve amarillo; 6, todo en Verdana." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p>Hazlo <strong>línea a línea</strong>: una línea, guardas (Ctrl + S) y miras Chrome. Si no cambia nada, arréglalo antes de seguir.</p>
+
+<ul class="checklist">
+<li>En el HTML: el título, el menú (un <code>nav</code> con tres enlaces a <code>#</code>), la frase, el subtítulo, la lista, las dos imágenes y el pie (<code>footer</code>) con tu alias.</li>
+<li>El <code>&lt;link&gt;</code> a <code>estilos.css</code>.</li>
+<li>Toda la página: fondo <code>#fdf0d5</code>, texto <code>#222222</code> y letra <code>Verdana, sans-serif</code>.</li>
+<li>El <code>h1</code>: color <code>#780000</code> y centrado.</li>
+<li>② Los <code>h2</code>: color <code>#780000</code>.</li>
+<li>① El <code>nav</code>: en fila (<code>display: flex</code>), centrado y con hueco (<code>gap</code>) de <code>15px</code>.</li>
+<li>① Sus enlaces (<code>nav a</code>): color <code>#c1121f</code>, negrita, sin subrayado, relleno <code>8px 12px</code> y esquinas <code>6px</code>.</li>
+<li>① Con el ratón encima (<code>nav a:hover</code>): fondo <code>#ffd166</code>.</li>
+<li>③ Las imágenes: <code>120px</code> de ancho.</li>
+<li>④ El <code>footer</code>: margen de arriba <code>40px</code>, centrado y letra de <code>14px</code>.</li>
+</ul>
+
+<details><summary>Pista 1: el menú</summary>
+<p>Escribe <strong>nav&gt;a*3 + Tab</strong> y rellena los tres enlaces con <code>href="#"</code>. El menú en fila es como el del ejercicio 5 de la <a href="tema.html?id=proy-s10b-menu-tarjetas">sesión 10b</a>.</p>
+</details>
+
+<details><summary>Pista 2: las dos imágenes salen una debajo de otra</summary>
+<p>No pasa nada si tu pantalla es estrecha. Si son enormes, te falta la regla <code>img { width: 120px; }</code>.</p>
+</details>
+
+<p>Si lo has hecho bien: pasas el ratón por el menú y se ilumina un enlace cada vez; el pie está separado de las imágenes.</p>
+
+<h3>Entrega del reto</h3>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto blanco de «sin guardar».</li>
+<li>Comprime la carpeta <code>reto2-tualias</code> (botón derecho → Comprimir en archivo ZIP) y súbela a Classroom.</li>
+</ul>
+
+<h2>Segunda hora: vuestra web</h2>
+<p>En pareja, con <strong>un ordenador</strong> y la web bajada de GitHub, como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>. Conductor y copiloto, y cambio a mitad. Hoy: <strong>el menú en fila y el pie</strong>, lo mismo que habéis practicado en el reto pero con los colores y el tema de vuestra web.</p>
+
+<ul class="checklist">
+<li>El menú (<code>nav</code>) en fila con Flexbox, centrado y con <code>gap</code>, como en el reto de hoy.</li>
+<li>Los enlaces del menú sin subrayado y con un <code>:hover</code>.</li>
+<li>El menú es <strong>igual en todas las páginas</strong>: si una está distinta, copiad el <code>&lt;nav&gt;</code> de una buena y pegadlo.</li>
+<li>Un <code>footer</code> con vuestros alias en todas las páginas: separado, centrado y con letra más pequeña.</li>
+</ul>
+
+<p>Si está bien: Al pasar el ratón por el menú, en cualquier página, solo cambia el enlace que tocáis.</p>
+
+<ul class="checklist">
+<li>A las 17:35, subid la web a GitHub. Sube <strong>quien ha conducido menos</strong>.</li>
+</ul>

@@ -1,0 +1,13 @@
+{
+  "id": "proy-r7-mini-examen",
+  "titulo": "Sesión R7 — Reto 7: el club de skate, ensayo del examen",
+  "fecha": "",
+  "descripcion": "Ensayo del examen en pequeño: 50 minutos, sin pistas, dos páginas con menú, tabla, caja, botón y formulario. Segunda hora: presentaciones de las webs.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Chuleta de CSS",
+      "url": "tema.html?id=proy-web-ejemplo-css#chuleta-css"
+    }
+  ]
+}

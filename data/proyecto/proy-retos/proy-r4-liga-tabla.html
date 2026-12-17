@@ -1,0 +1,60 @@
+<div class="nota">Hoy: la <strong>primera hora</strong>, un reto como los del examen del 25/02, más corto. Lo haces <strong>tú solo</strong>. La <strong>segunda hora</strong>, en pareja, aplicáis lo mismo a vuestra web.</div>
+
+<h2>Cómo va la tarde</h2>
+<table>
+<thead><tr><th>Hora</th><th>Qué haces</th></tr></thead>
+<tbody><tr><td>15:55</td><td>Bajas el zip y preparas tu carpeta.</td></tr><tr><td>16:00</td><td>Reto 4, tú solo en tu ordenador.</td></tr><tr><td>16:50</td><td>Entregas el zip del reto en Classroom.</td></tr><tr><td>16:55</td><td>En pareja: vuestra web.</td></tr><tr><td>17:35</td><td>Subís la web a GitHub.</td></tr></tbody>
+</table>
+
+<h2>Primera hora: reto 4</h2>
+
+<p><strong>La clasificación de una liga.</strong> Hoy los datos vienen en una tabla, <strong>como en el examen</strong>. Lo haces <strong>tú solo</strong> 30 minutos; a las 16:30 lo corregimos juntos en el proyector.</p>
+
+<div class="nota" id="descarga-r4">
+<p><strong>📥 Lo primero: baja los recursos del reto</strong></p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-retos/descargas/reto4-recursos.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Ve a Descargas, botón derecho sobre <code>reto4-recursos.zip</code> → Extraer todo. Dentro hay imágenes y un <code>textos.txt</code> con los textos. <strong>Hay más de los que necesitas</strong>: coge solo los que salen en la imagen.</li>
+<li>En Documentos, crea la carpeta <code>reto4-tualias</code> (con tu alias) y, dentro, la carpeta <code>img</code>. Copia en <code>img</code> solo las imágenes que usas.</li>
+<li>Abre la carpeta en VS Code y crea <code>index.html</code> y <code>estilos.css</code>.</li>
+</ol>
+</div>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r4/reto.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r4/reto.webp" alt="Página Liga del barrio con fondo verde muy claro. El título rojo y centrado. 1, el menú en fila, en negrita y azul oscuro. 2, el trofeo de 100px y la frase Así va la liga después de 5 jornadas. 3, la tabla de clasificación con bordes azules simples; 4, los encabezados Puesto, Equipo y Puntos con fondo azul y letra blanca. Cuatro equipos: Los Rayos 13, Atlético Patio 10, Club Balón 7, Los Lentos 2. Debajo, el pie. Nota 5: con el ratón encima de una fila, fondo azul claro." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p>Los datos de cada parte, <strong>como vienen en el examen</strong>. Los números de la imagen te dicen dónde está cada cosa.</p>
+
+<table>
+<thead><tr><th>Qué</th><th>Datos</th></tr></thead>
+<tbody><tr><td>Toda la página</td><td>fondo #f1faee · texto #1d3557 · letra Arial</td></tr><tr><td>Título</td><td>color #e63946 · centrado</td></tr><tr><td>Menú</td><td>en fila con Flexbox, centrado, hueco 15px · enlaces en negrita, color #1d3557, sin subrayado · al pasar el ratón, texto #e63946 · todos llevan a #</td></tr><tr><td>Imagen</td><td>trofeo.png · 100px de ancho</td></tr><tr><td>Tabla</td><td>bordes de 2px color #1d3557, sin líneas dobles · 10px de espacio en las celdas · encabezados con fondo #457b9d y letra blanca · al pasar el ratón por una fila, fondo #a8dadc</td></tr><tr><td>Pie</td><td>40px separado de lo de arriba · centrado · letra de 14px · con tu alias</td></tr></tbody>
+</table>
+
+<p>Empieza por el HTML entero, con todo el texto en su orden. Después, el CSS de arriba abajo de la tabla.</p>
+
+<details><summary>Pista: salen líneas dobles en la tabla</summary>
+<p>Te falta <code>border-collapse: collapse</code> en la regla de <code>table</code>. Mira tu ejercicio 4 de la <a href="tema.html?id=proy-s09b-hover">sesión 9b</a>.</p>
+</details>
+
+<p>Si lo has hecho bien: pasas el ratón de arriba abajo por la tabla y se ilumina una fila cada vez; las líneas son simples, no dobles.</p>
+
+<h3>Entrega del reto</h3>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto blanco de «sin guardar».</li>
+<li>Comprime la carpeta <code>reto4-tualias</code> (botón derecho → Comprimir en archivo ZIP) y súbela a Classroom.</li>
+</ul>
+
+<h2>Segunda hora: vuestra web</h2>
+<p>En pareja, con <strong>un ordenador</strong> y la web bajada de GitHub, como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>. Conductor y copiloto, y cambio a mitad. Hoy: <strong>la tabla con estilo</strong>, lo mismo que habéis practicado en el reto pero con los colores y el tema de vuestra web.</p>
+
+<ul class="checklist">
+<li>Vuestra tabla con bordes, sin líneas dobles (<code>border-collapse</code>) y con <code>padding</code> en las celdas, como en el reto de hoy.</li>
+<li>Los encabezados (<code>th</code>) con fondo y otro color de letra.</li>
+<li>Al pasar el ratón por una fila, cambia su fondo (<code>tr:hover</code>).</li>
+<li>Si vuestra web todavía no tiene tabla, añadidla en la página que mejor le vaya a vuestro tema.</li>
+</ul>
+
+<p>Si está bien: Pasáis el ratón por la tabla y se ilumina una fila cada vez.</p>
+
+<ul class="checklist">
+<li>A las 17:35, subid la web a GitHub. Sube <strong>quien ha conducido menos</strong>.</li>
+</ul>
