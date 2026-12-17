@@ -187,8 +187,8 @@
         k.cable('t2', [P.c1, Y], [P.e, Y]);
         k.cable('t3', [P.e, Y], [P.c2, Y]);
         k.cable('t4', [P.c2, Y], [P.b, Y]);
-        k.caja(k.svg, P.a, Y + 22, 30, 15, 30);
-        k.caja(k.svg, P.b, Y + 22, 30, 15, 30);
+        k.foto(k.svg, 'sfp', P.a - 36, Y - 14, 72, 49);
+        k.foto(k.svg, 'sfp', P.b - 36, Y - 14, 72, 49);
         k.texto(k.svg, P.a, Y + 70, 'SFP A', 'i-t i-negrita');
         k.texto(k.svg, P.b, Y + 70, 'SFP B', 'i-t i-negrita');
         [[P.c1, 'conexión'], [P.c2, 'conexión']].forEach(([x, t]) => {

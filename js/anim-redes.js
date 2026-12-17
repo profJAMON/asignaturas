@@ -675,12 +675,12 @@
         el('path', { d: onda(L.B, 0), class: 'i-hilo i-hilo-a' }, k.svg);
         el('path', { d: onda(L.B, 1), class: 'i-hilo i-hilo-b' }, k.svg);
         ['T', 'B'].forEach(l => {
-          k.caja(k.svg, 70, L[l] + 16, 30, 15, 30);
-          k.caja(k.svg, 552, L[l] + 16, 30, 15, 30);
+          k.foto(k.svg, 'pc', 48, L[l] - 24, 44, 56);
+          k.foto(k.svg, 'pc', 530, L[l] - 24, 44, 56);
         });
         k.texto(k.svg, 70, L.T + 58, 'Emisor', 'i-t i-tenue');
         k.texto(k.svg, 552, L.T + 58, 'Receptor', 'i-t i-tenue');
-        k.caja(k.svg, M[0], M[1] + 12, 34, 17, 28);
+        k.foto(k.svg, 'motor', M[0] - 36, M[1] - 34, 72, 63);
         k.texto(k.svg, M[0] + 46, M[1] + 2, 'Motor', 'i-t i-negrita', 'start');
         const rt = k.nombre('rayoT', el('g', {}, k.svg));
         el('path', { d: `M${M[0] - 8},${M[1] - 34} l-14,-12 l12,-2 l-12,-16`, class: 'i-rayo' }, rt);
@@ -859,9 +859,11 @@
         k.cable('h', [X1, L.h], [X2, L.h]);
         k.cable('d1', [X1, L.d - 10], [X2, L.d - 10]);
         k.cable('d2', [X1, L.d + 10], [X2, L.d + 10]);
+        const T = { Antena: ['antena', 50, 53], Tele: ['tele', 52, 53], Walkie: ['walkie', 22, 56], PC: ['pc', 42, 54], Switch: ['switch', 90, 35] };
+        const dibujo = (x, l, n) => { const [f, an, al] = T[n]; k.foto(k.svg, f, x - an / 2, L[l] + 28 - al, an, al); };
         [['s', 'Antena', 'Tele'], ['h', 'Walkie', 'Walkie'], ['d', 'PC', 'Switch']].forEach(([l, a, b]) => {
-          k.caja(k.svg, 120, L[l] + 14, 28, 14, 26);
-          k.caja(k.svg, 520, L[l] + 14, 28, 14, 26);
+          dibujo(120, l, a);
+          dibujo(520, l, b);
           k.texto(k.svg, 120, L[l] + 44, a, 'i-t i-tenue');
           k.texto(k.svg, 520, L[l] + 44, b, 'i-t i-tenue');
         });
