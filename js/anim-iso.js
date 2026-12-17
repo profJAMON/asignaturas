@@ -107,66 +107,53 @@
     return grupo;
   }
 
-  /* Ordenador de sobremesa: mesa, monitor con pantalla que se enciende
-     y rótulo debajo. Devuelve {pantalla, rotulo}. */
+  /* Aparatos dibujados con Canva (17/12/2026): ilustraciones recortadas
+     en img/anim/*.webp, mismas posiciones y rótulos que los antiguos de
+     cajas isométricas, para que todas las animaciones sigan cuadrando.
+     foto(g, nombre, x, y, ancho, alto) pone la imagen con su esquina
+     arriba-izquierda en (x, y). */
+  const RUTA_FOTOS = 'img/anim/';
+  function foto(g, nombre, x, y, ancho, alto) {
+    return el('image', { href: RUTA_FOTOS + nombre + '.webp', x, y, width: ancho, height: alto, class: 'i-foto' }, g);
+  }
+
+  /* Ordenador de sobremesa con rótulo debajo. */
   function pc(g, x, y, rotulo) {
     const grupo = el('g', {}, g);
-    sombra(grupo, x, y + 22, 46, 15);
-    caja(grupo, x, y + 14, 38, 19, 12);
-    el('polygon', { points: `${x - 26},${y - 2} ${x + 2},${y + 12} ${x + 2},${y - 28} ${x - 26},${y - 42}`, class: 'i-cara-izq' }, grupo);
-    el('polygon', { points: `${x + 2},${y + 12} ${x + 7},${y + 9} ${x + 7},${y - 31} ${x + 2},${y - 28}`, class: 'i-cara-der' }, grupo);
-    const pantalla = el('polygon', { points: `${x - 23},${y - 3} ${x - 1},${y + 8} ${x - 1},${y - 26} ${x - 23},${y - 37}`, class: 'i-pantalla' }, grupo);
+    foto(grupo, 'pc', x - 31, y - 48, 62, 80);
     const r = rotulo ? pastilla(grupo, x, y + 52, rotulo) : null;
-    return { grupo, pantalla, rotulo: r };
+    return { grupo, rotulo: r };
   }
 
-  /* Switch: caja plana y ancha con una luz por boca. */
+  /* Switch. (bocas se conserva por compatibilidad: la foto ya las lleva.) */
   function switch_(g, x, y, bocas, rotulo) {
     const grupo = el('g', {}, g);
-    sombra(grupo, x, y + 24, 82, 24);
-    caja(grupo, x, y + 10, 64, 32, 18);
-    const n = bocas || 4;
-    const luces = [];
-    for (let i = 0; i < n; i++) {
-      const u = n === 1 ? 0.5 : i / (n - 1);
-      const lx = x - 40 + u * 80, ly = y - 8 + Math.abs(u - 0.5) * -16 + 4;
-      luces.push(el('circle', { cx: lx, cy: ly, r: 4.5, class: 'i-led' }, grupo));
-    }
+    foto(grupo, 'switch', x - 75, y - 24, 150, 58);
     texto(grupo, x, y + 58, rotulo || 'Switch', 'i-t i-negrita');
-    return { grupo, luces };
+    return { grupo };
   }
 
-  /* Router: caja con dos antenas y una luz. */
+  /* Router con antenas. */
   function router(g, x, y, rotulo) {
     const grupo = el('g', {}, g);
-    sombra(grupo, x, y + 22, 58, 18);
-    el('line', { x1: x - 24, y1: y - 18, x2: x - 30, y2: y - 52, class: 'i-antena' }, grupo);
-    el('line', { x1: x + 24, y1: y - 18, x2: x + 30, y2: y - 52, class: 'i-antena' }, grupo);
-    caja(grupo, x, y + 10, 46, 23, 22);
-    const luz = el('circle', { cx: x, cy: y - 12, r: 5, class: 'i-led' }, grupo);
+    foto(grupo, 'router', x - 47, y - 50, 93, 90);
     if (rotulo) texto(grupo, x, y + 56, rotulo, 'i-t i-negrita');
-    return { grupo, luz };
+    return { grupo };
   }
 
-  /* Servidor: torre alta. */
+  /* Servidor: torre. */
   function servidor(g, x, y, rotulo) {
     const grupo = el('g', {}, g);
-    sombra(grupo, x, y + 20, 40, 13);
-    caja(grupo, x, y + 12, 30, 15, 66);
-    for (let i = 0; i < 3; i++) {
-      el('line', { x1: x - 24, y1: y - 44 + i * 16, x2: x - 6, y2: y - 35 + i * 16, class: 'i-ranura' }, grupo);
-    }
-    const luz = el('circle', { cx: x - 15, cy: y - 2, r: 4, class: 'i-led' }, grupo);
+    foto(grupo, 'servidor', x - 28, y - 68, 56, 100);
     if (rotulo) texto(grupo, x, y + 50, rotulo, 'i-t i-negrita');
-    return { grupo, luz };
+    return { grupo };
   }
 
-  /* Nube de Internet. */
+  /* Nube de Internet (con el rótulo en una pastilla encima). */
   function nube(g, x, y, rotulo) {
     const grupo = el('g', {}, g);
-    [[-34, 6, 26], [-8, -8, 32], [24, -2, 28], [44, 12, 18], [6, 14, 26]].forEach(c =>
-      el('circle', { cx: x + c[0], cy: y + c[1], r: c[2], class: 'i-nube' }, grupo));
-    texto(grupo, x + 4, y + 12, rotulo || 'Internet', 'i-t i-negrita');
+    foto(grupo, 'nube', x - 66, y - 46, 140, 97);
+    pastilla(grupo, x + 4, y + 30, rotulo || 'Internet', { claseTexto: 'i-t i-negrita' });
     return { grupo };
   }
 
@@ -292,7 +279,7 @@
         const cables = {};
         const k = {
           svg: fondo,
-          caja, sombra, texto, pastilla, pc, switch_, router, servidor, nube, cartel, marca, bocadillo,
+          caja, sombra, texto, pastilla, foto, pc, switch_, router, servidor, nube, cartel, marca, bocadillo,
           cable(nombreCable, a, b, curva) { const c = cable(fondo, a, b, curva); cables[nombreCable] = c; return c; },
           nombre(n, e) { nombres[n] = e; return e; }
         };
