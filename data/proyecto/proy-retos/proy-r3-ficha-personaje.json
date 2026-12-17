@@ -1,0 +1,13 @@
+{
+  "id": "proy-r3-ficha-personaje",
+  "titulo": "Sesión R3 — Reto 3: la ficha de un personaje",
+  "fecha": "",
+  "descripcion": "Reto individual: una caja centrada con imagen y botón con :hover. En pareja: una caja destacada con botón en vuestra web.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Chuleta de CSS",
+      "url": "tema.html?id=proy-web-ejemplo-css#chuleta-css"
+    }
+  ]
+}

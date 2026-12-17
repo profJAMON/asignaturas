@@ -1,0 +1,13 @@
+{
+  "id": "proy-r5-tienda-tarjetas",
+  "titulo": "Sesión R5 — Reto 5: una tienda de zapatillas",
+  "fecha": "",
+  "descripcion": "Reto individual con los datos en tabla: cabecera con menú y tres tarjetas con imagen en fila. En pareja: las tarjetas en fila de vuestra web.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Chuleta de CSS",
+      "url": "tema.html?id=proy-web-ejemplo-css#chuleta-css"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+[
+ {
+  "solucion": "soluciones/proy-r01/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r1/reto.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 620,
+  "numeros": [
+   {
+    "sel": "h1",
+    "n": 1
+   },
+   {
+    "sel": "h2",
+    "n": 2
+   },
+   {
+    "sel": "img",
+    "n": 3
+   },
+   {
+    "sel": "a",
+    "n": 4,
+    "lado": "texto"
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "Todo el texto de la página va en letra Arial."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r02/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r2/reto.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 640,
+  "numeros": [
+   {
+    "sel": "nav",
+    "n": 1
+   },
+   {
+    "sel": "h2",
+    "n": 2
+   },
+   {
+    "sel": "img",
+    "n": 3
+   },
+   {
+    "sel": "footer",
+    "n": 4
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "Al pasar el ratón por un enlace del menú, su fondo se vuelve amarillo."
+   },
+   {
+    "n": 6,
+    "texto": "Todo el texto va en letra Verdana."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r03/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r3/reto.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 640,
+  "numeros": [
+   {
+    "sel": "nav",
+    "n": 1
+   },
+   {
+    "sel": ".caja",
+    "n": 2
+   },
+   {
+    "sel": ".caja img",
+    "n": 3
+   },
+   {
+    "sel": ".boton",
+    "n": 4,
+    "lado": "texto"
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "La caja mide 300px de ancho y está centrada."
+   },
+   {
+    "n": 6,
+    "texto": "Al pasar el ratón por el botón, su fondo se vuelve azul. Al pasarlo por un enlace del menú, su texto se vuelve naranja."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r04/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r4/reto.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 600,
+  "numeros": [
+   {
+    "sel": "nav",
+    "n": 1
+   },
+   {
+    "sel": "img",
+    "n": 2
+   },
+   {
+    "sel": "table",
+    "n": 3
+   },
+   {
+    "sel": "th",
+    "n": 4
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "Al pasar el ratón por una fila de la tabla, su fondo se vuelve azul claro."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r05/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r5/reto.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 760,
+  "numeros": [
+   {
+    "sel": "header",
+    "n": 1
+   },
+   {
+    "sel": "nav",
+    "n": 2
+   },
+   {
+    "sel": ".tarjetas",
+    "n": 3
+   },
+   {
+    "sel": ".precio",
+    "n": 4,
+    "lado": "texto"
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "Al pasar el ratón por un enlace del menú, su fondo se vuelve naranja. Al pasarlo por una tarjeta, su borde se vuelve naranja."
+   },
+   {
+    "n": 6,
+    "texto": "Si estrechas la ventana, las tarjetas bajan a la línea de abajo."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r06/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r6/index.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 620,
+  "numeros": [
+   {
+    "sel": "nav",
+    "n": 1
+   },
+   {
+    "sel": "img",
+    "n": 2
+   },
+   {
+    "sel": ".caja",
+    "n": 3
+   },
+   {
+    "sel": ".boton",
+    "n": 4,
+    "lado": "texto"
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "«Inicio» lleva a index.html, «Inscripción» y «Apúntate» llevan a inscripcion.html."
+   },
+   {
+    "n": 6,
+    "texto": "Al pasar el ratón: por el menú, el texto se vuelve salmón; por el botón, el fondo se vuelve salmón."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r06/inscripcion.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r6/inscripcion.webp",
+  "url": "127.0.0.1:5500/inscripcion.html",
+  "ancho": 620,
+  "numeros": [
+   {
+    "sel": "form",
+    "n": 1
+   },
+   {
+    "sel": "select",
+    "n": 2
+   },
+   {
+    "sel": "button",
+    "n": 3,
+    "lado": "texto"
+   },
+   {
+    "sel": "p:last-of-type a",
+    "n": 4,
+    "lado": "texto"
+   }
+  ],
+  "notas": [
+   {
+    "n": 5,
+    "texto": "Usa el mismo estilos.css que index.html. «Volver al inicio» lleva a index.html."
+   }
+  ]
+ },
+ {
+  "solucion": "soluciones/proy-r07/index.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r7/index.webp",
+  "url": "127.0.0.1:5500/index.html",
+  "ancho": 640,
+  "numeros": [
+   {
+    "sel": "h1",
+    "n": 1
+   },
+   {
+    "sel": "nav",
+    "n": 2
+   },
+   {
+    "sel": "table",
+    "n": 3
+   },
+   {
+    "sel": ".caja",
+    "n": 4
+   },
+   {
+    "sel": "footer",
+    "n": 5
+   }
+  ],
+  "notas": []
+ },
+ {
+  "solucion": "soluciones/proy-r07/contacto.html",
+  "salida": "../../data/proyecto/proy-retos/img/proy-r7/contacto.webp",
+  "url": "127.0.0.1:5500/contacto.html",
+  "ancho": 620,
+  "numeros": [
+   {
+    "sel": "form",
+    "n": 1
+   },
+   {
+    "sel": "p:last-of-type a",
+    "n": 2,
+    "lado": "texto"
+   }
+  ],
+  "notas": []
+ }
+]

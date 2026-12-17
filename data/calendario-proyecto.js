@@ -60,6 +60,21 @@
      (proy-impresora-3d: 3D1 el 14/01, 3D2 el 21/01, 3D3 el 28/01).
      JavaScript pasa a "extra" (si da tiempo al final): se queda en la
      web, sin fechas.
+   - 04/12/2026: el 03/12 solo hubo 1 h y la 10a se quedó en el
+     ejercicio 2. El 10/12 es la miniprueba de HTML y CSS (2 h, sin
+     Flexbox, cuenta en la 1.ª evaluación),
+     como "examen" del Bloque 2. La 10b pasa al 17/12 (empieza por los
+     ejercicios 3 y 4 de la 10a) y el taller de CSS (s11) al 07/01. El
+     repaso (s11b) sale del calendario y del menú: era para preparar el
+     examen. Sus archivos se quedan en el repo.
+
+   - 17/12/2026 (Carles): JavaScript e impresora 3D, para el curso que
+     viene (sin fechas). Desde el 07/01, Bloque 3 nuevo (proy-retos):
+     cada jueves, 1.ª hora reto individual tipo examen (de más fácil a
+     más difícil) y 2.ª hora la web en pareja. R1 07/01 ... R7 18/02.
+     El 18/02, 2.ª hora = presentaciones (s20, sin JavaScript). Examen
+     práctico de HTML y CSS el 25/02. La s11 (taller de CSS) y la s18,
+     s19 y s21 se quedan en el menú, sin fecha.
 
    Cómo actualizar
    ---------------
@@ -67,10 +82,9 @@
    corre las siguientes al jueves siguiente (saltando Navidad), o pide
    que se recalcule a partir de la sesión en la que vais.
    ============================================================ */
-const CALENDARIO_PROYECTO = 
-{
-  "actualizado": "2026-11-25",
-  "nota": "Una sesión por semana, los jueves de 15:55 a 17:45, con el calendario escolar 2026-2027. La prueba individual es la primera hora de la sesión 19. Las fechas son previstas: sirven para saber si vas bien de tiempo, no como fecha exacta.",
+const CALENDARIO_PROYECTO = {
+  "actualizado": "2026-12-17",
+  "nota": "Una sesión por semana, los jueves de 15:55 a 17:45, con el calendario escolar 2026-2027. Desde el 07/01, la primera hora es un reto individual y la segunda, vuestra web. El examen práctico de HTML y CSS es el 25/02. Las fechas son previstas: sirven para saber si vas bien de tiempo, no como fecha exacta.",
   "unidades": [
     {
       "id": "proy-antes-de-empezar",
@@ -121,18 +135,36 @@ const CALENDARIO_PROYECTO =
         "proy-s09-caja",
         "proy-s09b-hover",
         "proy-s10-flexbox",
-        "proy-s10b-menu-tarjetas",
-        "proy-s11-revision-1",
-        "proy-s11b-repaso"
+        "proy-s10b-menu-tarjetas"
       ],
       "fechas": {
         "inicio": "2026-11-12",
-        "fin": "2027-01-07"
+        "fin": "2026-12-17"
+      },
+      "examen": "2026-12-10",
+      "examenTitulo": "Miniprueba de HTML y CSS"
+    },
+    {
+      "id": "proy-retos",
+      "titulo": "Bloque 3. Retos de examen y vuestra web",
+      "horas": 14,
+      "sesiones": [
+        "proy-r1-grupo-musica",
+        "proy-r2-hamburgueseria",
+        "proy-r3-ficha-personaje",
+        "proy-r4-liga-tabla",
+        "proy-r5-tienda-tarjetas",
+        "proy-r6-gimnasio-formulario",
+        "proy-r7-mini-examen"
+      ],
+      "fechas": {
+        "inicio": "2027-01-07",
+        "fin": "2027-02-18"
       }
     },
     {
       "id": "proy-javascript",
-      "titulo": "Bloque 3. JavaScript (extra)",
+      "titulo": "Extra. JavaScript (el curso que viene)",
       "horas": 12,
       "sesiones": [
         "proy-s12-js-variables",
@@ -145,34 +177,27 @@ const CALENDARIO_PROYECTO =
     },
     {
       "id": "proy-impresora-3d",
-      "titulo": "Bloque 3b. Impresora 3D",
+      "titulo": "Extra. Impresora 3D (el curso que viene)",
       "horas": 6,
       "sesiones": [
         "proy-3d-s1-llavero",
         "proy-3d-s2-producto",
         "proy-3d-s3-pieza"
-      ],
-      "fechas": {
-        "inicio": "2027-01-14",
-        "fin": "2027-01-28"
-      }
+      ]
     },
     {
       "id": "proy-cierre",
       "titulo": "Bloque 4. Cierre",
-      "horas": 8,
+      "horas": 1,
       "sesiones": [
-        "proy-s18-revision-final",
-        "proy-s19-prueba",
-        "proy-s20-presentaciones",
-        "proy-s21-cierre"
+        "proy-s20-presentaciones"
       ],
       "fechas": {
-        "inicio": "2027-02-04",
+        "inicio": "2027-02-18",
         "fin": "2027-02-25"
       },
-      "examen": "2027-02-11",
-      "examenTitulo": "Prueba individual"
+      "examen": "2027-02-25",
+      "examenTitulo": "Examen práctico de HTML y CSS"
     }
   ],
   "sesiones": {
@@ -239,17 +264,46 @@ const CALENDARIO_PROYECTO =
     "proy-s10b-menu-tarjetas": {
       "titulo": "Sesión 10b — Flexbox: menú y tarjetas",
       "unidad": "proy-css",
-      "fecha": "2026-12-10"
+      "fecha": "2026-12-17"
     },
     "proy-s11-revision-1": {
       "titulo": "Sesión 11 — Taller de CSS y primera revisión",
-      "unidad": "proy-css",
-      "fecha": "2026-12-17"
+      "unidad": "proy-css"
     },
-    "proy-s11b-repaso": {
-      "titulo": "Sesión 11b — Repaso: hazlo todo tú",
-      "unidad": "proy-css",
+    "proy-r1-grupo-musica": {
+      "titulo": "Sesión R1 — Reto 1: la página de un grupo de música",
+      "unidad": "proy-retos",
       "fecha": "2027-01-07"
+    },
+    "proy-r2-hamburgueseria": {
+      "titulo": "Sesión R2 — Reto 2: la web de una hamburguesería",
+      "unidad": "proy-retos",
+      "fecha": "2027-01-14"
+    },
+    "proy-r3-ficha-personaje": {
+      "titulo": "Sesión R3 — Reto 3: la ficha de un personaje",
+      "unidad": "proy-retos",
+      "fecha": "2027-01-21"
+    },
+    "proy-r4-liga-tabla": {
+      "titulo": "Sesión R4 — Reto 4: la clasificación de una liga",
+      "unidad": "proy-retos",
+      "fecha": "2027-01-28"
+    },
+    "proy-r5-tienda-tarjetas": {
+      "titulo": "Sesión R5 — Reto 5: una tienda de zapatillas",
+      "unidad": "proy-retos",
+      "fecha": "2027-02-04"
+    },
+    "proy-r6-gimnasio-formulario": {
+      "titulo": "Sesión R6 — Reto 6: un gimnasio con dos páginas",
+      "unidad": "proy-retos",
+      "fecha": "2027-02-11"
+    },
+    "proy-r7-mini-examen": {
+      "titulo": "Sesión R7 — Reto 7: el club de skate, ensayo del examen",
+      "unidad": "proy-retos",
+      "fecha": "2027-02-18"
     },
     "proy-s12-js-variables": {
       "titulo": "Sesión 12 — JavaScript: consola y variables",
@@ -277,28 +331,23 @@ const CALENDARIO_PROYECTO =
     },
     "proy-3d-s1-llavero": {
       "titulo": "Sesión 3D1 — Tinkercad y tu llavero",
-      "unidad": "proy-impresora-3d",
-      "fecha": "2027-01-14"
+      "unidad": "proy-impresora-3d"
     },
     "proy-3d-s2-producto": {
       "titulo": "Sesión 3D2 — El producto de vuestra empresa",
-      "unidad": "proy-impresora-3d",
-      "fecha": "2027-01-21"
+      "unidad": "proy-impresora-3d"
     },
     "proy-3d-s3-pieza": {
       "titulo": "Sesión 3D3 — La pieza, la foto y la ficha de empresa",
-      "unidad": "proy-impresora-3d",
-      "fecha": "2027-01-28"
+      "unidad": "proy-impresora-3d"
     },
     "proy-s18-revision-final": {
       "titulo": "Sesión 18 — Taller final y revisión de la web",
-      "unidad": "proy-cierre",
-      "fecha": "2027-02-04"
+      "unidad": "proy-cierre"
     },
     "proy-s19-prueba": {
       "titulo": "Sesión 19 — Prueba individual",
-      "unidad": "proy-cierre",
-      "fecha": "2027-02-11"
+      "unidad": "proy-cierre"
     },
     "proy-s20-presentaciones": {
       "titulo": "Sesión 20 — Presentaciones",
@@ -307,8 +356,7 @@ const CALENDARIO_PROYECTO =
     },
     "proy-s21-cierre": {
       "titulo": "Sesión 21 — Cierre del curso",
-      "unidad": "proy-cierre",
-      "fecha": "2027-02-25"
+      "unidad": "proy-cierre"
     }
   }
 }

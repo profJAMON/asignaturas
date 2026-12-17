@@ -1,0 +1,60 @@
+<div class="nota">Hoy: la <strong>primera hora</strong>, un reto como los del examen del 25/02, más corto. Lo haces <strong>tú solo</strong>. La <strong>segunda hora</strong>, en pareja, aplicáis lo mismo a vuestra web.</div>
+
+<h2>Cómo va la tarde</h2>
+<table>
+<thead><tr><th>Hora</th><th>Qué haces</th></tr></thead>
+<tbody><tr><td>15:55</td><td>Bajas el zip y preparas tu carpeta.</td></tr><tr><td>16:00</td><td>Reto 5, tú solo en tu ordenador.</td></tr><tr><td>16:50</td><td>Entregas el zip del reto en Classroom.</td></tr><tr><td>16:55</td><td>En pareja: vuestra web.</td></tr><tr><td>17:35</td><td>Subís la web a GitHub.</td></tr></tbody>
+</table>
+
+<h2>Primera hora: reto 5</h2>
+
+<p><strong>Una tienda de zapatillas.</strong> Datos en tabla, <strong>como en el examen</strong>. Lo haces <strong>tú solo</strong> 35 minutos; a las 16:35 lo corregimos juntos.</p>
+
+<div class="nota" id="descarga-r5">
+<p><strong>📥 Lo primero: baja los recursos del reto</strong></p>
+<p><a class="boton boton--descarga" href="data/proyecto/proy-retos/descargas/reto5-recursos.zip" download>📥 Descargar el zip</a></p>
+<ol>
+<li>Ve a Descargas, botón derecho sobre <code>reto5-recursos.zip</code> → Extraer todo. Dentro hay imágenes y un <code>textos.txt</code> con los textos. <strong>Hay más de los que necesitas</strong>: coge solo los que salen en la imagen.</li>
+<li>En Documentos, crea la carpeta <code>reto5-tualias</code> (con tu alias) y, dentro, la carpeta <code>img</code>. Copia en <code>img</code> solo las imágenes que usas.</li>
+<li>Abre la carpeta en VS Code y crea <code>index.html</code> y <code>estilos.css</code>.</li>
+</ol>
+</div>
+
+<figure class="captura"><a href="data/proyecto/proy-retos/img/proy-r5/reto.webp" target="_blank"><img src="data/proyecto/proy-retos/img/proy-r5/reto.webp" alt="Página Zapas Pixel. 1, la cabecera azul muy oscura con el título blanco centrado y, 2, el menú Inicio, Tienda, Contacto en blanco, en fila y centrado. La frase centrada. 3, tres tarjetas blancas en fila con borde gris azulado y esquinas redondeadas: Roja Veloz, Azul Salto y Verde Monte, cada una con su zapatilla ocupando todo el ancho, el nombre y, 4, el precio en rojo y negrita. Debajo, el pie. Notas: 5, con el ratón encima, fondo naranja en el menú y borde naranja en la tarjeta; 6, al estrechar la ventana, las tarjetas bajan de línea." loading="lazy"></a><figcaption>Haz clic en la imagen para verla más grande.</figcaption></figure>
+
+<p>Los datos de cada parte, <strong>como vienen en el examen</strong>. Los números de la imagen te dicen dónde está cada cosa.</p>
+
+<table>
+<thead><tr><th>Qué</th><th>Datos</th></tr></thead>
+<tbody><tr><td>Toda la página</td><td>fondo #f2e9e4 · texto #22223b · letra Arial</td></tr><tr><td>Cabecera (header)</td><td>fondo #22223b · espacio interior 15px · dentro, el título y el menú</td></tr><tr><td>Título</td><td>blanco · centrado</td></tr><tr><td>Menú</td><td>en fila con Flexbox, centrado, hueco 10px · enlaces blancos, sin subrayado, espacio interior 8px arriba y abajo y 14px a los lados, esquinas 6px · al pasar el ratón, fondo #f2a541</td></tr><tr><td>Frase (clase intro)</td><td>centrada</td></tr><tr><td>Tarjetas (clase tarjetas)</td><td>en fila con Flexbox, centradas, hueco 20px · si no caben, bajan de línea</td></tr><tr><td>Cada tarjeta (clase tarjeta)</td><td>fondo blanco · 160px de ancho · espacio interior 15px · borde de 3px color #4a4e69 · esquinas 12px · texto centrado · al pasar el ratón, borde #f2a541</td></tr><tr><td>Dentro de la tarjeta</td><td>la imagen ocupa todo el ancho · el nombre, color #4a4e69 · el precio (clase precio), color #c9184a y en negrita</td></tr><tr><td>Pie</td><td>40px separado · centrado · letra de 14px · con tu alias</td></tr></tbody>
+</table>
+
+<p>Empieza por el HTML entero, con todo el texto en su orden. Después, el CSS de arriba abajo de la tabla.</p>
+
+<details><summary>Pista: las tarjetas siguen en columna</summary>
+<p>El <code>display: flex</code> va en el contenedor <code>.tarjetas</code>, no en cada <code>.tarjeta</code>. Y para que la imagen no se salga: <code>.tarjeta img { width: 100%; }</code>.</p>
+</details>
+
+<p>Si lo has hecho bien: estrechas la ventana (o F12 → icono del móvil) y las tarjetas bajan de línea sin salirse por la derecha.</p>
+
+<h3>Entrega del reto</h3>
+<ul class="checklist">
+<li>Ninguna pestaña de VS Code con el punto blanco de «sin guardar».</li>
+<li>Comprime la carpeta <code>reto5-tualias</code> (botón derecho → Comprimir en archivo ZIP) y súbela a Classroom.</li>
+</ul>
+
+<h2>Segunda hora: vuestra web</h2>
+<p>En pareja, con <strong>un ordenador</strong> y la web bajada de GitHub, como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>. Conductor y copiloto, y cambio a mitad. Hoy: <strong>las tarjetas en fila</strong>, lo mismo que habéis practicado en el reto pero con los colores y el tema de vuestra web.</p>
+
+<ul class="checklist">
+<li>Al menos 3 tarjetas (<code>&lt;div class="tarjeta"&gt;</code>) con imagen, título y texto de vuestro tema, dentro de <code>&lt;div class="tarjetas"&gt;</code>.</li>
+<li>Las tarjetas en fila con Flexbox, con <code>gap</code> y <code>flex-wrap: wrap</code>.</li>
+<li>Cada tarjeta con fondo, borde, esquinas, relleno y <code>width</code>; la imagen, con <code>.tarjeta img { width: 100%; }</code>.</li>
+<li>Algo cambia al pasar el ratón por una tarjeta.</li>
+</ul>
+
+<p>Si está bien: F12 → icono del móvil: las tarjetas bajan una debajo de otra y nada se sale por la derecha.</p>
+
+<ul class="checklist">
+<li>A las 17:35, subid la web a GitHub. Sube <strong>quien ha conducido menos</strong>.</li>
+</ul>

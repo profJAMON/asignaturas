@@ -1,0 +1,13 @@
+{
+  "id": "proy-r4-liga-tabla",
+  "titulo": "Sesión R4 — Reto 4: la clasificación de una liga",
+  "fecha": "",
+  "descripcion": "Reto individual con los datos en tabla, como en el examen: una tabla de clasificación con bordes, encabezados y fila con :hover. En pareja: la tabla de vuestra web con estilo.",
+  "materiales": [
+    {
+      "tipo": "enlace",
+      "titulo": "Chuleta de CSS",
+      "url": "tema.html?id=proy-web-ejemplo-css#chuleta-css"
+    }
+  ]
+}
