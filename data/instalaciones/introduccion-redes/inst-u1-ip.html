@@ -11,6 +11,7 @@
 </div>
 
 <h2>La dirección lógica</h2>
+<p class="foco">La <strong>IP</strong> es la dirección del sitio que ocupa el equipo en la red.</p>
 <p>Cada equipo capaz de enviar y recibir información en una red tiene una <strong>dirección IP</strong>. Al contrario que la MAC, no es del aparato: <strong>es del sitio que ocupa en la red</strong>, y por eso cambia con el tiempo y de una red a otra.</p>
 <p>Una dirección IPv4 está formada por <strong>4 octetos</strong>, es decir, 4 grupos de 8 bits. En total, <strong>32 bits</strong>. Para que las personas podamos leerla, cada octeto se escribe en decimal y se separan con puntos.</p>
 <div class="salida">
@@ -42,7 +43,9 @@
 <p>La forma de contar es la de un cuentakilómetros: el bloque de la derecha sube hasta 255; al sumar uno más vuelve a 0 y sube en uno el bloque de su izquierda. Igual con el resto.</p>
 
 <h2>Red y host: las clases de direcciones</h2>
-<p>Una dirección IP <strong>no dice solo quién eres: dice también en qué red estás</strong>. Es como una dirección postal, que lleva dentro la calle y el número de portal. En una IP, la «calle» es la parte de <strong>RED</strong> y el «portal», la parte de <strong>HOST</strong> (el equipo).</p>
+<p class="foco">Una IP tiene parte de <strong>red</strong> (la calle) y parte de <strong>host</strong> (el portal).</p>
+<p>Una dirección IP <strong>no dice solo quién eres: dice también en qué red estás</strong>. Es como una dirección postal, que lleva dentro la calle y el número de portal.</p>
+<p>En una IP, la «calle» es la parte de <strong>RED</strong> y el «portal», la parte de <strong>HOST</strong> (el equipo).</p>
 <p>La forma más rápida de saber dónde se corta es la <strong>clase</strong> de la dirección. Hay cinco clases, y se distinguen <strong>solo por el primer número</strong>:</p>
 <table>
 <tr><th>Clase</th><th>1.<sup>er</sup> octeto</th><th>Red / Host</th><th>Para qué</th></tr>
@@ -81,6 +84,7 @@
 <div data-actividad="practica-red-host"></div>
 
 <h2>La máscara de red</h2>
+<p class="foco">La <strong>máscara</strong> dice dónde acaba la red y empieza el host.</p>
 <p>El ordenador no se fía de la clase: junto a su IP lleva siempre una <strong>máscara de red</strong>, que dice exactamente dónde acaba la parte de red y dónde empieza la de host. Así se puede cortar también por donde no corta ninguna clase.</p>
 <ul>
 <li>Tiene el mismo formato que la IP: 32 bits, cuatro octetos.</li>
@@ -107,6 +111,7 @@
 <p>Dos equipos están en <strong>la misma red</strong> si su parte de red coincide. Si coincide, se hablan directamente. Si no, necesitan un router de por medio. <strong>Ese es el motivo de que exista la máscara</strong>, y no otro.</p>
 
 <h3>La máscara por defecto de cada clase</h3>
+<p class="foco">Cada octeto de red es un 255; cada octeto de host, un 0.</p>
 <p>Cada clase tiene su máscara «de serie». Se saca de los octetos de red: cada octeto de red son 8 unos (<strong>255</strong>) y cada octeto de host, 8 ceros (<strong>0</strong>).</p>
 <table>
 <tr><th>Clase</th><th>Red / Host</th><th>Máscara por defecto</th></tr>
@@ -124,6 +129,7 @@
 <div data-actividad="practica-mascara"></div>
 
 <h3>Notación CIDR</h3>
+<p class="foco"><strong>/24</strong> = 24 unos seguidos = 255.255.255.0.</p>
 <p>Escribir 255.255.255.0 es largo. Como los unos van siempre seguidos, basta con decir <strong>cuántos hay</strong>, y eso se escribe con una barra detrás de la IP:</p>
 <table>
 <tr><th>Máscara decimal</th><th>CIDR</th><th>Bits de red</th><th>Bits de host</th></tr>
@@ -139,6 +145,7 @@
 <p>De decimal a barra y de barra a decimal. Son cuatro máscaras las que salen siempre; el resto se deducen.</p>
 <div data-actividad="practica-cidr"></div>
 <h2>Direcciones públicas y privadas</h2>
+<p class="foco">Las IP <strong>privadas</strong> no salen a Internet.</p>
 <p>No todas las direcciones salen a Internet. Hay tres rangos reservados para redes internas: los puedes usar en tu oficina sin pedir permiso a nadie, y los routers de Internet no los encaminan.</p>
 <table>
 <tr><th>Clase</th><th>Rango privado</th></tr>

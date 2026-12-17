@@ -12,7 +12,9 @@
 </div>
 
 <h2>Instalar Windows: qué cambia respecto a Linux</h2>
-<p>En la sesión 3 instalaste Linux Mint en una máquina virtual. Instalar Windows 11 se parece mucho: también arrancas desde un instalador, eliges idioma, eliges el disco y creas un usuario. Pero hay tres cosas nuevas: la <strong>clave de producto</strong>, la <strong>edición</strong> y unos <strong>requisitos</strong> más duros.</p>
+<p class="foco">Como Linux, más tres novedades: clave, requisitos y particiones.</p>
+<p>En la sesión 3 instalaste Linux Mint en una máquina virtual. Instalar Windows 11 se parece mucho: también arrancas desde un instalador, eliges idioma, eliges el disco y creas un usuario.</p>
+<p>Pero hay tres cosas nuevas: la <strong>clave de producto</strong>, la <strong>edición</strong> y unos <strong>requisitos</strong> más duros.</p>
 <table>
 <tr><th></th><th>Linux Mint</th><th>Windows 11</th></tr>
 <tr><td>¿Cuesta dinero?</td><td>No: es libre y gratis</td><td>Sí: hace falta una licencia (clave de producto)</td></tr>
@@ -22,6 +24,7 @@
 </table>
 
 <h2>Antes de empezar</h2>
+<p class="foco">Antes: USB, clave y copia de seguridad.</p>
 <p>Antes de instalar cualquier sistema operativo en un ordenador de verdad, prepara tres cosas:</p>
 <ul class="checklist">
 <li>Un <strong>USB con el instalador</strong> (la ISO de Windows 11, copiada con su programa).</li>
@@ -30,6 +33,7 @@
 </ul>
 
 <h2>Las pantallas del instalador</h2>
+<p class="foco">El instalador, pantalla a pantalla.</p>
 <p>El instalador de Windows 11 va pantalla a pantalla. Pásalas aquí antes de hacerlo tú:</p>
 <div class="diapos" aria-label="Las pantallas del instalador de Windows 11">
 <div class="diapo">
@@ -59,6 +63,7 @@
 </div>
 
 <h3>La clave de producto y la edición</h3>
+<p class="foco">La <strong>clave de producto</strong> demuestra que has pagado la licencia.</p>
 <p>La <strong>clave de producto</strong> son 25 letras y números que demuestran que has pagado la licencia. Si no la tienes al instalar, pulsas «No tengo clave de producto» y la escribes después: Windows funciona, pero con un aviso de «Activar Windows».</p>
 <p>La <strong>edición</strong> es la versión de Windows 11 que instalas. Cada clave vale para una edición concreta:</p>
 <table>
@@ -69,6 +74,7 @@
 </table>
 
 <h3>Los requisitos: TPM y arranque seguro</h3>
+<p class="foco">Windows 11 pide <strong>TPM 2.0</strong> y arranque seguro.</p>
 <p>Windows 11 no se instala en cualquier ordenador. Como mínimo pide:</p>
 <table>
 <tr><th>Qué</th><th>Mínimo</th></tr>
@@ -78,7 +84,8 @@
 <tr><td><strong>TPM 2.0</strong></td><td>Activado</td></tr>
 <tr><td><strong>Arranque seguro</strong></td><td>Activado</td></tr>
 </table>
-<p>El <strong>TPM</strong> es un chip de seguridad de la placa base que guarda claves (por ejemplo, para cifrar el disco). El <strong>arranque seguro</strong> (Secure Boot) solo deja arrancar sistemas firmados, para que no se cuele un virus al encender. Muchos ordenadores nuevos los traen, pero <strong>desactivados</strong>: se activan en la <strong>UEFI</strong>, que es la BIOS de los ordenadores modernos (la de la sesión 2).</p>
+<p>El <strong>TPM</strong> es un chip de seguridad de la placa base que guarda claves (por ejemplo, para cifrar el disco). El <strong>arranque seguro</strong> (Secure Boot) solo deja arrancar sistemas firmados, para que no se cuele un virus al encender.</p>
+<p>Muchos ordenadores nuevos los traen, pero <strong>desactivados</strong>: se activan en la <strong>UEFI</strong>, que es la BIOS de los ordenadores modernos (la de la sesión 2).</p>
 
 <div class="nota">🤔 Antes de seguir: tienes un ordenador de 2023 con 16 GB de RAM y el instalador dice «Este equipo no puede ejecutar Windows 11». ¿Qué miras primero?</div>
 <details><summary>Ver respuesta</summary>Si el TPM 2.0 y el arranque seguro están activados en la UEFI. Un ordenador así de nuevo casi seguro que los tiene, pero desactivados.</details>
@@ -87,6 +94,7 @@
 <div data-actividad="u5s4-requisitos"></div>
 
 <h3>Actualización o personalizada</h3>
+<p class="foco"><strong>Personalizada</strong> = instalación limpia.</p>
 <table>
 <tr><th>Tipo</th><th>Qué hace</th><th>Cuándo</th></tr>
 <tr><td>Actualización</td><td>Cambia un Windows viejo por el nuevo y conserva archivos y programas</td><td>Desde un Windows que ya funciona. Arrancando desde el USB no se puede</td></tr>
@@ -94,9 +102,13 @@
 </table>
 
 <h3>Dónde instalar: no borres lo que no es tuyo</h3>
-<p>En la pantalla «¿Dónde quieres instalar Windows?» salen las <strong>particiones</strong> del disco (las viste en la sesión 2). Si ya hay una partición con archivos, por ejemplo «Datos», no la toques: <strong>formatear</strong> o <strong>eliminar</strong> una partición borra todo lo que tiene. Instala en el <strong>espacio sin asignar</strong>: Windows crea ahí sus particiones solo (la del sistema EFI, una reservada, la principal C: y la de recuperación).</p>
+<p class="foco">No borres una partición que no es tuya.</p>
+<p>En la pantalla «¿Dónde quieres instalar Windows?» salen las <strong>particiones</strong> del disco (las viste en la sesión 2).</p>
+<p>Si ya hay una partición con archivos, por ejemplo «Datos», no la toques: <strong>formatear</strong> o <strong>eliminar</strong> una partición borra todo lo que tiene.</p>
+<p>Instala en el <strong>espacio sin asignar</strong>: Windows crea ahí sus particiones solo (la del sistema EFI, una reservada, la principal C: y la de recuperación).</p>
 
 <h3>La puesta en marcha</h3>
+<p class="foco">Al final, región, teclado, nombre del equipo y usuario.</p>
 <p>Después de copiar los archivos, Windows se reinicia y te pregunta unas cuantas cosas:</p>
 <ul>
 <li><strong>Región y teclado</strong>: España y español.</li>

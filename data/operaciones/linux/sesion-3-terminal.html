@@ -12,6 +12,7 @@
 </div>
 
 <h2>Qué es la terminal</h2>
+<p class="foco">En la <strong>terminal</strong> escribes órdenes en vez de hacer clic.</p>
 
 <p>La <strong>terminal</strong> es una ventana donde escribes <strong>órdenes</strong> (también se llaman comandos) en lugar de hacer clic. Ya usaste una en la Unidad 2: el <code translate="no">cmd</code> de Windows, con <code translate="no">ipconfig</code> y <code translate="no">ping</code>. Se abre con <code translate="no">Ctrl + Alt + T</code>.</p>
 <p>¿Para qué, si hay ratón?</p>
@@ -22,6 +23,7 @@
 </ul>
 
 <h3>Lo que te enseña antes de escribir</h3>
+<p class="foco">El <strong>prompt</strong> dice quién eres y dónde estás.</p>
 <p>Antes del sitio donde escribes sale el <strong>prompt</strong>. Pasa las diapositivas para ver qué te dice:</p>
 <div class="diapos" aria-label="Las partes del prompt">
 <div class="diapo">
@@ -43,6 +45,7 @@
 </div>
 
 <h3>Cómo se escribe una orden</h3>
+<p class="foco">Orden, opciones y sobre qué, separados por <strong>espacios</strong>.</p>
 <p>Una orden tiene hasta tres partes, separadas por espacios:</p>
 <div class="salida"><pre><code translate="no">ls  -l  Documentos
 │   │   └─ sobre qué: un archivo o una carpeta
@@ -55,6 +58,7 @@
 </ul>
 
 <h2>Moverse por las carpetas</h2>
+<p class="foco"><strong>pwd</strong>: dónde estás. <strong>ls</strong>: qué hay. cd: cambiar de carpeta.</p>
 <table>
 <tr><th>Orden</th><th>Qué hace</th><th>Ejemplo</th></tr>
 <tr><td><code translate="no">pwd</code></td><td>Dice en qué carpeta estás</td><td><code translate="no">pwd</code> → <code translate="no">/home/alumno</code></td></tr>
@@ -87,6 +91,7 @@
 </div>
 
 <h3>Trucos que ahorran mucho</h3>
+<p class="foco"><strong>Tab</strong> completa el nombre. La flecha ↑ repite órdenes.</p>
 <ul>
 <li><strong>Tab</strong> completa el nombre: escribe <code translate="no">cd Doc</code>, pulsa Tab y sale <code translate="no">cd Documentos/</code>. Así no te equivocas y no tienes que escribir tildes (<code translate="no">Im</code> + Tab → <code translate="no">Imágenes/</code>).</li>
 <li>La flecha <strong>↑</strong> vuelve a sacar las órdenes que ya escribiste.</li>
@@ -98,6 +103,7 @@
 <details><summary>Ver respuesta</summary>En <code translate="no">/home</code>: cada <code translate="no">cd ..</code> sube una carpeta (de Documentos a alumno y de alumno a home).</details>
 
 <h2>Crear, copiar, mover y borrar</h2>
+<p class="foco"><strong>mkdir</strong>, touch, <strong>cp</strong>, mv y rm.</p>
 <table>
 <tr><th>Orden</th><th>Qué hace</th><th>Ejemplo</th></tr>
 <tr><td><code translate="no">mkdir</code></td><td>Crea una carpeta</td><td><code translate="no">mkdir fotos</code></td></tr>
@@ -114,6 +120,7 @@
 <div class="nota">⚠️ <strong><code translate="no">rm</code> no usa la papelera</strong>: lo que borras se borra para siempre. Antes de pulsar Intro, mira bien lo que has escrito.</div>
 
 <h3>Cuando sale un error</h3>
+<p class="foco">El mensaje de error te dice qué ha pasado.</p>
 <table>
 <tr><th>Mensaje</th><th>Qué pasa</th></tr>
 <tr><td><code translate="no">No existe el archivo o el directorio</code></td><td>El nombre está mal escrito (¡mayúsculas!) o no estás en la carpeta que crees. Mira con <code translate="no">pwd</code> y <code translate="no">ls</code>.</td></tr>

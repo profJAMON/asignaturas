@@ -12,6 +12,7 @@
 </div>
 
 <h2>Cambiamos el hub por un switch</h2>
+<p class="foco">Por fuera, un switch parece un hub. Por dentro, no.</p>
 <p>Los mismos cuatro ordenadores de la sesión anterior, pero ahora en el centro hay un <strong>switch</strong> (en castellano, <strong>conmutador</strong>). Por fuera se parece mucho a un hub: una caja con bocas RJ-45. Por dentro, no.</p>
 <p>Ahora, la mitad derecha de la escena de la sesión anterior.</p>
 <div class="escena" aria-label="Escena: el cartero con su libreta">
@@ -29,7 +30,9 @@
 </div>
 
 <h2>El switch lee la MAC</h2>
-<p>El switch trabaja en la <strong>capa 2</strong>: lee la <strong>dirección MAC</strong> de cada trama (la de la tarjeta de red, unidad 1). Para saber por qué boca sacarla, tiene una <strong>tabla MAC</strong>: una lista de qué MAC hay detrás de cada boca.</p>
+<p class="foco">El <strong>switch</strong> trabaja en la capa 2: lee la <strong>MAC</strong>.</p>
+<p>El switch trabaja en la <strong>capa 2</strong>: lee la <strong>dirección MAC</strong> de cada trama (la de la tarjeta de red, unidad 1).</p>
+<p>Para saber por qué boca sacarla, tiene una <strong>tabla MAC</strong>: una lista de qué MAC hay detrás de cada boca.</p>
 <ul>
 <li>Nadie le escribe la tabla: la <strong>aprende solo</strong>. Cada vez que le llega una trama, mira la MAC de <strong>origen</strong> y apunta que ese equipo está en la boca por la que ha entrado.</li>
 <li>Para decidir por dónde la saca, mira la MAC de <strong>destino</strong> y la busca en la tabla.</li>
@@ -39,6 +42,7 @@
 <div class="anim" data-anim="switch-aprende" aria-label="El switch aprende su tabla MAC trama a trama"></div>
 
 <h2>Tres formas de enviar una trama</h2>
+<p class="foco">Unicast, inundación o broadcast: depende del destino.</p>
 <table>
 <tr><th>El destino…</th><th>El switch la saca…</th><th>Se llama</th></tr>
 <tr><td>está en la tabla</td><td>solo por la boca de ese equipo</td><td><strong>Unicast</strong> (a uno)</td></tr>
@@ -58,6 +62,7 @@
 </div>
 
 <h2>Sin colisiones</h2>
+<p class="foco">Con switch, <strong>dúplex</strong> y sin colisiones.</p>
 <p>Cada boca del switch es un camino aparte entre el ordenador y el switch. Por eso:</p>
 <ul>
 <li>Los equipos trabajan en <strong>dúplex</strong>: envían y reciben a la vez, y no hay colisiones.</li>
@@ -67,6 +72,7 @@
 </ul>
 
 <h2>Hub y switch, lado a lado</h2>
+<p class="foco">El hub, a todos. El switch, solo al que toca.</p>
 <table>
 <tr><th></th><th>Hub</th><th>Switch</th></tr>
 <tr><td>Aspecto</td><td>Caja con bocas RJ-45</td><td>Caja con bocas RJ-45</td></tr>

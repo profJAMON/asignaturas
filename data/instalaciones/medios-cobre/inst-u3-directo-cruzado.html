@@ -13,6 +13,7 @@
 
 
 <h2>Dos cables con los mismos colores</h2>
+<p class="foco"><strong>Directo</strong>: el mismo orden en las dos puntas. <strong>Cruzado</strong>: distinto.</p>
 <p>Con los dos órdenes de la sesión anterior (T568A y T568B) se fabrican dos tipos de cable:</p>
 <ul>
 <li><strong>Cable directo</strong>: el <strong>mismo orden en las dos puntas</strong>. T568B–T568B (o A–A). El pin 1 de un lado llega al pin 1 del otro, el 2 al 2… Es el de casi todas las conexiones.</li>
@@ -41,7 +42,9 @@
 </div>
 
 <h2>El problema que resuelve el cruzado</h2>
-<p>Recuerda: un PC transmite por <strong>1-2</strong> y recibe por <strong>3-6</strong>. Si unes <strong>dos PC</strong> con un cable directo, lo que transmite uno por 1-2 llega a los pines 1-2 del otro… que también son de transmitir. Los dos hablan por el mismo par y nadie escucha por el suyo. No hay comunicación.</p>
+<p class="foco">Dos PC con cable directo hablan por el mismo par y nadie escucha.</p>
+<p>Recuerda: un PC transmite por <strong>1-2</strong> y recibe por <strong>3-6</strong>.</p>
+<p>Si unes <strong>dos PC</strong> con un cable directo, lo que transmite uno por 1-2 llega a los pines 1-2 del otro… que también son de transmitir. Los dos hablan por el mismo par y nadie escucha por el suyo. No hay comunicación.</p>
 <p>El cable cruzado lleva los pines 1-2 de un extremo a los 3-6 del otro. Ahora lo que habla uno llega justo a la «oreja» del otro.</p>
 
 <div class="votacion">
@@ -53,6 +56,7 @@
 <div class="anim" data-anim="tx-rx" aria-label="Cable directo y cable cruzado, en marcha"></div>
 
 <h2>¿Y por qué del PC al switch va directo?</h2>
+<p class="foco">El <strong>switch</strong> ya lleva el cruce por dentro.</p>
 <p>Porque el <strong>switch ya lleva el cruce por dentro</strong>. Sus puertos están cableados al revés que los del PC: <strong>reciben por 1-2 y transmiten por 3-6</strong>. Así, con un cable directo, lo que el PC transmite por 1-2 entra justo por donde el switch escucha.</p>
 <p>Pasa las diapositivas: te ayudan con las <strong>preguntas 3 y 4</strong>.</p>
 <div class="diapos" aria-label="Equipo y switch">
@@ -103,6 +107,7 @@
 </div>
 
 <h2>Auto-MDIX: el cruzado casi ha desaparecido</h2>
+<p class="foco">Con <strong>Auto-MDIX</strong>, el equipo se adapta al cable que pongas.</p>
 <p>Si hoy unes dos portátiles con un cable directo, lo más probable es que <strong>funcione</strong>. Casi todas las tarjetas y switches actuales tienen <strong>Auto-MDIX</strong>: detectan qué cable les has puesto y cambian por dentro qué pines usan para transmitir y recibir. Con Gigabit Ethernet es prácticamente universal.</p>
 <p>Pasa las diapositivas: te ayudan con las <strong>preguntas 5 y 6</strong>.</p>
 <div class="diapos" aria-label="Auto-MDIX: el puerto se da la vuelta">

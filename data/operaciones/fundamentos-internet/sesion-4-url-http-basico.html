@@ -12,6 +12,7 @@
 </div>
 
 <h2>Anatomía de una URL</h2>
+<p class="foco">Una <strong>URL</strong> tiene partes fijas, cada una con su trabajo.</p>
 
 <p>Cada vez que escribes una dirección en el navegador, o haces clic en un enlace, en realidad estás usando una <code>URL</code> (Uniform Resource Locator, «localizador uniforme de recursos»). No es un texto suelto: tiene partes fijas, cada una con su función, igual que una dirección postal tiene calle, número y ciudad en un orden concreto.</p>
 
@@ -45,20 +46,24 @@
 <p>Ahora, cada parte con un poco más de detalle.</p>
 
 <h3>Protocolo</h3>
+<p class="foco"><strong>https</strong>: la información viaja cifrada.</p>
 
 <p><code>http://</code> o <code>https://</code> indican el «idioma» con el que el navegador y el servidor se van a hablar. La <code>s</code> de <code>https</code> significa «seguro»: la información viaja cifrada, para que nadie que intercepte la conexión por el camino pueda leerla. Hoy en día casi todas las páginas usan <code>https</code>; los navegadores modernos avisan con un icono de advertencia cuando una web todavía usa <code>http</code> a secas.</p>
 <p>Míralo en marcha: te ayuda con la <strong>pregunta 3</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="https-cifrado" aria-label="http y https: lo que ve quien escucha"></div>
 
 <h3>Dominio</h3>
+<p class="foco">El <strong>dominio</strong> dice a qué servidor vas.</p>
 
 <p>Ya lo viste en la sesión 1: el nombre que el DNS traduce a una IP (<code>iesramonllull.net</code>). A veces va precedido de un subdominio como <code>www.</code> o <code>blog.</code>, que identifica una parte concreta dentro de ese mismo dominio: piensa en ello como distintos departamentos de un mismo edificio, todos con la misma dirección postal pero un despacho distinto.</p>
 
 <h3>Ruta (path)</h3>
+<p class="foco">La <strong>ruta</strong> dice qué pides dentro de ese servidor.</p>
 
 <p>Todo lo que viene después del dominio y antes de <code>?</code> o <code>#</code>. Indica qué recurso concreto pides dentro de ese servidor: puede ser un archivo real (<code>/imagenes/logo.png</code>) o, en webs más modernas, una sección organizada por carpetas aunque no exista un archivo físico con ese nombre exacto (<code>/blog/posts</code>).</p>
 
 <h3>Parámetros (query string)</h3>
+<p class="foco">Los <strong>parámetros</strong> empiezan con ? y van en pares clave=valor.</p>
 
 <p>Empiezan con <code>?</code> y son pares <code>clave=valor</code> separados por <code>&amp;</code>. Sirven para pedirle al servidor una variación concreta de la misma página, sin necesitar una ruta distinta para cada combinación posible.</p>
 
@@ -74,6 +79,7 @@
 <details><summary>Ver respuesta</summary>Está pidiendo ver la página de «zapatillas», pero filtrada solo por las que son de color azul y de la talla 42.</details>
 
 <h3>Fragmento (ancla)</h3>
+<p class="foco">El <strong>fragmento</strong> (#) no se envía al servidor.</p>
 
 <p>Empieza con <code>#</code> y va al final de todo. A diferencia de las demás partes, el fragmento <strong>no se envía al servidor</strong>: lo gestiona solo el navegador, para saltar directamente a un punto concreto dentro de la misma página (por ejemplo, un apartado con ese <code>id</code>). Es exactamente lo mismo que usa el índice «En esta página» de esta propia web.</p>
 
@@ -96,6 +102,7 @@
 <p><strong>Comprobación observable:</strong> al final de la URL ha aparecido un <code>#</code> con un nombre, y la página ha saltado a ese apartado <strong>sin recargarse</strong>: el navegador no le ha pedido nada al servidor.</p>
 
 <h2>Cómo se carga una página: petición y respuesta</h2>
+<p class="foco">El navegador hace una <strong>petición</strong> y el servidor da una <strong>respuesta</strong>.</p>
 
 <p>En la sesión 1 viste el esquema básico: el cliente pide, el servidor responde. Ahora que sabes leer una URL completa, puedes ver ese intercambio con más detalle: es una conversación con un formato fijo, llamada <code>HTTP</code> (HyperText Transfer Protocol).</p>
 
@@ -129,6 +136,7 @@
 <p>Cuando navegas de página en página o abres imágenes, prácticamente siempre estás usando <code>GET</code>: nunca se lo tienes que indicar tú a mano, el navegador lo hace solo.</p>
 
 <h2>Códigos de estado</h2>
+<p class="foco"><strong>200</strong>: todo bien. <strong>404</strong>: no encontrado.</p>
 
 <p>En la sesión 3 ya viste dos códigos en la pestaña Network (Red): <code>200</code> (todo correcto) y <code>404</code> (no encontrado). Son parte de un sistema más amplio: la respuesta del servidor siempre incluye un número de tres cifras que resume qué ha pasado, antes incluso de mirar el contenido.</p>
 

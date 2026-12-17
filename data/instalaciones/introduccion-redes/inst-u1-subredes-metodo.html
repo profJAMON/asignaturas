@@ -11,11 +11,13 @@
 </div>
 
 <h2>Hoy: el ejercicio de subredes</h2>
+<p class="foco">Hacer <strong>subredes</strong> es partir una red en trozos más pequeños.</p>
 <p>Hacer <strong>subredes</strong> es partir una red en trozos más pequeños. Hoy aprendes a <strong>hacer el ejercicio</strong>, sin teoría: me dan una red y cuántas subredes o cuántos equipos necesito, y yo saco la máscara nueva y la primera subred.</p>
 <p>Para qué sirve y por qué funciona, lo verás en la sesión siguiente. Primero, la práctica.</p>
 <div class="nota">Hoy solo redes de <strong>clase C</strong>: las que empiezan por 192 a 223. Con ellas solo se parte el <strong>último número</strong>. La clase B llega en la unidad 7.</div>
 
 <h2>La hoja de bits</h2>
+<p class="foco">Todo el ejercicio sale de la <strong>hoja de bits</strong>.</p>
 <p>Todo el ejercicio sale de esta tabla. <strong>Cópiala en tu cuaderno</strong>: la vas a usar en todos los ejercicios.</p>
 <table class="hoja-bits">
 <tr><th>Bit</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>5º</th><th>6º</th><th>7º</th><th>8º</th></tr>
@@ -23,10 +25,12 @@
 <tr><td><strong>Subredes</strong></td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td></tr>
 <tr><td><strong>Direcc.</strong></td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
 </table>
-<p>(«Direcc.» = direcciones de cada subred.) Cómo se lee: los bits del último número <strong>se cogen desde la izquierda</strong>. Si cojo hasta el 3º, salen <strong>8 subredes</strong> de <strong>32 direcciones</strong> cada una. Cada bit más: el doble de subredes y la mitad de direcciones.</p>
+<p>(«Direcc.» = direcciones de cada subred.) Cómo se lee: los bits del último número <strong>se cogen desde la izquierda</strong>.</p>
+<p>Si cojo hasta el 3º, salen <strong>8 subredes</strong> de <strong>32 direcciones</strong> cada una. Cada bit más: el doble de subredes y la mitad de direcciones.</p>
 <p>La fila de subredes es fácil de recordar: empieza en 2 y va doblando. La de direcciones es la de pesos otra vez.</p>
 
 <h2>Los 5 pasos</h2>
+<p class="foco">Cinco pasos, siempre en el mismo orden.</p>
 <div class="salida">
 <ol>
 <li><strong>Clase.</strong> Si empieza por 192 a 223, es clase C: máscara por defecto 255.255.255.0. Se parte el último número.</li>
@@ -44,10 +48,12 @@
 <p>Todas las subredes se usan, también la primera y la última. Lo único que se resta son los 2 equipos de cada subred.</p>
 
 <h3>Ejemplo 1: me dicen cuántas subredes</h3>
+<p class="foco">Si te dan subredes, mira la fila de subredes.</p>
 <p>Red 192.10.10.0 y necesito 14 subredes. Pásalo paso a paso:</p>
 <div class="diapos" data-diapos="subred-c-metodo" data-valor="192.10.10.0, 14 subredes" aria-label="192.10.10.0 con 14 subredes, paso a paso"></div>
 
 <h3>Ejemplo 2: me dicen cuántos equipos</h3>
+<p class="foco">Si te dan equipos, súmales <strong>2</strong> antes de buscar.</p>
 <p>Red 200.175.14.0 y necesito 45 equipos en cada subred. Fíjate en el +2 del paso 2. Al final puedes probar con otra red y otro número:</p>
 <div class="diapos" data-diapos="subred-c-metodo" data-valor="200.175.14.0, 45 equipos" aria-label="200.175.14.0 con 45 equipos por subred, paso a paso"></div>
 
@@ -56,6 +62,7 @@
 <div data-actividad="practica-mascara-c"></div>
 
 <h2>La 1ª subred</h2>
+<p class="foco">Cinco datos en orden: cada uno sale del anterior.</p>
 <p>Con el salto ya puedes sacar la <strong>1ª subred</strong>. Son 5 datos y van <strong>en este orden</strong>, porque cada uno sale del anterior:</p>
 <table>
 <tr><th>Dato</th><th>Cómo se saca</th></tr>

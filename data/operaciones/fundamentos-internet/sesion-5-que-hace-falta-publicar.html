@@ -12,14 +12,17 @@
 </div>
 
 <h2>Qué hace falta para publicar una página</h2>
+<p class="foco">Para publicar una web hacen falta tres cosas.</p>
 
 <p>Hasta ahora has visto cómo un navegador encuentra y pide una página que <strong>ya existe en algún sitio</strong> de internet. Pero, ¿qué hace falta para que una página tuya llegue a existir ahí, visible para cualquiera? No es solo «tener el código terminado»: hacen falta tres ingredientes más, y esta sesión es el puente hacia el bloque donde aprenderás a publicar de verdad.</p>
 
 <h3>Un dominio</h3>
+<p class="foco">El <strong>dominio</strong> es el nombre para encontrarte.</p>
 
 <p>Ya lo conoces de la sesión 1: el nombre que el DNS traduce a una IP (<code>iesramonllull.net</code>). Sin un dominio, la gente tendría que escribir tu dirección IP a pelo para visitarte: funciona, pero nadie se acuerda de un número.</p>
 
 <h3>Un hosting</h3>
+<p class="foco">El <strong>hosting</strong> es el servidor que guarda tu web.</p>
 
 <p>Un dominio es solo un nombre: necesita apuntar a <strong>algún ordenador real</strong> que tenga tu página guardada y responda cuando alguien la pida. Ese ordenador se llama <code>servidor</code>, y contratar uno para que guarde y sirva tu web se llama <code>hosting</code> («alojamiento»).</p>
 <p>Un mismo servidor de hosting suele guardar <strong>muchas webs a la vez</strong>, de clientes distintos, como un edificio con muchos pisos. Cada dominio apunta a su piso.</p>
@@ -44,6 +47,7 @@
 <details><summary>Ver respuesta</summary>Porque tendría que estar encendido y conectado permanentemente (si lo apagas o se corta la conexión, la web deja de responder), y además la mayoría de conexiones domésticas no están pensadas para eso: no tienen una dirección fija y estable pensada para recibir muchas visitas. El hosting resuelve justo eso: es un servidor profesional, siempre encendido, preparado para responder peticiones constantemente.</details>
 
 <h3>Un certificado HTTPS</h3>
+<p class="foco">El <strong>certificado</strong> pone el candado del HTTPS.</p>
 
 <p>En la sesión 4 viste que <code>https://</code> significa que la conexión viaja cifrada. Ese cifrado no aparece solo: hace falta un <code>certificado</code>, un documento digital que confirma que el servidor es quien dice ser, emitido por una entidad de confianza. Sin él, el navegador avisa a todo el que visite tu web.</p>
 <p>Los certificados <strong>caducan</strong>, como el DNI: duran unos meses y hay que renovarlos. Si nadie lo renueva, el navegador muestra una pantalla de aviso («La conexión no es privada») antes de dejarte entrar.</p>
@@ -66,8 +70,10 @@
 <details><summary>Ver respuesta</summary>No te garantiza que la información que viaja entre tu navegador y ese servidor esté cifrada: alguien que intercepte la conexión por el camino (por ejemplo, en una red wifi pública) podría llegar a leerla.</details>
 
 <h2>Los tres ingredientes juntos</h2>
+<p class="foco">Hosting = el local. Dominio = el rótulo.</p>
 
-<p>Piensa en una <strong>tienda</strong>. El <strong>local</strong> es el hosting: sin él no tienes dónde poner nada. El <strong>rótulo</strong> de la puerta es el dominio: sin él, nadie sabe cómo encontrarte. Y lo que hay en las <strong>estanterías</strong> son tus páginas, el contenido. El HTTPS sería la cerradura de la puerta.</p>
+<p>Piensa en una <strong>tienda</strong>. El <strong>local</strong> es el hosting: sin él no tienes dónde poner nada.</p>
+<p>El <strong>rótulo</strong> de la puerta es el dominio: sin él, nadie sabe cómo encontrarte. Y lo que hay en las <strong>estanterías</strong> son tus páginas, el contenido. El HTTPS sería la cerradura de la puerta.</p>
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/tienda-publicar.webp" width="900" height="506" alt="Una tienda de noche vista desde arriba: un rótulo grande y luminoso en blanco sobre la puerta, estanterías llenas de productos detrás del escaparate, un dependiente colocándolos y tres personas que se acercan por la acera" loading="lazy">
 <figcaption>El rótulo aún está en blanco: es una tienda sin nombre, como una web sin dominio.</figcaption>
@@ -83,6 +89,7 @@
 <p>Con el contenido terminado (las páginas de la web) más estos tres ingredientes, una web está lista para publicarse de verdad. El último paso —subir los archivos al servidor— lo harás tú mismo al final del curso, cuando hayas creado tu propia web.</p>
 
 <h2>De la URL a la pantalla: el viaje completo</h2>
+<p class="foco">De la URL a la pantalla, todo junto.</p>
 
 <p>Ahora que conoces todas las sesiones de esta unidad, puedes unir todas las piezas en un único recorrido.</p>
 
@@ -120,6 +127,7 @@
 <p><strong>Comprobación observable:</strong> sin dominio y sin hosting, el viaje acaba en rojo antes de llegar a la página, con dos mensajes distintos. Sin HTTPS, la página llega, pero con un aviso.</p>
 
 <h2>Repaso general de la unidad</h2>
+<p class="foco">La unidad entera, en una tabla.</p>
 
 <div class="salida" style="background:var(--bg);padding:14px">
 <table style="border-collapse:collapse;width:100%;font-size:0.88rem">

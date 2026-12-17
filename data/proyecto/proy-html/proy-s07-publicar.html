@@ -1,6 +1,7 @@
 <div class="nota">Hoy seguís en <strong>taller, en pareja</strong>: vuestra web sale publicada en Internet, veis con vuestros ojos cómo llega a una pantalla, empezáis la página "Cómo llega mi web a tu pantalla" y acabáis el plan de la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>.</div>
 
 <h2>Cómo va la tarde</h2>
+<p class="foco">Bajáis, publicáis y lo hacemos sin ordenador.</p>
 <table>
 <thead><tr><th>Hora</th><th>Qué hacéis</th></tr></thead>
 <tbody>
@@ -16,6 +17,7 @@
 <p>Recordad: la web se toca en un solo ordenador, con conductor y copiloto, y cambiáis cada 30 minutos.</p>
 
 <h2>Vuestra web ya está en Internet</h2>
+<p class="foco">Subís a GitHub y <strong>Cloudflare</strong> la publica.</p>
 <p>He conectado el repositorio de cada pareja con <strong>Cloudflare</strong>, una empresa con miles de servidores repartidos por el mundo. A partir de hoy funciona así:</p>
 <ol>
 <li>Subís los archivos a GitHub, como cada semana.</li>
@@ -30,6 +32,7 @@
 </details>
 
 <h3>Si la web publicada no se ve igual que en Live Server</h3>
+<p class="foco">¿Error 404? index.html tiene que estar en la <strong>raíz</strong>.</p>
 <table>
 <thead><tr><th>Lo que pasa</th><th>Causa más probable</th></tr></thead>
 <tbody>
@@ -40,6 +43,7 @@
 </table>
 
 <h2>Cómo llega tu web a una pantalla</h2>
+<p class="foco">Ordenador, GitHub, Cloudflare, <strong>DNS</strong> y navegador.</p>
 <p>Cuando alguien escribe la dirección de vuestra web en su móvil, pasan muchas cosas en menos de un segundo. Esto está muy relacionado con lo que veis en <strong>Instalación y mantenimiento de redes</strong>:</p>
 <div class="salida">
 <svg viewBox="0 0 560 304" width="100%" role="img" aria-label="Arriba, publicar: vuestro ordenador sube a GitHub y Cloudflare copia los archivos a sus servidores. Abajo, visitar: el navegador pregunta al DNS la IP de la dirección, pide los archivos a esa IP y el servidor de Cloudflare se los envía" style="max-width:100%;height:auto;">
@@ -88,7 +92,10 @@
 <p>Miradlo en marcha. Si va muy rápido, pulsad <strong>Pausa</strong> y pasad los pasos con ‹ ›. Debajo se apunta cada viaje: tocadlo para ver qué lleva. Os servirá para vuestra página «Cómo llega mi web a tu pantalla».</p>
 <div class="anim" data-anim="publicar-web" aria-label="Publicar y visitar vuestra web, paso a paso"></div>
 <h3>Lo hacemos sin ordenador</h3>
-<p>Cinco de vosotros salís delante. Cada uno lleva un cartel: <strong>Ordenador</strong>, <strong>GitHub</strong>, <strong>Cloudflare</strong>, <strong>DNS</strong> y <strong>Navegador</strong>. Os pasáis una hoja que es «la web», en el orden del dibujo. El resto dice en voz alta qué paso es cada uno.</p>
+<p class="foco">Cada uno con su cartel: la web pasa de mano en mano.</p>
+<p>Cinco de vosotros salís delante.</p>
+<p>Cada uno lleva un cartel: <strong>Ordenador</strong>, <strong>GitHub</strong>, <strong>Cloudflare</strong>, <strong>DNS</strong> y <strong>Navegador</strong>.</p>
+<p>Os pasáis una hoja que es «la web», en el orden del dibujo. El resto dice en voz alta qué paso es cada uno.</p>
 <p>En cada cartel está la empresa, <strong>qué tipo de empresa es</strong> y su país. Los necesitáis para vuestra página:</p>
 <table>
 <thead><tr><th>Paso</th><th>Empresa</th><th>Tipo de empresa</th></tr></thead>
@@ -101,6 +108,7 @@
 </table>
 
 <h3>Pregúntale al DNS: nslookup</h3>
+<p class="foco"><strong>nslookup</strong> le pregunta al DNS por vuestra web.</p>
 <ol>
 <li>En VS Code: menú <strong>Terminal</strong> → <strong>New Terminal</strong> (Nuevo terminal). Se abre abajo una ventana para escribir órdenes.</li>
 <li>Escribid <code>nslookup</code>, un espacio y la dirección de vuestra web <strong>sin</strong> <code>https://</code>. Pulsad <strong>Intro</strong>.</li>
@@ -126,6 +134,7 @@ Addresses:  2606:4700:3036::ac43:a0e
 </details>
 
 <h3>Mira cómo llegan los archivos: F12 → Red</h3>
+<p class="foco">F12 → <strong>Red</strong>: los archivos llegan uno a uno.</p>
 <ol>
 <li>Abrid vuestra web publicada en Chrome y pulsad <strong>F12</strong>.</li>
 <li>Pestaña <strong>Red</strong> (en inglés, <em>Network</em>).</li>
@@ -147,6 +156,7 @@ Addresses:  2606:4700:3036::ac43:a0e
 
 <h2>Hoy, en pareja</h2>
 <h3>1. La web publicada</h3>
+<p class="foco">La web publicada, en el ordenador y en el móvil.</p>
 <ul class="checklist">
 <li>Abrís vuestra web publicada en el ordenador <strong>y en el móvil</strong>, y todas las páginas e imágenes funcionan.</li>
 <li>Hacéis un cambio pequeño, lo subís y comprobáis que sale en la web publicada.</li>
@@ -156,6 +166,7 @@ Addresses:  2606:4700:3036::ac43:a0e
 </details>
 
 <h3>2. Borrador de "Cómo llega mi web a tu pantalla"</h3>
+<p class="foco">Los pasos del recorrido, con vuestras palabras.</p>
 <ul class="checklist">
 <li>Cread la página <code>como-llega.html</code> (duplicando otra, como en la <a href="tema.html?id=proy-s04-enlaces-tablas">sesión 4</a>) y añadidla al menú de <strong>todas</strong> las páginas.</li>
 <li>Un primer borrador: los pasos del recorrido <strong>con vuestras palabras</strong>, en una lista numerada. No copiéis el texto de esta sesión.</li>
@@ -165,6 +176,7 @@ Addresses:  2606:4700:3036::ac43:a0e
 <p>El borrador lo terminaréis en la sesión 18. La página final tiene que llevar también un <strong>esquema</strong>: una tabla, un dibujo hecho por vosotros guardado en <code>img</code>, o lo que se os ocurra.</p>
 
 <h3>3. Trabajar seguros con el ordenador</h3>
+<p class="foco">Muchas horas de pantalla: postura y descansos.</p>
 <p>Pasáis muchas horas delante de la pantalla, igual que un programador. En Instalación y mantenimiento de redes visteis los riesgos de trabajar con pantallas: si no os acordáis, repasad la <a href="tema.html?id=inst-u2-carga-fisica-y-pvd">sesión de carga física y pantallas</a>. En <code>sobre.html</code>, un apartado <strong>"Trabajar seguros"</strong> con frases con huecos y su <strong>«porque»</strong>, como el de la sesión 6:</p>
 <ul class="checklist">
 <li>2 riesgos: «Un riesgo de pasar muchas horas con el ordenador es ___. Se evita con ___ porque ___».</li>
@@ -177,6 +189,7 @@ Addresses:  2606:4700:3036::ac43:a0e
 </details>
 
 <h3>4. Acabar el plan de la sesión 6</h3>
+<p class="foco">Antes del CSS, el HTML completo.</p>
 <p>Seguid desde el paso donde os quedasteis en el <a href="tema.html?id=proy-s06-taller-html">taller de la sesión 6</a>. Si no sabéis qué poner, mirad la <a href="tema.html?id=proy-web-ejemplo">web de ejemplo de BloqueCraft</a>. Antes de empezar con CSS, vuestra web tiene que tener todo esto:</p>
 <ul class="checklist">
 <li>Al menos 3 páginas y <code>sobre.html</code>, con el mismo menú en <code>&lt;header&gt;</code> y <code>&lt;nav&gt;</code>.</li>

@@ -11,6 +11,7 @@
 </div>
 
 <h2>Por qué los ordenadores cuentan con dos dedos</h2>
+<p class="foco">El ordenador solo entiende dos cosas: <strong>0 y 1</strong>.</p>
 <p>Para transmitir un mensaje hay que <strong>representarlo</strong> de una forma que el receptor pueda interpretar. Las personas usamos idiomas, gestos, dibujos. Cuando emisor y receptor no comparten código, hace falta un intérprete que traduzca.</p>
 <p>Nosotros contamos con diez símbolos, del 0 al 9, porque tenemos diez dedos. Es el <strong>sistema decimal</strong>:</p>
 <pre><code>D = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</code></pre>
@@ -37,6 +38,7 @@
 <div class="nota">Esto no es una manía de los informáticos. Es lo único robusto que se puede hacer con electricidad: distinguir «hay señal» de «no hay señal» se acierta casi siempre, incluso con ruido. Distinguir diez niveles de voltaje distintos fallaría constantemente. El binario existe <strong>por el ruido de la sesión anterior</strong>.</div>
 
 <h3>Bit y byte</h3>
+<p class="foco">Un <strong>bit</strong> es un 0 o un 1. Un <strong>byte</strong> son 8 bits.</p>
 <p>Cada 0 o cada 1 de una cadena binaria se llama <strong>bit</strong> (de <em>binary digit</em>). El bit es la <strong>unidad mínima de información</strong> de cualquier sistema informático: no hay nada más pequeño.</p>
 <p>Los bits se agrupan de ocho en ocho, y a ese grupo se le llama <strong>byte</strong>.</p>
 <pre><code>1 byte = 8 bits        1011 0111  ←  esto es un byte</code></pre>
@@ -62,6 +64,7 @@
 </div>
 
 <h2>De decimal a binario</h2>
+<p class="foco">Decimal a binario: divide entre 2 y lee los <strong>restos</strong> de abajo arriba.</p>
 <p>El método es mecánico: <strong>divide entre 2 una y otra vez</strong>, apunta los restos, y cuando el cociente ya no se pueda dividir más, lee de abajo arriba.</p>
 <p>Vamos con el 183. Pasa las diapositivas con las flechas, a tu ritmo:</p>
 <div class="diapos" data-diapos="decimal-a-binario" data-valor="183" aria-label="183 a binario, paso a paso"></div>
@@ -75,6 +78,7 @@
 <div data-actividad="practica-decimal-binario"></div>
 
 <h2>De binario a decimal</h2>
+<p class="foco">Binario a decimal: suma los <strong>pesos</strong> 128, 64, 32… donde hay un 1.</p>
 <p>Aquí se va al revés: cada posición vale una potencia de 2, empezando por la derecha en 2⁰.</p>
 <pre><code>D = b₀·2⁰ + b₁·2¹ + b₂·2² + b₃·2³ + … + bₙ·2ⁿ</code></pre>
 <p>Con 1011 0111, paso a paso:</p>
@@ -86,6 +90,7 @@
 </table>
 
 <h3>Dos números que tienes que saber de memoria</h3>
+<p class="foco">Con 8 bits, el mayor es <strong>255</strong> y salen 256 valores.</p>
 <ul>
 <li>Con <strong>8 bits</strong> el número más grande es <code>1111 1111</code> = <strong>255</strong>. Y como también existe el 0, salen <strong>256 valores distintos</strong> (del 0 al 255).</li>
 <li><code>1000 0000</code> = <strong>128</strong>, la mitad del octeto. Este aparecerá en cuanto partamos una red en dos.</li>
@@ -97,6 +102,7 @@
 <div data-actividad="practica-binario-decimal"></div>
 
 <h2>Mezclado, que es como cae en el examen</h2>
+<p class="foco">En el examen, primero mira hacia dónde convertir.</p>
 <p>Hasta aquí sabías de antemano hacia dónde había que convertir. En el examen no: cada ejercicio te dice el sentido y tienes que cambiar de método sobre la marcha. Esta tanda mezcla los dos.</p>
 <div data-actividad="practica-mezclada"></div>
 <p>Cuando te salgan las doce dos veces seguidas, esta parte del examen la tienes hecha.</p>

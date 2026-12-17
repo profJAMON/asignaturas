@@ -12,6 +12,7 @@
 </div>
 
 <h2>Los permisos</h2>
+<p class="foco">Cada archivo tiene <strong>propietario</strong>, grupo y permisos para tres tipos de gente.</p>
 
 <p>En la Unidad 6 viste los permisos de Windows (NTFS), con muchas casillas por usuario. Los de Linux son más sencillos: cada archivo y cada carpeta tiene un <strong>propietario</strong> (un usuario), un <strong>grupo</strong>, y permisos para tres tipos de gente:</p>
 <table>
@@ -29,6 +30,7 @@
 </table>
 
 <h3>Leer los permisos con ls -l</h3>
+<p class="foco"><strong>r</strong> leer, <strong>w</strong> escribir, x ejecutar.</p>
 <div class="salida"><pre><code translate="no">-rwxr-xr--  1 alumno alumno  312 feb 18 16:05 arrancar.sh</code></pre></div>
 <p>Las diez primeras letras son los permisos. Pasa las diapositivas para leerlas:</p>
 <div class="diapos" aria-label="Leer -rwxr-xr--">
@@ -52,6 +54,7 @@
 <p>Después de los permisos, <code translate="no">ls -l</code> enseña el propietario (<code translate="no">alumno</code>) y el grupo (<code translate="no">alumno</code>).</p>
 
 <h3>Los permisos con números</h3>
+<p class="foco">r = 4, w = 2, x = 1. Se suman de tres en tres.</p>
 <p>Cada permiso vale un número: <strong>r = 4, w = 2, x = 1</strong>. Se suman de tres en tres:</p>
 <div class="diapos" aria-label="rwx en números">
 <div class="diapo">
@@ -81,6 +84,7 @@
 <div data-actividad="u7s6-permisos"></div>
 
 <h3>Cambiar los permisos: chmod</h3>
+<p class="foco"><strong>chmod</strong> cambia los permisos.</p>
 <table>
 <tr><th>Orden</th><th>Qué hace</th></tr>
 <tr><td><code translate="no">chmod 644 notas.txt</code></td><td>Pone los permisos con número.</td></tr>
@@ -114,9 +118,11 @@
 <p><strong>Comprobación observable:</strong> <code translate="no">./arrancar.sh</code> escribe «Servidor listo» y <code translate="no">ls -l</code> enseña <code translate="no">-rw-------</code> en <code translate="no">claves.txt</code> y <code translate="no">-rw-r--r--</code> en <code translate="no">lista-blanca.txt</code>.</p>
 
 <h2>Los procesos</h2>
+<p class="foco">Un <strong>proceso</strong> es un programa funcionando. Su número es el <strong>PID</strong>.</p>
 <p>Un <strong>proceso</strong> es un programa que está funcionando. Cada uno tiene un número, el <strong>PID</strong>. Un mismo programa puede tener varios procesos.</p>
 
 <h3>El Gestor de tareas</h3>
+<p class="foco">Ctrl + Shift + Esc, como en Windows.</p>
 <p>Es el Administrador de tareas de Linux Mint, y se abre con el mismo atajo: <code translate="no">Ctrl + Shift + Esc</code>.</p>
 <ul>
 <li>Arriba, cuánta CPU y memoria se está usando.</li>
@@ -144,6 +150,7 @@
 </div>
 
 <h3>Los procesos en la terminal</h3>
+<p class="foco"><strong>ps aux</strong> los enseña todos; top, en vivo.</p>
 <table>
 <tr><th>Orden</th><th>Qué hace</th></tr>
 <tr><td><code translate="no">ps aux</code></td><td>Enseña todos los procesos, con su PID.</td></tr>

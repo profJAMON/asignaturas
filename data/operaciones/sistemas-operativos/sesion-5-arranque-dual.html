@@ -12,6 +12,7 @@
 </div>
 
 <h2>Dos sistemas en un ordenador</h2>
+<p class="foco"><strong>Arranque dual</strong>: Windows y Linux en el mismo ordenador.</p>
 <p>Hay gente que quiere Windows y Linux en el mismo ordenador: Windows para los juegos o un programa del trabajo, y Linux para programar o porque va más rápido. Ya conoces una forma: la <strong>máquina virtual</strong> (sesión 2). La otra es el <strong>arranque dual</strong>: los dos sistemas instalados en el disco, cada uno en su partición, y al encender eliges cuál arranca.</p>
 <table>
 <tr><th></th><th>Máquina virtual</th><th>Arranque dual</th></tr>
@@ -25,6 +26,7 @@
 <details><summary>Ver respuesta</summary>Máquina virtual: no toca las particiones ni Windows. Si no le gusta, borra la máquina y ya está.</details>
 
 <h2>Antes de tocar el disco</h2>
+<p class="foco">Antes de tocar el disco, <strong>copia de seguridad</strong>.</p>
 <p>Para el arranque dual hay que cambiar las particiones del disco. Es la parte peligrosa. Antes de empezar:</p>
 <ul class="checklist">
 <li>Haz una <strong>copia de seguridad</strong> de tus archivos en un USB o en la nube (como en la Unidad 1).</li>
@@ -33,6 +35,7 @@
 </ul>
 
 <h2>Linux junto a Windows, paso a paso</h2>
+<p class="foco">Reduces Windows, queda espacio libre y ahí va Linux.</p>
 <div class="diapos" aria-label="Linux junto a Windows, paso a paso">
 <div class="diapo">
 <svg viewBox="0 0 360 120" role="img" aria-label="antes: Windows ocupa todo el disco"><text x="180" y="20" text-anchor="middle" class="d-c d-grande">antes</text><rect x="10" y="40" width="26" height="46" rx="4" class="d-caja"/><text x="23.0" y="68" text-anchor="middle" class="d-d d-peq">EFI</text><rect x="40" y="40" width="306" height="46" rx="4" class="d-caja-on"/><text x="193.0" y="68" text-anchor="middle" class="d-a d-peq">Windows (C:) 476 GB</text><text x="180" y="108" text-anchor="middle" class="d-d d-peq">disco de 476 GB</text></svg>
@@ -53,7 +56,9 @@
 </div>
 
 <h3>Hacer sitio: reducir el volumen</h3>
-<p>En Windows, la herramienta para las particiones es <strong>Administración de discos</strong> (clic derecho en Inicio). Haces clic derecho en C: y eliges <strong>«Reducir volumen…»</strong>. Windows te dice cuánto puedes quitar como mucho (lo que está vacío) y tú escribes cuánto quitas, <strong>en MB</strong>. Recuerda: 1 GB = 1024 MB.</p>
+<p class="foco">Clic derecho en C: → <strong>Reducir volumen</strong>.</p>
+<p>En Windows, la herramienta para las particiones es <strong>Administración de discos</strong> (clic derecho en Inicio). Haces clic derecho en C: y eliges <strong>«Reducir volumen…»</strong>.</p>
+<p>Windows te dice cuánto puedes quitar como mucho (lo que está vacío) y tú escribes cuánto quitas, <strong>en MB</strong>. Recuerda: 1 GB = 1024 MB.</p>
 <table>
 <tr><th>Si quieres para Linux…</th><th>Escribes</th></tr>
 <tr><td>60 GB</td><td>60 × 1024 = 61 440 MB</td></tr>
@@ -63,6 +68,7 @@
 <div data-actividad="u5s5-reducir"></div>
 
 <h3>Instalar junto a Windows</h3>
+<p class="foco">Elige «Instalar Linux Mint <strong>junto a</strong> Windows».</p>
 <p>Arrancas desde el USB, como en la sesión 2, y abres el instalador de Linux Mint. En la pantalla «Tipo de instalación» salen tres opciones:</p>
 <table>
 <tr><th>Opción</th><th>Qué hace</th></tr>
@@ -74,6 +80,7 @@
 <p><strong>El orden importa:</strong> primero Windows y después Linux. Si instalas Windows después, borra el menú de arranque de Linux y solo arranca Windows.</p>
 
 <h3>El menú de arranque: GRUB</h3>
+<p class="foco"><strong>GRUB</strong> te deja elegir sistema al encender.</p>
 <p>Linux instala <strong>GRUB</strong>, un menú que sale cada vez que enciendes. Se maneja solo con el teclado, como la BIOS: <kbd>↑</kbd> y <kbd>↓</kbd> para elegir, <kbd>Intro</kbd> para arrancar. Si no pulsas nada en unos segundos, arranca la primera opción (Linux Mint).</p>
 
 <h3>Actividad 1 — Linux y Windows en el mismo PC</h3>

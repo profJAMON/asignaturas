@@ -13,6 +13,7 @@
 
 <h2>Listas</h2>
 <h3>Lista con viñetas</h3>
+<p class="foco"><strong>ul</strong>: cosas sin orden, con puntos.</p>
 <p>Para cosas que <strong>no tienen un orden</strong>. <code>&lt;ul&gt;</code> es la lista y cada <code>&lt;li&gt;</code> es un elemento:</p>
 <div class="probador" aria-label="Lista con viñetas">
 <textarea data-lengua="html">
@@ -29,6 +30,7 @@
 </div>
 
 <h3>Lista numerada</h3>
+<p class="foco"><strong>ol</strong>: cosas en orden, con números.</p>
 <p>Para cosas que <strong>van en orden</strong>: pasos, rankings, instrucciones. Es igual, pero con <code>&lt;ol&gt;</code>:</p>
 <div class="probador" aria-label="Lista numerada">
 <textarea data-lengua="html">
@@ -46,6 +48,7 @@
 <div class="nota">⚠️ Dentro de <code>&lt;ul&gt;</code> y <code>&lt;ol&gt;</code> solo puede haber <code>&lt;li&gt;</code>. El título de la lista va <strong>antes</strong>, fuera de ella, en un <code>&lt;h2&gt;</code> o un <code>&lt;p&gt;</code>.</div>
 
 <h3>Truco de VS Code: una lista entera de golpe</h3>
+<p class="foco">ul>li*3 + Tab = lista de 3.</p>
 <p>Escribe <code>ul&gt;li*3</code> y pulsa <strong>Tab</strong>. VS Code escribe una lista con 3 elementos vacíos y deja el cursor en el primero:</p>
 <pre><code><span class='et'>&lt;ul&gt;</span>
     <span class='et'>&lt;li&gt;&lt;/li&gt;</span>
@@ -70,6 +73,7 @@
 <p>Si lo has hecho bien: si cambias de sitio dos pasos en el código, los números siguen saliendo 1, 2, 3, 4.</p>
 
 <h3>Una lista dentro de otra</h3>
+<p class="foco">La lista de dentro va dentro del <strong>li</strong>.</p>
 <p>Un <code>&lt;li&gt;</code> puede llevar dentro otra lista entera. La lista pequeña va <strong>dentro del <code>&lt;li&gt;</code></strong>, antes de su <code>&lt;/li&gt;</code>:</p>
 <div class="probador" aria-label="Una lista dentro de otra">
 <textarea data-lengua="html">
@@ -111,6 +115,7 @@
 <p>Si lo has hecho bien: "Fútbol sala" y los demás deportes tienen círculos vacíos, no puntos negros.</p>
 
 <h2>Imágenes</h2>
+<p class="foco"><strong>img</strong> no se cierra. Lleva <strong>src</strong> y alt.</p>
 <p>Para poner una imagen, primero la guardas en una carpeta <code>img</code> y después la enlazas con la etiqueta <code>&lt;img&gt;</code>:</p>
 <pre><code><span class='et'>&lt;img</span> <span class='at'>src</span>=<span class='ca'>"img/creeper.png"</span> <span class='at'>alt</span>=<span class='ca'>"Un creeper verde, de pie, mirando de frente"</span><span class='et'>&gt;</span></code></pre>
 <ul>
@@ -121,6 +126,7 @@
 <p>Lo que va dentro de una etiqueta con la forma <code>nombre="valor"</code> se llama <strong>atributo</strong>. <code>src</code> y <code>alt</code> son atributos de <code>&lt;img&gt;</code>.</p>
 
 <h3>Para qué sirve el alt</h3>
+<p class="foco">El <strong>alt</strong> describe lo que se ve.</p>
 <ul>
 <li>Las personas ciegas usan programas que <strong>leen la página en voz alta</strong>. De una imagen leen su <code>alt</code>.</li>
 <li>Si la imagen no carga, el navegador muestra el <code>alt</code> en su lugar.</li>
@@ -128,6 +134,7 @@
 <p>Un buen <code>alt</code> describe <strong>lo que se ve</strong>: <code>alt="Un creeper verde, de pie, mirando de frente"</code> ✅. <code>alt="imagen"</code> o <code>alt="foto1"</code> ❌ no dicen nada.</p>
 
 <h3>Rutas: cómo encuentra el navegador la imagen</h3>
+<p class="foco">La <strong>ruta</strong> es el camino del HTML a la imagen.</p>
 <p>La <strong>ruta</strong> es el camino desde el archivo HTML hasta la imagen:</p>
 <pre><code>ejercicios-profesorcabron/
 ├── s03-ej3.html
@@ -185,6 +192,7 @@
 <p>Si lo has hecho bien: si borras una letra del <code>src</code> y guardas, en lugar de la imagen sale el texto de tu <code>alt</code>. Vuelve a ponerla.</p>
 
 <h2>Imágenes que puedes usar</h2>
+<p class="foco">Solo imágenes de <strong>uso libre</strong>.</p>
 <p>No puedes coger cualquier imagen de Google: casi todas tienen <strong>dueño</strong>. Usa webs de imágenes <strong>de uso libre</strong>:</p>
 <ul>
 <li><strong>Pixabay</strong> (<code>pixabay.com/es</code>) y <strong>Unsplash</strong> (<code>unsplash.com</code>): fotos y dibujos gratis.</li>
@@ -192,6 +200,7 @@
 </ul>
 <p>Apunta siempre <strong>de dónde</strong> sacas cada imagen: en la web de la pareja tendréis que ponerlo.</p>
 <h3>Buscar, descargar y renombrar</h3>
+<p class="foco">Tamaño pequeño y nombre en minúsculas.</p>
 <ol>
 <li>En <code>pixabay.com/es</code>, busca lo que quieras y pulsa sobre la imagen.</li>
 <li>Pulsa <strong>Descargar</strong> y elige un tamaño <strong>pequeño</strong> (unos 640 píxeles de ancho). Una imagen enorme hace que la web tarde en cargar.</li>

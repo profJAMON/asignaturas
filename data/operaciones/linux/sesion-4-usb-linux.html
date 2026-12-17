@@ -12,6 +12,7 @@
 </div>
 
 <h2>Los discos en Linux</h2>
+<p class="foco">Cada disco empieza por <strong>sd</strong>, y cada partición lleva un número.</p>
 
 <p>En Linux, cada disco tiene un nombre corto que empieza por <code translate="no">sd</code>, y cada partición (cada trozo del disco, Unidad 5) lleva un número:</p>
 <table>
@@ -23,7 +24,9 @@
 </table>
 
 <h3>Montar y expulsar</h3>
-<p>Como en Linux no hay letras, para usar un disco hay que <strong>colgarlo</strong> de una carpeta del árbol. Eso se llama <strong>montar</strong>, y la carpeta es el <strong>punto de montaje</strong>. Un USB se monta en <code translate="no">/media/tu-usuario/NOMBRE-DEL-USB</code>.</p>
+<p class="foco">Para usar un disco, se <strong>monta</strong> en una carpeta.</p>
+<p>Como en Linux no hay letras, para usar un disco hay que <strong>colgarlo</strong> de una carpeta del árbol.</p>
+<p>Eso se llama <strong>montar</strong>, y la carpeta es el <strong>punto de montaje</strong>. Un USB se monta en <code translate="no">/media/tu-usuario/NOMBRE-DEL-USB</code>.</p>
 <p>Linux Mint lo hace solo: al pinchar el USB, sale en el Gestor de archivos, en <strong>Dispositivos</strong>; al abrirlo, se monta. Pasa las diapositivas:</p>
 
 <div class="diapos" aria-label="Montar y expulsar un USB">
@@ -52,6 +55,7 @@
 <p>¿Por qué no se quita sin más? Como en Windows (Unidad 6): Linux no escribe al momento, guarda un poco en la memoria y lo escribe después. Si quitas el USB antes, <strong>se pueden perder o estropear archivos</strong>.</p>
 
 <h3>Los discos en la terminal</h3>
+<p class="foco"><strong>lsblk</strong> enseña los discos. <strong>df -h</strong>, el espacio libre.</p>
 <table>
 <tr><th>Orden</th><th>Qué enseña</th></tr>
 <tr><td><code translate="no">lsblk</code></td><td>Los discos y sus particiones, su tamaño y dónde están montados.</td></tr>
@@ -68,6 +72,7 @@ sdb                        16G disk
 <p>Se lee por filas: la partición <code translate="no">sdb1</code> del USB tiene el sistema de archivos <code translate="no">ext4</code>, se llama KINGSTON, mide 16 GB y está montada en <code translate="no">/media/alumno/KINGSTON</code>.</p>
 
 <h2>Los sistemas de archivos</h2>
+<p class="foco">Linux usa <strong>ext4</strong>, y Windows no lo lee.</p>
 <p>En la Unidad 6 viste FAT32, exFAT y NTFS. Linux tiene el suyo: <strong>ext4</strong>.</p>
 <table>
 <tr><th>Sistema</th><th>Quién lo lee</th><th>Para qué</th></tr>
@@ -82,6 +87,7 @@ sdb                        16G disk
 <details><summary>Ver respuesta</summary>No: <strong>Windows no lee ext4</strong>. Para usarlo en los dos, formatéalo en exFAT (o en FAT32 si los archivos son pequeños).</details>
 
 <h2>Formatear un USB con Discos</h2>
+<p class="foco">Con Discos, elige el USB. ¡No el disco del ordenador!</p>
 <p>Discos es el programa de Linux Mint para ver y preparar los discos. Se abre desde el Menú (búscalo escribiendo «discos»).</p>
 <ol>
 <li>A la izquierda, elige la <strong>unidad del USB</strong> (la de 16 GB). <strong>¡No el disco del ordenador!</strong></li>

@@ -11,6 +11,7 @@
 </div>
 
 <h2>Repaso: lo que ya sabías</h2>
+<p class="foco">Lo más importante de antes de vacaciones.</p>
 <p>Después de las vacaciones es normal no acordarse de casi nada. Aquí tienes lo más importante. Si algo no lo recuerdas, vuelve a la <a href="tema.html?id=proy-s12-js-variables">sesión 12</a> o a la <a href="tema.html?id=proy-s13-botones">sesión 13</a>.</p>
 <table>
 <thead><tr><th>Escribes</th><th>Qué hace</th></tr></thead>
@@ -25,6 +26,7 @@
 </table>
 
 <h2>Ensayo de la prueba (25 minutos)</h2>
+<p class="foco">Ensayo de la prueba: no cuenta para nota.</p>
 <p>El día de la prueba harás cambios, tú solo, en <strong>la web de tu pareja</strong>. Hoy lo ensayas: es lo mismo, pero <strong>no cuenta para nota</strong>. Así llegas a febrero sabiendo moverte por vuestra web.</p>
 <ol>
 <li>En Chrome, entra en el repositorio de tu pareja en GitHub → <strong>&lt;&gt; Code</strong> → <strong>Download ZIP</strong>.</li>
@@ -54,6 +56,7 @@
 </div>
 
 <h2>Leer lo que escribe el usuario: value</h2>
+<p class="foco"><strong>value</strong> lee lo que ha escrito el usuario.</p>
 <p>Con <code>textContent</code> <strong>escribíamos</strong> en la página. Ahora queremos <strong>leer</strong> lo que el visitante ha escrito en una caja del formulario. Para eso está <code>value</code>. Así funciona el formulario del servidor de BloqueCraft:</p>
 <div class="probador" aria-label="Leer una caja: value" data-alto="90">
 <textarea data-lengua="html">
@@ -114,6 +117,7 @@ boton.addEventListener("click", function () {
 <div class="nota">💡 <strong>Truco de VS Code</strong>: para mover una línea, pon el cursor en ella y pulsa <strong>Alt + ↑</strong> o <strong>Alt + ↓</strong>. Así metes rápido una línea dentro de las llaves, sin cortar y pegar.</div>
 
 <h2>Leer un desplegable</h2>
+<p class="foco">En un select, value es la opción elegida.</p>
 <p>En un <code>&lt;select&gt;</code>, <code>value</code> es <strong>la opción elegida</strong>. Se lee igual que una caja:</p>
 <div class="probador" aria-label="Leer un desplegable" data-alto="90">
 <textarea data-lengua="html">
@@ -161,6 +165,7 @@ boton.addEventListener("click", function () {
 <p>Si lo has hecho bien: eliges Margarita y pequeña, pulsas, y sale "Tu pedido: pizza Margarita pequeña.".</p>
 
 <h2>Números que vienen de una caja</h2>
+<p class="foco">value siempre es texto. Para sumar, <strong>Number()</strong>.</p>
 <p>Todo lo que se lee con <code>value</code> es <strong>texto</strong>, aunque la caja sea <code>type="number"</code>. Para hacer cuentas, primero se convierte con <code>Number()</code>:</p>
 <pre><code translate="no"><span class='kw'>let</span> cofres = <span class='fn'>Number</span>(cajaCofres.value);
 <span class='kw'>let</span> diamantes = cofres * <span class='nu'>4</span>;

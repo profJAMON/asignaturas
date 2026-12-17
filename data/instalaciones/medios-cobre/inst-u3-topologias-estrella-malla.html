@@ -13,6 +13,7 @@
 
 
 <h2>Estrella: la de casi todas las redes</h2>
+<p class="foco"><strong>Estrella</strong>: cada equipo con su cable al switch. Si se corta uno, solo cae ese.</p>
 <div class="votacion">
 <p class="votacion__pregunta">Antes de verlo: en una estrella, si se rompe el cable de un PC, ¿qué pasa?</p>
 <ol class="votacion__opciones"><li>Se cae toda la red</li><li data-correcta>Solo se queda sin red ese PC</li><li>Se cae la mitad de la red</li></ol>
@@ -86,7 +87,9 @@
 </div>
 
 <h2>Árbol (o estrella extendida)</h2>
-<p>Cuando la red crece, no se lleva un cable desde cada puesto del edificio hasta un único switch: se ponen <strong>varias estrellas colgando de un nodo principal</strong>. Un switch troncal une los switches de cada planta, y de cada uno salen los cables a sus equipos. Por su forma de ramas se llama <strong>árbol</strong>, y también <strong>estrella extendida</strong> o jerárquica.</p>
+<p class="foco"><strong>Árbol</strong>: varias estrellas colgando de un switch principal.</p>
+<p>Cuando la red crece, no se lleva un cable desde cada puesto del edificio hasta un único switch: se ponen <strong>varias estrellas colgando de un nodo principal</strong>. Un switch troncal une los switches de cada planta, y de cada uno salen los cables a sus equipos.</p>
+<p>Por su forma de ramas se llama <strong>árbol</strong>, y también <strong>estrella extendida</strong> o jerárquica.</p>
 <div class="salida">
 <svg viewBox="0 0 600 200" width="100%" role="img" aria-label="Topología en árbol: un switch troncal arriba, unido a tres switches de planta, y de cada uno de ellos cuelgan tres equipos" style="max-width:100%;height:auto;">
 <style>
@@ -118,10 +121,13 @@
 </ul>
 
 <h2>Malla</h2>
-<p>En la malla los equipos se unen <strong>directamente entre sí</strong>, con enlaces dedicados. Si <strong>cada equipo está unido con todos los demás</strong>, se llama <strong>malla completa</strong> (o totalmente conexa).</p>
+<p class="foco"><strong>Malla</strong>: equipos unidos entre sí, con caminos de sobra.</p>
+<p>En la malla los equipos se unen <strong>directamente entre sí</strong>, con enlaces dedicados.</p>
+<p>Si <strong>cada equipo está unido con todos los demás</strong>, se llama <strong>malla completa</strong> (o totalmente conexa).</p>
 <p>La gracia es la <strong>redundancia</strong>: si se corta un enlace, los datos van por otro camino. Por eso se usa donde la red <em>no se puede caer</em>: entre los routers de Internet, en los centros de datos o entre las sedes de un banco. El precio es mucho cable, muchos puertos y una configuración complicada.</p>
 
 <h3>¿Cuántos cables necesita una malla completa?</h3>
+<p class="foco">Malla completa: enlaces = <strong>n · (n − 1) / 2</strong>.</p>
 <p>Cada uno de los <em>n</em> equipos se une con los otros <em>n − 1</em>. Eso daría <em>n · (n − 1)</em> cables, pero así contamos cada cable dos veces (el de A a B y el de B a A son el mismo). Por eso se divide entre dos:</p>
 <div class="nota" style="text-align:center;font-size:1.15em"><strong>enlaces = n · (n − 1) / 2</strong></div>
 <div class="salida">
@@ -158,7 +164,10 @@
 </div>
 
 <h2>Redes híbridas</h2>
-<p>En la vida real rara vez encontrarás una topología pura. Una empresa puede tener <strong>estrellas</strong> en cada planta, un <strong>árbol</strong> que las une en el edificio y una <strong>malla parcial</strong> entre sus sedes para que no se corte nunca. A eso se le llama <strong>topología híbrida</strong> o mixta.</p>
+<p class="foco">En la vida real se mezclan: topología <strong>híbrida</strong>.</p>
+<p>En la vida real rara vez encontrarás una topología pura.</p>
+<p>Una empresa puede tener <strong>estrellas</strong> en cada planta, un <strong>árbol</strong> que las une en el edificio y una <strong>malla parcial</strong> entre sus sedes para que no se corte nunca.</p>
+<p>A eso se le llama <strong>topología híbrida</strong> o mixta.</p>
 
 <div class="votacion">
 <p class="votacion__pregunta">En la vida real casi siempre se encuentran topologías puras.</p>
@@ -167,6 +176,7 @@
 </div>
 
 <h2>Las seis, de un vistazo</h2>
+<p class="foco">Las seis topologías, cara a cara.</p>
 <table>
 <tr><th>Topología</th><th>Cable necesario</th><th>Si falla un cable o un equipo…</th><th>Uso hoy</th></tr>
 <tr><td>Punto a punto</td><td>Uno</td><td>Se corta la comunicación</td><td>Enlaces entre dos aparatos</td></tr>
@@ -184,6 +194,7 @@
 </div>
 
 <h2>¿Qué topología es?</h2>
+<p class="foco">Para reconocerla, mira cómo van los <strong>cables</strong>.</p>
 <p>En el examen te pueden salir dibujos de redes y tendrás que decir qué topología es. Fíjate en <strong>cómo van los cables</strong>: da igual que los equipos sean ordenadores o círculos.</p>
 <div class="nota">
 <p><strong>Cómo reconocerla, en este orden</strong></p>

@@ -1,4 +1,5 @@
 <h2>Qué vas a hacer</h2>
+<p class="foco">Hoy, un cable <strong>cruzado</strong> y aprender a leer las averías.</p>
 <p>Dos cosas en esta sesión de taller:</p>
 <ol>
 <li>Fabricar un <strong>cable cruzado</strong> (T568A en un extremo, T568B en el otro) y comprobarlo.</li>
@@ -6,6 +7,7 @@
 </ol>
 
 <h2>Parte 1: el cable cruzado</h2>
+<p class="foco">Un extremo en T568B y el otro en <strong>T568A</strong>.</p>
 <p>Es el mismo procedimiento que el latiguillo de la sesión anterior, con una sola diferencia: <strong>un extremo en T568B y el otro en T568A</strong>.</p>
 <table>
 <tr><th>Pin</th><th>Extremo 1 (T568B)</th><th>Extremo 2 (T568A)</th></tr>
@@ -30,6 +32,7 @@
 <div data-actividad="u3s13-cruzado"></div>
 
 <h2>Parte 2: leer el comprobador</h2>
+<p class="foco">Cada avería tiene su dibujo de <strong>luces</strong>.</p>
 <p>Cuando un cable falla, el comprobador te dice <strong>qué</strong> ha pasado. Cada avería tiene su dibujo de luces:</p>
 <table>
 <tr><th>Avería</th><th>Qué ves en el comprobador</th><th>Causa habitual</th></tr>
@@ -95,6 +98,7 @@
 <p><strong>Comprobación observable:</strong> los cuatro cables tienen su casilla marcada en la misión.</p>
 
 <h3>El par partido, explicado</h3>
+<p class="foco">El <strong>par partido</strong> pasa el comprobador, pero la red falla.</p>
 <p>Es la avería más traicionera. Imagina que en los dos extremos pones los colores en este orden: blanco-naranja, naranja, blanco-verde, verde, azul, blanco-azul, blanco-marrón, marrón. Cada pin llega a su pin, así que el comprobador dice «perfecto». Pero los pines 3 y 6, que tienen que ir por <strong>el mismo par</strong>, ahora van por hilos de pares distintos. Ya no hay trenzado que anule el ruido, y el cable da errores o no enlaza a gigabit.</p>
 <p>Moraleja: <strong>el orden de la norma no es un capricho</strong>. Y que el téster diga que sí no te exime de mirar los colores.</p>
 
@@ -109,6 +113,7 @@
 </ol>
 
 <h3>Si falla la red de un puesto, en este orden</h3>
+<p class="foco">Luces, latiguillo, puerto, cable fijo: en este orden.</p>
 <ol>
 <li><strong>Luces</strong>: ¿hay LINK en la tarjeta y en el puerto del switch?</li>
 <li><strong>Latiguillo</strong>: cámbialo por uno que sepas que funciona.</li>

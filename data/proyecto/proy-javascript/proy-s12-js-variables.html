@@ -24,6 +24,7 @@
 </div>
 
 <h2>Qué es JavaScript</h2>
+<p class="foco"><strong>JavaScript</strong> hace que la web haga cosas.</p>
 <p>Una web con HTML y CSS tiene contenido y aspecto. Pero todavía <strong>no hace nada</strong>: si pulsas un botón, no pasa nada.</p>
 <p><strong>JavaScript</strong> (JS) es un <strong>lenguaje de programación</strong>: le das órdenes al navegador y él las cumple, una detrás de otra. Con JS la web puede calcular, reaccionar a un clic, cambiar textos o esconder cosas.</p>
 <table>
@@ -36,6 +37,7 @@
 </table>
 
 <h2>Conectar un archivo JavaScript</h2>
+<p class="foco">Cada página, su archivo <strong>.js</strong> con el mismo nombre.</p>
 <p>Igual que el CSS, el JavaScript va en un archivo aparte. Cada página tiene <strong>su propio archivo JS, con el mismo nombre</strong>. En BloqueCraft, la página <code>servidor.html</code> tiene su <code>servidor.js</code>. En tus ejercicios, <code>s12-ej1.html</code> tiene su <code>s12-ej1.js</code>.</p>
 <p>Se conecta con la etiqueta <code>&lt;script&gt;</code>, justo <strong>antes de cerrar el <code>&lt;body&gt;</code></strong>:</p>
 <pre><code><span class='et'>&lt;body&gt;</span>
@@ -51,6 +53,7 @@
 </details>
 
 <h2>La consola</h2>
+<p class="foco">La <strong>consola</strong> (F12) enseña mensajes y errores.</p>
 <p>La <strong>consola</strong> es una ventana de Chrome donde JavaScript escribe mensajes. Ahí ves qué está pasando y ahí salen los errores.</p>
 <ol>
 <li>Abre la página con Live Server, como siempre.</li>
@@ -105,6 +108,7 @@ console.log("Hoy se juega en el servidor.");
 <p>Si lo has hecho bien: en la consola salen tus dos mensajes y a su derecha pone <code>s12-ej1.js:1</code> y <code>s12-ej1.js:2</code>.</p>
 
 <h2>Variables</h2>
+<p class="foco">Una <strong>variable</strong> es una caja con nombre: let.</p>
 <p>Una <strong>variable</strong> es una <strong>caja con nombre</strong> donde guardas un dato para usarlo después:</p>
 <div class="probador" aria-label="Variables">
 <textarea data-lengua="js">
@@ -144,6 +148,7 @@ console.log(vidas);
 <p>Si lo has hecho bien: la edad sale en azul. Si sale en negro, le has puesto comillas.</p>
 
 <h2>Números y textos</h2>
+<p class="foco">5 es un número. "5" es un texto.</p>
 <p>No es lo mismo <code>5</code> que <code>"5"</code>. Sin comillas es un <strong>número</strong> y se puede calcular. Con comillas es un <strong>texto</strong>.</p>
 <table>
 <thead><tr><th>Operación</th><th>Resultado</th></tr></thead>
@@ -187,6 +192,7 @@ console.log(diamantesTotal);
 <p>Si lo has hecho bien: el <code>12</code> sale en azul (es una suma) y el <code>84</code> en negro (es un texto).</p>
 
 <h2>Juntar textos y variables</h2>
+<p class="foco">El <strong>+</strong> junta textos y variables.</p>
 <p>El <code>+</code> con textos sirve para <strong>juntar</strong> un mensaje con el valor de una variable:</p>
 <div class="probador" aria-label="Juntar textos y variables">
 <textarea data-lengua="js">
@@ -203,6 +209,7 @@ console.log(mob + " explota a " + distancia + " bloques.");
 <div class="nota">⚠️ Fíjate en los <strong>espacios dentro de las comillas</strong>: <code>" explota a "</code>. Si no los pones, sale <code>Creeperexplota a3bloques.</code></div>
 
 <h3>Comentarios</h3>
+<p class="foco">En JavaScript, un comentario empieza por <strong>//</strong>.</p>
 <p>En JavaScript, un comentario empieza por <code>//</code>. El navegador lo ignora. Sirve para explicar qué hace cada parte:</p>
 <pre><code translate="no"><span class='co'>// Precio de un mapa de aventuras</span>
 <span class='kw'>let</span> precio = <span class='nu'>10</span>;</code></pre>

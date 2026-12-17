@@ -12,6 +12,7 @@
 </div>
 
 <h2>Los cinco datos de la 1ª subred</h2>
+<p class="foco">Cinco datos en orden: cada uno sale del anterior.</p>
 <p>Igual que en la clase C (unidad 1), con la máscara y el salto ya puedes sacar la <strong>1ª subred</strong> entera. Son cinco datos y van <strong>en este orden</strong>, porque cada uno sale del anterior:</p>
 <table>
 <tr><th>Dato</th><th>Cómo se saca</th></tr>
@@ -23,6 +24,7 @@
 </table>
 
 <h2>Restar 1 a una IP acabada en .0</h2>
+<p class="foco">.0 menos 1 = <strong>.255</strong>, y el 3º baja 1.</p>
 <p>Es lo único nuevo, y lo que más se equivoca. Con el salto en el 3º número, la red de la 2ª subred acaba en <strong>.0</strong>. Al restarle 1, el 4º número no puede bajar de 0: <strong>pasa a 255 y el 3º baja 1</strong>. Es el cuentakilómetros hacia atrás.</p>
 <table>
 <tr><th>Red de la 2ª</th><th>− 1 = broadcast de la 1ª</th></tr>
@@ -42,6 +44,7 @@
 </div>
 
 <h2>Dos ejemplos</h2>
+<p class="foco">Un ejemplo con salto en el 3º y otro en el 4º.</p>
 <table>
 <tr><th></th><th translate="no">172.16.0.0 /21 (salto 8 en el 3º)</th><th translate="no">180.1.0.0 /26 (salto 64 en el 4º)</th></tr>
 <tr><td>① Red de la 1ª</td><td translate="no">172.16.0.0</td><td translate="no">180.1.0.0</td></tr>

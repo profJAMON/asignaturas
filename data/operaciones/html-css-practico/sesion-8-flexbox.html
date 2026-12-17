@@ -46,10 +46,12 @@
 </div>
 
 <h2>El problema: todo va uno debajo de otro</h2>
+<p class="foco">Sin más, cada caja va debajo de la anterior.</p>
 <p>Los títulos, los párrafos y los <code>&lt;div&gt;</code> ocupan <strong>todo el ancho</strong> y se colocan <strong>uno debajo de otro</strong>. En la Sesión 7, cada tarjeta salía debajo de la anterior aunque cabían en fila.</p>
 <p><strong>Flexbox</strong> sirve para poner varias cajas <strong>en fila</strong> y decidir cómo se reparte el espacio.</p>
 
 <h2>display: flex</h2>
+<p class="foco"><strong>display: flex</strong> va en el <strong>contenedor</strong>.</p>
 <p>La idea más importante: <code>display: flex</code> se pone en la caja <strong>que contiene</strong> a las demás (el <strong>contenedor</strong>), no en las cajas que quieres mover.</p>
 <div class="probador" aria-label="display: flex">
 <textarea data-lengua="html">
@@ -112,6 +114,7 @@ body {
 <p>Si lo has hecho bien: haces la ventana de Chrome muy estrecha y las frutas bajan a otra línea sin salirse de la pantalla.</p>
 
 <h2>Repartir el espacio</h2>
+<p class="foco">justify-content reparte el espacio; gap separa.</p>
 <p>Estas dos propiedades también van en el <strong>contenedor</strong>:</p>
 <table>
 <thead><tr><th>Propiedad</th><th>Valor</th><th>Qué hace</th></tr></thead>
@@ -191,6 +194,7 @@ body {
 <p>Si lo has hecho bien: haces la ventana más ancha y el botón sigue pegado a la derecha.</p>
 
 <h2>El menú en fila</h2>
+<p class="foco">El menú en fila: flex en el nav.</p>
 <p>Un menú es un <code>&lt;nav&gt;</code> con enlaces dentro. El <code>nav</code> es el contenedor:</p>
 <div class="probador" aria-label="El menú en fila" data-alto="80">
 <textarea data-lengua="html">
@@ -239,6 +243,7 @@ nav a:hover {
 </ul>
 
 <h3>Truco de VS Code: el menú en un segundo</h3>
+<p class="foco">nav>a*4 + Tab = menú con 4 enlaces.</p>
 <p>En el HTML, escribe <code>nav&gt;a*4</code> y pulsa <strong>Tab</strong>. VS Code escribe un <code>&lt;nav&gt;</code> con 4 enlaces dentro:</p>
 <ul>
 <li><code>&gt;</code> quiere decir "dentro de".</li>
@@ -269,6 +274,7 @@ nav a:hover {
 <p>Si lo has hecho bien: pasas el ratón por los cuatro enlaces y solo se ilumina el que está debajo del ratón.</p>
 
 <h2>Tarjetas en fila</h2>
+<p class="foco">Tarjetas en fila: todas dentro de un div con flex.</p>
 <p>Las tarjetas se ponen en fila igual: se meten todas en un <code>&lt;div&gt;</code> contenedor y a ese contenedor se le pone <code>display: flex</code>.</p>
 <div class="probador" aria-label="Tarjetas en fila">
 <textarea data-lengua="html">

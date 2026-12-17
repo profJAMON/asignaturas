@@ -12,6 +12,7 @@
 </div>
 
 <h2>Paso 3: la máscara nueva</h2>
+<p class="foco">8 bits o menos: el corte cae en el 3º número.</p>
 <p>Ya sabes cuántos bits coges. Ahora, la <strong>máscara nueva</strong>. Hay dos casos, según dónde acaba el corte:</p>
 <table>
 <tr><th>Si cojo…</th><th>La máscara</th><th>Ejemplo</th></tr>
@@ -30,9 +31,12 @@
 </div>
 
 <h2>Paso 4: cuántas</h2>
-<p>En la columna del último bit cogido, la hoja doble te dice cuántas <strong>subredes</strong> salen y cuántas <strong>direcciones</strong> tiene cada una. Los <strong>equipos</strong> son las direcciones − 2 (la de red y el broadcast no se dan a nadie). Todas las subredes se usan.</p>
+<p class="foco">Equipos = direcciones <strong>− 2</strong>.</p>
+<p>En la columna del último bit cogido, la hoja doble te dice cuántas <strong>subredes</strong> salen y cuántas <strong>direcciones</strong> tiene cada una.</p>
+<p>Los <strong>equipos</strong> son las direcciones − 2 (la de red y el broadcast no se dan a nadie). Todas las subredes se usan.</p>
 
 <h2>Todo junto, paso a paso</h2>
+<p class="foco">Todos los pasos, con un ejemplo.</p>
 <p>Ejemplo: 150.10.0.0 y 300 equipos en cada subred. Al final puedes probar con otra red y otro número.</p>
 <div class="diapos" data-diapos="subred-b-metodo" data-valor="150.10.0.0, 300 equipos" aria-label="150.10.0.0 con 300 equipos por subred, paso a paso"></div>
 
