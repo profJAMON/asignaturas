@@ -5089,6 +5089,52 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
 .i-svg .i-led { opacity: 0.45; }
 .i-svg .i-cable { stroke-width: 2.5; stroke-dasharray: 7 6; }
 .i-svg .i-cable-luz { stroke-width: 3.5; }
+
+/* 17/12/2026: animaciones con ilustración de Canva de fondo
+   (.anim--foto; la primera, «diferencial» de js/anim-riesgos.js). La ilustración
+   es oscura en los dos temas, así que lo que se dibuja encima usa los
+   colores --iso-* del tema oscuro también en el claro. Los cables van
+   con los colores reales: fase marrón, neutro azul, tierra verde-amarilla. */
+:root { --hilo-fase: #b8733a; --hilo-neutro: #3d8bfd; --hilo-tierra: #7bc043; --hilo-tierra-raya: #f2c230; --palanca-caja: #e3e6ea; --palanca: #15181c; }
+:root[data-tema="claro"] { --hilo-fase: #b8733a; --hilo-neutro: #3d8bfd; --hilo-tierra: #7bc043; --hilo-tierra-raya: #f2c230; --palanca-caja: #e3e6ea; --palanca: #15181c; }
+:root[data-tema="claro"] .anim--foto .i-svg {
+  --iso-fondo-1: #0f1626;
+  --iso-fondo-2: #0f1626;
+  --iso-luz-1: transparent;
+  --iso-luz-2: transparent;
+  --iso-borde: #2a3a55;
+  --iso-cara-sup: #1a2740;
+  --iso-cara-izq: #142035;
+  --iso-cara-der: #0f192b;
+  --iso-trazo: #7cb8ff;
+  --iso-rejilla: rgba(124, 184, 255, 0.08);
+  --iso-pantalla: rgba(92, 180, 255, 0.16);
+  --iso-cable: #3b557c;
+  --iso-sombra: transparent;
+  --iso-texto: #e6eefc;
+  --iso-tenue: #9fb3cf;
+  --iso-cristal: #16223a;
+  --iso-cristal-borde: #2f4566;
+  --iso-nucleo: #ffffff;
+  --iso-azul: #5cb4ff;
+  --iso-rosa: #ff7aa2;
+  --iso-lima: #5bd46f;
+  --iso-ambar: #ffbf47;
+  --iso-tinta: #0b1020;
+}
+.anim--foto .i-svg .i-cable.i-hilo { stroke-width: 5; stroke-dasharray: none; opacity: 0.9; }
+.anim--foto .i-svg .i-hilo--fase { stroke: var(--hilo-fase); }
+.anim--foto .i-svg .i-hilo--neutro { stroke: var(--hilo-neutro); }
+.anim--foto .i-svg .i-hilo--tierra { stroke: var(--hilo-tierra); }
+.anim--foto .i-svg .i-hilo-raya { stroke: var(--hilo-tierra-raya); stroke-width: 5; stroke-dasharray: 6 6; fill: none; }
+.anim--foto .i-svg .i-chispa { fill: var(--iso-rosa); opacity: 0.85; }
+.anim--foto .i-svg .i-palanca-caja { fill: var(--palanca-caja); }
+.anim--foto .i-svg .i-palanca { fill: var(--palanca); }
+@media (prefers-reduced-motion: no-preference) {
+  .anim--foto .i-svg .i-chispa { animation: chispa 0.9s ease-in-out infinite alternate; }
+}
+@keyframes chispa { from { opacity: 0.35; } to { opacity: 0.95; } }
+
 .i-svg .i-nube, .i-svg .i-cristal { stroke-width: 1.4; }
 .i-svg .i-paq > circle:first-child { fill: none; }
 .i-svg .i-paq .i-paq-nucleo { fill: var(--iso-azul); stroke: var(--iso-fondo-1); stroke-width: 2; }
