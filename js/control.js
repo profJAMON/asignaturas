@@ -393,9 +393,14 @@
       });
     } else {
       const ops = el('div', 'q-ops');
-      q.opciones.forEach((t, i) => {
-        const b = el('button', 'q-op q-op--' + i); b.type = 'button'; b.dataset.op = i;
-        b.appendChild(el('span', 'q-op__l', LETRAS[i])); b.appendChild(el('span', '', t)); b.appendChild(el('span', 'q-op__f', FORMAS[i]));
+      /* Opciones barajadas para cada alumno (en el banco la correcta suele
+         ser la primera). El botón manda el número de la opción original. */
+      const orden = q.opciones.map((_, i) => i);
+      for (let k = orden.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [orden[k], orden[j]] = [orden[j], orden[k]]; }
+      orden.forEach((i, k) => {
+        const t = q.opciones[i];
+        const b = el('button', 'q-op q-op--' + k); b.type = 'button'; b.dataset.op = i;
+        b.appendChild(el('span', 'q-op__l', LETRAS[k])); b.appendChild(el('span', '', t)); b.appendChild(el('span', 'q-op__f', FORMAS[k]));
         b.addEventListener('click', () => responder(i));
         ops.appendChild(b);
       });
