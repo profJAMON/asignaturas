@@ -113,7 +113,7 @@
         });
         k.nombre('llama', llama(k.svg, LLAMA[0], LLAMA[1]));
         /* vértices */
-        k.caja(k.svg, V.comb[0], V.comb[1] + 14, 30, 15, 26);
+        k.foto(k.svg, 'lena', V.comb[0] - 35, V.comb[1] - 40, 70, 69);
         k.pastilla(k.svg, V.comb[0], V.comb[1] + 46, 'Combustible');
         el('circle', { cx: V.oxi[0], cy: V.oxi[1] - 2, r: 22, class: 'i-cristal' }, k.svg);
         k.texto(k.svg, V.oxi[0], V.oxi[1] + 5, 'O₂', 'i-t i-negrita');
