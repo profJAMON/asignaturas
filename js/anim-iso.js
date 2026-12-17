@@ -122,7 +122,8 @@
   const TIPOS_PC = {
     pc: [-31, -48, 62, 80],
     movil: [-15, -50, 30, 82],
-    portatil: [-38, -40, 76, 72]
+    portatil: [-38, -40, 76, 72],
+    consola: [-38, -30, 76, 50]
   };
   function pc(g, x, y, rotulo, tipo) {
     const grupo = el('g', {}, g);
