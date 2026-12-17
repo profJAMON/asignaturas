@@ -766,9 +766,7 @@
         k.pc(k.svg, 70, Y - 14);
         el('rect', { x: P.roseta[0] - 14, y: P.roseta[1] - 18, width: 28, height: 36, rx: 5, class: 'i-cara-sup' }, k.svg);
         el('rect', { x: P.roseta[0] - 6, y: P.roseta[1] - 6, width: 12, height: 12, rx: 2, class: 'i-cara-der' }, k.svg);
-        k.caja(k.svg, 520, 330, 62, 31, 270);
-        k.caja(k.svg, 520, 168, 54, 27, 18, { arriba: 'i-cara-sup-a' });
-        k.caja(k.svg, 520, 236, 54, 27, 18);
+        k.foto(k.svg, 'armario', 448, 72, 144, 260);
         k.texto(k.svg, 520, 352, 'Armario', 'i-t i-negrita');
         k.nombre('tLat', k.pastilla(k.svg, 126, 128, 'Latiguillo'));
         k.nombre('tRos', k.pastilla(k.svg, 230, 290, 'Roseta'));

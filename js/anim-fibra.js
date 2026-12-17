@@ -24,17 +24,11 @@
   const el = window.ANIM.el;
   const ruta = (...p) => p;
 
-  /* Edificio: caja alta con ventanas. */
+  /* Edificio (dibujo de Canva). */
   function edificio(k, x, y, rotulo) {
     const g = el('g', {}, k.svg);
     k.sombra(g, x, y + 18, 70, 22);
-    k.caja(g, x, y + 8, 56, 28, 120);
-    for (let f = 0; f < 3; f++) {
-      for (let c = 0; c < 2; c++) {
-        const vx = x - 44 + c * 20, vy = y - 92 + f * 30 + c * 10;
-        el('polygon', { points: `${vx},${vy} ${vx + 12},${vy + 6} ${vx + 12},${vy + 20} ${vx},${vy + 14}`, class: 'i-pantalla' }, g);
-      }
-    }
+    k.foto(g, 'edificio', x - 44, y - 104, 88, 140);
     k.texto(g, x, y + 56, rotulo, 'i-t i-negrita');
     return g;
   }

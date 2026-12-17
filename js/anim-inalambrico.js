@@ -28,12 +28,11 @@
   const el = window.ANIM.el;
   const ruta = (...p) => p;
 
-  /* Casa sencilla: caja con tejado. */
+  /* Casa (dibujo de Canva). */
   function casa(k, x, y, rotulo) {
     const g = el('g', {}, k.svg);
     k.sombra(g, x, y + 16, 50, 16);
-    k.caja(g, x, y + 8, 40, 20, 46);
-    el('polygon', { points: `${x - 40},${y - 38} ${x},${y - 76} ${x + 40},${y - 38} ${x},${y - 18}`, class: 'i-cara-sup' }, g);
+    k.foto(g, 'casa', x - 50, y - 76, 100, 104);
     if (rotulo) k.texto(g, x, y + 48, rotulo, 'i-t i-negrita');
     return g;
   }
@@ -175,7 +174,7 @@
         k.cable('c', camino[0], camino[1]);
         k.cable('c2', camino[1], camino[2]);
         k.switch_(k.svg, SW[0], SW[1], 4, 'Switch');
-        k.caja(k.svg, AP[0], AP[1], 36, 18, 10);
+        k.foto(k.svg, 'ap', AP[0] - 32, AP[1] - 24, 64, 40);
         k.texto(k.svg, AP[0] - 50, AP[1] + 6, 'Punto de acceso', 'i-t i-negrita', 'end');
         k.nombre('sinEnchufe', k.bocadillo(k.svg, 330, 140, 'Aquí no hay enchufe', [AP[0] - 30, AP[1] + 10]));
         k.nombre('poe', k.pastilla(k.svg, 260, 330, 'Switch PoE', { claseTexto: 'i-t i-negrita' }));
@@ -211,9 +210,9 @@
       dibujar(k) {
         k.router(k.svg, R[0], R[1], 'Router');
         k.pc(k.svg, MOV[0], MOV[1] - 10, 'Móvil', 'movil');
-        k.nombre('rMal', k.caja(k.svg, MAL[0], MAL[1], 20, 10, 26).grupo);
+        k.nombre('rMal', k.foto(k.svg, 'repetidor', MAL[0] - 36, MAL[1] - 52, 72, 64));
         k.nombre('rMalT', k.texto(k.svg, MAL[0], MAL[1] + 40, 'Repetidor', 'i-t i-negrita'));
-        k.nombre('rBien', k.caja(k.svg, BIEN[0], BIEN[1], 20, 10, 26).grupo);
+        k.nombre('rBien', k.foto(k.svg, 'repetidor', BIEN[0] - 36, BIEN[1] - 52, 72, 64));
         k.nombre('rBienT', k.texto(k.svg, BIEN[0], BIEN[1] + 40, 'Repetidor', 'i-t i-negrita'));
         k.nombre('debil', k.bocadillo(k.svg, 470, 80, 'Aquí ya llega poco', [MAL[0], Y - 20]));
         k.nombre('buena', k.bocadillo(k.svg, 330, 80, 'Aquí aún llega bien', [BIEN[0], Y - 20]));
@@ -252,7 +251,8 @@
         k.cable('aire', [136, 262], [256, 254]);
         k.cable('c', [346, 252], [474, 252]);
         k.pc(k.svg, MV[0], MV[1], 'Móvil', 'movil');
-        k.router(k.svg, AP[0], AP[1], 'Punto de acceso');
+        k.foto(k.svg, 'ap', AP[0] - 36, AP[1] - 30, 72, 45);
+        k.texto(k.svg, AP[0], AP[1] + 56, 'Punto de acceso', 'i-t i-negrita');
         k.router(k.svg, RT[0], RT[1], 'Router (DHCP)');
         k.nombre('ssid', k.pastilla(k.svg, 300, 140, 'SSID: Casa-Pau', { claseTexto: 'i-t i-negrita' }));
         k.nombre('cifrado', k.pastilla(k.svg, 300, 92, 'Cifrado WPA3', { claseTexto: 'i-t i-negrita' }));
