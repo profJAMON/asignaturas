@@ -1177,7 +1177,7 @@
         k.router(k.svg, RT[0], RT[1], 'Router wifi');
         k.nube(k.svg, N[0], N[1]);
         k.servidor(k.svg, SV[0], SV[1], 'tienda.es');
-        k.pc(k.svg, ES[0], ES[1], 'Alguien escuchando');
+        k.pc(k.svg, ES[0], ES[1], 'Alguien escuchando', 'portatil');
         k.nombre('lee', k.bocadillo(k.svg, 290, 52, 'Lo leo: gato123', [168, 74]));
         k.nombre('nada', k.bocadillo(k.svg, 290, 52, 'No entiendo nada', [168, 74]));
         k.nombre('cifrada', k.pastilla(k.svg, 480, 92, 'Conexión cifrada', { claseTexto: 'i-t i-negrita' }));

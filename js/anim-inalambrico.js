@@ -93,8 +93,8 @@
         el('rect', { x: PARED - 8, y: 120, width: 16, height: 170, rx: 4, class: 'i-cara-izq' }, k.svg);
         k.texto(k.svg, PARED, 112, 'Pared', 'i-t i-tenue');
         k.router(k.svg, R[0], R[1], 'Router');
-        k.pc(k.svg, CON[0], CON[1] - 10, 'Consola');
-        k.pc(k.svg, LEJOS[0], LEJOS[1] - 10, 'Jardín');
+        k.pc(k.svg, CON[0], CON[1] - 10, 'Consola', 'consola');
+        k.pc(k.svg, LEJOS[0], LEJOS[1] - 10, 'Jardín', 'movil');
         k.nombre('micro', k.caja(k.svg, MICRO[0], MICRO[1], 34, 17, 24).grupo);
         k.nombre('microT', k.texto(k.svg, MICRO[0], MICRO[1] + 40, 'Microondas', 'i-t i-tenue'));
         k.nombre('b24', k.pastilla(k.svg, 330, 40, '2,4 GHz: más alcance', { claseTexto: 'i-t i-negrita' }));
@@ -134,9 +134,9 @@
       titulo: 'Wifi abierto o cifrado: lo que ve quien escucha',
       msMovimiento: 1600,
       dibujar(k) {
-        k.pc(k.svg, PC[0], PC[1], 'Tu portátil');
+        k.pc(k.svg, PC[0], PC[1], 'Tu portátil', 'portatil');
         k.router(k.svg, RT[0], RT[1], 'Router');
-        k.pc(k.svg, ES[0], ES[1] - 20, 'Alguien escuchando');
+        k.pc(k.svg, ES[0], ES[1] - 20, 'Alguien escuchando', 'portatil');
         k.nombre('abierta', k.pastilla(k.svg, 330, 40, 'Red abierta, sin cifrar', { claseTexto: 'i-t i-negrita' }));
         k.nombre('wpa', k.pastilla(k.svg, 330, 40, 'Red con WPA2 o WPA3', { claseTexto: 'i-t i-negrita' }));
         k.nombre('wep', k.pastilla(k.svg, 330, 40, 'Red con WEP (antiguo)', { claseTexto: 'i-t i-negrita' }));
@@ -210,7 +210,7 @@
       msMovimiento: 1600,
       dibujar(k) {
         k.router(k.svg, R[0], R[1], 'Router');
-        k.pc(k.svg, MOV[0], MOV[1] - 10, 'Móvil');
+        k.pc(k.svg, MOV[0], MOV[1] - 10, 'Móvil', 'movil');
         k.nombre('rMal', k.caja(k.svg, MAL[0], MAL[1], 20, 10, 26).grupo);
         k.nombre('rMalT', k.texto(k.svg, MAL[0], MAL[1] + 40, 'Repetidor', 'i-t i-negrita'));
         k.nombre('rBien', k.caja(k.svg, BIEN[0], BIEN[1], 20, 10, 26).grupo);
@@ -251,7 +251,7 @@
       dibujar(k) {
         k.cable('aire', [136, 262], [256, 254]);
         k.cable('c', [346, 252], [474, 252]);
-        k.pc(k.svg, MV[0], MV[1], 'Móvil');
+        k.pc(k.svg, MV[0], MV[1], 'Móvil', 'movil');
         k.router(k.svg, AP[0], AP[1], 'Punto de acceso');
         k.router(k.svg, RT[0], RT[1], 'Router (DHCP)');
         k.nombre('ssid', k.pastilla(k.svg, 300, 140, 'SSID: Casa-Pau', { claseTexto: 'i-t i-negrita' }));
@@ -296,10 +296,10 @@
         k.cable('aire', [136, 262], [256, 258]);
         k.cable('c', [340, 236], [470, 158], [380, 190]);
         window.ANIM.el('path', { d: 'M196,262 L230,326 L478,326 L496,306', class: 'i-cable-ambar', fill: 'none' }, k.svg);
-        k.pc(k.svg, MV[0], MV[1], 'Móvil');
+        k.pc(k.svg, MV[0], MV[1], 'Móvil', 'movil');
         k.router(k.svg, RT[0], RT[1], 'Wifi de la estación');
         k.nube(k.svg, N[0], N[1]);
-        k.pc(k.svg, ES[0], ES[1] - 14, 'Alguien cerca');
+        k.pc(k.svg, ES[0], ES[1] - 14, 'Alguien cerca', 'movil');
         k.nombre('abierta', k.pastilla(k.svg, 300, 150, 'Red abierta', { claseTexto: 'i-t i-negrita' }));
         const pg = k.nombre('portal', window.ANIM.el('g', {}, k.svg));
         k.cartel(pg, 16, 10, 250, 92, 'Página del wifi');
