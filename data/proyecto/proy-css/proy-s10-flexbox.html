@@ -214,7 +214,7 @@ body {
 <li>Regla para <code>body</code>: letra <code>Arial, sans-serif</code>. Regla para <code>h1</code>: color <code>#e63946</code>.<span class="mira">Título rojo.</span></li>
 <li>② Regla para <code>.pegatina</code>: fondo <code>#ffd166</code>, ancho (<code>width</code>) <code>90px</code>, relleno <code>20px 5px</code>, esquinas <code>12px</code> y texto centrado (<code>text-align</code>: <code>center</code>).<span class="mira">Ocho cajas amarillas, una debajo de otra.</span></li>
 <li>① Regla para <code>.album</code>: fondo <code>#f1faee</code>, relleno <code>15px</code> y esquinas <code>12px</code>.<span class="mira">Un recuadro verde clarito alrededor de las pegatinas.</span></li>
-<li>① En <code>.album</code>: en fila (<code>display: flex;</code>) y hueco (<code>gap</code>) de <code>12px</code>.<span class="mira">Las pegatinas se ponen en fila. Si son muchas, se aplastan o se salen.</span></li>
+<li>① En <code>.album</code>: en fila (<code>display: flex;</code>) y hueco (<code>gap</code>) de <code>12px</code>.<span class="mira">Las pegatinas se ponen en fila. Estrecha la ventana de Chrome: se aplastan o se salen por la derecha.</span></li>
 <li>① En <code>.album</code>: <code>flex-wrap: wrap;</code><span class="mira">Las que no caben bajan a la línea de abajo.</span></li>
 <li>① En <code>.album</code>: <code>justify-content: center;</code><span class="mira">Las filas quedan centradas en el recuadro.</span></li>
 </ol>
@@ -224,7 +224,7 @@ body {
 <details><summary>Pista 2: cada pegatina ocupa todo el ancho</summary>
 <p>Te falta el <code>width</code> en <code>.pegatina</code>, o el <code>display: flex</code> no está en <code>.album</code>.</p>
 </details>
-<p>Si lo has hecho bien: haces la ventana de Chrome estrecha y ancha, y las pegatinas cambian de línea sin salirse nunca del recuadro.</p>
+<p>Si lo has hecho bien: haces la ventana de Chrome estrecha y ancha, y las pegatinas cambian de línea sin salirse nunca del recuadro. Con la ventana entera, en tu pantalla pueden caber <strong>las 8 en una sola fila</strong>: también está bien. La imagen está hecha con una ventana más estrecha.</p>
 
 <h3>Arregla — El inventario</h3>
 <p>Esta página viene <strong>con fallos</strong>. No escribes nada nuevo: buscas lo que está mal y lo arreglas. Es lo que más te va a pasar con tu web. Arregla <strong>un fallo cada vez</strong>: cambias, guardas (Ctrl + S) y miras Chrome.</p>
