@@ -94,7 +94,7 @@
         k.router(k.svg, R[0], R[1], 'Router');
         k.pc(k.svg, CON[0], CON[1] - 10, 'Consola', 'consola');
         k.pc(k.svg, LEJOS[0], LEJOS[1] - 10, 'Jardín', 'movil');
-        k.nombre('micro', k.caja(k.svg, MICRO[0], MICRO[1], 34, 17, 24).grupo);
+        k.nombre('micro', k.foto(k.svg, 'microondas', MICRO[0] - 32, MICRO[1] - 44, 64, 60));
         k.nombre('microT', k.texto(k.svg, MICRO[0], MICRO[1] + 40, 'Microondas', 'i-t i-tenue'));
         k.nombre('b24', k.pastilla(k.svg, 330, 40, '2,4 GHz: más alcance', { claseTexto: 'i-t i-negrita' }));
         k.nombre('b5', k.pastilla(k.svg, 330, 40, '5 GHz: más velocidad', { claseTexto: 'i-t i-negrita' }));
