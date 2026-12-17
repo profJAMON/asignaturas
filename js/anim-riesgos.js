@@ -17,76 +17,69 @@
   const el = window.ANIM.el;
   const ruta = (...p) => p;
 
-  /* Persona sencilla, de pie, con un brazo hacia la derecha. */
-  function persona(g, x, y) {
-    const p = el('g', {}, g);
-    el('ellipse', { cx: x, cy: y + 4, rx: 22, ry: 8, class: 'i-sombra' }, p);
-    el('rect', { x: x - 13, y: y - 70, width: 26, height: 56, rx: 12, class: 'i-cara-izq' }, p);
-    el('line', { x1: x - 6, y1: y - 18, x2: x - 8, y2: y, class: 'i-pierna' }, p);
-    el('line', { x1: x + 6, y1: y - 18, x2: x + 8, y2: y, class: 'i-pierna' }, p);
-    el('line', { x1: x + 8, y1: y - 60, x2: x + 44, y2: y - 70, class: 'i-pierna' }, p);
-    el('circle', { cx: x, cy: y - 86, r: 15, class: 'i-cara-sup' }, p);
-    return p;
-  }
-
   /* ============================================================
-     diferencial
+     diferencial (17/12/2026, rehecha con Canva): ilustración de Canva
+     de fondo (cuadro y lavadora, sin texto) y una persona recortada. Lo que se mueve (corriente,
+     rótulos, palanca) se dibuja encima en SVG, como siempre.
      ============================================================ */
   (function () {
-    const C = [112, 236];                   // cuadro
-    const AP = [500, 214];                  // aparato
-    const fase = ruta([152, 160], [456, 160]);
-    const neutro = ruta([456, 262], [152, 262]);
-    const fuga = ruta([468, 200], [440, 214], [402, 222], [398, 300], [398, 336]);
-    const tierra = ruta([540, 252], [578, 270], [588, 300], [588, 330]);
+    const IMG = 'data/instalaciones/prevencion-riesgos/img/u2/';
+    const fase = ruta([110, 192], [110, 214], [428, 214]);
+    const neutro = ruta([428, 244], [123, 244], [123, 192]);
+    const fuga = ruta([428, 214], [432, 150], [400, 152], [384, 210], [380, 328], [380, 346]);
+    const tierra = ruta([428, 214], [440, 300], [440, 336], [560, 336], [560, 346]);
 
     ISO.animacion('diferencial', {
       titulo: 'El diferencial compara la corriente que sale y la que vuelve y salta si se escapa por una persona',
       msMovimiento: 1500,
       dibujar(k) {
-        el('rect', { x: 0, y: 336, width: 640, height: 24, class: 'i-suelo' }, k.svg);
-        k.texto(k.svg, 300, 354, 'Suelo', 'i-t i-tenue');
-        k.cable('fase', [152, 160], [456, 160]);
-        k.cable('neutro', [152, 262], [456, 262]);
-        const ct = k.cable('tierra', [540, 252], [588, 330], [588, 262]);
+        const caja = k.svg.closest('.anim');
+        if (caja) caja.classList.add('anim--foto');
+        el('image', { href: IMG + 'diferencial-fondo.webp', x: 0, y: 0, width: 640, height: 360, preserveAspectRatio: 'xMidYMid slice' }, k.svg);
+        /* cables con sus colores reales */
+        k.cable('fase', fase[0], fase[1]).base.classList.add('i-hilo', 'i-hilo--fase');
+        const f2 = k.cable('fase2', fase[1], fase[2]); f2.base.classList.add('i-hilo', 'i-hilo--fase');
+        const n1 = k.cable('neutro', neutro[0], neutro[1]); n1.base.classList.add('i-hilo', 'i-hilo--neutro');
+        const n2 = k.cable('neutro2', neutro[1], neutro[2]); n2.base.classList.add('i-hilo', 'i-hilo--neutro');
         const gt = k.nombre('cableTierra', el('g', {}, k.svg));
-        gt.appendChild(ct.base); gt.appendChild(ct.luz);
-        [[570, 606], [577, 599], [583, 593]].forEach(([a, b], i) =>
-          el('line', { x1: a, y1: 330 + i * 6, x2: b, y2: 330 + i * 6, class: 'i-antena' }, gt));
-        k.texto(gt, 632, 355, 'Tierra', 'i-t i-negrita', 'end');
-        /* cuadro */
-        k.caja(k.svg, C[0], C[1] + 40, 46, 23, 150);
-        k.texto(k.svg, C[0], C[1] + 90, 'Cuadro', 'i-t i-negrita');
-        const arriba = k.nombre('palArriba', el('g', {}, k.svg));
-        el('rect', { x: C[0] - 16, y: C[1] - 70, width: 22, height: 40, rx: 4, class: 'i-cara-sup-l' }, arriba);
+        el('path', { d: 'M440,300 L440,336 L560,336 L560,346', class: 'i-cable i-hilo i-hilo--tierra' }, gt);
+        el('path', { d: 'M440,300 L440,336 L560,336 L560,346', class: 'i-hilo-raya' }, gt);
+        [[544, 576], [550, 570], [555, 565]].forEach(([a, b], i) =>
+          el('line', { x1: a, y1: 346 + i * 5, x2: b, y2: 346 + i * 5, class: 'i-antena' }, gt));
+        k.pastilla(gt, 384, 340, 'Tierra', { claseTexto: 'i-t i-negrita' });
+        /* palanca del diferencial: abajo = ha saltado */
         const abajo = k.nombre('palAbajo', el('g', {}, k.svg));
-        el('rect', { x: C[0] - 16, y: C[1] - 30, width: 22, height: 40, rx: 4, class: 'i-cara-sup-r' }, abajo);
-        k.pastilla(k.svg, C[0] + 96, C[1] - 26, 'Diferencial');
-        /* aparato */
-        k.caja(k.svg, AP[0], AP[1] + 50, 44, 22, 92);
-        k.texto(k.svg, AP[0] + 8, AP[1] + 104, 'Aparato', 'i-t i-negrita');
-        k.nombre('fallo', k.bocadillo(k.svg, 520, 76, 'Cable pelado dentro', [500, 120]));
+        el('rect', { x: 111, y: 148, width: 16, height: 22, rx: 2, class: 'i-palanca-caja' }, abajo);
+        el('rect', { x: 113.5, y: 160, width: 11, height: 9, rx: 1.5, class: 'i-palanca' }, abajo);
+        k.pastilla(k.svg, 116, 20, 'Diferencial', { claseTexto: 'i-t i-negrita' });
+        el('path', { d: 'M116,36 L116,104', class: 'i-cable-ambar' }, k.svg);
+        /* avería dentro de la lavadora */
+        const fallo = k.nombre('fallo', el('g', {}, k.svg));
+        el('circle', { cx: 436, cy: 214, r: 9, class: 'i-chispa' }, fallo);
+        k.bocadillo(fallo, 522, 24, 'Cable pelado dentro', [470, 70]);
         /* lo que sale y lo que vuelve */
-        k.nombre('sale', k.pastilla(k.svg, 300, 130, 'Sale: 10 A', { claseTexto: 'i-mono-a' }));
-        k.nombre('vuelve', k.pastilla(k.svg, 300, 292, 'Vuelve: 10 A', { claseTexto: 'i-mono-a' }));
-        k.nombre('persona', persona(k.svg, 398, 336));
-        k.nombre('salvada', k.marca(k.svg, 360, 220, true));
-        k.nombre('corta', k.marca(k.svg, C[0] + 50, C[1] - 70, false));
+        k.nombre('sale', k.pastilla(k.svg, 240, 192, 'Sale: 10 A', { claseTexto: 'i-mono-a' }));
+        k.nombre('vuelve', k.pastilla(k.svg, 240, 268, 'Vuelve: 10 A', { claseTexto: 'i-mono-a' }));
+        /* persona (recorte de Canva): la mano toca la lavadora */
+        k.nombre('persona', el('image', { href: IMG + 'diferencial-persona.webp', x: 340, y: 100, width: 91, height: 231 }, k.svg));
+        k.nombre('salvada', k.marca(k.svg, 330, 92, true));
+        k.nombre('corta', k.marca(k.svg, 152, 126, false));
+        k.nombre('salta', k.pastilla(k.svg, 196, 160, '¡Salta!', { claseTexto: 'i-t i-negrita' }));
       },
       pasos: [
         { texto: 'El <strong>diferencial</strong> compara la corriente que sale por un cable con la que vuelve por el otro. Si todo va bien, son iguales.',
-          ver: ['palArriba', 'sale', 'vuelve'], luz: ['fase', 'neutro'],
-          paq: [{ id: 'i1', ruta: fase, color: 'azul' }, { id: 'v1', ruta: neutro, color: 'azul' }] },
-        { texto: 'Dentro del aparato se pela un cable y toca la carcasa metálica. Por fuera <strong>no se nota nada</strong>.',
-          ver: ['palArriba', 'sale', 'vuelve', 'fallo'] },
+          ver: ['sale', 'vuelve'], luz: ['fase', 'fase2', 'neutro', 'neutro2'],
+          paq: [{ id: 'i1', ruta: fase, color: 'ambar' }, { id: 'v1', ruta: neutro, color: 'azul' }] },
+        { texto: 'Dentro de la lavadora se pela un cable y toca la carcasa metálica. Por fuera <strong>no se nota nada</strong>.',
+          ver: ['sale', 'vuelve', 'fallo'] },
         { texto: 'Alguien toca la carcasa: parte de la corriente <strong>se escapa por su cuerpo</strong> hasta el suelo. Ya no vuelve toda.',
-          ver: ['palArriba', 'sale', 'vuelve', 'fallo', 'persona'], luz: ['fase', 'neutro'],
+          ver: ['sale', 'vuelve', 'fallo', 'persona'], luz: ['fase', 'fase2'],
           textos: { vuelve: 'Vuelve: 9,97 A' },
           paq: [{ id: 'f1', ruta: fuga, color: 'rosa', chips: ['30 mA'] }] },
         { texto: 'Faltan unos <strong>30 mA</strong>: el diferencial salta y corta la corriente en milisegundos.',
-          ver: ['palAbajo', 'fallo', 'persona', 'salvada', 'corta'], textos: { vuelve: 'Vuelve: 9,97 A' } },
+          ver: ['palAbajo', 'salta', 'fallo', 'persona', 'salvada', 'corta'], textos: { vuelve: 'Vuelve: 9,97 A' } },
         { texto: 'Con <strong>toma de tierra</strong>, la fuga se va por el cable de tierra y no por ti. El diferencial salta aunque nadie toque el aparato.',
-          ver: ['palAbajo', 'fallo', 'cableTierra', 'corta'], luz: ['tierra'],
+          ver: ['palAbajo', 'salta', 'fallo', 'cableTierra', 'corta'], luz: ['fase', 'fase2'],
           paq: [{ id: 't1', ruta: tierra, color: 'lima', chips: ['fuga'] }] }
       ]
     });
