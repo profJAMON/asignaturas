@@ -117,10 +117,18 @@
     return el('image', { href: RUTA_FOTOS + nombre + '.webp', x, y, width: ancho, height: alto, class: 'i-foto' }, g);
   }
 
-  /* Ordenador de sobremesa con rótulo debajo. */
-  function pc(g, x, y, rotulo) {
+  /* Ordenador con rótulo debajo. tipo (opcional): 'movil', 'portatil'
+     o 'consola' cambia el dibujo y deja el sitio y el rótulo igual. */
+  const TIPOS_PC = {
+    pc: [-31, -48, 62, 80],
+    movil: [-15, -50, 30, 82],
+    portatil: [-38, -40, 76, 72]
+  };
+  function pc(g, x, y, rotulo, tipo) {
     const grupo = el('g', {}, g);
-    foto(grupo, 'pc', x - 31, y - 48, 62, 80);
+    const t = TIPOS_PC[tipo] ? tipo : 'pc';
+    const [dx, dy, an, al] = TIPOS_PC[t];
+    foto(grupo, t, x + dx, y + dy, an, al);
     const r = rotulo ? pastilla(grupo, x, y + 52, rotulo) : null;
     return { grupo, rotulo: r };
   }
