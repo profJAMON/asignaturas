@@ -561,7 +561,7 @@
         k.cable('bus', [52, Y], [588, Y]);
         XS.forEach((x, i) => k.cable('d' + N[i], pie(i), toma(i)));
         [40, 600].forEach(x => {
-          k.caja(k.svg, x, Y + 12, 16, 8, 22);
+          k.foto(k.svg, 'terminador', x - 22, Y - 17, 44, 34);
         });
         k.texto(k.svg, 40, Y + 46, 'Terminador', 'i-t i-tenue', 'start').setAttribute('x', 6);
         k.texto(k.svg, 634, Y + 46, 'Terminador', 'i-t i-tenue', 'end');
@@ -764,8 +764,7 @@
         k.cable('fijo', P.roseta, [460, 150], [300, 90]);
         k.cable('l2', [470, 156], [470, 222], [440, 190]);
         k.pc(k.svg, 70, Y - 14);
-        el('rect', { x: P.roseta[0] - 14, y: P.roseta[1] - 18, width: 28, height: 36, rx: 5, class: 'i-cara-sup' }, k.svg);
-        el('rect', { x: P.roseta[0] - 6, y: P.roseta[1] - 6, width: 12, height: 12, rx: 2, class: 'i-cara-der' }, k.svg);
+        k.foto(k.svg, 'roseta', P.roseta[0] - 14, P.roseta[1] - 19, 28, 38);
         k.foto(k.svg, 'armario', 448, 72, 144, 260);
         k.texto(k.svg, 520, 352, 'Armario', 'i-t i-negrita');
         k.nombre('tLat', k.pastilla(k.svg, 126, 128, 'Latiguillo'));
@@ -967,9 +966,11 @@
         XS.forEach((x, i) => k.cable('k' + i, [x, 30], [x, 300]));
         k.cable('techo', [86, 240], [86, 30]);
         const t2 = k.cable('techo2', [86, 30], [XS[BUENO], 30]);
-        el('rect', { x: ROS[0] - 16, y: ROS[1] - 20, width: 32, height: 40, rx: 5, class: 'i-cara-sup' }, k.svg);
+        k.foto(k.svg, 'roseta', ROS[0] - 15, ROS[1] - 20, 30, 41);
         k.texto(k.svg, ROS[0], ROS[1] + 46, 'Despacho 3', 'i-t i-negrita');
-        k.nombre('gen', k.pastilla(k.svg, ROS[0] + 92, ROS[1] - 2, 'Generador', { claseTexto: 'i-t' }));
+        const gen = k.nombre('gen', el('g', {}, k.svg));
+        k.foto(gen, 'generador', ROS[0] + 20, ROS[1] - 26, 46, 45);
+        k.pastilla(gen, ROS[0] + 126, ROS[1] - 2, 'Generador', { claseTexto: 'i-t' });
         k.nombre('nada', k.bocadillo(k.svg, 360, 196, '… (nada)', [XS[1], 240]));
         k.nombre('pita', k.bocadillo(k.svg, 520, 196, '¡Piiii!', [XS[BUENO], 240]));
         k.nombre('ok', k.marca(k.svg, XS[BUENO], 270, true));
@@ -1078,11 +1079,11 @@
         window.ANIM.el('line', { x1: 10, y1: 186, x2: 440, y2: 186, class: 'i-cable-ambar' }, k.svg);
         k.pc(k.svg, P1[0], P1[1], 'PC');
         k.pc(k.svg, P0[0], P0[1], 'PC');
-        k.caja(k.svg, t1[0], t1[1] + 6, 12, 6, 22);
-        k.caja(k.svg, t0[0], t0[1] + 6, 12, 6, 22);
-        k.servidor(k.svg, AP[0], AP[1], null);
+        k.foto(k.svg, 'roseta', t1[0] - 13, t1[1] - 23, 26, 35);
+        k.foto(k.svg, 'roseta', t0[0] - 13, t0[1] - 23, 26, 35);
+        k.foto(k.svg, 'armario', AP[0] - 28, AP[1] - 68, 56, 100);
         k.texto(k.svg, AP[0], 28, 'Armario de planta', 'i-t i-negrita');
-        k.servidor(k.svg, AE[0], AE[1], null);
+        k.foto(k.svg, 'armario', AE[0] - 28, AE[1] - 68, 56, 100);
         k.texto(k.svg, AE[0] - 40, 350, 'Armario del edificio', 'i-t i-negrita');
         k.nube(k.svg, OP[0], OP[1], 'Operadora');
         k.nombre('nLat', k.pastilla(k.svg, 150, 46, 'latiguillo'));
