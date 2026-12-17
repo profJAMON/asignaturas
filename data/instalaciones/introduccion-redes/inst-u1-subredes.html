@@ -11,6 +11,7 @@
 </div>
 
 <h2>Partir una red en trozos</h2>
+<p class="foco">Subredes = partir una red grande en varias pequeñas.</p>
 <p>En la sesión anterior aprendiste a hacer el ejercicio: la máscara nueva, el salto y la 1ª subred. Ahora toca entender qué estabas haciendo: <strong>partir una red grande en varias más pequeñas</strong>. Eso es hacer subredes.</p>
 <p>¿Y para qué querría nadie partir su red? Por tres razones que se ven enseguida en una oficina:</p>
 <ul>
@@ -25,6 +26,7 @@
 <div class="nota">Aquí le damos la vuelta al ejercicio de la sesión 8. Allí te daban lo que necesitabas y sacabas las subredes; aquí te dan <strong>una IP y su máscara</strong> y dices a qué subred pertenece, dónde empieza, dónde acaba y cuántos equipos caben. La clase B y los ejercicios largos, en la unidad 7.</div>
 
 <h2>Las tres direcciones de cualquier red</h2>
+<p class="foco">La dirección de <strong>red</strong> y la de <strong>broadcast</strong> no son para equipos.</p>
 <p>En toda red, grande o pequeña, hay dos direcciones que <strong>no se le pueden dar a ningún equipo</strong>:</p>
 <table>
 <tr><th>Dirección</th><th>Bits de host</th><th>Para qué sirve</th></tr>
@@ -75,6 +77,7 @@
 <p>Cuenta los bits de host, eleva 2 a esa cantidad y resta 2.</p>
 <div data-actividad="practica-hosts"></div>
 <h2>El método del salto</h2>
+<p class="foco">Los bloques empiezan siempre en un múltiplo del <strong>salto</strong>.</p>
 <p>Aquí está el truco que hace que esto se pueda resolver mentalmente. Mira la tercera columna de la tabla: 256, 128, 64, 32, 16, 8, 4. Es <strong>el salto</strong> que ya usaste en la sesión 8: el tamaño de cada bloque.</p>
 <p>Los bloques empiezan siempre en múltiplos del salto, contando desde 0. Con eso, tres pasos:</p>
 <div class="salida">
@@ -105,12 +108,14 @@ Caben                62 equipos</code></pre>
 <div data-actividad="practica-red-broadcast"></div>
 
 <h3>Mismo switch, dos subredes</h3>
+<p class="foco">Mismo switch y subredes distintas: hace falta un <strong>router</strong>.</p>
 <p>Dos equipos pueden estar en el mismo switch, con cables perfectos, y no verse: si están en subredes distintas, hace falta un router. Mira la animación: te ayuda con la <strong>pregunta 11</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="subredes-switch" aria-label="Mismo switch y dos subredes: hace falta un router"></div>
 <h3>Practica: ¿se ven o no se ven?</h3>
 <p>Saca el bloque de cada una y compáralos. Si no coinciden, hace falta un router.</p>
 <div data-actividad="practica-misma-red"></div>
 <h3>Comprobarlo en binario</h3>
+<p class="foco">Debajo del salto hay una operación entre la IP y la máscara.</p>
 <p>El método del salto es un atajo; lo que hay debajo es una operación entre la IP y la máscara. Merece la pena verlo una vez:</p>
 <pre><code>IP        192.168.1.100    11000000.10101000.00000001.01100100
 Máscara   /26              11111111.11111111.11111111.11000000

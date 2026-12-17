@@ -23,6 +23,7 @@
 </div>
 
 <h2>Cambiar el aspecto desde JavaScript</h2>
+<p class="foco">En CSS preparas una clase; desde JavaScript, la pones o la quitas.</p>
 <p>La idea aprovecha lo que ya sabes de CSS:</p>
 <ol>
 <li>En el <strong>CSS</strong> preparas una <strong>clase</strong> con el aspecto nuevo.</li>
@@ -40,6 +41,7 @@
 <div class="nota">⚠️ En <code>classList</code> el nombre de la clase va <strong>sin punto</strong>: <code>add("oculto")</code>. El punto solo se pone en el CSS: <code>.oculto { … }</code>.</div>
 
 <h2>Poner una clase: add</h2>
+<p class="foco"><strong>classList.add</strong> pone una clase.</p>
 <p>En BloqueCraft, al pulsar un botón se resalta el mob más peligroso:</p>
 <div class="probador" aria-label="classList.add" data-alto="90">
 <textarea data-lengua="html">
@@ -90,6 +92,7 @@ botonGanador.addEventListener("click", function () {
 <p>Si lo has hecho bien: al recargar la página, el aviso vuelve a estar normal hasta que pulsas.</p>
 
 <h2>Mostrar y ocultar: add y remove</h2>
+<p class="foco"><strong>display: none</strong> lo esconde; add y remove lo enseñan y lo ocultan.</p>
 <p>Con <code>display: none</code>, un elemento <strong>no se ve ni ocupa sitio</strong>. Si el elemento empieza con esa clase, al cargar está escondido:</p>
 <div class="probador" aria-label="Mostrar y ocultar" data-alto="110">
 <textarea data-lengua="html">
@@ -143,6 +146,7 @@ botonOcultar.addEventListener("click", function () {
 <p>Si lo has hecho bien: pulsas Mostrar, Ocultar, Mostrar… y la lista aparece y desaparece.</p>
 
 <h2>Un interruptor: toggle</h2>
+<p class="foco"><strong>toggle</strong>: un solo botón que pone y quita.</p>
 <p>Con <code>toggle</code> basta <strong>un solo botón</strong>: cada clic pone la clase si no está y la quita si está.</p>
 <div class="probador" aria-label="toggle" data-alto="100">
 <textarea data-lengua="html">
@@ -173,6 +177,7 @@ botonTrucos.addEventListener("click", function () {
 <p>Un elemento también se puede cambiar <strong>a sí mismo</strong>: el botón puede ponerse o quitarse una clase.</p>
 
 <h2>Modo oscuro</h2>
+<p class="foco">Modo oscuro: una clase en el body.</p>
 <p>La misma idea sirve para cambiar los colores de <strong>toda la página</strong>: se pone una clase en el <code>&lt;body&gt;</code>.</p>
 <div class="probador" aria-label="Modo oscuro" data-alto="150">
 <textarea data-lengua="html">
@@ -264,6 +269,7 @@ botonModo.addEventListener("click", function () {
 <p>Si lo has hecho bien: pulsas varias veces y la página cambia de clara a oscura cada vez.</p>
 
 <h2>A las 17:10: paso a vuestra web (en pareja)</h2>
+<p class="foco">Una funcionalidad nueva en vuestra web.</p>
 <p>Hoy añadís a vuestra web <strong>una funcionalidad</strong>. A las 17:10 paro la clase, aunque no hayas acabado el último ejercicio: lo que te falte lo entregas la semana que viene. Os juntáis en pareja; el alumno solo lo hace en su ordenador.</p>
 <ol>
 <li><strong>Bajad la última versión</strong> (4 minutos): en el ordenador de uno de los dos, <strong>Download ZIP</strong> del repositorio de la pareja, extraer, borrar la carpeta vieja de la web si la había y abrir la nueva en VS Code con <strong>Go Live</strong>. Como en la <a href="tema.html?id=proy-s06-taller-html">sesión 6</a>.</li>

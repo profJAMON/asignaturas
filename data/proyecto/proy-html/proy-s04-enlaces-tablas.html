@@ -12,6 +12,7 @@
 </div>
 
 <h2>Enlaces</h2>
+<p class="foco">Un enlace es <strong>a</strong>, y el <strong>href</strong> dice adónde lleva.</p>
 <p>Un enlace se crea con la etiqueta <code>&lt;a&gt;</code>. El atributo <code>href</code> dice <strong>adónde lleva</strong>, y el texto de dentro es <strong>lo que se ve</strong> y se pulsa:</p>
 <div class="probador" aria-label="Un enlace a otra web">
 <textarea data-lengua="html">
@@ -46,6 +47,7 @@
 <p>Si lo has hecho bien: al pulsar cada enlace se abre la web en una pestaña nueva, y tu página sigue abierta en la otra.</p>
 
 <h2>Una web de varias páginas</h2>
+<p class="foco">Para ir a otra página vuestra, el href lleva el nombre del archivo.</p>
 <p>Cada página es un archivo <code>.html</code> distinto, en la misma carpeta. Para ir de una a otra, el enlace lleva <strong>el nombre del archivo</strong>, sin <code>https://</code>:</p>
 <pre><code><span class='et'>&lt;a</span> <span class='at'>href</span>=<span class='ca'>"biomas.html"</span><span class='et'>&gt;</span>Biomas<span class='et'>&lt;/a&gt;</span></code></pre>
 <p>El <strong>menú</strong> es un grupo de enlaces a todas las páginas. Va al principio del <code>&lt;body&gt;</code>, dentro de <code>&lt;nav&gt;</code>, y este dentro de <code>&lt;header&gt;</code>. El contenido de cada página va en <code>&lt;main&gt;</code>:</p>
@@ -80,6 +82,7 @@
 <div class="nota">⚠️ El menú tiene que ser <strong>exactamente el mismo en todas las páginas</strong>. Cuando esté bien en una, cópialo y pégalo en las demás.</div>
 
 <h3>Truco de VS Code: duplicar una página</h3>
+<p class="foco">Copy y Paste: una página nueva con el mismo menú.</p>
 <ol>
 <li>En el panel de la izquierda, botón derecho sobre la página que ya tienes → <strong>Copy</strong>.</li>
 <li>Botón derecho en un espacio en blanco del panel → <strong>Paste</strong>. Aparece una copia que acaba en <code>copy.html</code>.</li>
@@ -104,6 +107,7 @@
 </details>
 
 <h2>Tablas</h2>
+<p class="foco">Una tabla se escribe <strong>fila a fila</strong>: table, tr y td.</p>
 <p>Una tabla sirve para <strong>datos en filas y columnas</strong>, como un horario o una clasificación. Se construye <strong>fila a fila</strong>:</p>
 <div class="probador" aria-label="Tabla">
 <textarea data-lengua="html">
@@ -144,6 +148,7 @@
 </ul>
 
 <h3>Truco de VS Code: una tabla entera de golpe</h3>
+<p class="foco">table>tr*3>td*2 + Tab = tabla de 3 × 2.</p>
 <p>Escribe <code>table&gt;tr*3&gt;td*2</code> y pulsa <strong>Tab</strong>: sale una tabla de 3 filas con 2 celdas cada una. Después cambia las celdas de la primera fila de <code>td</code> a <code>th</code>.</p>
 <p>Otro truco: haz doble clic sobre un <code>td</code> y pulsa <strong>Ctrl + D</strong> varias veces. Se seleccionan los siguientes <code>td</code> y puedes cambiarlos todos a la vez.</p>
 
@@ -164,6 +169,7 @@
 </details>
 
 <h3>Juntar celdas: colspan y rowspan</h3>
+<p class="foco"><strong>colspan</strong> y <strong>rowspan</strong>: una celda que ocupa varias.</p>
 <p>A veces una celda tiene que ocupar <strong>más de una casilla</strong>: un título que cruza toda la tabla, o un día que vale para varias filas. Solo lo necesitarás si tu tabla es así. Si no, no lo uses.</p>
 <div class="probador" aria-label="Tabla con colspan y rowspan">
 <textarea data-lengua="html">

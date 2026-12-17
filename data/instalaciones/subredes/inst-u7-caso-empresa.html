@@ -12,7 +12,9 @@
 </div>
 
 <h2>El caso: la red de una empresa</h2>
-<p>Una empresa tiene la red <strong>172.30.0.0</strong> y <strong>6 departamentos</strong>. El más grande tendrá unos <strong>900 equipos</strong>. Quiere una subred por departamento, por orden: Dirección la 1ª, Ventas la 2ª, Almacén la 3ª… Hoy lo resolvemos de punta a punta, con todo lo de la unidad.</p>
+<p class="foco">Una red, 6 departamentos y 900 equipos en el más grande.</p>
+<p>Una empresa tiene la red <strong>172.30.0.0</strong> y <strong>6 departamentos</strong>.</p>
+<p>El más grande tendrá unos <strong>900 equipos</strong>. Quiere una subred por departamento, por orden: Dirección la 1ª, Ventas la 2ª, Almacén la 3ª… Hoy lo resolvemos de punta a punta, con todo lo de la unidad.</p>
 <div class="escena" aria-label="Escena: una empresa con seis departamentos">
 <img src="data/instalaciones/subredes/img/u7/empresa-departamentos.webp" width="900" height="508" alt="Un edificio de tres plantas visto por dentro, con seis salas de colores: un despacho con sofá, una sala de diseño con pantallas y una impresora 3D, una oficina con teléfonos y un hombre hablando, un taller con herramientas, un almacén con estanterías de cajas y una recepción con sillones. En el sótano, un armario con un aparato del que sale un cable hacia cada sala." loading="lazy">
 <div class="escena__paso" data-titulo="Los departamentos" data-pregunta="¿Cuántos departamentos hay? ¿Cuántas subredes necesitas?">
@@ -33,6 +35,7 @@
 </div>
 
 <h2>¿Cuántos bits? Dos respuestas buenas</h2>
+<p class="foco">Por subredes o por equipos: las dos valen.</p>
 <ul>
 <li><strong>Por las subredes</strong>: necesito 6 → la hoja dice 8 → <strong>3 bits</strong>. Caben 8190 equipos en cada una: sobran muchos.</li>
 <li><strong>Por los equipos</strong>: 900 + 2 = 902 → 1024 → <strong>6 bits</strong>. Salen 64 subredes: sobran muchas.</li>
@@ -45,6 +48,7 @@
 <div class="diapos" data-diapos="subred-b-metodo" data-valor="172.30.0.0, 6 subredes" aria-label="172.30.0.0 con 6 subredes, paso a paso"></div>
 
 <h2>Dirección y Ventas</h2>
+<p class="foco">Cada departamento, su subred. La puerta de enlace es el <strong>primer equipo</strong>.</p>
 <table>
 <tr><th></th><th>Dirección (1ª)</th><th>Ventas (2ª)</th></tr>
 <tr><td>Red</td><td translate="no">172.30.0.0</td><td translate="no">172.30.32.0</td></tr>
@@ -52,7 +56,8 @@
 <tr><td>Último equipo</td><td translate="no">172.30.31.254</td><td translate="no">172.30.63.254</td></tr>
 <tr><td>Broadcast</td><td translate="no">172.30.31.255</td><td translate="no">172.30.63.255</td></tr>
 </table>
-<p>Cada departamento es una red distinta: los une un <strong>router</strong>, con una boca (o una interfaz) en cada subred. Su IP en cada subred es la <strong>puerta de enlace</strong> de los ordenadores de ese departamento (unidad 6). Y cada subred es un <strong>dominio de difusión</strong>: los broadcast de Ventas no llegan a Dirección.</p>
+<p>Cada departamento es una red distinta: los une un <strong>router</strong>, con una boca (o una interfaz) en cada subred. Su IP en cada subred es la <strong>puerta de enlace</strong> de los ordenadores de ese departamento (unidad 6).</p>
+<p>Y cada subred es un <strong>dominio de difusión</strong>: los broadcast de Ventas no llegan a Dirección.</p>
 <p>Mira la animación: te ayuda con la <strong>pregunta 7 y la 8</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="subredes-empresa" aria-label="Dirección y Ventas: el router, el broadcast y la puerta de enlace"></div>
 <div class="votacion">

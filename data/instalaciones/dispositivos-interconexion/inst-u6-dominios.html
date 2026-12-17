@@ -12,6 +12,7 @@
 </div>
 
 <h2>Dos plantas, dos aparatos</h2>
+<p class="foco">El hub junta; el switch separa.</p>
 <p>Un edificio con dos plantas. En la de arriba, cuatro ordenadores en un <strong>hub</strong> viejo. En la de abajo, cuatro ordenadores en un <strong>switch</strong>.</p>
 <div class="escena" aria-label="Escena: un edificio con un hub, un switch y un router">
 <img src="data/instalaciones/dispositivos-interconexion/img/u6/plantas-dominios.webp" width="900" height="508" alt="Un edificio de tres plantas visto por dentro. Arriba, cuatro ordenadores conectados a una cajita gris vieja. En la planta del medio, cuatro ordenadores conectados a una caja moderna con luces verdes. En el sótano, un aparato con antenas del que sube un cable a cada planta y sale otro cable hacia la calle." loading="lazy">
@@ -34,6 +35,7 @@
 <p>Para hablar de esto, los técnicos usan dos ideas: el <strong>dominio de colisión</strong> y el <strong>dominio de difusión</strong>. Salen en todos los exámenes de redes.</p>
 
 <h2>El dominio de colisión</h2>
+<p class="foco"><strong>Dominio de colisión</strong>: donde dos tramas a la vez chocan.</p>
 <p>Un <strong>dominio de colisión</strong> es un trozo de la red donde, si dos equipos envían a la vez, sus tramas <strong>chocan</strong>.</p>
 <ul>
 <li>Un <strong>hub</strong> no separa nada: él y todo lo que tiene conectado son <strong>un solo</strong> dominio.</li>
@@ -45,6 +47,7 @@
 <div class="lab" data-lab="red" data-red="S(P,P,P,P)" data-solucion aria-label="Planta de abajo: un switch con cuatro ordenadores"></div>
 
 <h2>El dominio de difusión</h2>
+<p class="foco"><strong>Dominio de difusión</strong>: hasta donde llega un broadcast. Lo corta el router.</p>
 <p>Un <strong>dominio de difusión</strong> es hasta dónde llega un <strong>broadcast</strong> (una trama para todos, destino <span translate="no">FF</span>).</p>
 <ul>
 <li>El <strong>hub</strong> y el <strong>switch</strong> dejan pasar los broadcast: no separan dominios de difusión.</li>
@@ -69,6 +72,7 @@
 </div>
 
 <h2>Cómo se cuentan</h2>
+<p class="foco">Colisión: un dominio por cable de switch o router. Difusión: uno por boca del router.</p>
 <p>Cópialo en el cuaderno:</p>
 <ol>
 <li><strong>Colisión.</strong> Mira cada switch y cada router: <strong>cada cable</strong> que sale de una de sus bocas es un dominio, también los cables que los unen entre ellos.</li>

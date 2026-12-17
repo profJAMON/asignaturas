@@ -12,6 +12,7 @@
 </div>
 
 <h2>Hoy: los ejercicios de tabla MAC</h2>
+<p class="foco">Te doy la tabla y una trama: tú dices qué hace el switch.</p>
 <p>En la sesión anterior viste cómo aprende el switch. Hoy lo practicamos como en el examen: te doy la tabla y una trama, y tú dices qué hace el switch. Es lo que más cuesta de la unidad, así que vamos despacio.</p>
 <p>Cada ejercicio tiene tres cosas:</p>
 <ul>
@@ -21,6 +22,7 @@
 </ul>
 
 <h2>Los cuatro pasos</h2>
+<p class="foco">Siempre igual: primero el <strong>origen</strong>, después el <strong>destino</strong>.</p>
 <p>Cópialos en el cuaderno. Siempre en este orden:</p>
 <ol>
 <li><strong>Mira el origen.</strong> ¿Está en la tabla? Si no está, apúntalo con la boca por la que ha entrado la trama.</li>
@@ -31,6 +33,7 @@
 <div class="nota">El paso 1 (apuntar el origen) se hace siempre primero, pero no cambia por dónde sale la trama: eso lo deciden los pasos 2, 3 y 4.</div>
 
 <h2>Ejemplo 1: el switch ya conoce el destino</h2>
+<p class="foco">Destino en la tabla: sale solo por su boca.</p>
 <div class="diapos" aria-label="Ejemplo 1 de tabla MAC, paso a paso">
 <div class="diapo">
 <svg viewBox="0 0 360 190" role="img" aria-label="Un switch con 0A en Fa1, 0B en Fa2, 0C en Fa3 y 0D en Fa4. La tabla tiene 0A en Fa1 y 0C en Fa3. Llega una trama de 0B a 0C por Fa2"><rect x="20" y="18" width="180" height="24" rx="5" class="d-caja-on"/><text x="110" y="35" text-anchor="middle" class="d-a">switch</text><path d="M 40 42 L 40 80" class="d-linea-d"/><text x="43" y="62" class="d-peq d-d">Fa1</text><path d="M 85 42 L 85 80" class="d-linea-c"/><text x="88" y="62" class="d-peq d-c">Fa2</text><path d="M 130 42 L 130 80" class="d-linea-d"/><text x="133" y="62" class="d-peq d-d">Fa3</text><path d="M 175 42 L 175 80" class="d-linea-d"/><text x="178" y="62" class="d-peq d-d">Fa4</text><rect x="23" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="40" y="118" text-anchor="middle" class="d-t">0A</text><rect x="68" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="85" y="118" text-anchor="middle" class="d-t">0B</text><rect x="113" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="130" y="118" text-anchor="middle" class="d-t">0C</text><rect x="158" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="175" y="118" text-anchor="middle" class="d-t">0D</text><text x="290" y="34" text-anchor="middle" class="d-d">tabla MAC</text><text x="290" y="58" text-anchor="middle" class="d-t">0A → Fa1</text><text x="290" y="80" text-anchor="middle" class="d-t">0C → Fa3</text><text x="20" y="184" class="d-peq d-d">trama: de 0B a 0C, entra por Fa2</text></svg>
@@ -60,6 +63,7 @@
 </div>
 
 <h2>Ejemplo 2: con un hub en una boca</h2>
+<p class="foco">Detrás de una boca con hub puede haber <strong>varias MAC</strong>.</p>
 <div class="diapos" aria-label="Ejemplo 2 de tabla MAC, con un hub, paso a paso">
 <div class="diapo">
 <svg viewBox="0 0 360 190" role="img" aria-label="Un switch con 0A en Fa1, 0B en Fa2, 0C en Fa3 y un hub en Fa4 con 0D y 0E. La tabla tiene 0A en Fa1 y 0D en Fa4. Llega una trama de 0E a 0B por Fa4"><rect x="20" y="18" width="180" height="24" rx="5" class="d-caja-on"/><text x="110" y="35" text-anchor="middle" class="d-a">switch</text><path d="M 40 42 L 40 80" class="d-linea-d"/><text x="43" y="62" class="d-peq d-d">Fa1</text><path d="M 85 42 L 85 80" class="d-linea-d"/><text x="88" y="62" class="d-peq d-d">Fa2</text><path d="M 130 42 L 130 80" class="d-linea-d"/><text x="133" y="62" class="d-peq d-d">Fa3</text><path d="M 175 42 L 175 80" class="d-linea-c"/><text x="178" y="62" class="d-peq d-c">Fa4</text><rect x="23" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="40" y="118" text-anchor="middle" class="d-t">0A</text><rect x="68" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="85" y="118" text-anchor="middle" class="d-t">0B</text><rect x="113" y="80" width="34" height="20" rx="3" class="d-caja"/><text x="130" y="118" text-anchor="middle" class="d-t">0C</text><rect x="155" y="80" width="40" height="18" rx="4" class="d-caja"/><text x="175" y="94" text-anchor="middle" class="d-peq d-d">hub</text><path d="M 175 98 L 151 126" class="d-linea-d"/><rect x="136" y="126" width="30" height="18" rx="3" class="d-caja"/><text x="151" y="160" text-anchor="middle" class="d-t">0D</text><path d="M 175 98 L 199 126" class="d-linea-d"/><rect x="184" y="126" width="30" height="18" rx="3" class="d-caja"/><text x="199" y="160" text-anchor="middle" class="d-t">0E</text><text x="290" y="34" text-anchor="middle" class="d-d">tabla MAC</text><text x="290" y="58" text-anchor="middle" class="d-t">0A → Fa1</text><text x="290" y="80" text-anchor="middle" class="d-t">0D → Fa4</text><text x="20" y="184" class="d-peq d-d">trama: de 0E a 0B, entra por Fa4</text></svg>

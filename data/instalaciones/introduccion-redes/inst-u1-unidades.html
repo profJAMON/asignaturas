@@ -11,6 +11,7 @@
 </div>
 
 <h2>Medir la información</h2>
+<p class="foco">En informática se sube de <strong>1024</strong> en 1024, no de mil en mil.</p>
 <p>Un bit es demasiado pequeño para hablar de archivos reales, igual que el milímetro es demasiado pequeño para hablar de la distancia a Valencia. Así que se agrupan. Y aquí hay una peculiaridad: en informática <strong>no se sube de mil en mil, se sube de 1024 en 1024</strong>, porque 1024 es 2¹⁰ y las máquinas van por potencias de dos.</p>
 <table>
 <tr><th>Unidad</th><th>Símbolo</th><th>Equivale a</th><th>En bytes</th></tr>
@@ -80,12 +81,14 @@
 <p>Los mismos cálculos, pero escondidos en un problema. Cuidado con el redondeo: no existen los medios CD.</p>
 <div data-actividad="practica-cuantos-caben"></div>
 <h2>Almacenar no es transmitir</h2>
+<p class="foco">Archivos en <strong>bytes</strong> (B). Velocidad en <strong>bits</strong> por segundo (b).</p>
 <p>Esto es lo más importante de la sesión, y lo que más se confunde fuera del aula.</p>
 <ul>
 <li>Lo que <strong>ocupa</strong> un archivo se mide en <strong>bytes</strong>: B, KB, MB, GB, TB.</li>
 <li>Lo que <strong>corre</strong> una conexión se mide en <strong>bits por segundo</strong>: bps, Kbps, <strong>Mbps</strong>, Gbps.</li>
 </ul>
-<p>Fíjate en la letra: <strong>MB</strong> es megabytes (capacidad), <strong>Mb</strong> o <strong>Mbps</strong> es megabits (velocidad). Entre una y otra hay un factor 8.</p>
+<p>Fíjate en la letra: <strong>MB</strong> es megabytes (capacidad), <strong>Mb</strong> o <strong>Mbps</strong> es megabits (velocidad).</p>
+<p>Entre una y otra hay un factor 8.</p>
 <div class="salida">
 <svg viewBox="0 0 496 256" width="100%" role="img" aria-label="Un byte son ocho bits; 600 megabits por segundo equivalen a 75 megabytes por segundo" style="max-width:100%;height:auto;">
 <style>
@@ -122,6 +125,7 @@
 <p>Antes de dividir, comprueba si la letra es grande o pequeña. Ahí está casi todo.</p>
 <div data-actividad="practica-bits-bytes"></div>
 <h3>Un aviso sobre los discos duros</h3>
+<p class="foco">Un disco de 1 TB sale en Windows como 931 GB: no falta nada.</p>
 <p>Compras un disco de 1 TB, lo conectas y Windows dice 931 GB. No falta nada: el fabricante ha contado 1 TB = 1.000.000.000.000 bytes (de mil en mil) y Windows los reparte de 1024 en 1024. Mismo disco, dos formas de contar.</p>
 <p>Para deshacer el lío existen los nombres <strong>KiB, MiB, GiB</strong> (kibibyte, mebibyte, gibibyte) para las potencias de 1024, dejando KB, MB y GB para las de 1000. Se usan poco. <strong>En esta asignatura y en el examen trabajamos siempre con 1024</strong>, que es lo que dice la tabla de arriba; pero conviene que sepas por qué tu disco «ha encogido».</p>
 

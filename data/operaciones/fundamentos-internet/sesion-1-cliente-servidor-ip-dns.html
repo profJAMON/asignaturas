@@ -12,6 +12,7 @@
 </div>
 
 <h2>Cliente-servidor</h2>
+<p class="foco">El <strong>cliente</strong> pide la página; el <strong>servidor</strong> se la envía.</p>
 
 <p>Cuando escribes una dirección en el navegador, tu ordenador no «va a buscar» la página él solo: le pide esa página a otro ordenador, y ese ordenador se la envía de vuelta. Es como pedir en un restaurante: tú (el <code>cliente</code>) le dices al camarero lo que quieres, el camarero se lo dice a la cocina (el <code>servidor</code>), y la cocina prepara y devuelve el plato. Tu navegador nunca «tiene» la página hasta que el servidor se la manda.</p>
 
@@ -32,6 +33,7 @@
 </div>
 
 <h2>Dirección IP</h2>
+<p class="foco">La <strong>IP</strong> es la dirección única de un aparato en la red.</p>
 
 <p>Para que una carta te llegue a casa, necesita una dirección exacta: calle, número, ciudad. Sin eso, el cartero no sabría dónde dejarla. Un ordenador conectado a internet funciona igual: necesita una dirección única, la <code>IP</code> (por ejemplo <code>83.45.120.17</code>), para que la información sepa exactamente a qué dispositivo llegar entre millones de dispositivos conectados a la vez.</p>
 
@@ -47,8 +49,10 @@
 </div>
 
 <h2>Tu router: IP privada e IP pública</h2>
+<p class="foco">Dentro de casa, IP <strong>privada</strong>. El router sale a Internet con la <strong>pública</strong>.</p>
 <p>En casa o en el instituto no te conectas directamente a Internet: te conectas a un <strong>router</strong>. El router es el aparato que une todos los dispositivos de un sitio (por cable o por wifi) y habla con Internet por ellos. Y quien le da esa conexión a Internet es tu <strong>operadora</strong>: la empresa que tienes contratada (Movistar, Vodafone, Orange...).</p>
-<p>Piensa en un <strong>edificio de pisos</strong>. El cartero solo conoce la dirección de la calle, que es la misma para todo el edificio: esa es la <strong>IP pública</strong>. Dentro, cada vivienda tiene su puerta (bajo, 1.º, 2.º): esas son las <strong>IP privadas</strong>. El edificio de al lado también tiene un «1.º», y no pasa nada, porque cada uno solo vale dentro de su edificio. El portal, que recibe todo lo que llega y lo reparte por dentro, hace de <strong>router</strong>.</p>
+<p>Piensa en un <strong>edificio de pisos</strong>. El cartero solo conoce la dirección de la calle, que es la misma para todo el edificio: esa es la <strong>IP pública</strong>.</p>
+<p>Dentro, cada vivienda tiene su puerta (bajo, 1.º, 2.º): esas son las <strong>IP privadas</strong>. El edificio de al lado también tiene un «1.º», y no pasa nada, porque cada uno solo vale dentro de su edificio. El portal, que recibe todo lo que llega y lo reparte por dentro, hace de <strong>router</strong>.</p>
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/edificio-ip-publica-privada.webp" width="900" height="506" alt="Dibujo de un edificio de tres plantas abierto por un lado para ver el interior: arriba, un chico con un portátil en su habitación; en medio, una chica con una tableta en el sofá; abajo, dos personas viendo la tele. En la calle, un repartidor con un paquete espera delante de la única puerta del portal, y un cable sale del edificio hacia la acera" loading="lazy">
 <figcaption>El repartidor solo ve el portal. Lo que pasa dentro de cada puerta, lo reparte el edificio.</figcaption>
@@ -74,6 +78,7 @@
 <details><summary>Ver respuesta</summary>Porque esa web no ve los ordenadores uno a uno: ve el <strong>router</strong> del instituto, que es quien sale a Internet por todos. La IP que os enseña es la IP pública del centro, la misma para todos. Cada ordenador sí tiene su propia IP privada, pero esa solo se ve dentro de la red del instituto.</details>
 
 <h2>DNS</h2>
+<p class="foco">El <strong>DNS</strong> traduce nombres a IP, como la agenda del móvil.</p>
 
 <p>Nadie memoriza el número de teléfono de sus amigos: guardamos su nombre en la agenda y el teléfono busca el número por nosotros. El <code>DNS</code> (Domain Name System) hace justo eso con internet: tú escribes un nombre fácil de recordar (<code>google.com</code>) y el DNS busca, en una especie de agenda gigante de internet, la IP real que le corresponde: todo en milisegundos, sin que lo notes.</p>
 
@@ -97,7 +102,8 @@
 </div>
 
 <p>Con la IP en la mano, el navegador ya puede hacer la petición del principio: cliente pide, servidor responde.</p>
-<p>Ahora míralo en marcha, con la web de BloqueCraft: te ayuda con la <strong>pregunta 13</strong> y con la <strong>Actividad 1</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›. Debajo se apunta cada mensaje: tócalo para ver qué lleva.</p>
+<p>Ahora míralo en marcha, con la web de BloqueCraft: te ayuda con la <strong>pregunta 13</strong> y con la <strong>Actividad 1</strong>.</p>
+<p>Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›. Debajo se apunta cada mensaje: tócalo para ver qué lleva.</p>
 <div class="anim" data-anim="dns-web" aria-label="Pregunta al DNS, pide la página y qué pasa si el nombre no existe"></div>
 
 <h3>Actividad 1 — Cuando el DNS no encuentra el nombre</h3>
@@ -126,6 +132,7 @@
 <p><strong>Comprobación observable:</strong> las cuatro casillas tienen ✓; <code>tracert</code> enseña los saltos de tu ordenador al router, a la operadora y al servidor de <code>bloquecraft.es</code>, y la web se carga en Chrome.</p>
 
 <h2>Internet e intranet</h2>
+<p class="foco">Una <strong>intranet</strong> es como Internet, pero solo desde dentro.</p>
 <p>Una <strong>intranet</strong> es una red privada de una empresa o de un centro que usa la misma tecnología que Internet (páginas web, carpetas compartidas, impresoras en red...), pero a la que <strong>solo se puede entrar desde dentro</strong>. En el instituto, por ejemplo, las carpetas compartidas del servidor o una web interna del centro son intranet: desde casa no las ves.</p>
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/intranet-instituto.webp" width="900" height="506" alt="Dibujo de un instituto visto desde arriba, sin techo: dentro, dos alumnos trabajan con ordenadores unidos por líneas de luz a un armario de servidores en la esquina. Una valla de luz magenta cierra la entrada. Fuera, en su casa, un chico en el sofá mira en su portátil la fachada del instituto" loading="lazy">

@@ -12,6 +12,7 @@
 </div>
 
 <h2>Cuatro ordenadores y un hub</h2>
+<p class="foco">El hub grita a todas las puertas.</p>
 <p>Cuatro ordenadores, A, B, C y D, conectados a un <strong>hub</strong> (en castellano, <strong>concentrador</strong>). A quiere enviarle algo a C.</p>
 <p>Mira la mitad izquierda: así trabaja un hub.</p>
 <div class="escena" aria-label="Escena: el megáfono y el cartero">
@@ -43,11 +44,13 @@
 </div>
 
 <h2>El hub repite, no piensa</h2>
+<p class="foco">El <strong>hub</strong> trabaja en la capa 1: repite todo por todas las bocas.</p>
 <p>El hub trabaja en la <strong>capa 1</strong>: no lee ninguna dirección, ni la MAC ni la IP. Solo recibe bits por una boca y los <strong>repite por todas las demás</strong>. Todos oyen todo, y cada ordenador tira lo que no es para él.</p>
 <p>Míralo en marcha: te ayuda con las <strong>preguntas 3 y 5</strong>.</p>
 <div class="anim" data-anim="hub-colision" aria-label="El hub repite cada trama a todos y, si dos envían a la vez, chocan"></div>
 
 <h2>Las colisiones</h2>
+<p class="foco">Dos envían a la vez: <strong>colisión</strong>.</p>
 <p>Por un hub solo puede pasar <strong>una trama cada vez</strong>. Si dos ordenadores envían a la vez, sus tramas se mezclan y se estropean las dos: es una <strong>colisión</strong>. Cada uno espera un rato distinto y lo vuelve a enviar.</p>
 <ul>
 <li>Los equipos de un hub trabajan en <strong>semidúplex</strong>: envían o reciben, pero no las dos cosas a la vez (lo viste en la unidad 3).</li>
@@ -65,9 +68,11 @@
 </div>
 
 <h2>Estrella por fuera, bus por dentro</h2>
+<p class="foco">Con hub: estrella por fuera, <strong>bus</strong> por dentro.</p>
 <p>Con un hub, los cables forman una <strong>estrella</strong> (topología física): cada ordenador con su cable hasta el centro. Pero los datos se comportan como en un <strong>bus</strong> (topología lógica): lo que envía uno lo reciben todos y, si dos hablan a la vez, chocan. Lo viste en la unidad 3.</p>
 
 <h2>Hubs en cascada</h2>
+<p class="foco">Sin bocas, se unían hubs en <strong>cascada</strong>.</p>
 <p>Cuando un hub se quedaba sin bocas, se unía con otro: <strong>en cascada</strong>. Había dos formas:</p>
 <ul>
 <li>Por la boca especial <strong>Up-Link</strong> de uno, que ya va cruzada, con un latiguillo directo hasta una boca normal del otro. Algunos hubs tenían un botón para cambiar una boca entre normal y Up-Link.</li>
@@ -76,6 +81,7 @@
 <p>Con dos hubs unidos, todos los ordenadores de los dos siguen compartiendo el mismo camino: <strong>más equipos chocando</strong>.</p>
 
 <h2>Un problema de seguridad</h2>
+<p class="foco">Con un hub, cualquiera puede ver lo que envían los demás.</p>
 <p>Como el hub repite todo a todos, cualquier ordenador conectado puede quedarse con lo que envían los demás con un programa que capture el tráfico. Con un hub, nada de lo que viaja sin cifrar es privado.</p>
 <div class="votacion">
 <p class="votacion__pregunta">¿En qué capa trabaja el hub?</p>

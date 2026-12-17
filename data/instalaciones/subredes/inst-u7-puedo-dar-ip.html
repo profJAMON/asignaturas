@@ -12,6 +12,7 @@
 </div>
 
 <h2>¿Se la puedo dar a un equipo?</h2>
+<p class="foco">La dirección de <strong>red</strong> y el <strong>broadcast</strong> no se dan a ningún equipo.</p>
 <p>Una pregunta de examen de todos los años: te dan una IP y su máscara, y tienes que decir si se le puede dar a un ordenador. No se pueden dar <strong>la dirección de red</strong> ni <strong>el broadcast</strong> de una subred. Todas las demás, sí.</p>
 <div class="votacion">
 <p class="votacion__pregunta">¿Se puede dar 192.168.1.64 con máscara 255.255.255.192?</p>
@@ -20,6 +21,7 @@
 </div>
 
 <h2>Los cuatro pasos</h2>
+<p class="foco">Busca su subred y su broadcast, y compara.</p>
 <ol>
 <li><strong>El salto y su número</strong>: con la máscara (256 − el número que no es 255 ni 0).</li>
 <li><strong>La subred donde cae la IP</strong>: en el número del salto, el múltiplo del salto que queda por debajo (o igual). Los números de detrás, a 0.</li>

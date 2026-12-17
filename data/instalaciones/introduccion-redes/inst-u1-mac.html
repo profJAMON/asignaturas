@@ -11,7 +11,9 @@
 </div>
 
 <h2>La dirección física</h2>
-<p>Todo dispositivo que se conecta a una red tiene una <strong>dirección MAC</strong> (<em>Media Access Control</em>). Es el identificador de la <strong>tarjeta de red</strong>, no del ordenador: si un equipo tiene tarjeta de cable y tarjeta de wifi, tiene <strong>dos MAC distintas</strong>.</p>
+<p class="foco">La <strong>MAC</strong> es la dirección de la tarjeta de red, de fábrica.</p>
+<p>Todo dispositivo que se conecta a una red tiene una <strong>dirección MAC</strong> (<em>Media Access Control</em>).</p>
+<p>Es el identificador de la <strong>tarjeta de red</strong>, no del ordenador: si un equipo tiene tarjeta de cable y tarjeta de wifi, tiene <strong>dos MAC distintas</strong>.</p>
 <ul>
 <li>Son <strong>48 bits</strong>, que se escriben como <strong>12 dígitos hexadecimales</strong> agrupados de dos en dos: 6 grupos.</li>
 <li>Se la conoce como <strong>dirección física</strong>, frente a la IP, que es la dirección lógica.</li>
@@ -46,6 +48,7 @@
 1c39.47b2.0fa8         (equipos Cisco)</code></pre>
 
 <h3>Hexadecimal, lo justo</h3>
+<p class="foco">Un dígito <strong>hexadecimal</strong> va del 0 a la F.</p>
 <p>El hexadecimal es un tercer sistema de numeración, de <strong>16 símbolos</strong>: los diez dígitos de siempre y las letras A a F.</p>
 <table>
 <tr><th>Hex</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr>
@@ -55,7 +58,9 @@
 <div class="nota">Apunta esta equivalencia, que vuelve en IPv6: <strong>1 dígito hexadecimal = 4 bits</strong>. Y no la confundas con la IPv4, donde cada bloque decimal es de <strong>8 bits</strong>. Son dos cosas distintas y se mezclan con facilidad.</div>
 
 <h3>Los dos trozos de una MAC</h3>
-<p>Los <strong>tres primeros bytes</strong> identifican al fabricante: es el <strong>OUI</strong> (<em>Organizationally Unique Identifier</em>), y lo reparte un organismo internacional para que no se repita. Los <strong>tres últimos</strong> los pone el fabricante para numerar sus propias tarjetas.</p>
+<p class="foco">Los 3 primeros bytes son del <strong>fabricante</strong>; los 3 últimos, de la tarjeta.</p>
+<p>Los <strong>tres primeros bytes</strong> identifican al fabricante: es el <strong>OUI</strong> (<em>Organizationally Unique Identifier</em>), y lo reparte un organismo internacional para que no se repita.</p>
+<p>Los <strong>tres últimos</strong> los pone el fabricante para numerar sus propias tarjetas.</p>
 <p>Eso tiene una consecuencia práctica muy útil: mirando el principio de una MAC se puede saber de qué marca es el aparato. Si en la tabla del switch aparecen quince MAC que empiezan igual, lo más probable es que sean quince equipos del mismo pedido.</p>
 
 <div class="diapos" aria-label="Dónde se ve la MAC, en foto">
@@ -74,6 +79,7 @@
 </div>
 
 <h3>Practica: ¿es una MAC de verdad?</h3>
+<p class="foco">Una MAC tiene <strong>6 grupos</strong> y solo letras de la A a la F.</p>
 <p>Para saberlo, haz siempre estas <strong>dos comprobaciones</strong>, en este orden:</p>
 <ol>
 <li><strong>Cuenta los grupos.</strong> Tienen que ser <strong>6</strong>, ni 5 ni 7.</li>
@@ -123,6 +129,7 @@
 <p>Ahora tú. Haz las dos comprobaciones con cada una y escribe <strong>sí</strong> o <strong>no</strong>.</p>
 <div data-actividad="practica-mac"></div>
 <h2>Verla en tu equipo</h2>
+<p class="foco">Tu MAC se ve en <strong>cmd</strong> con una orden.</p>
 <p>La MAC se ve escribiendo una orden en la <strong>terminal</strong> de Windows: el <em>Símbolo del sistema</em>, que se abre con el nombre corto <code>cmd</code>. Cuatro pasos:</p>
 <div class="diapos" aria-label="Abrir la terminal y escribir ipconfig /all en cuatro pasos">
 <div class="diapo">
@@ -195,6 +202,7 @@ Configuración IP de Windows
 </div>
 
 <h2>MAC frente a IP</h2>
+<p class="foco">La MAC es del <strong>aparato</strong>; la IP, del <strong>sitio</strong> en la red.</p>
 <p>Las dos son direcciones y hacen falta las dos. La diferencia está en quién las pone y para qué sirven.</p>
 <table>
 <tr><th></th><th>Dirección MAC</th><th>Dirección IP</th></tr>
@@ -222,10 +230,12 @@ Configuración IP de Windows
 <p>Y cuando un paquete viaja lejos, pasando por routers, las dos direcciones se comportan distinto. Mira la animación: te ayuda con la <strong>pregunta 12</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="mac-ip-saltos" aria-label="Un paquete cruza dos routers: la IP no cambia y la MAC sí"></div>
 <div class="salida">
-<p><strong>La comparación que funciona:</strong> la MAC es como el <strong>número de bastidor</strong> de un coche —va grabado, no cambia nunca y es único—; la IP es como la <strong>plaza de aparcamiento</strong> que ocupa hoy: dice dónde está, sirve para encontrarlo, y mañana puede ser otra. Para llevarle algo al coche necesitas saber en qué plaza está (IP); para saber que <em>ese</em> coche es el suyo, el bastidor (MAC).</p>
+<p><strong>La comparación que funciona:</strong> la MAC es como el <strong>número de bastidor</strong> de un coche —va grabado, no cambia nunca y es único—; la IP es como la <strong>plaza de aparcamiento</strong> que ocupa hoy: dice dónde está, sirve para encontrarlo, y mañana puede ser otra.</p>
+<p>Para llevarle algo al coche necesitas saber en qué plaza está (IP); para saber que <em>ese</em> coche es el suyo, el bastidor (MAC).</p>
 </div>
 
 <h3>Un matiz honesto sobre la unicidad</h3>
+<p class="foco">La MAC se puede cambiar por software, aunque se dice que es única.</p>
 <p>Se dice —y en el examen vale— que la MAC es única e irrepetible en el mundo. En la práctica hay dos excepciones que conviene que sepas:</p>
 <ul>
 <li>La MAC se puede <strong>cambiar por software</strong> (<em>MAC spoofing</em>). No se reescribe la tarjeta, pero el sistema puede anunciar otra.</li>

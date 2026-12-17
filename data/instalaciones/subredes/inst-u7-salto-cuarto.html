@@ -12,6 +12,7 @@
 </div>
 
 <h2>Cuando el salto cae en el 4º número</h2>
+<p class="foco">Más de 8 bits: el salto cae en el <strong>4º</strong> número.</p>
 <p>Si cojo <strong>más de 8 bits</strong>, el 3º número de la máscara es 255 y el último bit cogido está en el <strong>4º número</strong>. Entonces el salto cae en el 4º: las subredes son pequeñas, como las de la clase C.</p>
 <ul>
 <li>Ejemplo: 180.1.0.0 y 60 equipos. 62 direcciones → 64 → cojo <strong>10 bits</strong>: máscara <span translate="no">255.255.255.192</span>, <strong>salto 64 en el 4º número</strong>.</li>
@@ -32,6 +33,7 @@
 </table>
 
 <h2>¿En qué número cae? Mira la máscara</h2>
+<p class="foco">3º de la máscara distinto de 255: salto en el 3º. Si es 255: en el 4º.</p>
 <ul>
 <li>Si el 3º número de la máscara <strong>no es 255</strong> (y el 4º es 0): el salto cae en el <strong>3º</strong>. Ejemplo: 255.255.252.0 → salto 4 en el 3º.</li>
 <li>Si el 3º es <strong>255</strong>: el salto cae en el <strong>4º</strong>. Ejemplo: 255.255.255.192 → salto 64 en el 4º.</li>

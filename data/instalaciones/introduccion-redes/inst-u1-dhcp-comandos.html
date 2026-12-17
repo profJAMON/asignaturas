@@ -11,6 +11,7 @@
 </div>
 
 <h2>IPv6: por qué hizo falta otro protocolo</h2>
+<p class="foco">IPv4 se quedó sin direcciones. <strong>IPv6</strong> tiene 128 bits.</p>
 <p>IPv4 tiene 32 bits, o sea unos <strong>4.300 millones</strong> de direcciones. Cuando se diseñó, en los años setenta, parecían infinitas. Hoy hay más móviles que personas, y además se desperdician muchísimas al partir redes en subredes. Se acabaron.</p>
 <p>La solución es <strong>IPv6</strong>, que usa <strong>128 bits</strong> en lugar de 32. La diferencia no es «cuatro veces más»: es una barbaridad más.</p>
 <table>
@@ -25,6 +26,7 @@
 <div class="nota">Un <strong>octeto</strong> son 8 bits y se escribe en decimal (0–255). Un <strong>hexteto</strong> son 16 bits y se escribe con 4 dígitos hexadecimales. Y recuerda de la sesión de la MAC: cada dígito hexadecimal vale 4 bits. 4 dígitos × 4 bits = 16 bits. Cuadra.</div>
 
 <h3>Las tres reglas para acortar una IPv6</h3>
+<p class="foco">Tres reglas para acortar una IPv6, siempre en orden.</p>
 <p>Escribir 32 dígitos hexadecimales es inviable, así que hay tres reglas para acortarla. Se aplican en este orden, cada una sobre lo que dejó la anterior. Lo <del>tachado</del> es lo que se quita; lo que está en <ins>azul</ins>, cómo queda.</p>
 <div class="ipv6-reglas">
 <p class="ipv6-dir" translate="no">2035:0001:2FC5:0000:0000:087C:0000:0001</p>
@@ -55,6 +57,7 @@
 <div data-actividad="practica-ipv6"></div>
 
 <h2>DHCP: quién reparte las direcciones</h2>
+<p class="foco">El <strong>DHCP</strong> reparte las IP solo.</p>
 <p>Las IP se pueden poner de dos maneras:</p>
 <ul>
 <li><strong>Estática:</strong> la escribes tú a mano en el equipo. Se usa en servidores, impresoras, cámaras y routers: todo lo que tiene que estar siempre en el mismo sitio.</li>
@@ -71,13 +74,15 @@
 <p>Mira la animación: te ayuda con la <strong>pregunta 8 y la 9</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="dhcp" aria-label="Cómo consigue un equipo su IP por DHCP, y qué pasa si nadie contesta"></div>
 <p>La dirección se cede durante un tiempo (el <em>lease</em>); al caducar se renueva. Por eso a veces la IP de un portátil cambia de un día para otro.</p>
-<p>Funciona como la <strong>recepción de un hotel</strong>. Llegas y el recepcionista te da la llave de una habitación libre; la usas mientras dura tu estancia; al irte, la llave vuelve al tablero para el siguiente. El recepcionista es el <strong>servidor DHCP</strong>, la llave es la <strong>IP</strong> y la estancia es el <strong>lease</strong>.</p>
+<p>Funciona como la <strong>recepción de un hotel</strong>. Llegas y el recepcionista te da la llave de una habitación libre; la usas mientras dura tu estancia; al irte, la llave vuelve al tablero para el siguiente.</p>
+<p>El recepcionista es el <strong>servidor DHCP</strong>, la llave es la <strong>IP</strong> y la estancia es el <strong>lease</strong>.</p>
 <figure class="captura">
 <img src="data/instalaciones/introduccion-redes/img/u1/dhcp-hotel.webp" width="900" height="506" alt="La recepción de un hotel: una recepcionista entrega una llave luminosa a un cliente con maleta; detrás de ella, un tablero con llaves colgadas y algunos ganchos vacíos; tres personas más esperan en la cola" loading="lazy">
 <figcaption>Cada equipo que llega a la red pide su llave (su IP) al DHCP.</figcaption>
 </figure>
 
 <h3>¿Y si nadie contesta?</h3>
+<p class="foco">Una IP que empieza por <strong>169.254</strong> = nadie te ha dado IP.</p>
 <p>Si el equipo pide IP y ningún DHCP le contesta, Windows no se queda sin nada: <strong>se pone él solo una IP que empieza por 169.254</strong>. Con esa IP no llega ni al router. Pasa cuando el cable está mal, cuando el switch no va o cuando el DHCP del router está apagado.</p>
 <p>Así se ve, más o menos, en <code>ipconfig</code> (este comando lo verás un poco más abajo):</p>
 <pre><code>Adaptador de Ethernet:
@@ -96,6 +101,7 @@
 <div class="nota">Una IP 169.254 <strong>nunca</strong> es culpa del navegador: el fallo está antes, en la red. Cambiar de navegador o reiniciarlo no sirve de nada.</div>
 
 <h2>Quién reparte las direcciones en el mundo</h2>
+<p class="foco">Las IP públicas se reparten de arriba abajo.</p>
 <p>Dentro de tu red te organizas tú. Pero las direcciones <strong>públicas</strong> no puede elegirlas cualquiera, o dos sitios distintos tendrían la misma y sería imposible encontrarlos. Por eso se reparten de arriba abajo, y cada uno solo puede repartir lo que le han dado.</p>
 <p>Funciona como los <strong>números de teléfono</strong>. Un organismo mundial reparte los prefijos por países (a España le tocó el +34), dentro de cada país se reparten por zonas y, al final, tu compañía te da tu número. Nadie tiene el mismo que tú.</p>
 <table>
@@ -140,6 +146,7 @@
 <div class="nota">Internet <strong>no tiene un dueño</strong> ni nadie que lo mande todo. Pero hay unas pocas cosas, como las direcciones IP y los nombres de dominio, que <strong>sí</strong> hay que coordinar en todo el planeta para que no se repitan. De eso se ocupan la IANA y los RIR.</div>
 
 <h2>Los comandos que vas a usar siempre</h2>
+<p class="foco">Los comandos de red se escriben en <strong>cmd</strong>: ipconfig, ping, tracert…</p>
 <p>Estas herramientas vienen con el sistema operativo y se usan desde la línea de comandos. En Windows se abre con <strong>Inicio → escribir <code>cmd</code> → Enter</strong>.</p>
 <table>
 <tr><th>Comando</th><th>Para qué sirve</th></tr>
@@ -164,6 +171,7 @@
 <p><strong>Comprobación observable:</strong> tu IP y tu puerta de enlace empiezan por los mismos números, porque están en la misma red. En «DHCP habilitado» pone «Sí» si la IP te la dio un DHCP, y «No» si alguien la escribió a mano. Si tu IP empieza por 169.254, levanta la mano: tu ordenador no ha recibido dirección.</p>
 
 <h3>Cómo funciona ping</h3>
+<p class="foco"><strong>ping</strong> pregunta «¿estás ahí?» y espera la respuesta.</p>
 <p><code>ping</code> envía a la dirección indicada un paquete llamado <strong>solicitud de eco</strong>. Si el destino lo recibe, contesta con una <strong>respuesta de eco</strong>. Si esa respuesta vuelve, hay conectividad. Y de propina te dice cuánto ha tardado.</p>
 <pre><code>C:\&gt; ping 192.168.1.1
 

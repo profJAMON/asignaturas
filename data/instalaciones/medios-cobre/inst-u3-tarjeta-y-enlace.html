@@ -13,6 +13,7 @@
 
 
 <h2>El otro extremo del cable</h2>
+<p class="foco">En la otra punta del cable está la <strong>tarjeta de red</strong>.</p>
 <p>Mirad la escena. Hoy vamos por partes: la tarjeta, las luces y los cables.</p>
 <div class="escena" aria-label="Escena: un PC y un portátil conectados a un switch">
 <img src="data/instalaciones/medios-cobre/img/u3/tarjeta-switch.webp" width="900" height="506" alt="Una torre de ordenador abierta por un lado con una tarjeta de expansión pinchada en la placa; en la parte de atrás, un puerto de red con una luz verde y otra naranja; un latiguillo azul va a un switch pequeño de cinco puertos con luces verdes en los conectados; un portátil está conectado por cable al mismo switch" loading="lazy">
@@ -110,6 +111,7 @@
 <div class="lab" data-lab="piezas" data-figura="tarjeta" aria-label="Una tarjeta de red por dentro"></div>
 
 <h2>Las luces: lo primero que se mira</h2>
+<p class="foco">Antes de tocar nada, mira las <strong>luces</strong>.</p>
 <p>Junto al conector RJ-45, la tarjeta y cada puerto del switch llevan uno o dos <strong>LED testigo</strong>. Antes de tocar ningún menú, un técnico <strong>mira las luces</strong>.</p>
 <table>
 <tr><th>Luz</th><th>Qué indica</th><th>Si está apagada</th></tr>
@@ -127,7 +129,9 @@
 </div>
 
 <h2>Autonegociación</h2>
-<p>Al enchufar el cable, la tarjeta y el switch se «presentan» y acuerdan la <strong>velocidad</strong>. Es la <strong>autonegociación</strong>: van a lo mejor que admitan <strong>los dos</strong> (y el cable).</p>
+<p class="foco">Tarjeta y switch acuerdan la <strong>velocidad</strong> más alta que admiten los dos.</p>
+<p>Al enchufar el cable, la tarjeta y el switch se «presentan» y acuerdan la <strong>velocidad</strong>.</p>
+<p>Es la <strong>autonegociación</strong>: van a lo mejor que admitan <strong>los dos</strong> (y el cable).</p>
 <ul>
 <li>Tarjeta 10/100/1000 + switch 10/100 → <strong>100 Mbps</strong>.</li>
 <li>Tarjeta 10/100/1000 + switch gigabit + cable con un par mal → normalmente <strong>100 Mbps</strong>, porque a gigabit hacen falta los cuatro pares.</li>
@@ -142,6 +146,7 @@
 </div>
 
 <h2>Flujo de datos: simplex, semidúplex y dúplex</h2>
+<p class="foco"><strong>Simplex</strong>, un sentido. <strong>Semidúplex</strong>, por turnos. Dúplex, a la vez.</p>
 <p>El modo dúplex dice <strong>en qué sentido y cuándo</strong> pueden ir los datos por un enlace. Es un concepto general de cualquier comunicación, no solo de redes:</p>
 <p>Míralo en marcha: te ayuda con la <strong>pregunta 5</strong>.</p>
 <div class="anim" data-anim="flujo" aria-label="Simplex, semidúplex y dúplex, en marcha"></div>
@@ -167,6 +172,7 @@
 
 <h2>Verlo en Windows</h2>
 <h3>Administrador de dispositivos</h3>
+<p class="foco">Triángulo amarillo = falta el <strong>controlador</strong>.</p>
 <p>Botón derecho sobre Inicio → <strong>Administrador de dispositivos</strong> → <strong>Adaptadores de red</strong>. Ahí aparecen todas las tarjetas del equipo.</p>
 <ul>
 <li>Si una lleva un <strong>triángulo amarillo</strong>, le falta el <strong>controlador</strong> (<em>driver</em>) o no funciona bien. Se instala desde la web del fabricante de la tarjeta o de la placa.</li>
@@ -189,6 +195,7 @@
 </div>
 
 <h3>Velocidad a la que ha enlazado</h3>
+<p class="foco">Si en gigabit sale 100 Mbps, sospecha del cable.</p>
 <p>En <strong>Configuración → Red e Internet → Ethernet</strong> aparece la «velocidad de vínculo»: si es 1 Gbps o 100 Mbps. Si en un enlace gigabit sale 100 Mbps, sospecha de un par del cable.</p>
 <details><summary>Para saber más: Get-NetAdapter</summary>
 <p>En PowerShell, <code>Get-NetAdapter</code> saca una línea por tarjeta. La columna <strong>Status</strong> dice si hay enlace (<em>Up</em>) o no (<em>Disconnected</em>), y <strong>LinkSpeed</strong>, la velocidad a la que ha enlazado.</p>

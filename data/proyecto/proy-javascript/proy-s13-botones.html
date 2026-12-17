@@ -24,6 +24,7 @@
 </div>
 
 <h2>La receta de un botón</h2>
+<p class="foco">Buscar, esperar el clic y hacer: la receta de un botón.</p>
 <p>Casi todo lo que haremos con JavaScript sigue la misma receta de <strong>tres pasos</strong>:</p>
 <ol>
 <li><strong>Buscar</strong> en la página los elementos que vas a usar.</li>
@@ -33,6 +34,7 @@
 <p>Hoy la aprendes por partes: primero buscar y cambiar un texto; después, esperar al clic.</p>
 
 <h2>Buscar un elemento: querySelector</h2>
+<p class="foco"><strong>querySelector</strong> busca un elemento por su id.</p>
 <p>Para que JavaScript encuentre un elemento, le pones un <code>id</code> en el HTML:</p>
 <pre><code><span class='et'>&lt;p</span> <span class='at'>id</span>=<span class='ca'>"dato"</span><span class='et'>&gt;</span>BloqueCraft tiene 8 mobs.<span class='et'>&lt;/p&gt;</span></code></pre>
 <pre><code translate="no"><span class='kw'>let</span> dato = document.<span class='fn'>querySelector</span>(<span class='ca'>"#dato"</span>);</code></pre>
@@ -45,6 +47,7 @@
 <div class="nota">⚠️ En el HTML: <code>id="dato"</code>, <strong>sin</strong> almohadilla. En JavaScript: <code>"#dato"</code>, <strong>con</strong> almohadilla. Es el mismo lío que con el punto de las clases.</div>
 
 <h2>Cambiar un texto: textContent</h2>
+<p class="foco"><strong>textContent</strong> cambia el texto de dentro.</p>
 <p><code>textContent</code> es <strong>el texto que hay dentro</strong> de un elemento. Si le das un valor con <code>=</code>, lo sustituye:</p>
 <div class="probador" aria-label="textContent">
 <textarea data-lengua="html">
@@ -79,6 +82,7 @@ dato.textContent = "El creeper es el mob más peligroso.";
 <p>Si lo has hecho bien: en VS Code el <code>&lt;h1&gt;</code> dice "Mi página", pero en Chrome dice "Mi página con JavaScript".</p>
 
 <h2>Esperar al clic: addEventListener</h2>
+<p class="foco"><strong>addEventListener</strong> espera al clic.</p>
 <p>Ahora el cambio no se hace al cargar la página, sino <strong>al pulsar un botón</strong>. Esta es la receta completa:</p>
 <div class="probador" aria-label="La receta de un botón" data-alto="90">
 <textarea data-lengua="html">
@@ -147,6 +151,7 @@ boton.addEventListener("click", function () {
 <p>Si lo has hecho bien: después de pulsar, el botón dice "Abierto".</p>
 
 <h2>El error más común</h2>
+<p class="foco">«Cannot read properties of <strong>null</strong>»: el id no coincide.</p>
 <p>Si en la consola sale esto:</p>
 <pre><code translate="no">Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')</code></pre>
 <p>significa que <code>querySelector</code> <strong>no encontró nada</strong> (<code>null</code> quiere decir "nada"). Las causas:</p>

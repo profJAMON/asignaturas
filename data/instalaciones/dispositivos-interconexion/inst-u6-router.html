@@ -12,6 +12,7 @@
 </div>
 
 <h2>Dos departamentos, dos redes</h2>
+<p class="foco">Dos departamentos, dos redes: hace falta un router.</p>
 <p>Una pequeña empresa tiene dos departamentos: <strong>Contabilidad</strong> y el <strong>Taller</strong>. Cada uno tiene su switch y su red: Contabilidad usa las direcciones <span translate="no">192.168.1.x</span> y el Taller, las <span translate="no">192.168.2.x</span>. Así un problema en el Taller (un broadcast, un ordenador infectado) no llega a Contabilidad.</p>
 <div class="escena" aria-label="Escena: dos departamentos y un router">
 <img src="data/instalaciones/dispositivos-interconexion/img/u6/dos-departamentos.webp" width="900" height="508" alt="Dos salas separadas por una pared. A la izquierda, una oficina con tres mesas con ordenador, papeles y una calculadora, y un hombre con traje leyendo un papel. A la derecha, un taller con herramientas colgadas en la pared, un banco de trabajo, dos ordenadores y un mecánico. Cada sala tiene una cajita con luces a la que van los cables de sus ordenadores. Encima de la pared, un aparato con dos antenas une las dos cajitas, y de él baja un cable hasta la calle." loading="lazy">
@@ -31,7 +32,10 @@
 </div>
 
 <h2>Qué es un router</h2>
-<p>El <strong>router</strong> (en castellano, <strong>encaminador</strong> o enrutador) <strong>une redes distintas</strong> y lleva los paquetes de una a otra. Trabaja en la <strong>capa 3</strong>: lee la <strong>IP de destino</strong> y decide por qué boca lo saca. A eso se le llama <strong>encaminar</strong>.</p>
+<p class="foco">El <strong>router</strong> une redes distintas. Trabaja en la capa 3: lee la <strong>IP</strong>.</p>
+<p>El <strong>router</strong> (en castellano, <strong>encaminador</strong> o enrutador) <strong>une redes distintas</strong> y lleva los paquetes de una a otra.</p>
+<p>Trabaja en la <strong>capa 3</strong>: lee la <strong>IP de destino</strong> y decide por qué boca lo saca.</p>
+<p>A eso se le llama <strong>encaminar</strong>.</p>
 <ul>
 <li>Cada boca del router está en <strong>una red distinta</strong>, con una IP de esa red.</li>
 <li>Para decidir, mira su <strong>tabla de rutas</strong>: qué red hay detrás de cada boca.</li>
@@ -48,6 +52,7 @@
 <p>En resumen: <strong>el switch crea una red</strong> (une los equipos de un sitio) y <strong>el router une redes</strong> (las de los departamentos, o la tuya con Internet).</p>
 
 <h2>La puerta de enlace</h2>
+<p class="foco">Para salir de tu red, el paquete va a la <strong>puerta de enlace</strong>.</p>
 <div class="diapos" aria-label="Cómo decide tu PC si usa la puerta de enlace">
 <div class="diapo">
 <svg viewBox="0 0 360 170" role="img" aria-label="Tu PC, con la IP 192.168.1.10, va a enviar algo y mira la IP de destino"><rect x="20" y="70" width="60" height="36" rx="4" class="d-caja-on"/><text x="50" y="93" text-anchor="middle" class="d-a d-peq">tu PC</text><text x="50" y="124" text-anchor="middle" class="d-d d-peq">192.168.1.10</text><text x="230" y="60" text-anchor="middle" class="d-c">¿para 192.168.1.11</text><text x="230" y="84" text-anchor="middle" class="d-c">o para 192.168.2.20?</text></svg>
@@ -83,6 +88,7 @@
 <p><strong>Comprobación observable:</strong> los tres ping responden con «Respuesta desde…».</p>
 
 <h2>El router de casa, por dentro</h2>
+<p class="foco">El router de casa lleva router, switch y punto de acceso en una caja.</p>
 <p>El aparato que la operadora te pone en casa se llama router, pero lleva <strong>varios aparatos en una caja</strong>:</p>
 <ul>
 <li>Un <strong>router</strong>: une tu red de casa con la de la operadora (Internet).</li>
@@ -102,6 +108,7 @@
 <div class="lab" data-lab="piezas" data-figura="router-casa" aria-label="El router de casa por fuera"></div>
 
 <h2>Router y switch, lado a lado</h2>
+<p class="foco">El switch crea una red; el router une redes.</p>
 <table>
 <tr><th></th><th>Switch</th><th>Router</th></tr>
 <tr><td>Para qué</td><td>Crea una red: une los equipos de un sitio.</td><td>Une redes distintas, también con Internet.</td></tr>

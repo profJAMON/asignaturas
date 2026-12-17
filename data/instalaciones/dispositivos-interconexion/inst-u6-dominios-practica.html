@@ -12,6 +12,7 @@
 </div>
 
 <h2>El método, en una tarjeta</h2>
+<p class="foco">El método entero, en una tarjeta.</p>
 <div class="nota">
 <p><strong>Colisión:</strong> cada cable que sale de una boca de un switch o de un router es un dominio (también los cables entre aparatos). Todo lo que cuelga de un hub, con su cable de subida, es uno solo.</p>
 <p><strong>Difusión:</strong> las bocas del router que se usan. Sin router, 1.</p>
@@ -23,21 +24,26 @@
 </div>
 
 <h2>Los cuatro errores de siempre</h2>
+<p class="foco">Cuatro errores que se repiten en el examen.</p>
 <p>Son los que más se repiten en el examen. Mira cada red, cuéntala y después pulsa «Ver la solución».</p>
 
 <h3>Error 1: olvidar el cable entre aparatos</h3>
+<p class="foco">El cable <strong>entre aparatos</strong> también cuenta.</p>
 <p>El cable que une dos switches, o un switch con el router, también es un dominio de colisión.</p>
 <div class="lab" data-lab="red" data-red="S(P,P,S(P,P))" data-solucion aria-label="Dos switches unidos, con dos ordenadores cada uno"></div>
 
 <h3>Error 2: contar uno a uno los ordenadores de un hub</h3>
+<p class="foco">Todo lo de un hub es <strong>un solo</strong> dominio de colisión.</p>
 <p>Los ordenadores de un hub comparten el mismo camino: todos juntos son un solo dominio de colisión, por muchos que haya.</p>
 <div class="lab" data-lab="red" data-red="S(P,H(P,P,P,P))" data-solucion aria-label="Un switch con un ordenador y un hub con cuatro"></div>
 
 <h3>Error 3: pensar que el switch separa la difusión</h3>
+<p class="foco">Sin router, un solo dominio de difusión.</p>
 <p>Por muchos switches que tenga una red, si no hay router, es <strong>un solo</strong> dominio de difusión.</p>
 <div class="lab" data-lab="red" data-red="S(S(P,P),S(P,P),S(P,P))" data-solucion aria-label="Un switch principal con tres switches, cada uno con dos ordenadores"></div>
 
 <h3>Error 4: contar el router como un dominio de difusión más</h3>
+<p class="foco">Cuentan las <strong>bocas usadas</strong> del router, no el router.</p>
 <p>El router no es un dominio: lo que cuenta son <strong>sus bocas usadas</strong>. Un router con tres bocas usadas hace 3 dominios de difusión, no 4.</p>
 <div class="lab" data-lab="red" data-red="R(S(P,P),S(P,P),H(P,P))" data-solucion aria-label="Un router con tres bocas: dos switches y un hub"></div>
 
@@ -59,7 +65,8 @@
 <h2>Preguntas de la sesión</h2>
 <div class="papel">
 <p class="papel__titulo">Sesión 7 · Preguntas obligatorias — a mano, en el cuaderno</p>
-<p><strong>(V/F)</strong>: escribe V o F. Si es falsa, cópiala corregida para que diga la verdad. En las redes 1 a 6 (debajo de las preguntas), dibuja la red en el cuaderno. Rodea <strong>con un color cada dominio de colisión</strong> y <strong>con otro color cada dominio de difusión</strong>, y escribe cuántos hay de cada tipo.</p>
+<p><strong>(V/F)</strong>: escribe V o F. Si es falsa, cópiala corregida para que diga la verdad. En las redes 1 a 6 (debajo de las preguntas), dibuja la red en el cuaderno.</p>
+<p>Rodea <strong>con un color cada dominio de colisión</strong> y <strong>con otro color cada dominio de difusión</strong>, y escribe cuántos hay de cada tipo.</p>
 <ol>
 <li>(V/F) El cable que une un switch con un router no cuenta como dominio de colisión.</li>
 <li>¿Por qué los ordenadores de un hub cuentan como un solo dominio de colisión?</li>

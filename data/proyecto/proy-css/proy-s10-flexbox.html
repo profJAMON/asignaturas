@@ -33,10 +33,12 @@
 </div>
 
 <h2>El problema: todo va uno debajo de otro</h2>
+<p class="foco">Sin más, cada caja va debajo de la anterior.</p>
 <p>Los títulos, los párrafos y los <code>&lt;div&gt;</code> ocupan <strong>todo el ancho</strong> y se colocan <strong>uno debajo de otro</strong>. En la <a href="tema.html?id=proy-s09b-hover">sesión 9b</a>, las dos tarjetas del club salían en columna aunque cabían en fila.</p>
 <p><strong>Flexbox</strong> sirve para poner varias cajas <strong>en fila</strong> y decidir cómo se reparte el espacio.</p>
 
 <h2>display: flex</h2>
+<p class="foco"><strong>display: flex</strong> va en el <strong>contenedor</strong>.</p>
 <p>La idea más importante: <code>display: flex</code> se pone en la caja <strong>que contiene</strong> a las demás (el <strong>contenedor</strong>), no en las cajas que quieres mover.</p>
 <div class="probador" aria-label="display: flex">
 <textarea data-lengua="html">
@@ -99,6 +101,7 @@ body {
 <p>Si lo has hecho bien: haces la ventana de Chrome muy estrecha y las frutas bajan a otra línea sin salirse de la pantalla.</p>
 
 <h2>Repartir el espacio</h2>
+<p class="foco">justify-content reparte el espacio; gap separa.</p>
 <p>Estas dos propiedades también van en el <strong>contenedor</strong>:</p>
 <table>
 <thead><tr><th>Propiedad</th><th>Valor</th><th>Qué hace</th></tr></thead>
@@ -152,6 +155,7 @@ body {
 </div>
 
 <h3>Juego: Flexbox Froggy</h3>
+<p class="foco">Un juego para practicar Flexbox.</p>
 <p>Un juego para practicar lo de hoy: tienes que llevar cada rana a su hoja escribiendo CSS de Flexbox. Está en castellano.</p>
 <ol>
 <li>Abre <a href="https://flexboxfroggy.com/#es" target="_blank" rel="noopener">flexboxfroggy.com</a>. Si sale en inglés, elige <strong>Español</strong> en el menú de idiomas de arriba a la derecha.</li>

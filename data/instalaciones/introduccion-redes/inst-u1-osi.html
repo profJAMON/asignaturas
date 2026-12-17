@@ -11,17 +11,22 @@
 </div>
 
 <h2>Protocolos: quién pone las normas</h2>
+<p class="foco">Un trabajo enorme, partido en <strong>capas</strong>: cada una hace solo lo suyo.</p>
 <p>Ya sabes qué es un protocolo: un conjunto de normas que permite a dos entidades intercambiar información. En una red no hay <em>un</em> protocolo, hay <strong>muchos trabajando a la vez</strong>, cada uno ocupándose de una parte del problema.</p>
 <p>Y eso es exactamente lo que se necesita, porque el problema es gordo. Piensa en todo lo que tiene que pasar para que veas una página web: hay que convertir la petición en señales eléctricas, meterlas en el cable correcto, encontrar al destinatario entre millones de equipos, asegurarse de que llega todo y en orden, descifrarlo y dibujarlo en la pantalla. Meter todo eso en un solo protocolo sería inmanejable.</p>
-<p>La solución fue <strong>partir el trabajo en capas</strong>, y que cada capa se ocupe solo de lo suyo y confíe en la de abajo. El modelo que describe ese reparto es el <strong>modelo OSI</strong>.</p>
+<p>La solución fue partir el trabajo en capas, y que cada capa confíe en la de abajo. El modelo que describe ese reparto es el <strong>modelo OSI</strong>.</p>
 
 <h2>El modelo OSI</h2>
-<p>OSI es un modelo estándar que divide las funciones de la comunicación en <strong>siete capas</strong>. Cada capa habla con la de arriba y con la de abajo, y en cada una actúan sus protocolos.</p>
+<p class="foco">OSI parte la comunicación en <strong>7 capas</strong>.</p>
+<p>Es un modelo estándar. Cada capa habla con la de arriba y con la de abajo, y en cada una actúan sus protocolos.</p>
 
 <h3>Cómo funciona</h3>
+<p class="foco">El emisor <strong>baja</strong> de la capa 7 a la&nbsp;1. El receptor <strong>sube</strong> de la&nbsp;1 a la&nbsp;7.</p>
+<div class="junto">
+<div>
 <p>Cuando el emisor quiere transmitir algo, empieza en la capa más alta (Aplicación) y <strong>va bajando</strong>. En cada capa se le añade a la información una etiqueta con los datos que esa capa necesita. Al llegar a la capa 1 se produce el enlace físico y todo eso sale por el cable.</p>
 <p>En el receptor ocurre lo contrario: la información entra por la capa 1 y <strong>va subiendo</strong>, y cada capa quita su propia etiqueta y hace su comprobación. Cuando llega arriba, el receptor tiene el mensaje original, limpio.</p>
-
+</div>
 <div class="salida">
 <svg viewBox="0 0 560 380" width="100%" role="img" aria-label="Las siete capas del modelo OSI: el emisor baja de la capa 7 a la 1 y el receptor sube de la 1 a la 7" style="max-width:100%;height:auto;font-family:monospace;">
   <text x="110" y="18" text-anchor="middle" fill="#4fc1ff" font-size="13">EMISOR</text>
@@ -80,6 +85,7 @@
   <text x="280" y="350" text-anchor="middle" fill="#858585" font-size="11" font-family="monospace">el cable, la fibra o las ondas</text>
 </svg>
 </div>
+</div>
 <p>Míralo en marcha: un mensaje sale de la capa 7 del ordenador A y llega a la capa 7 del ordenador B. Te ayuda con la <strong>pregunta 3</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="osi-viaje" aria-label="Un mensaje viaja de la capa 7 de un ordenador a la capa 7 del otro"></div>
 <div class="nota">Este ir bajando añadiendo etiquetas se llama <strong>encapsulación</strong>, y funciona como los sobres de una carta: metes la carta en un sobre, ese sobre en otro más grande con otra dirección, y así. El receptor va abriendo sobres en orden inverso hasta llegar a la carta. Ninguna capa necesita saber qué hay dentro del sobre de la capa de arriba.</div>
@@ -112,6 +118,7 @@
 </div>
 
 <h3>Qué hace cada capa</h3>
+<p class="foco">De arriba abajo: Aplicación, Presentación, Sesión, Transporte, Red, Enlace de datos y Física.</p>
 <table>
 <tr><th>Capa</th><th>De qué se ocupa</th><th>Protocolos y ejemplos</th></tr>
 <tr><td><strong>7 · Aplicación</strong></td><td>Es la que toca el usuario: el programa que pide o entrega la información.</td><td>HTTP / HTTPS (web), SMTP (enviar correo), POP3 e IMAP (recibir correo), FTP / FTPS (archivos)</td></tr>
@@ -125,6 +132,7 @@
 <div class="nota">La capa 3 se llama <strong>Red</strong>, no «IP». IP es el protocolo <em>más importante</em> de esa capa, pero no es su nombre. Lo mismo con la 2: se llama <strong>Enlace de datos</strong>, y Ethernet es uno de sus protocolos. Confundir la capa con su protocolo estrella es un fallo típico y lo pregunto.</div>
 
 <h3>TCP y UDP: entregar bien o entregar rápido</h3>
+<p class="foco"><strong>TCP</strong> entrega todo y en orden. <strong>UDP</strong> va rápido aunque se pierda algo.</p>
 <table>
 <tr><th></th><th>TCP</th><th>UDP</th></tr>
 <tr><td><strong>Conexión previa</strong></td><td>Sí, se saludan antes</td><td>No, se envía y ya</td></tr>
@@ -140,15 +148,19 @@
 
 <p>Ahora tócalo: elige una capa, un protocolo o un aparato y mira dónde está. Con «Ponte a prueba» te salen al azar. Te ayuda con la <strong>pregunta 6</strong>.</p>
 <div class="lab" data-lab="capas-osi" aria-label="Las siete capas, protocolo a protocolo"></div>
-<p>En la capa 7, <strong>HTTP</strong> y <strong>HTTPS</strong> hacen lo mismo: pedir y entregar páginas web. La diferencia es la <strong>S</strong>, de «seguro»: con HTTPS, lo que mandas viaja <strong>cifrado</strong>. Míralo: te ayuda con la <strong>pregunta 10</strong>.</p>
+<p>En la capa 7, <strong>HTTP</strong> y <strong>HTTPS</strong> hacen lo mismo: pedir y entregar páginas web.</p>
+<p>La diferencia es la S, de «seguro»: con HTTPS, lo que mandas viaja <strong>cifrado</strong>.</p>
+<p>Míralo: te ayuda con la <strong>pregunta 10</strong>.</p>
 <div class="anim" data-anim="https-cifrado" aria-label="http y https: lo que ve quien escucha"></div>
 <h3>ARP: la bisagra entre la capa 3 y la 2</h3>
+<p class="foco">ARP pregunta «¿quién tiene esta IP?» y le contestan con su <strong>MAC</strong>.</p>
 <p>Un protocolo pequeño que conviene conocer ya, porque explica por qué hacen falta dos direcciones. Cuando tu equipo quiere hablar con la IP 192.168.1.50 de su misma red, necesita saber <strong>a qué tarjeta física</strong> corresponde esa IP. ARP es quien lo pregunta: «¿quién tiene la 192.168.1.50?». El equipo que la tiene contesta con su dirección MAC, y ya se le puede enviar la trama.</p>
 <p>Mira la animación: te ayuda con la <strong>pregunta 13</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="arp" aria-label="ARP: preguntar a todos quién tiene una IP"></div>
 <p>De las dos direcciones —MAC e IP— van las dos próximas sesiones.</p>
 
 <h2>Y en la realidad: el modelo TCP/IP</h2>
+<p class="foco">Internet funciona con <strong>TCP/IP</strong>: 4 capas en vez de 7.</p>
 <p>OSI es el modelo de referencia: sirve para estudiar, para ordenar las ideas y para localizar averías. Pero <strong>Internet no se construyó sobre OSI</strong>, se construyó sobre otro modelo de cuatro capas llamado <strong>TCP/IP</strong>, que hace lo mismo agrupando algunas capas.</p>
 <table>
 <tr><th>TCP/IP (el real)</th><th>Equivale a OSI</th><th>Protocolos</th></tr>
