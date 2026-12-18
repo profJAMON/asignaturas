@@ -5244,7 +5244,7 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
 .anim__secuencia text { font-family: var(--font-body); }
 .anim__secuencia .sq-vida { stroke: var(--iso-trazo); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.6; }
 .anim__secuencia .sq-caja { fill: var(--iso-cara-sup); stroke: var(--iso-trazo); stroke-width: 1.4; }
-.anim__secuencia .sq-nombre { fill: var(--iso-texto); font-weight: 700; font-size: 14px; }
+.anim__secuencia .sq-nombre { fill: var(--iso-texto); font-weight: 700; font-size: 19px; }
 .anim__secuencia .sq-flecha { stroke: var(--sq); stroke-width: 2.5; fill: none; }
 .anim__secuencia .sq-punta { fill: var(--sq); }
 .anim__secuencia .sq-msg { fill: var(--iso-texto); font-size: 13px; font-weight: 600; }
@@ -6186,6 +6186,36 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
 @media (min-width: 640px) { .sim__dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .sim__ajustes, .sim__vista { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
 .sim__vista { border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem; }
+/* Coloca el puesto (Inst. UT2 S6, 18/12/2026): dibujo con capas de Canva.
+   Colores iguales en los dos temas (la escena es siempre de noche, como la
+   ilustración de la sesión). */
+:root, :root[data-tema="claro"] {
+  --puesto-pared: #1b2140; --puesto-suelo: #2a2f4f; --puesto-zocalo: #30375e;
+  --puesto-pie: #3a3f4a; --puesto-luz: #ffd23f; --puesto-vista: #5fd4ff;
+  --puesto-mal: #ff4d6d; --puesto-bien: #3ddc84; --puesto-texto: #ffffff; --puesto-pastilla: #0d1128;
+}
+.pu-svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.pu-svg .pu-pared { fill: var(--puesto-pared); }
+.pu-svg .pu-suelo { fill: var(--puesto-suelo); }
+.pu-svg .pu-zocalo { fill: var(--puesto-zocalo); }
+.pu-svg .pu-pie { fill: var(--puesto-pie); }
+.pu-svg .pu-luz { fill: var(--puesto-luz); opacity: 0.4; }
+.pu-svg .pu-luz--suave { opacity: 0.2; }
+.pu-svg .pu-destello { fill: var(--puesto-luz); opacity: 0.75; }
+.pu-svg .pu-vista { stroke: var(--puesto-vista); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.pu-svg .pu-cm rect { fill: var(--puesto-pastilla); stroke: var(--puesto-vista); stroke-width: 1.5; }
+.pu-svg .pu-cm text { fill: var(--puesto-texto); font-weight: 700; font-size: 19px; }
+.pu-svg .pu-marca__aro { fill: none; stroke: var(--puesto-mal); stroke-width: 3; }
+.pu-svg .pu-marca__punto { fill: var(--puesto-mal); }
+.pu-svg .pu-marca text { fill: var(--puesto-texto); font-weight: 700; font-size: 22px; paint-order: stroke; stroke: var(--puesto-mal); stroke-width: 6px; stroke-linejoin: round; }
+.pu-svg .pu-ok rect { fill: var(--puesto-bien); }
+.pu-svg .pu-ok text { fill: var(--puesto-pastilla); font-weight: 700; font-size: 24px; }
+.sim__vista:has(> .pu-svg) { padding: 0; border: 0; }
+@media (max-width: 640px) { .pu-svg .pu-marca text { font-size: 34px; stroke-width: 8px; } .pu-svg .pu-ok text { font-size: 30px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pu-svg .pu-marca__aro { transform-box: fill-box; transform-origin: center; animation: pu-late 1.4s ease-in-out infinite; }
+  @keyframes pu-late { 50% { transform: scale(1.35); opacity: 0.4; } }
+}
 .sim__perfil-cab { display: flex; align-items: center; gap: 0.6rem; }
 .sim__avatar { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; font-weight: 700; color: var(--accent); }
 .leccion .sim__bio { font-size: 0.9rem; }
