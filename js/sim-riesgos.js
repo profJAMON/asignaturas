@@ -17,8 +17,8 @@
                    que notarías con cada cosa mal colocada.
 
    Cada una va enlazada a una pregunta obligatoria («(Actividad 1)»).
-   Sin colores nuevos: el dibujo del puesto usa currentColor y las
-   variables que la ventana de la simulación ya redefine.
+   El dibujo del puesto (18/12/2026) usa imágenes de Canva recortadas
+   y las variables --puesto-* (iguales en los dos temas).
    ============================================================ */
 
 (function () {
@@ -322,35 +322,96 @@
   /* ============================================================
      S6 · Coloca el puesto
      ============================================================ */
-  const NS = 'http://www.w3.org/2000/svg';
+  /* Dibujo del puesto (18/12/2026, Carles: «se ve muy pobre»). Capas de
+     Canva recortadas (img/u2/puesto/*.webp: persona en 6 posturas, silla,
+     mesa, monitor, teclado, ventana y libros) colocadas en un SVG de 900×506
+     según los ajustes. Encima, en SVG: la luz de la ventana, la línea de la
+     vista con los centímetros y un punto rojo en cada parte del cuerpo que
+     molesta. Colores en variables --puesto-* (iguales en los dos temas). */
+  const RUTA_PUESTO = 'data/instalaciones/prevencion-riesgos/img/u2/puesto/';
+  /* Posturas: archivo, tamaño en px del recorte, cadera (apoyo en el asiento),
+     ojo, cuello, espalda, piernas y manos, en px del recorte. */
+  const POSTURA = {
+    'encorvado-bien':  { w: 411, h: 641, cadera: [10, 370], ojo: [280, 96], cuello: [225, 150], espalda: [45, 170], piernas: [320, 470], manos: [370, 240] },
+    'encorvado-alta':  { w: 399, h: 657, cadera: [20, 370], ojo: [270, 100], cuello: [215, 150], espalda: [45, 170], piernas: [330, 560], manos: [360, 245] },
+    'encorvado-baja':  { w: 669, h: 953, k: 0.27, cadera: [80, 636], ojo: [430, 190], cuello: [330, 215], espalda: [60, 300], piernas: [500, 520], manos: [640, 350] },
+    'recto-bien':      { w: 401, h: 693, cadera: [10, 430], ojo: [120, 66], cuello: [90, 130], espalda: [20, 300], piernas: [310, 560], manos: [330, 310] },
+    'recto-alta':      { w: 374, h: 691, cadera: [10, 430], ojo: [120, 64], cuello: [90, 128], espalda: [20, 300], piernas: [320, 600], manos: [330, 305] },
+    'recto-baja':      { w: 618, h: 1062, k: 0.27, cadera: [30, 710], ojo: [180, 130], cuello: [100, 220], espalda: [30, 450], piernas: [470, 600], manos: [590, 430] },
+  };
+  const K = 0.49;          // px del recorte → px del dibujo
+  const SUELO = 470, MESA = 290, BORDE = 440, CADERA_X = 300;
+  const ASIENTO = { bien: 343, alta: 300 };
+
   function dibujoPuesto(s) {
-    const silla = { baja: 136, bien: 118, alta: 102 }[s.silla];
-    const pies = s.silla === 'alta' ? silla + 30 : 160;
-    const rodilla = s.silla === 'baja' ? silla - 12 : silla;
-    const respaldo = s.respaldo ? 104 : 92;
-    const pant = { arriba: 22, bien: 50, abajo: 72 }[s.altura];
-    const px = 150 + s.distancia * 1.6;
-    const ojos = silla - 64;
-    const linea = (x1, y1, x2, y2, clase) => `<path d="M ${x1} ${y1} L ${x2} ${y2}" class="${clase || 'sim6-l'}"/>`;
+    const pos = POSTURA[`${s.respaldo ? 'recto' : 'encorvado'}-${s.silla}`];
+    const k = pos.k || K;
+    // con la silla muy baja, el asiento queda donde los pies tocan el suelo
+    const asiento = s.silla === 'baja' ? SUELO - (pos.h - pos.cadera[1]) * k : ASIENTO[s.silla];
+    const px = ([x, y]) => [CADERA_X + (x - pos.cadera[0]) * k, asiento + (y - pos.cadera[1]) * k];
+    const ojo = px(pos.ojo);
+    const img = (n, x, y, w, h, extra) => `<image href="${RUTA_PUESTO}${n}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"${extra || ''}/>`;
     let g = '';
-    g += linea(10, 162, 350, 162, 'sim6-t');
-    // silla
-    g += linea(96, silla - 52, 96, silla) + linea(90, silla, 146, silla) + linea(118, silla, 118, 160) + linea(98, 160, 138, 160);
-    // persona
-    g += `<circle cx="${respaldo + 14}" cy="${ojos + 2}" r="9" class="sim6-l"/>`;
-    g += linea(respaldo + 12, ojos + 11, 104, silla - 4) + linea(104, silla - 4, 156, rodilla) + linea(156, rodilla, 156, pies) + linea(156, pies, 172, pies);
-    // brazos y teclado
-    const tecX = s.teclado ? 176 : 160;
-    g += linea(respaldo + 10, ojos + 20, 112, silla - 22) + linea(112, silla - 22, tecX, 102);
-    g += linea(150, 104, 345, 104, 'sim6-t') + linea(335, 104, 335, 160, 'sim6-t');
-    g += `<rect x="${tecX}" y="99" width="30" height="5" rx="1" class="sim6-l"/>`;
-    // pantalla
-    g += linea(px + 4, 104, px + 4, pant + 42) + `<rect x="${px}" y="${pant}" width="8" height="42" rx="1" class="sim6-a"/>`;
+    // pared y suelo
+    g += `<rect width="900" height="${SUELO}" class="pu-pared"/><rect y="${SUELO}" width="900" height="36" class="pu-suelo"/><rect y="${SUELO - 10}" width="900" height="10" class="pu-zocalo"/>`;
     // ventana
-    if (s.ventana === 'detras-pantalla') g += `<rect x="${Math.min(px + 24, 330)}" y="16" width="14" height="70" class="sim6-v"/>`;
-    if (s.ventana === 'detras-ti') g += `<rect x="20" y="16" width="14" height="70" class="sim6-v"/>`;
-    return `<svg viewBox="0 0 360 170" role="img" aria-hidden="true" focusable="false">
-<style>.sim6-l{fill:none;stroke:currentColor;stroke-width:2}.sim6-t{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.45}.sim6-a{fill:none;stroke:var(--accent);stroke-width:2.5}.sim6-v{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3}</style>${g}</svg>`;
+    const VEN = { 'detras-pantalla': [735, 60], 'detras-ti': [135, 60], lado: [395, 30] }[s.ventana];
+    g += img('ventana', VEN[0], VEN[1], 130, 127);
+    // mesa (632×419 px → 0,43)
+    g += img('mesa', BORDE - 4, MESA - 3, 272, SUELO - MESA + 3);
+    // pantalla: x según la distancia, alto según el ajuste (panel 102×447 px)
+    const PH = 82, PW = 102 * PH / 447;
+    const pX = BORDE + 6 + s.distancia * 2.2;                     // cara de la pantalla
+    let pTop = s.altura === 'bien' ? ojo[1] - 6 : s.altura === 'arriba' ? ojo[1] - 82 : MESA - PH - 8;
+    pTop = Math.min(pTop, MESA - PH - 8);
+    const pBot = pTop + PH;
+    let pieY = MESA;
+    if (MESA - pBot > 45) {                                       // libros debajo del pie
+      g += img('libros', pX - 14, MESA - 46, 70, 46);
+      pieY = MESA - 46;
+    }
+    g += `<rect x="${(pX + PW - 4).toFixed(1)}" y="${(pBot - 30).toFixed(1)}" width="7" height="${Math.max(pieY - pBot + 30, 0).toFixed(1)}" class="pu-pie"/>`;
+    g += `<rect x="${(pX - 6).toFixed(1)}" y="${(pieY - 5).toFixed(1)}" width="44" height="5" rx="2" class="pu-pie"/>`;
+    g += img('monitor', pX, pTop, PW, PH);
+    // luz de la ventana
+    const pCen = [pX + 2, pTop + PH / 2];
+    if (s.ventana === 'detras-pantalla') {
+      g += `<polygon points="${VEN[0] + 4},${VEN[1] + 15} ${VEN[0] + 4},${VEN[1] + 115} ${ojo[0] + 4},${ojo[1] + 8} ${ojo[0] + 4},${ojo[1] - 8}" class="pu-luz"/>`;
+      g += `<circle cx="${(ojo[0] + 4).toFixed(1)}" cy="${ojo[1].toFixed(1)}" r="16" class="pu-destello"/>`;
+    } else if (s.ventana === 'detras-ti') {
+      g += `<polygon points="${VEN[0] + 126},${VEN[1] + 15} ${VEN[0] + 126},${VEN[1] + 115} ${pX + 2},${pBot.toFixed(1)} ${pX + 2},${pTop.toFixed(1)}" class="pu-luz"/>`;
+      g += `<circle cx="${pCen[0].toFixed(1)}" cy="${pCen[1].toFixed(1)}" r="16" class="pu-destello"/>`;
+    } else {
+      g += `<polygon points="${VEN[0] + 8},${VEN[1] + 122} ${VEN[0] + 122},${VEN[1] + 122} ${VEN[0] + 200},${MESA} ${VEN[0] - 40},${MESA}" class="pu-luz pu-luz--suave"/>`;
+    }
+    // teclado
+    g += img('teclado', BORDE + (s.teclado ? 24 : -8), MESA - 9, 64, 10);
+    // silla (363 px de ancho; asiento en y 288, respaldo hasta x 100, columna en x 177-206):
+    // la base se queda en el suelo y el asiento sube o baja
+    const C = 0.48, sx = CADERA_X - 100 * C;
+    const baseY = SUELO - 152 * C;
+    g += `<rect x="${(sx + 179 * C).toFixed(1)}" y="${(asiento + 80 * C).toFixed(1)}" width="${(26 * C).toFixed(1)}" height="${Math.max(baseY - asiento - 70 * C, 0).toFixed(1)}" class="pu-pie"/>`;
+    g += img('silla-base', sx, baseY, 363 * C, 152 * C);
+    g += img('silla-arriba', sx, asiento - 288 * C, 363 * C, 372 * C);
+    // persona
+    g += img(`persona-${s.respaldo ? 'recto' : 'encorvado'}-${s.silla}`, CADERA_X - pos.cadera[0] * k, asiento - pos.cadera[1] * k, pos.w * k, pos.h * k);
+    // la vista: de los ojos al centro de la pantalla, con los cm
+    g += `<line x1="${ojo[0].toFixed(1)}" y1="${ojo[1].toFixed(1)}" x2="${pX.toFixed(1)}" y2="${pCen[1].toFixed(1)}" class="pu-vista"/>`;
+    const mx = ojo[0] + (pX - ojo[0]) * 0.62, my = ojo[1] + (pCen[1] - ojo[1]) * 0.62 - 24;
+    g += `<g class="pu-cm"><rect x="${(mx - 40).toFixed(1)}" y="${(my - 16).toFixed(1)}" width="80" height="28" rx="14"/><text x="${mx.toFixed(1)}" y="${(my + 5).toFixed(1)}" text-anchor="middle" translate="no">${s.distancia} cm</text></g>`;
+    // puntos rojos donde molesta
+    const marcas = [];   // [punto, texto, dx, dy, ancla]: cada rótulo hacia su lado para que no se pisen
+    if (s.silla !== 'bien') marcas.push([px(pos.piernas), 'piernas', 22, 30, 'start']);
+    if (!s.respaldo) marcas.push([px(pos.espalda), 'espalda', -22, 8, 'end']);
+    if (s.altura !== 'bien' || !s.respaldo) marcas.push([px(pos.cuello), 'cuello', -14, -22, 'end']);
+    if (s.distancia < 40 || s.distancia > 80 || s.ventana !== 'lado') marcas.push([ojo, 'ojos', 6, -24, 'start']);
+    if (!s.teclado) marcas.push([px(pos.manos), 'muñecas', 10, 40, 'start']);
+    marcas.forEach(([[x, y], t, dx, dy, ancla]) => {
+      g += `<g class="pu-marca"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" class="pu-marca__aro"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" class="pu-marca__punto"/>`;
+      g += `<text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${ancla}">${t}</text></g>`;
+    });
+    if (!marcas.length) g += `<g class="pu-ok"><rect x="380" y="16" width="260" height="44" rx="22"/><text x="510" y="45" text-anchor="middle">✓ Estás cómodo</text></g>`;
+    return `<svg viewBox="120 0 780 506" class="pu-svg" role="img" aria-hidden="true" focusable="false">${g}</svg>`;
   }
 
   registrarSimulacion('coloca-puesto', {
