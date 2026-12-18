@@ -753,10 +753,29 @@
         toca: i => fijar(i),
         fuera: () => ensenar(fijada),
       });
+      colorearPiezas(dibujo, svg, botones);
     } catch (e) {
       escena.remove();
     }
     ensenar(-1);
+  }
+
+  /* 18/12/2026 (Carles): cada pieza en un color, también en reposo, y
+     el mismo color en un punto delante de su botón. Se averigua qué es
+     cada pieza mirando lo que se ilumina (.hi) al enseñarla; las
+     figuras no cambian. Cinco colores (--pz-1 … --pz-5) y se repiten. */
+  function colorearPiezas(dibujo, svg, botones) {
+    botones.forEach((b, i) => {
+      dibujo.mostrar(i);
+      const n = String((i % 5) + 1);
+      let alguna = false;
+      svg.querySelectorAll('.hi').forEach((e) => {
+        if (!e.hasAttribute('data-pz')) e.setAttribute('data-pz', n);
+        alguna = true;
+      });
+      if (alguna) b.setAttribute('data-pz', n);
+    });
+    dibujo.mostrar(-1);
   }
 
   /* ---------- arranque ---------- */
