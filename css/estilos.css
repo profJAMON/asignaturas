@@ -6004,7 +6004,7 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
    colores nuevos: todo sale de variables que ya están en los dos temas.
    18/12/2026 (Carles): en la pizarra digital no se veía; trazo de 2,4 px
    (no 0,9), contorno en el color del texto, detalles en el acento y
-   dibujo más grande (44rem, no 30rem). */
+   dibujo más grande (44rem, no 30rem); piezas rellenas de azul suave. */
 .lab__piezas-escena {
   background: var(--figura-bg);
   border: 1px solid var(--figura-borde);
@@ -6016,7 +6016,7 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
   margin: 0 auto;
   cursor: pointer;
   --hairline-stroke: 2.4;
-  --hl-plate: var(--figura-bg);
+  --hl-plate: color-mix(in srgb, var(--diapo-acento) 16%, var(--figura-bg));
   --hl-edge: var(--diapo-texto);
   --hl-mid: var(--diapo-acento);
   --hl-lo: var(--diapo-tenue);
