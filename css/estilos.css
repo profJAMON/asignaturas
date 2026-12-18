@@ -5974,7 +5974,10 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
    Hairline (js/hairline.js + js/piezas-redes.js) que se toca pieza a
    pieza. Sobre la pizarra de las figuras, con los colores de las
    diapositivas: la pieza elegida, en el cálido («lo nuevo»). Sin
-   colores nuevos: todo sale de variables que ya están en los dos temas. */
+   colores nuevos: todo sale de variables que ya están en los dos temas.
+   18/12/2026 (Carles): en la pizarra digital no se veía; trazo de 2,4 px
+   (no 0,9), contorno en el color del texto, detalles en el acento y
+   dibujo más grande (44rem, no 30rem). */
 .lab__piezas-escena {
   background: var(--figura-bg);
   border: 1px solid var(--figura-borde);
@@ -5982,13 +5985,14 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
   padding: 0.2rem;
 }
 .lab__piezas-dibujo {
-  width: min(100%, 30rem);
+  width: min(100%, 44rem);
   margin: 0 auto;
   cursor: pointer;
+  --hairline-stroke: 2.4;
   --hl-plate: var(--figura-bg);
-  --hl-edge: var(--diapo-tenue);
-  --hl-mid: var(--diapo-tenue);
-  --hl-lo: var(--diapo-caja-borde);
+  --hl-edge: var(--diapo-texto);
+  --hl-mid: var(--diapo-acento);
+  --hl-lo: var(--diapo-tenue);
   --hl-hi: var(--diapo-calido);
 }
 .leccion .lab__piezas-texto { margin: 0; min-height: 4.8em; color: var(--text); }
