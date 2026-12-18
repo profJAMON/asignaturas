@@ -88,6 +88,14 @@
      colores escritos dentro del propio SVG, con la paleta oscura, así que
      en modo claro conservan este fondo de pizarra. Ver más abajo. */
   --figura-bg: #26262b;
+  /* 18/12/2026: un color por pieza en el laboratorio «piezas» (el
+     fondo del dibujo es oscuro en los dos temas). El rosa no: es el
+     de la pieza elegida (--diapo-calido). */
+  --pz-1: #ffd866;
+  --pz-2: #7ee787;
+  --pz-3: #ffa657;
+  --pz-4: #c4a7ff;
+  --pz-5: #56d4dd;
   --figura-borde: #3d3d44;
   --figura-pie: var(--text-faint);
   --figura-enlace: var(--accent);
@@ -547,6 +555,14 @@
 
   /* Las figuras se quedan en oscuro: los SVG llevan su paleta dentro. */
   --figura-bg: #1e1e1e;
+  /* 18/12/2026: un color por pieza en el laboratorio «piezas» (el
+     fondo del dibujo es oscuro en los dos temas). El rosa no: es el
+     de la pieza elegida (--diapo-calido). */
+  --pz-1: #ffd866;
+  --pz-2: #7ee787;
+  --pz-3: #ffa657;
+  --pz-4: #c4a7ff;
+  --pz-5: #56d4dd;
   --figura-borde: #3c3c3c;
   --figura-pie: #9099a6;
   --figura-enlace: #4fc1ff;
@@ -5995,6 +6011,28 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
   --hl-lo: var(--diapo-tenue);
   --hl-hi: var(--diapo-calido);
 }
+/* Cada pieza, en su color (lo pone labPiezas con data-pz) y el mismo
+   color en un punto delante de su botón; la elegida, en el cálido. */
+.lab__piezas-dibujo [data-pz="1"]:not(.hi) { stroke: var(--pz-1); }
+.lab__piezas-dibujo [data-pz="2"]:not(.hi) { stroke: var(--pz-2); }
+.lab__piezas-dibujo [data-pz="3"]:not(.hi) { stroke: var(--pz-3); }
+.lab__piezas-dibujo [data-pz="4"]:not(.hi) { stroke: var(--pz-4); }
+.lab__piezas-dibujo [data-pz="5"]:not(.hi) { stroke: var(--pz-5); }
+.lab__piezas-dibujo .dot[data-pz]:not(.hi) { stroke: none; }
+.lab__boton[data-pz]::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  margin-right: 0.45em;
+  vertical-align: 0.05em;
+}
+.lab__boton[data-pz="1"]::before { background: var(--pz-1); }
+.lab__boton[data-pz="2"]::before { background: var(--pz-2); }
+.lab__boton[data-pz="3"]::before { background: var(--pz-3); }
+.lab__boton[data-pz="4"]::before { background: var(--pz-4); }
+.lab__boton[data-pz="5"]::before { background: var(--pz-5); }
 .leccion .lab__piezas-texto { margin: 0; min-height: 4.8em; color: var(--text); }
 .leccion .lab__piezas-ayuda { color: var(--text-dim); font-style: italic; }
 @media print {
