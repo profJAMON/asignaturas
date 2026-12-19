@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/escritorio.css">
 <link rel="stylesheet" href="css/cuadernos.css">
+<link rel="stylesheet" href="css/escritorio-b.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <script src="js/aspecto.js"></script>
@@ -38,26 +39,40 @@
 <main class="esc" id="esc">
   <p class="campus-mensaje esc-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
 
-  <!-- ===== Escritorio del alumno ===== -->
-  <div class="esc-zona" id="zona-alumno">
-    <div class="esc-col">
-    <section class="esc-mision esc-cristal" aria-labelledby="mision-titulo">
-      <p class="esc-etq" id="hola">Tu misión de hoy</p>
-      <h1 class="esc-mision__titulo" id="mision-titulo">Mirando qué toca hoy…</h1>
-      <p class="esc-mision__texto" id="mision-texto"></p>
-      <a class="esc-boton" id="mision-ir" href="index.html" hidden>Empezar →</a>
-      <details class="esc-seguir">
-        <summary>Sigue donde lo dejaste</summary>
-        <div class="panel-seguirs" id="seguir"></div>
-      </details>
-    </section>
-    <!-- Cuadernos de las asignaturas, DEBAJO (08/12/2026, js/cuadernos.js) -->
+  <!-- ===== Escritorio del alumno =====
+       19/12/2026, Carles eligió la maqueta B: widgets de cristal a la
+       izquierda (próxima clase, «Entregadas hasta hoy» con una rueda por
+       asignatura salvo Proyecto, y lo que le falta) y, a la derecha, los
+       cuadernos y el corcho. Lo pinta js/campus-panel.js. -->
+  <div class="esc-zona esc-b" id="zona-alumno">
+    <div class="esc-b__widgets">
+      <section class="esc-mision esc-cristal" aria-labelledby="mision-titulo">
+        <p class="esc-etq" id="hola">Tu misión de hoy</p>
+        <h1 class="esc-mision__titulo" id="mision-titulo">Mirando qué toca hoy…</h1>
+        <p class="esc-mision__texto" id="mision-texto"></p>
+        <a class="esc-boton" id="mision-ir" href="index.html" hidden>Empezar</a>
+        <details class="esc-seguir">
+          <summary>Sigue donde lo dejaste</summary>
+          <div class="panel-seguirs" id="seguir"></div>
+        </details>
+      </section>
+      <section class="esc-aldia esc-cristal" id="aldia" aria-labelledby="aldia-titulo" hidden>
+        <h2 class="esc-w__t" id="aldia-titulo">Entregadas hasta hoy</h2>
+        <p class="esc-w__dim">Solo cuentan las sesiones que ya hemos dado.</p>
+        <div class="esc-anillos" id="anillos"></div>
+      </section>
+      <section class="esc-faltan esc-cristal" id="faltan" aria-labelledby="faltan-titulo" hidden>
+        <h2 class="esc-w__t" id="faltan-titulo">Te falta entregar</h2>
+        <ul class="esc-faltan__lista" id="faltan-lista"></ul>
+        <button type="button" class="esc-w__mas" data-ventana="v-entregas" id="faltan-mas" hidden>Ver todas y hasta cuándo</button>
+      </section>
+    </div>
+    <!-- Cuadernos de las asignaturas y corcho (08/12/2026, js/cuadernos.js) -->
     <div class="esc-abajo">
       <nav class="cuads" id="carpetas" aria-label="Tus asignaturas"></nav>
       <aside class="tablon" id="tablon" aria-label="Tablón de avisos"></aside>
     </div>
-      <section class="esc-semana esc-cristal" id="portada-semana" hidden></section>
-    </div>
+    <section class="esc-semana esc-cristal" id="portada-semana" hidden></section>
   </div>
 
   <!-- ===== Escritorio del profesor ===== -->

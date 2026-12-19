@@ -123,7 +123,7 @@
       const g = grupoDe(asig);
       return {
         asig, href: urlPortadaAsignatura(asignaturaPorId(asig)), nombre: nombreCorto(asig),
-        n: n ? n.h : 0, m: n ? n.d : undefined, que: 'entregadas', sinDatos: 'Aún no hay sesiones hechas',
+        n: n ? n.h : 0, m: n ? n.d : undefined, que: 'entregadas hasta hoy', sinDatos: 'Aún no hemos dado ninguna sesión',
         grupos: cal && cal.tieneGrupos(asig) ? (g ? [g] : []) : [null]
       };
     }));
@@ -166,22 +166,22 @@
       const h = hoy[0];
       t.textContent = nombreCorto(h.asig) + ' · ' + h.s.titulo;
       p.textContent = hoy.length > 1 ? 'Hoy también: ' + hoy.slice(1).map(x => nombreCorto(x.asig) + ' · ' + x.s.titulo).join('; ') + '.' : 'Es la sesión de hoy. Haz las actividades y entrega las preguntas del final.';
-      ir.href = enlace(h.asig, h.id); ir.textContent = 'Empezar →';
+      ir.href = enlace(h.asig, h.id); ir.textContent = 'Empezar';
     } else if (ultimas.length) {
       const u = ultimas[0];
       t.textContent = nombreCorto(u.asignatura) + ' · ' + u.titulo;
       p.textContent = 'Hoy no tienes clase de tus asignaturas. Puedes seguir donde lo dejaste.';
-      ir.href = urlUltimaSesion(u); ir.textContent = 'Seguir →';
+      ir.href = urlUltimaSesion(u); ir.textContent = 'Seguir';
     } else {
       const n = proximaSesion();
       if (n) {
         t.textContent = nombreCorto(n.asig) + ' · ' + n.s.titulo;
         p.textContent = 'Es la próxima clase: el ' + largo(n.f) + '.';
-        ir.href = enlace(n.asig, n.id); ir.textContent = 'Echar un vistazo →';
+        ir.href = enlace(n.asig, n.id); ir.textContent = 'Echar un vistazo';
       } else {
         t.textContent = 'Hoy no hay nada que hacer';
         p.textContent = 'Cuando quieras, repasa tus asignaturas.';
-        ir.href = 'index.html'; ir.textContent = 'Tus asignaturas →';
+        ir.href = 'index.html'; ir.textContent = 'Tus asignaturas';
       }
     }
     /* El post-it pequeño «Examen …: fecha · Faltan N días» se quitó el
@@ -225,17 +225,26 @@
     const pendientes = new Map();   // sesion_id → asignatura
     (resp.data || []).forEach(r => pendientes.set(r.sesion_id, r.asignatura_id));
     let sinFuncion = false;
+    const sinPreg = campus.sinPreguntasGuardadas ? campus.sinPreguntasGuardadas() : new Set();
+    /* Abiertas en este navegador (js/progreso.js, «ob-visitadas»). */
+    const vistas = (() => { try { return new Set(Object.keys(JSON.parse(localStorage.getItem('ob-visitadas') || '{}'))); } catch (e) { return new Set(); } })();
+    const hecha = id => entregadas.has(id) || (sinPreg.has(id) && vistas.has(id));
     for (const asig of misAsignaturas) {
-      const r = await sb.rpc('sesiones_hechas', { asig });
-      if (r.error) { sinFuncion = true; continue; }
-      r.data.forEach(s => pendientes.set(s.sesion_id, asig));
-      anillos[asig] = { d: r.data.length, h: r.data.filter(s => entregadas.has(s.sesion_id)).length };
+      /* «Hasta hoy» (19/12/2026): las sesiones ya dadas en su grupo
+         (alguien la ha entregado, regla del 03/12) y la de hoy. */
+      let dadas;
+      try { dadas = await campus.sesionesDadas(asig); } catch (e) { sinFuncion = true; continue; }
+      sesionesDelDia(HOY).filter(x => x.asig === asig).forEach(x => dadas.add(x.id));
+      dadas.forEach(id => { if (!hecha(id)) pendientes.set(id, asig); });
+      anillos[asig] = { d: dadas.size, h: [...dadas].filter(hecha).length, vamos: vamosPor(asig, dadas) };
     }
     pintarCarpetas();
-    const lista = [...pendientes].filter(([id]) => !entregadas.has(id))
+    pintarAlDia();
+    const lista = [...pendientes].filter(([id]) => !hecha(id))
       .map(([id, asig]) => ({ id, asig, fecha: fechaDe(asig, id), examen: examenDe(asig, id), info: sesionInfo(asig, id) }))
       .sort((x, y) => (x.fecha || '9').localeCompare(y.fecha || '9'));
 
+    pintarFaltan(lista);
     caja.textContent = '';
     if (esc) esc.badge('badge-entregas', lista.length);
     if (!lista.length) {
@@ -253,16 +262,98 @@
       const meta = [nombreCorto(p.asig)];
       if (p.fecha) meta.push((p.fecha < HOY ? 'era el ' : 'es el ') + largo(p.fecha));
       li.appendChild(el('span', 'panel-pend__meta', meta.join(' · ')));
-      let estado, tipo;
-      const lim = p.examen ? p.examen.dia + ' ' + (p.examen.hora || '23:59') : null;
-      if (lim && ahoraLocal() >= lim) { estado = 'Pasado el examen: ya cuenta como 0'; tipo = 'cero'; }
-      else if (!p.fecha || HOY <= p.fecha) { estado = 'A tiempo: hasta ' + (!p.fecha || p.fecha === HOY ? 'hoy' : 'el ' + largo(p.fecha)) + ' a las 23:59'; tipo = 'ok'; }
-      else { estado = 'Tarde: como mucho un 5' + (p.examen ? ', hasta el examen del ' + largo(p.examen.dia) + (p.examen.hora ? ' a las ' + p.examen.hora : '') : ''); tipo = 'tarde'; }
+      const { estado, tipo } = estadoDe(p);
       li.appendChild(el('span', 'panel-pend__estado panel-pend__estado--' + tipo, estado));
       ul.appendChild(li);
     });
     caja.appendChild(ul);
   }
+
+  function estadoDe(p) {
+    const lim = p.examen ? p.examen.dia + ' ' + (p.examen.hora || '23:59') : null;
+    if (lim && ahoraLocal() >= lim) return { estado: 'Pasado el examen: ya cuenta como 0', tipo: 'cero' };
+    if (!p.fecha || HOY <= p.fecha) return { estado: 'A tiempo: hasta ' + (!p.fecha || p.fecha === HOY ? 'hoy' : 'el ' + largo(p.fecha)) + ' a las 23:59', tipo: 'ok' };
+    return { estado: 'Tarde: como mucho un 5' + (p.examen ? ', hasta el examen del ' + largo(p.examen.dia) + (p.examen.hora ? ' a las ' + p.examen.hora : '') : ''), tipo: 'tarde' };
+  }
+
+  /* ---------- 3 bis. Widgets del escritorio B (19/12/2026) ----------
+     «Entregadas hasta hoy»: una rueda por asignatura, salvo Proyecto
+     (Carles). «Te falta entregar»: lo pasado sin entregar en magenta
+     y lo de hoy (o a tiempo) en ámbar; el detalle, en la ventana. */
+  const SIN_RUEDA = ['proyecto'];
+  function vamosPor(asig, dadas) {
+    let mejor = null;
+    dadas.forEach(id => { const f = fechaDe(asig, id); if (f && (!mejor || f > mejor.f)) mejor = { id, f }; });
+    if (!mejor) return '';
+    const s = sesionInfo(asig, mejor.id);
+    return s ? etiquetaSesion(asig, mejor.id, s).replace(/^\S+\s/, '') : '';
+  }
+  function rueda(n, m) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 80 80'); svg.setAttribute('aria-hidden', 'true');
+    const r = 33, L = 2 * Math.PI * r, f = m ? Math.min(1, n / m) : 0;
+    [['esc-rueda__fondo', L], ['esc-rueda__valor', L * f]].forEach(([c, lg]) => {
+      if (!lg) return;
+      const k = document.createElementNS(ns, 'circle');
+      k.setAttribute('class', c); k.setAttribute('cx', '40'); k.setAttribute('cy', '40'); k.setAttribute('r', String(r));
+      k.setAttribute('stroke-dasharray', lg.toFixed(1) + ' ' + L.toFixed(1));
+      svg.appendChild(k);
+    });
+    return svg;
+  }
+  function pintarAlDia() {
+    const caja = $('anillos');
+    caja.textContent = '';
+    const con = misAsignaturas.filter(a => !SIN_RUEDA.includes(a) && anillos[a]);
+    $('aldia').hidden = !con.length;
+    con.forEach(asig => {
+      const n = anillos[asig];
+      const fila = el('a', 'esc-rueda panel-asig--' + (CLASE_ASIG[asig] || 'op'));
+      fila.href = urlPortadaAsignatura(asignaturaPorId(asig));
+      const r = el('span', 'esc-rueda__dib');
+      r.appendChild(rueda(n.h, n.d));
+      r.appendChild(el('b', 'esc-rueda__n', n.h + '/' + n.d));
+      fila.appendChild(r);
+      const t = el('span', 'esc-rueda__txt');
+      t.appendChild(el('b', '', nombreCorto(asig)));
+      if (n.vamos) t.appendChild(el('span', '', 'vamos por ' + n.vamos));
+      const f = n.d - n.h;
+      t.appendChild(el('span', f ? 'esc-rueda__falta' : 'esc-rueda__ok', f ? (f === 1 ? 'te falta 1' : 'te faltan ' + f) : 'al día ✓'));
+      fila.appendChild(t);
+      fila.setAttribute('aria-label', nombreCorto(asig) + ': ' + n.h + ' de ' + n.d + ' entregadas hasta hoy' + (f ? ', te faltan ' + f : ', al día'));
+      caja.appendChild(fila);
+    });
+  }
+  const MAX_FALTAN = 6;
+  function pintarFaltan(lista) {
+    const caja = $('faltan'), ul = $('faltan-lista');
+    caja.hidden = false;
+    ul.textContent = '';
+    $('faltan-titulo').textContent = lista.length ? (lista.length === 1 ? 'Te falta 1 por entregar' : 'Te faltan ' + lista.length + ' por entregar') : 'Lo llevas todo al día ✓';
+    caja.classList.toggle('esc-faltan--ok', !lista.length);
+    lista.slice(0, MAX_FALTAN).forEach(p => {
+      const { tipo } = estadoDe(p);
+      const clase = tipo === 'ok' ? 'hoy' : 'falta';
+      const li = el('li', 'esc-faltan__i esc-faltan__i--' + clase);
+      const a = el('a', '');
+      a.href = enlace(p.asig, p.id);
+      const ses = p.info ? etiquetaSesion(p.asig, p.id, p.info) : nombreCorto(p.asig);
+      const tit = p.info ? p.info.titulo.replace(/^Sesi[oó]n\s+\d+[a-z]?\s*[—–:.-]\s*/i, '') : p.id;
+      a.append(el('span', 'esc-faltan__c'), el('span', 'esc-faltan__t', ses + ' · ' + tit),
+        el('span', 'esc-faltan__e', tipo === 'cero' ? 'cuenta 0' : clase === 'hoy' ? (p.fecha === HOY ? 'hoy' : 'a tiempo') : 'te falta'));
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    const mas = $('faltan-mas');
+    mas.hidden = !lista.length;
+    mas.textContent = lista.length > MAX_FALTAN ? 'Ver las ' + lista.length + ' y hasta cuándo' : 'Ver hasta cuándo';
+    retraducir();
+  }
+  $('faltan-mas').addEventListener('click', () => {
+    const b = document.querySelector('#dock [data-ventana="v-entregas"]');
+    if (b) b.click();
+  });
 
   /* ---------- 4. Tus notas ---------- */
   async function pintarNotas() {

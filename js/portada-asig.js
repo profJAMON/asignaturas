@@ -1,27 +1,27 @@
 /* ============================================================
-   Portada de cada asignatura (index.html?a=…), 08/12/2026, rama campus
+   Portada de cada asignatura (index.html?a=…), rama campus
    ============================================================
-   Modelo de Gemini que trajo Carles: como el menú de la izquierda ya
-   lleva todas las unidades y sesiones, la portada deja de ser la
-   lista de unidades y pasa a ser un «panel» de la asignatura:
-     · Cabecera: el dibujo del cuaderno (img/cuaderno-<asig>.webp), el
-       nombre y un anillo «N / M sesiones» (sin %, guia-web §12).
-     · «Sigue tu camino»: la última sesión que abrió, si la ha
-       entregado y la siguiente. El profesor ve la de hoy o la próxima.
-     · «Tus unidades»: hoja de cuaderno con cada unidad hecha (verde ✓),
-       en curso (ámbar ●) o por empezar (○). Sin medallas ni estrellas:
-       la gamificación se descartó el 18/09/2026.
-     · «Herramientas»: calendario, notas, entregas… según quién entra.
+   19/12/2026, Carles eligió la maqueta D: «ventana Finder».
+     · Cabecera de siempre (dibujo del cuaderno, nombre, grupo).
+     · Ventana con la lista de unidades (columnas: nombre, entregadas,
+       estado, fechas del grupo) y, a la derecha, un inspector: anillo
+       «N / M entregadas hasta hoy» (sin %, guia-web §12), lo que le
+       falta y la clase que toca.
      · Avisos de la asignatura en una tira de corcho (si hay campus).
    La lista de unidades de siempre (#indice-portada) solo sale si el
    menú de la izquierda está escondido (css/portada-asig.css).
 
-   Qué cuenta como «hecha»:
-     · Alumno con campus: entregada (ob-campus-entregadas) o, si no
-       tiene preguntas, abierta (ob-campus-sin-preguntas), igual que
-       los círculos del menú (js/campus.js).
-     · Sin campus: abierta en este navegador (js/progreso.js).
-     · Profesor: dada según el calendario (fecha ≤ hoy, su grupo).
+   «Hasta hoy» (Carles, 19/12/2026): el alumno no cuenta contra todo el
+   curso, sino contra las sesiones YA DADAS en su grupo, para ver qué
+   le queda por entregar:
+     · Dadas: las que alguien de su grupo ha entregado (campus.
+       sesionesDadas(), regla del 03/12) más la de hoy en el calendario
+       de su grupo (que ya corre con «▶ Hoy damos», js/ritmo.js).
+     · Hecha: entregada (ob-campus-entregadas) o, si no tiene
+       preguntas, abierta (ob-campus-sin-preguntas), igual que los
+       círculos del menú (js/campus.js).
+   Profesor: dadas según el calendario (fecha ≤ hoy, su grupo).
+   Sin campus: abiertas en este navegador, contra el total.
    Lo llama arrancarPortada() de js/main.js. Todo con textContent.
    ============================================================ */
 
@@ -39,6 +39,7 @@ function pintarPortadaRetro(asignatura) {
   const hoyD = new Date();
   const HOY = hoyD.getFullYear() + '-' + String(hoyD.getMonth() + 1).padStart(2, '0') + '-' + String(hoyD.getDate()).padStart(2, '0');
   const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
   function el(tag, clase, texto) {
     const n = document.createElement(tag);
@@ -46,38 +47,66 @@ function pintarPortadaRetro(asignatura) {
     if (texto !== undefined && texto !== null) n.textContent = texto;
     return n;
   }
-  function leerJson(k, def) { try { return JSON.parse(localStorage.getItem(k) || 'null') || def; } catch (e) { return def; } }
   function corta(f) {
     const [a, m, d] = f.split('-').map(Number);
     return DIAS[new Date(a, m - 1, d, 12).getDay()] + ' ' + d + '/' + m;
   }
   const visitada = id => !!(window.progreso && window.progreso.estaVisitada(id));
-  const entregadas = (() => {
-    const g = leerJson('ob-campus-entregadas', {});
-    return new Set(yo && g.correo === yo.correo ? g.ids || [] : []);
-  })();
-  const sinPreguntas = new Set(leerJson('ob-campus-sin-preguntas', []));
+  let entregadas = yo && campus.entregadasGuardadas ? campus.entregadasGuardadas() : new Set();
+  const sinPreguntas = campus && campus.sinPreguntasGuardadas ? campus.sinPreguntasGuardadas() : new Set();
   /* Con grupos (Instalaciones): el elegido; sin elegir, el primero. */
   const grupo = cal && cal.tieneGrupos(asignatura.id)
     ? cal.grupoElegido(asignatura.id) || cal.datos(asignatura.id).grupos[0].id : null;
   const fecha = id => (cal && cal.datos(asignatura.id) ? cal.fechaSesion(asignatura.id, id, grupo) : null);
-  const titulo = id => {
-    const d = cal && cal.datos(asignatura.id);
-    return (d && d.sesiones && d.sesiones[id] && d.sesiones[id].titulo) || id;
-  };
-  /* hecha: lo que cuenta; abierta: la ha abierto y aún no cuenta. */
+  const datosCal = () => (cal && cal.datos(asignatura.id)) || {};
+  const titulo = id => { const d = datosCal(); return (d.sesiones && d.sesiones[id] && d.sesiones[id].titulo) || id; };
+  const enlace = id => urlSesion(id) + '&a=' + encodeURIComponent(asignatura.id);
+
   function hecha(id) {
     if (rol === 'profesor') { const f = fecha(id); return !!(f && f <= HOY); }
     if (rol === 'alumno') return entregadas.has(id) || (sinPreguntas.has(id) && visitada(id));
     return visitada(id);
   }
-  const queCuenta = rol === 'profesor' ? 'dadas' : rol === 'alumno' ? 'entregadas' : 'abiertas';
+  /* Qué sesiones cuentan (el denominador). null = todas. */
+  let dadasBD = rol === 'alumno' && campus.dadasGuardadas ? campus.dadasGuardadas(asignatura.id) : null;
+  function dada(id) {
+    if (rol === 'profesor') return hecha(id);
+    if (rol !== 'alumno') return true;
+    const f = fecha(id);
+    if (f === HOY) return true;
+    /* Sin datos del servidor todavía: lo que el calendario ya ha pasado. */
+    return dadasBD ? dadasBD.has(id) : !!(f && f < HOY);
+  }
+  const queCuenta = rol === 'profesor' ? 'dadas' : rol === 'alumno' ? 'entregadas hasta hoy' : 'abiertas';
 
-  /* La lista de «Continuar» de siempre sobra: va en «Sigue tu camino». */
+  /* «U3 · sesión 5» a partir de los títulos. */
+  function corto(u, id) {
+    const nU = (u.titulo.match(/^(?:Unidades|Unidad|Bloque)\s+([\dy ]+?)(?:\.|$)/) || [])[1];
+    const nS = (titulo(id).match(/Sesi[oó]n\s+(\d+[a-z]?)/i) || [])[1];
+    const pre = nU ? 'U' + nU.replace(/\s+/g, '') : u.titulo;
+    return nS ? pre + ' · sesión ' + nS : pre + ' · ' + titulo(id);
+  }
+  /* «U3 S5 · Aparatos de medida» para la lista de lo que falta. */
+  function etiqueta(u, id) {
+    const nU = u && (u.titulo.match(/^(?:Unidades|Unidad|Bloque)\s+([\dy ]+?)(?:\.|$)/) || [])[1];
+    const nS = (titulo(id).match(/Sesi[oó]n\s+(\d+[a-z]?)/i) || [])[1];
+    const t = titulo(id).replace(/^Sesi[oó]n\s+\d+[a-z]?\s*[—–:.-]\s*/i, '');
+    return (nU ? 'U' + nU.replace(/\s+/g, '') + (nS ? ' S' + nS : '') + ' · ' : '') + t;
+  }
+  function meses(ids) {
+    const fs = ids.map(fecha).filter(Boolean).sort();
+    if (!fs.length) return '';
+    const a = MESES[Number(fs[0].slice(5, 7)) - 1], b = MESES[Number(fs[fs.length - 1].slice(5, 7)) - 1];
+    return a === b ? a : a + '–' + b;
+  }
+
+  /* La lista de «Continuar» de siempre sobra: va en el inspector. */
   const viejo = main.querySelector('.continuar-asig');
   if (viejo) viejo.remove();
   const desc = document.getElementById('portada-descripcion');
-  if (desc) desc.textContent = 'Estás dentro del cuaderno de ' + (asignatura.corto || asignatura.nombre) + '. Elige una sesión en el menú para abrirla.';
+  if (desc) desc.textContent = rol === 'alumno'
+    ? 'Aquí ves qué llevas entregado de lo que ya hemos dado y qué te falta.'
+    : 'Elige una unidad de la lista o una sesión en el menú.';
 
   /* Dibujo del cuaderno en lugar del icono. */
   const ic = cabecera.querySelector('.card__icono-asig');
@@ -86,129 +115,192 @@ function pintarPortadaRetro(asignatura) {
   dib.addEventListener('error', () => { dib.remove(); if (ic) ic.hidden = false; });
   if (ic) { ic.hidden = true; ic.after(dib); } else cabecera.prepend(dib);
 
-  /* Anillo N / M (se rellena al tener el curso). */
-  const anillo = el('div', 'pa-anillo');
-  anillo.setAttribute('role', 'img');
-  cabecera.appendChild(anillo);
-  function pintarAnillo(n, m) {
+  /* Anillo N / M (SVG, sin %). */
+  function anillo(n, m, pie) {
+    const caja = el('div', 'pa-anillo');
+    caja.setAttribute('role', 'img');
     const r = 52, L = 2 * Math.PI * r, f = m ? Math.min(1, n / m) : 0;
-    anillo.innerHTML = '<svg viewBox="0 0 124 124" aria-hidden="true"><circle class="fondo" cx="62" cy="62" r="' + r + '"/>' +
+    caja.innerHTML = '<svg viewBox="0 0 124 124" aria-hidden="true"><circle class="fondo" cx="62" cy="62" r="' + r + '"/>' +
       (f > 0 ? '<circle class="valor" cx="62" cy="62" r="' + r + '" stroke-dasharray="' + (L * f).toFixed(1) + ' ' + L.toFixed(1) + '"/>' : '') + '</svg>';
     const t = el('span', 'pa-anillo__t');
     t.appendChild(el('b', '', n + ' / ' + m));
-    t.appendChild(el('span', '', 'sesiones'));
-    t.appendChild(el('small', '', queCuenta));
-    anillo.appendChild(t);
-    anillo.setAttribute('aria-label', n + ' de ' + m + ' sesiones ' + queCuenta);
+    if (pie) t.appendChild(el('small', '', pie));
+    caja.appendChild(t);
+    caja.setAttribute('aria-label', n + ' de ' + m + ' sesiones ' + queCuenta);
+    return caja;
   }
 
-  /* Paneles */
-  const zona = el('div', 'pa-zona');
-  const pCamino = el('section', 'pa-panel pa-camino');
-  const pUnidades = el('section', 'pa-panel pa-unidades');
-  const pHerr = el('section', 'pa-panel pa-herr');
-  [[pCamino, 'Sigue tu camino'], [pUnidades, rol === 'profesor' ? 'Unidades' : 'Tus unidades'], [pHerr, 'Herramientas']].forEach(([p, t], i) => {
-    const h = el('h2', 'pa-panel__t', t); h.id = 'pa-t' + i;
-    p.setAttribute('aria-labelledby', h.id);
-    p.appendChild(h);
-    zona.appendChild(p);
-  });
+  /* Ventana Finder: barra, lista e inspector */
+  const ven = el('section', 'pa-ven');
+  ven.setAttribute('aria-labelledby', 'pa-ven-t');
+  const barra = el('div', 'pa-ven__barra');
+  const sem = el('span', 'pa-ven__semaforo'); sem.setAttribute('aria-hidden', 'true');
+  sem.append(el('i'), el('i'), el('i'));
+  const vt = el('h2', 'pa-ven__t', rol === 'profesor' ? 'Unidades' : 'Tus unidades'); vt.id = 'pa-ven-t';
+  const vInfo = el('span', 'pa-ven__info');
+  barra.append(sem, vt, vInfo);
+  const cuerpo = el('div', 'pa-ven__cuerpo');
+  const lista = el('div', 'pa-lista');
+  const insp = el('aside', 'pa-insp');
+  insp.setAttribute('aria-label', rol === 'alumno' ? 'Lo que llevas y lo que te falta' : 'Resumen');
+  cuerpo.append(lista, insp);
+  ven.append(barra, cuerpo);
+
   const corcho = el('section', 'pa-corcho');
   corcho.setAttribute('aria-label', 'Avisos de la asignatura');
   corcho.hidden = true;
-  const pista = el('p', 'pa-pista', '← Elige cualquier sesión en el menú de la izquierda para ver su contenido.');
   const ancla = document.getElementById('avisos-mini') || document.getElementById('indice-portada');
-  ancla.before(zona, corcho, pista);
+  ancla.before(ven, corcho);
 
-  /* Herramientas */
-  const herr = [['📅', 'Calendario del curso', 'calendario.html?a=' + encodeURIComponent(asignatura.id)]];
-  if (rol === 'alumno') herr.push(['🏅', 'Mis notas', 'panel.html?v=v-notas'], ['📝', 'Entregas pendientes', 'panel.html?v=v-entregas'], ['🖥️', 'Mi escritorio', 'panel.html']);
-  else if (rol === 'profesor') herr.push(['✅', 'Poner notas', 'revisar.html'], ['📒', 'Cuaderno de notas', 'cuaderno.html'], ['📣', 'Avisos', 'avisos.html']);
+  /* Herramientas (debajo del inspector) */
+  const herr = [['📅', 'Calendario', 'calendario.html?a=' + encodeURIComponent(asignatura.id)]];
+  if (rol === 'alumno') herr.push(['🏅', 'Mis notas', 'panel.html?v=v-notas'], ['📝', 'Entregas', 'panel.html?v=v-entregas'], ['🖥️', 'Escritorio', 'panel.html']);
+  else if (rol === 'profesor') herr.push(['✅', 'Poner notas', 'revisar.html'], ['📒', 'Cuaderno', 'cuaderno.html'], ['📣', 'Avisos', 'avisos.html']);
   else herr.push(['🔑', 'Entrar al campus', 'entrar.html']);
-  const lista = el('div', 'pa-herr__lista');
-  herr.forEach(([i, t, h]) => {
-    const a = el('a', 'pa-herr__b'); a.href = h;
-    const s = el('span', 'pa-herr__ic', i); s.setAttribute('aria-hidden', 'true');
-    a.append(s, el('span', '', t));
-    lista.appendChild(a);
-  });
-  pHerr.appendChild(lista);
+  function herramientas() {
+    const caja = el('nav', 'pa-herr');
+    caja.setAttribute('aria-label', 'Herramientas');
+    herr.forEach(([i, t, h]) => {
+      const a = el('a', 'pa-herr__b'); a.href = h;
+      const s = el('span', 'pa-herr__ic', i); s.setAttribute('aria-hidden', 'true');
+      a.append(s, el('span', '', t));
+      caja.appendChild(a);
+    });
+    return caja;
+  }
 
-  /* Con el curso: anillo, camino y unidades */
-  cargarCurso(asignatura).then(curso => {
+  let curso = null;
+  function pintar() {
+    if (!curso) return;
     const unidades = (curso.unidades || []).filter(u => (u.sesiones || []).length);
     const orden = unidades.flatMap(u => u.sesiones);
-    pintarAnillo(orden.filter(hecha).length, orden.length);
+    const cuentan = orden.filter(dada);
+    const hechas = cuentan.filter(hecha);
+    const faltan = rol === 'alumno' ? cuentan.filter(id => !hecha(id)) : [];
+    /* Por dónde vamos: la última dada según el orden del curso. */
+    const ultimaDada = rol === 'anon' || !rol ? null : [...orden].reverse().find(dada);
+    const uVamos = ultimaDada ? unidades.find(u => u.sesiones.includes(ultimaDada)) : null;
 
-    /* Sigue tu camino */
-    const caja = el('div', 'pa-camino__caja');
-    let foco = null, etiqueta = '';
+    vInfo.textContent = rol === 'alumno' && uVamos ? 'Vamos por ' + corto(uVamos, ultimaDada) + (grupo ? ' (' + grupo + ')' : '')
+      : rol === 'profesor' && uVamos ? 'Dada hasta ' + corto(uVamos, ultimaDada) + (grupo ? ' (' + grupo + ')' : '') : '';
+
+    /* Lista de unidades */
+    lista.textContent = '';
+    const tabla = el('table', 'pa-tabla');
+    const cab = el('tr');
+    [['Nombre', ''], [rol === 'profesor' ? 'Dadas' : rol === 'alumno' ? 'Entregadas' : 'Abiertas', ''], ['Estado', ''], ['Fechas' + (grupo ? ' (' + grupo + ')' : ''), 'pa-tabla__fechas']].forEach(([t, c]) => {
+      const th = el('th', c, t); th.scope = 'col'; cab.appendChild(th);
+    });
+    const thead = el('thead'); thead.appendChild(cab);
+    const tbody = el('tbody');
+    unidades.forEach(u => {
+      const ds = u.sesiones.filter(dada), n = ds.filter(hecha).length, f = ds.length - n;
+      const total = u.sesiones.length;
+      const esVamos = u === uVamos;
+      let est, tipo;
+      if (rol === 'profesor') {
+        if (n === total) { est = 'Dada'; tipo = 'ok'; } else if (n) { est = 'En curso'; tipo = 'curso'; } else { est = 'Por dar'; tipo = 'nada'; }
+      } else if (rol === 'alumno') {
+        if (!ds.length) { est = 'Aún no'; tipo = 'nada'; }
+        else if (f) { est = f === 1 ? 'Te falta 1' : 'Te faltan ' + f; tipo = 'falta'; }
+        else if (ds.length < total) { est = 'En curso, al día'; tipo = 'curso'; }
+        else { est = 'Al día'; tipo = 'ok'; }
+      } else {
+        if (n === total) { est = 'Vista'; tipo = 'ok'; } else if (n) { est = 'Empezada'; tipo = 'curso'; } else { est = 'Sin abrir'; tipo = 'nada'; }
+      }
+      const tr = el('tr', 'pa-fila pa-fila--' + tipo + (esVamos ? ' pa-fila--vamos' : ''));
+      const td1 = el('td', 'pa-tabla__nombre');
+      const a = el('a', '');
+      a.href = enlace(u.sesiones.find(id => dada(id) && !hecha(id)) || u.sesiones.find(id => !hecha(id)) || u.sesiones[0]);
+      const carp = el('span', 'pa-carpeta'); carp.setAttribute('aria-hidden', 'true');
+      a.append(carp, el('span', '', u.titulo.replace(/\.\s+/, ' · ')));
+      td1.appendChild(a);
+      const td2 = el('td', 'pa-tabla__n');
+      if (rol === 'alumno' && !ds.length) td2.textContent = '—';
+      else if (rol === 'alumno') {
+        td2.textContent = n + ' / ' + ds.length;
+        if (ds.length < total) td2.appendChild(el('span', 'pa-tabla__de', ' (de ' + total + ')'));
+      } else td2.textContent = n + ' / ' + total;
+      const td3 = el('td', 'pa-tabla__estado');
+      const pe = el('span', 'pa-estado pa-estado--' + tipo);
+      pe.append(el('i', '', ''), document.createTextNode(est));
+      td3.appendChild(pe);
+      const td4 = el('td', 'pa-tabla__fechas', meses(u.sesiones));
+      tr.append(td1, td2, td3, td4);
+      tbody.appendChild(tr);
+    });
+    tabla.append(thead, tbody);
+    lista.appendChild(tabla);
+
+    /* Inspector */
+    insp.textContent = '';
+    const res = el('div', 'pa-insp__res');
+    res.appendChild(anillo(hechas.length, cuentan.length, ''));
+    const rt = el('div', '');
+    rt.appendChild(el('p', 'pa-insp__t', rol === 'profesor' ? 'Sesiones dadas' : rol === 'alumno' ? 'Entregadas hasta hoy' : 'Sesiones abiertas'));
+    if (rol === 'alumno') rt.appendChild(el('p', 'pa-insp__dim', 'Solo cuentan las sesiones que ya hemos dado' + (uVamos ? ': vamos por ' + corto(uVamos, ultimaDada) + '.' : '.')));
+    else if (rol === 'profesor') rt.appendChild(el('p', 'pa-insp__dim', 'Según el calendario' + (grupo ? ' de ' + grupo : '') + ' (con «▶ Hoy damos»).'));
+    else rt.appendChild(el('p', 'pa-insp__dim', 'En este navegador. Entra al campus para ver lo entregado.'));
+    res.appendChild(rt);
+    insp.appendChild(res);
+
+    if (rol === 'alumno') {
+      const h = el('h3', 'pa-insp__h', faltan.length ? (faltan.length === 1 ? 'Te falta 1' : 'Te faltan ' + faltan.length) : 'Lo llevas al día ✓');
+      h.classList.toggle('pa-insp__h--ok', !faltan.length);
+      insp.appendChild(h);
+      if (faltan.length) {
+        const ul = el('ul', 'pa-faltan');
+        faltan.forEach(id => {
+          const hoy = fecha(id) === HOY;
+          const li = el('li', 'pa-faltan__i pa-faltan__i--' + (hoy ? 'hoy' : 'falta'));
+          const a = el('a', ''); a.href = enlace(id);
+          const u = unidades.find(x => x.sesiones.includes(id));
+          a.append(el('span', 'pa-faltan__c'), el('span', 'pa-faltan__t', etiqueta(u, id)), el('span', 'pa-faltan__e', hoy ? 'hoy' : 'te falta'));
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        insp.appendChild(ul);
+      }
+    }
+
+    /* La clase que toca: hoy o la próxima de su grupo. Sin campus, la
+       última que abrió. */
+    const hoyId = orden.find(id => fecha(id) === HOY);
+    const prox = orden.filter(id => fecha(id) && fecha(id) > HOY).sort((x, y) => fecha(x).localeCompare(fecha(y)))[0];
     const ultima = typeof leerUltimaSesion === 'function' ? leerUltimaSesion(asignatura.id) : null;
-    if (rol === 'profesor') {
-      const hoy = orden.find(id => fecha(id) === HOY);
-      const prox = orden.filter(id => fecha(id) && fecha(id) > HOY).sort((x, y) => fecha(x).localeCompare(fecha(y)))[0];
-      foco = hoy || prox || null;
-      etiqueta = hoy ? 'Hoy toca' + (grupo ? ' (' + grupo + ')' : '') + ':' : prox ? 'Próxima, ' + corta(fecha(prox)) + (grupo ? ' (' + grupo + ')' : '') + ':' : '';
+    let foco = null, etq = '', boton = 'Empezar';
+    if (rol) {
+      foco = hoyId || prox || null;
+      etq = hoyId ? 'Hoy toca' : prox ? 'Próxima clase, ' + corta(fecha(prox)) : '';
+      boton = rol === 'profesor' ? 'Abrir la sesión' : hoyId ? 'Empezar' : 'Echar un vistazo';
     } else if (ultima && orden.includes(ultima.id)) {
-      foco = ultima.id; etiqueta = 'Última sesión que abriste:';
+      foco = ultima.id; etq = 'Última sesión que abriste'; boton = 'Continuar';
     } else {
-      foco = orden.find(id => !hecha(id)) || orden[0]; etiqueta = 'Empieza por aquí:';
+      foco = orden.find(id => !hecha(id)) || orden[0]; etq = 'Empieza por aquí';
     }
     if (foco) {
-      caja.appendChild(el('p', 'pa-camino__etq', etiqueta));
-      caja.appendChild(el('p', 'pa-camino__titulo', titulo(foco)));
-      if (rol === 'alumno' && (hecha(foco) || visitada(foco))) {
-        const ok = hecha(foco);
-        caja.appendChild(el('p', 'pa-estado ' + (ok ? 'pa-estado--ok' : 'pa-estado--curso'), ok ? '✓ Entregada' : '● Abierta, sin entregar'));
-      }
-      const b = el('a', 'pa-camino__boton', rol === 'profesor' ? '[ Abrir la sesión → ]' : etiqueta.startsWith('Empieza') ? '[ Empezar → ]' : '[ Continuar → ]');
-      b.href = urlSesion(foco) + '&a=' + encodeURIComponent(asignatura.id);
-      caja.appendChild(b);
-      const sig = orden[orden.indexOf(foco) + 1];
-      if (sig && rol !== 'profesor') {
-        const s = el('a', 'pa-camino__sig');
-        s.href = urlSesion(sig) + '&a=' + encodeURIComponent(asignatura.id);
-        s.append(el('b', '', 'Siguiente: '), document.createTextNode(titulo(sig)));
-        caja.appendChild(s);
-      }
-    } else {
-      caja.appendChild(el('p', 'pa-camino__etq', orden.length ? 'No quedan más sesiones en el calendario.' : 'Todavía no hay sesiones publicadas.'));
+      const toca = el('div', 'pa-toca');
+      toca.appendChild(el('p', 'pa-insp__dim', etq + (grupo && rol ? ' (' + grupo + ')' : '')));
+      toca.appendChild(el('p', 'pa-toca__t', titulo(foco)));
+      const b = el('a', 'pa-boton', boton); b.href = enlace(foco);
+      toca.appendChild(b);
+      insp.appendChild(toca);
     }
-    pCamino.appendChild(caja);
+    insp.appendChild(herramientas());
+  }
 
-    /* Unidades en una hoja de cuaderno */
-    const hoja = el('div', 'pa-hoja');
-    const ul = el('ul', 'pa-hoja__lista');
-    let completas = 0;
-    unidades.forEach(u => {
-      const n = u.sesiones.filter(hecha).length;
-      const empezada = n > 0 || u.sesiones.some(visitada);
-      const tipo = n === u.sesiones.length ? 'ok' : empezada ? 'curso' : 'nada';
-      if (tipo === 'ok') completas++;
-      const textos = rol === 'profesor'
-        ? { ok: '✓ Dada', curso: '● En curso', nada: '○ Por dar' }
-        : { ok: '✓ Completada', curso: '● En curso', nada: '○ Por empezar' };
-      const li = el('li', 'pa-hoja__u');
-      const a = el('a', '', u.titulo.replace(/^(Unidades|Unidad|Bloque)\s+/, ''));
-      a.title = u.titulo;
-      a.href = urlSesion(u.sesiones.find(id => !hecha(id)) || u.sesiones[0]) + '&a=' + encodeURIComponent(asignatura.id);
-      li.appendChild(a);
-      li.appendChild(el('span', 'pa-estado pa-estado--' + tipo, textos[tipo] + ' · ' + n + ' / ' + u.sesiones.length));
-      ul.appendChild(li);
-    });
-    hoja.appendChild(ul);
-    pUnidades.appendChild(hoja);
-    const pie = el('p', 'pa-hoja__pie');
-    pie.appendChild(el('b', '', completas + ' / ' + unidades.length));
-    pie.appendChild(document.createTextNode(' unidades ' + (rol === 'profesor' ? 'dadas' : 'completadas')));
-    const barra = el('span', 'pa-barra'); barra.setAttribute('aria-hidden', 'true');
-    unidades.forEach((u, i) => barra.appendChild(el('i', i < completas ? 'si' : '')));
-    pie.appendChild(barra);
-    pUnidades.appendChild(pie);
-    /* La unidad en curso, a la vista dentro de la hoja. */
-    const enCurso = ul.querySelector('.pa-estado--curso');
-    if (enCurso) ul.scrollTop = Math.max(0, Math.floor((enCurso.parentElement.offsetTop - ul.offsetTop - 6) / 28) * 28 - 56);
-  }).catch(err => console.warn('[portada]', err));
+  cargarCurso(asignatura).then(c => { curso = c; pintar(); }).catch(err => console.warn('[portada]', err));
+  /* Lo del servidor: sesiones dadas en su grupo y sus entregas. */
+  if (rol === 'alumno' && campus.sesionesDadas) {
+    Promise.all([
+      campus.sesionesDadas(asignatura.id),
+      campus.cliente().then(sb => sb.from('entregas').select('sesion_id').eq('correo', yo.correo))
+    ]).then(([s, e]) => {
+      dadasBD = s;
+      if (e && !e.error) entregadas = new Set(e.data.map(x => x.sesion_id));
+      pintar();
+    }).catch(() => {});
+  }
 
   /* Avisos de la asignatura (campus) */
   if (yo && campus.cliente) {

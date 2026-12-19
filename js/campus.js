@@ -211,6 +211,37 @@
     pedirEntregadas();
   }
 
+
+  /* ---------- Sesiones ya dadas en su grupo (19/12/2026) ----------
+     «Entregadas hasta hoy» (escritorio y portada): solo cuentan las
+     sesiones que alguien de su grupo ya ha entregado (regla de Carles,
+     03/12/2026: si nadie la entrega, no se hizo). Lo da la función
+     sesiones_hechas() de supabase/07-panel.sql, sin decir quién. Se
+     guarda en el navegador (ob-campus-dadas) para pintar al momento.
+     La sesión de hoy la añade quien llama (sabe el grupo). */
+  const CLAVE_DADAS = 'ob-campus-dadas';
+  function dadasGuardadas(asig) {
+    const s = leer(), g = leerJson(CLAVE_DADAS, {});
+    return s && g.correo === s.correo && Array.isArray(g[asig]) ? new Set(g[asig]) : null;
+  }
+  async function sesionesDadas(asig) {
+    const sb = await cliente();
+    const r = await sb.rpc('sesiones_hechas', { asig });
+    if (r.error) throw r.error;
+    const ids = r.data.map(x => x.sesion_id);
+    const s = leer();
+    if (s) {
+      const g = leerJson(CLAVE_DADAS, {});
+      const nuevo = g.correo === s.correo ? g : { correo: s.correo };
+      nuevo[asig] = ids;
+      try { localStorage.setItem(CLAVE_DADAS, JSON.stringify(nuevo)); } catch (e) { /* da igual */ }
+    }
+    return new Set(ids);
+  }
+  /* Entregadas (con las sin preguntas ya abiertas) que guarda el menú. */
+  function entregadasGuardadas() { return entregadas(); }
+  function sinPreguntasGuardadas() { return new Set(leerJson(CLAVE_SIN_PREGUNTAS, [])); }
+
   window.campus = {
     activo,
     sesion: () => (activo ? leer() : null),
@@ -223,7 +254,11 @@
     olvidar,
     grupoWeb,
     apuntarEntregada,
-    apuntarSinPreguntas
+    apuntarSinPreguntas,
+    dadasGuardadas,
+    sesionesDadas,
+    entregadasGuardadas,
+    sinPreguntasGuardadas
   };
 
   /* Quien ya estaba dentro antes de existir «Te recuerda». */

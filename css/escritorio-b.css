@@ -1,0 +1,112 @@
+/* ============================================================
+   Campus — escritorio del alumno, maqueta B (19/12/2026)
+   ============================================================
+   Carles: la entrada sigue de consola; por dentro, estilo Mac. En el
+   escritorio del alumno, widgets de cristal a la izquierda (próxima
+   clase, «Entregadas hasta hoy» con una rueda por asignatura salvo
+   Proyecto, y «Te falta entregar») y los cuadernos y el corcho a la
+   derecha. Sin letra mono ni mayúsculas, sin «[ press start ]».
+   El escritorio del profesor no cambia (#zona-profe).
+   Va después de css/cuadernos.css. Todo color, variable en los dos
+   temas. Magenta = te falta (aviso); ámbar = hoy / a tiempo;
+   verde = al día.
+   ============================================================ */
+
+:root[data-escritorio] {
+  --escb-falta: #ff6eb4;
+  --escb-hoy: #ffb13b;
+  --escb-ok: #4fd17a;
+  --escb-raya: rgba(255, 255, 255, 0.08);
+  --escb-rueda-fondo: rgba(255, 255, 255, 0.12);
+}
+:root[data-escritorio][data-tema="claro"] {
+  --escb-falta: #b8175a;
+  --escb-hoy: #9a5000;
+  --escb-ok: #157f3d;
+  --escb-raya: rgba(0, 0, 0, 0.08);
+  --escb-rueda-fondo: rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Dos columnas: widgets | cuadernos y corcho ---------- */
+#zona-alumno.esc-b {
+  grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start;
+  width: min(100%, 1500px); margin-inline: auto;
+}
+@media (min-width: 1000px) {
+  #zona-alumno.esc-b { grid-template-columns: 360px minmax(0, 1fr); gap: 36px; }
+  #zona-alumno.esc-b .esc-semana { grid-column: 1 / -1; }
+}
+.esc-b__widgets { display: grid; gap: 18px; align-content: start; min-width: 0; }
+#zona-alumno .esc-abajo { padding-top: 6px; }
+@media (min-width: 1000px) and (max-width: 1399px) {
+  #zona-alumno .esc-abajo { grid-template-columns: minmax(0, 1fr); }
+  #zona-alumno .tablon { max-width: 420px; }
+}
+
+/* ---------- Widgets ---------- */
+#zona-alumno .esc-mision { padding: 22px 24px; gap: 8px; }
+#zona-alumno .esc-etq { font: 500 0.88rem var(--font-body); text-transform: none; letter-spacing: 0; }
+#zona-alumno .esc-mision__titulo { font-size: 1.45rem; font-weight: 600; }
+#zona-alumno .esc-mision__texto { font-size: 0.98rem; }
+#zona-alumno .esc-boton { min-height: 40px; padding: 0 18px; margin-top: 6px; border-radius: 9px; font-size: 1rem; font-weight: 600; }
+#zona-alumno .esc-seguir summary { font-size: 0.9rem; }
+
+.esc-aldia, .esc-faltan { padding: 20px 22px; min-width: 0; }
+.esc-aldia[hidden], .esc-faltan[hidden] { display: none; }
+.esc-w__t { margin: 0; font: 600 1.05rem var(--font-body); color: var(--esc-texto); }
+.esc-w__dim { margin: 2px 0 14px; font-size: 0.88rem; color: var(--esc-dim); }
+.esc-anillos { display: grid; gap: 12px; }
+.esc-rueda {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 4px; border-radius: 12px; color: var(--esc-texto); text-decoration: none;
+  --c: var(--asig-op-1);
+}
+.esc-rueda.panel-asig--inst { --c: var(--asig-inst-1); }
+.esc-rueda.panel-asig--proy { --c: var(--asig-proy-1); }
+.esc-rueda:hover { background: var(--esc-campo); }
+.esc-rueda:focus-visible { outline: 3px solid var(--esc-azul); outline-offset: 2px; }
+.esc-rueda__dib { position: relative; width: 78px; height: 78px; display: grid; place-items: center; }
+.esc-rueda__dib svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.esc-rueda__dib circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+.esc-rueda__fondo { stroke: var(--escb-rueda-fondo); }
+.esc-rueda__valor { stroke: var(--c); }
+.esc-rueda__n { position: relative; font: 600 1rem var(--font-body); font-variant-numeric: tabular-nums; }
+.esc-rueda__txt { display: grid; gap: 1px; font-size: 0.88rem; color: var(--esc-dim); min-width: 0; }
+.esc-rueda__txt b { font-size: 0.98rem; font-weight: 600; color: var(--esc-texto); }
+.esc-rueda__falta { color: var(--escb-falta); }
+.esc-rueda__ok { color: var(--escb-ok); }
+
+.esc-faltan--ok .esc-w__t { color: var(--escb-ok); }
+.esc-faltan__lista { list-style: none; margin: 8px 0 0; padding: 0; }
+.esc-faltan__i + .esc-faltan__i { border-top: 1px solid var(--escb-raya); }
+.esc-faltan__i a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 8px 0; color: var(--esc-texto); text-decoration: none; font-size: 0.9rem;
+}
+.esc-faltan__i a:hover .esc-faltan__t { text-decoration: underline; }
+.esc-faltan__i a:focus-visible { outline: 3px solid var(--esc-azul); outline-offset: 2px; border-radius: 4px; }
+.esc-faltan__t { overflow-wrap: anywhere; }
+.esc-faltan__c { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--escb-falta); }
+.esc-faltan__e { font-size: 0.8rem; color: var(--escb-falta); white-space: nowrap; }
+.esc-faltan__i--hoy .esc-faltan__c { border-color: var(--escb-hoy); }
+.esc-faltan__i--hoy .esc-faltan__e { color: var(--escb-hoy); }
+.esc-w__mas {
+  margin-top: 10px; padding: 6px 12px; border-radius: 8px; border: 0; cursor: pointer;
+  font: 500 0.88rem var(--font-body); color: var(--esc-texto); background: var(--esc-campo);
+}
+.esc-w__mas:hover { background: var(--escb-raya); }
+.esc-w__mas:focus-visible { outline: 3px solid var(--esc-azul); outline-offset: 2px; }
+.esc-w__mas[hidden] { display: none; }
+
+/* ---------- Cuadernos y corcho sin detalles de consola ---------- */
+#zona-alumno .cuad__chip { font: 500 0.8rem var(--font-body); text-transform: none; letter-spacing: 0; }
+#zona-alumno .cuad__titulo { font-family: var(--font-body); font-weight: 700; text-transform: none; letter-spacing: -0.01em; }
+#zona-alumno .cuad__cifra b { font-family: var(--font-body); }
+#zona-alumno .cuad__boton b { font: 600 1rem var(--font-body); text-transform: none; letter-spacing: 0; }
+#zona-alumno .cuad__boton small { display: none; }
+#zona-alumno .tablon__titulo { font: 600 0.95rem var(--font-body); text-transform: none; letter-spacing: 0; }
+/* Barra fina blanca en vez de los tramos de LED. */
+#zona-alumno .cuad__barra { gap: 0; padding: 0; height: 7px; overflow: hidden; border: 0; border-radius: 4px; background: var(--cuad-hueco); }
+#zona-alumno .cuad__barra i { height: 100%; border-radius: 0; background: transparent; }
+#zona-alumno .cuad__barra i.si { background: var(--cuad-tinta); box-shadow: none; }
+#zona-alumno .cuad__boton { border-width: 1px; border-radius: 10px; }
