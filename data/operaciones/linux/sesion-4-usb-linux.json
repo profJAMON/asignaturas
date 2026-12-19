@@ -2,7 +2,7 @@
   "id": "sesion-4-usb-linux",
   "titulo": "Sesión 4. Unidades y USB en Linux",
   "fecha": "",
-  "descripcion": "Los discos sda y sdb, montar y expulsar un USB, lsblk y df -h, los sistemas de archivos (ext4, NTFS, FAT32 y exFAT) y formatear un USB con Discos.",
+  "descripcion": "Los discos sda y sdb, montar y expulsar un USB, lsblk -f, los sistemas de archivos (ext4, NTFS, FAT32 y exFAT) y formatear un USB con Discos.",
   "materiales": [],
   "actividades": [
     {
