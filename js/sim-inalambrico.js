@@ -70,9 +70,10 @@
   }
 
   registrarSimulacion('elige-banda', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'banda-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'App del router · Aparatos conectados',
     mision: APARATOS.map(a => `Que vaya bien: ${a.nombre.split(',')[0].toLowerCase()}.`),
-    final: 'Apunta en tu cuaderno (pregunta 11): la banda de cada aparato y por qué.',
+    final: 'Apunta en tu cuaderno (pregunta 9): la banda de cada aparato y por qué.',
     crear(ctx) {
       const { el, pantalla } = ctx;
       pantalla.appendChild(el('p', 'sim__ayuda', 'El router emite dos redes: «Casa» (2,4 GHz) y «Casa-5G» (5 GHz). Elige a cuál conectas cada aparato.'));
@@ -113,6 +114,7 @@
   }
 
   registrarSimulacion('router-seguro', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'wpa-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'http://192.168.1.1 · Configuración del router',
     mision: [
       'Cambia el nombre de la red: que no diga quién vive ahí.',
@@ -121,7 +123,7 @@
       'Apaga el WPS.',
       'Cambia la contraseña de administración del router.',
     ],
-    final: 'Apunta en tu cuaderno (pregunta 10): los cinco cambios que has hecho y para qué sirve cada uno.',
+    final: 'Apunta en tu cuaderno (pregunta 9): los cinco cambios que has hecho y para qué sirve cada uno.',
     crear(ctx) {
       const { el, pantalla } = ctx;
       const s = { ssid: 'Piso3B_Familia_Lopez', seg: 'wep', clave: '12345678', wps: true, oculta: false, admin: 'admin' };
@@ -271,6 +273,7 @@
   }
 
   registrarSimulacion('coloca-repetidor', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'senal-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'App de wifi · Plano de casa',
     mision: [
       'Pon el repetidor donde le llegue buena señal del router (3 rayitas o más).',

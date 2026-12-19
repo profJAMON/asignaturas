@@ -82,9 +82,9 @@
 <li data-tipo="mira"><p class="instr__que">Alguien ha puesto a mano la IP, la máscara y la puerta de enlace de un PC de Contabilidad, y no funciona</p></li>
 <li data-tipo="mira"><p class="instr__que">Prueba primero los tres ping, tal como está</p><p>Lee lo que pasa.</p></li>
 <li data-tipo="toca"><p class="instr__que">Cambia lo que esté mal (pulsa fuera de la casilla para guardarlo) y vuelve a probar</p></li>
-<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 11)</p><p>Cuando salga «¡Misión cumplida!»: la IP, la máscara y la puerta de enlace que has puesto, y por qué con la puerta de enlace mal llegabas al compañero pero no al Taller.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 10)</p><p>Cuando salga «¡Misión cumplida!»: la IP, la máscara y la puerta de enlace que has puesto, y por qué con la puerta de enlace mal llegabas al compañero pero no al Taller.</p></li>
 </ol>
-<div class="lab" data-lab="simulacion" data-sim="puerta-enlace" aria-label="Conecta el PC de Contabilidad"></div>
+<div class="lab" data-lab="simulacion" data-sim="puerta-enlace" data-pregunta="10" aria-label="Conecta el PC de Contabilidad"></div>
 <p><strong>Cómo sabes que está bien:</strong> los tres ping responden con «Respuesta desde…».</p>
 
 <h2>El router de casa, por dentro</h2>
@@ -114,10 +114,12 @@
 <tr><td>Para qué</td><td>Crea una red: une los equipos de un sitio.</td><td>Une redes distintas, también con Internet.</td></tr>
 <tr><td>Capa</td><td translate="no">2</td><td translate="no">3 (y también las de abajo)</td></tr>
 <tr><td>Qué mira</td><td>La MAC de destino</td><td>La IP de destino</td></tr>
-<tr><td>Con qué decide</td><td>Tabla MAC</td><td>Tabla de rutas</td></tr>
 <tr><td>Broadcast</td><td>Lo deja pasar</td><td>Lo para</td></tr>
 </table>
-<div class="nota">Aquí tengo que corregir mi presentación en cuatro cosas. (1) Dice que el sistema del router se llama IOS: ese es el de los routers de Cisco; cada marca tiene el suyo. (2) La tabla pone «enrutamiento no adaptable (DHCP)»: el DHCP no es enrutamiento, es el servicio que reparte las IP, que en casa va dentro del router. (3) Habla del «router ADSL»: el ADSL ya no existe en España (unidad 5). (4) Dice que los routers de rack se unen por cable serie: hoy se unen por Ethernet o por fibra.</div>
+<details>
+<summary>Para saber más: lo que corrijo de mi presentación</summary>
+<p>Aquí tengo que corregir mi presentación en cuatro cosas. (1) Dice que el sistema del router se llama IOS: ese es el de los routers de Cisco; cada marca tiene el suyo. (2) La tabla pone «enrutamiento no adaptable (DHCP)»: el DHCP no es enrutamiento, es el servicio que reparte las IP, que en casa va dentro del router. (3) Habla del «router ADSL»: el ADSL ya no existe en España (unidad 5). (4) Dice que los routers de rack se unen por cable serie: hoy se unen por Ethernet o por fibra.</p>
+</details>
 
 <div data-actividad="u6s8-router"></div>
 
@@ -140,7 +142,6 @@
 </ul></li>
 <li>¿Qué aparatos y servicios lleva dentro el router de casa? Di cuatro.</li>
 <li>Toca las piezas del router de casa. ¿A qué boca va el cable de la fibra? ¿Qué pasa con las luces si lo quitas?</li>
-<li>Con la tabla «Router y switch, lado a lado»: ¿para qué sirve cada uno, en qué capa trabaja, qué dirección mira y qué hace con los broadcast?</li>
 <li><strong>(Actividad 1)</strong> En la simulación, ¿qué IP, máscara y puerta de enlace has puesto? ¿Por qué con la puerta de enlace mal llegabas al compañero pero no al Taller?</li>
 </ol>
 </div>
@@ -148,8 +149,8 @@
 <h2>⭐ Sube nota</h2>
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 8 · Sube nota — no entran en el examen</p>
-<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 12.</p>
-<ol start="12">
+<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 11.</p>
+<ol start="11">
 <li>En el ordenador de casa (o en el del aula), abre la terminal, escribe <code>ipconfig</code> y apunta tu IP y tu puerta de enlace. ¿Están en la misma red?</li>
 <li>Busca qué es un <strong>switch de capa 3</strong> y en qué se parece a un router.</li>
 </ol>

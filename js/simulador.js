@@ -25,7 +25,8 @@
        crear(ctx) { … },                 // monta la pantalla
        dato: {                           // opcional (06/12/2026), ver abajo
          pregunta: '¿Cómo se llamaba…?',
-         generar: () => 'fotos-k7'
+         generar: () => 'fotos-k7',
+         alFinal: true                   // opcional (19/12/2026): se enseña en «Misión cumplida»
        }
      });
 
@@ -134,6 +135,18 @@
         const a = el('div', 'sim__cumplida');
         a.appendChild(el('p', 'sim__cumplida-titulo', '✓ ¡Misión cumplida!'));
         if (def.final) a.appendChild(el('p', null, def.final));
+        /* Clave al final (19/12/2026): las simulaciones que no esconden
+           el dato dentro de la pantalla lo enseñan aquí, al acabar. */
+        if (def.dato && def.dato.alFinal && datoActual) {
+          const p = el('p', 'sim__clave');
+          p.appendChild(document.createTextNode('🔑 Tu clave: '));
+          const d = el('strong', 'simd-dato', datoActual);
+          d.setAttribute('translate', 'no');
+          p.appendChild(d);
+          const n = caja.dataset.pregunta;
+          p.appendChild(document.createTextNode(n ? `. Escríbela debajo de la pregunta ${n}: cada uno tiene la suya.` : '. Cada uno tiene la suya.'));
+          a.appendChild(p);
+        }
         fin.appendChild(a);
       }
     }

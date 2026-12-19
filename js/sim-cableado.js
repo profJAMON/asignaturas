@@ -395,6 +395,7 @@
 
   /* ---------- 1. Crimpa un latiguillo (S5) ---------- */
   registrarSimulacion('crimpa-latiguillo', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'rj45-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Mesa del taller · latiguillo directo',
     mision: [
       'Mete los capuchones antes de pelar.',
@@ -584,6 +585,7 @@
     corto: 'Mira si en el remoto se encienden dos luces a la vez.'
   };
   registrarSimulacion('lee-comprobador', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'tester-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Comprobador de cable · cuatro cables numerados',
     mision: ['Cable 1: di qué le pasa.', 'Cable 2: di qué le pasa.', 'Cable 3: di qué le pasa.', 'Cable 4: di qué le pasa.'],
     final: 'Apunta en tu hoja de práctica (pregunta 1): de los cuatro cables, dibuja las luces del que tenía hilos cruzados y di qué extremo revisarías y qué harías para arreglarlo.',
@@ -641,6 +643,7 @@
 
   /* ---------- 3. Poncha una toma y el panel (toma y panel) ---------- */
   registrarSimulacion('poncha-roseta', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'roseta-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Mesa del taller · toma de pared y panel',
     mision: [
       'Etiqueta las dos puntas del cable antes de empezar.',
@@ -768,6 +771,7 @@
 
   /* ---------- 4. Prueba las bocas de un switch (S10) ---------- */
   registrarSimulacion('prueba-bocas', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'boca-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Mesa del taller · dos switches de prácticas',
     mision: [
       'Prueba las ocho bocas del switch A con un latiguillo que funcione.',
