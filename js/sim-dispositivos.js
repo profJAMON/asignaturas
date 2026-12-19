@@ -307,6 +307,7 @@
   }
 
   registrarSimulacion('tabla-mac', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'mac-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Switch del taller · tabla MAC',
     mision: [
       'Acierta una trama que el switch entrega por un solo puerto (unicast).',
@@ -458,6 +459,7 @@
      S5 · Elige el switch del aula nueva
      ============================================================ */
   registrarSimulacion('elige-switch', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'switch-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Tienda de material de redes',
     mision: [
       'Que quepa todo: 26 PC, 2 puntos de acceso y 2 cámaras.',
@@ -535,6 +537,7 @@
   }
 
   registrarSimulacion('cuenta-dominios', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'dominio-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Mapa de la red',
     mision: [
       'Cuenta bien una red que tenga un hub.',
@@ -654,6 +657,7 @@
 </svg>`;
 
   registrarSimulacion('puerta-enlace', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'enlace-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Propiedades de IPv4 · PC de Contabilidad',
     mision: [
       'Haz ping al compañero de Contabilidad (192.168.1.11).',
@@ -751,6 +755,7 @@
      S9 · Protege la red de la empresa
      ============================================================ */
   registrarSimulacion('protege-empresa', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'firewall-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Router de la empresa · 192.168.1.1',
     mision: [
       'Que los clientes puedan ver la web de la empresa (servidor, puerto 443).',

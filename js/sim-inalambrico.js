@@ -70,6 +70,7 @@
   }
 
   registrarSimulacion('elige-banda', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'banda-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'App del router · Aparatos conectados',
     mision: APARATOS.map(a => `Que vaya bien: ${a.nombre.split(',')[0].toLowerCase()}.`),
     final: 'Apunta en tu cuaderno (pregunta 9): la banda de cada aparato y por qué.',
@@ -113,6 +114,7 @@
   }
 
   registrarSimulacion('router-seguro', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'wpa-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'http://192.168.1.1 · Configuración del router',
     mision: [
       'Cambia el nombre de la red: que no diga quién vive ahí.',
@@ -271,6 +273,7 @@
   }
 
   registrarSimulacion('coloca-repetidor', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'senal-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'App de wifi · Plano de casa',
     mision: [
       'Pon el repetidor donde le llegue buena señal del router (3 rayitas o más).',
