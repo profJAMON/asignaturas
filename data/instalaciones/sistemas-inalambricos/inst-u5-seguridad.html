@@ -43,14 +43,18 @@
 <p class="foco"><strong>WEP</strong> está roto. Usa <strong>WPA2</strong> o WPA3.</p>
 <p>Son los sistemas de seguridad del wifi, de más antiguo a más nuevo:</p>
 <table>
-<tr><th>Sistema</th><th>Año</th><th>¿Seguro?</th></tr>
-<tr><td><strong>WEP</strong></td><td>1999</td><td><strong>No</strong>. Se rompe en minutos. Desaconsejado desde 2004.</td></tr>
-<tr><td><strong>WPA</strong></td><td>2003</td><td>No. Fue un parche rápido para WEP; también está roto.</td></tr>
-<tr><td><strong>WPA2</strong></td><td>2004</td><td><strong>Sí</strong>, con una buena contraseña. Trajo el cifrado <strong>AES</strong>.</td></tr>
-<tr><td><strong>WPA3</strong></td><td>2018</td><td><strong>El mejor</strong>. Más difícil de atacar aunque la contraseña sea floja.</td></tr>
+<tr><th>Sistema</th><th>¿Seguro?</th></tr>
+<tr><td><strong>WEP</strong></td><td><strong>No</strong>. Se rompe en minutos.</td></tr>
+<tr><td><strong>WPA</strong></td><td>No. Fue un parche rápido para WEP; también está roto.</td></tr>
+<tr><td><strong>WPA2</strong></td><td><strong>Sí</strong>, con una buena contraseña.</td></tr>
+<tr><td><strong>WPA3</strong></td><td><strong>El mejor</strong>. Más difícil de atacar aunque la contraseña sea floja.</td></tr>
 </table>
 <p>Regla: elige <strong>WPA3</strong>; si algún aparato no lo admite, el modo mixto <strong>WPA2/WPA3</strong>. Nunca WEP ni WPA.</p>
-<div class="nota">Mi presentación dice que WPA2 es «la mejor opción» y que WEP «sigue siendo la primera opción» de los routers. Hoy la mejor es <strong>WPA3</strong>, y los routers actuales ya ni ofrecen WEP.</div>
+<details>
+<summary>Para saber más: años, AES y lo que dice la presentación</summary>
+<p>WEP es de 1999 y se desaconseja desde 2004. WPA salió en 2003; WPA2, en 2004, con el cifrado <strong>AES</strong>; WPA3, en 2018.</p>
+<p>Mi presentación dice que WPA2 es «la mejor opción» y que WEP «sigue siendo la primera opción» de los routers. Hoy la mejor es <strong>WPA3</strong>, y los routers actuales ya ni ofrecen WEP.</p>
+</details>
 <div class="votacion">
 <p class="votacion__pregunta">El router te deja elegir WEP, WPA2 o WPA3. ¿Cuál pones?</p>
 <ol class="votacion__opciones"><li>WEP</li><li>WPA2</li><li data-correcta>WPA3</li></ol>
@@ -81,7 +85,7 @@
 <li data-tipo="mira"><p class="instr__que">Esta es la página para configurar un router (se entra escribiendo 192.168.1.1 en el navegador)</p><p>Está todo mal puesto.</p></li>
 <li data-tipo="mira"><p class="instr__que">Leemos «Lo que vería un vecino»</p><p>Es lo que podría hacer alguien con la red así.</p></li>
 <li data-tipo="toca"><p class="instr__que">Cada uno propone un cambio y por qué</p><p>Lo hago y miramos qué riesgo desaparece.</p></li>
-<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 10)</p><p>Los cinco cambios y para qué sirve cada uno.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 9)</p><p>Los cinco cambios y para qué sirve cada uno.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="router-seguro" aria-label="Deja seguro el wifi de esta casa"></div>
 <p><strong>Cómo sabes que está bien:</strong> en «Lo que vería un vecino» pone «No puedo hacer nada» y sale «¡Misión cumplida!».</p>
@@ -94,7 +98,7 @@
 <li>Una <strong>VPN</strong> cifra todo lo que sale del aparato.</li>
 <li>Al irte, «<strong>olvidar</strong> esta red», para que el móvil no se conecte solo a otra con el mismo nombre.</li>
 </ul>
-<p>Muchos wifis gratis tienen un <strong>portal cautivo</strong>: una página que sale antes de dejarte navegar, para aceptar las condiciones. Que te pida aceptar algo no quiere decir que la red esté cifrada. Míralo: te ayuda con la <strong>pregunta 11</strong>.</p>
+<p>Muchos wifis gratis tienen un <strong>portal cautivo</strong>: una página que sale antes de dejarte navegar, para aceptar las condiciones. Que te pida aceptar algo no quiere decir que la red esté cifrada. Míralo: te ayuda con la <strong>pregunta 10</strong>.</p>
 <div class="anim" data-anim="wifi-portal" aria-label="El wifi gratis de una estación: portal cautivo y red abierta"></div>
 
 <h2>Preguntas de la sesión</h2>
@@ -105,13 +109,7 @@
 <li>¿Por qué una red inalámbrica es menos segura que una de cable?</li>
 <li>¿Qué quiere decir <strong>cifrar</strong>?</li>
 <li><strong>(Animación)</strong> Mira la animación del espía. ¿Qué ve en una red abierta? ¿Y en una con WPA3? ¿Y con WEP?</li>
-<li>Ordena de más seguro a menos seguro: WPA2, WEP, WPA3, WPA. ¿Desde qué año se desaconseja WEP?</li>
-<li>(ABC) ¿Qué cifrado trajo WPA2?
-<ul>
-    <li>a) AES</li>
-    <li>b) WEP</li>
-    <li>c) SSID</li>
-  </ul></li>
+<li>Ordena de más seguro a menos seguro: WPA2, WEP, WPA3, WPA.</li>
 <li>(V/F) WEP sigue siendo una buena opción para el wifi de casa.</li>
 <li>Di cuatro cosas que harías para dejar seguro el wifi de tu casa.</li>
 <li>¿Qué es el <strong>WPS</strong> y por qué conviene apagarlo?</li>
@@ -124,8 +122,8 @@
 <h2>⭐ Sube nota</h2>
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 6 · Sube nota — no entran en el examen</p>
-<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 12.</p>
-<ol start="12">
+<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 11.</p>
+<ol start="11">
 <li>Mira en el móvil qué seguridad tiene el wifi de tu casa (WPA2, WPA3…). Si es WEP o WPA, díselo a quien lo configuró.</li>
 <li>Busca qué es una VPN y cuándo merece la pena usarla.</li>
 </ol>

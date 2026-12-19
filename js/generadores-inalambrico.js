@@ -27,7 +27,6 @@
     ['El wifi gratis de una cafetería', 'WLAN'],
     ['Una antena que da Internet a todo un pueblo, a varios kilómetros', 'WMAN'],
     ['Una red que cubre una ciudad entera con antenas en los tejados', 'WMAN'],
-    ['WiMAX (antiguo)', 'WMAN'],
     ['Los datos móviles 4G de tu teléfono', 'WWAN'],
     ['El 5G del móvil', 'WWAN'],
     ['Internet por satélite en una casa de montaña', 'WWAN']
@@ -98,8 +97,6 @@
     ['Tu router deja elegir WPA2 o WPA3. ¿Cuál pones?', 'WPA3', ['wpa3']],
     ['¿Cuál se rompe en pocos minutos y ya no se debe usar?', 'WEP', ['wep']],
     ['¿Cuál es el más nuevo y el más seguro?', 'WPA3', ['wpa3']],
-    ['¿Cuál fue el primero, de 1999?', 'WEP', ['wep']],
-    ['¿Cuál trajo el cifrado AES?', 'WPA2', ['wpa2']],
     ['Una red sin contraseña ni cifrado, ¿es abierta o cifrada?', 'abierta', ['abierta']],
     ['¿Es segura una red con WEP? (sí/no)', 'no', ['no']],
     ['¿Es segura una red con WPA3 y una contraseña larga? (sí/no)', 'sí', ['si', 'sí']]
@@ -112,7 +109,7 @@
       respuestas: rs,
       formato: 'texto',
       traducible: true,
-      pista: 'De menos a más seguro: WEP (roto) → WPA → WPA2 (AES) → WPA3. Elige siempre el más nuevo que admitan todos tus aparatos.'
+      pista: 'De menos a más seguro: WEP (roto) → WPA → WPA2 → WPA3. Elige siempre el más nuevo que admitan todos tus aparatos.'
     };
   }
 

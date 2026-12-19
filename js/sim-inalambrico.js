@@ -72,7 +72,7 @@
   registrarSimulacion('elige-banda', {
     ventana: 'App del router · Aparatos conectados',
     mision: APARATOS.map(a => `Que vaya bien: ${a.nombre.split(',')[0].toLowerCase()}.`),
-    final: 'Apunta en tu cuaderno (pregunta 11): la banda de cada aparato y por qué.',
+    final: 'Apunta en tu cuaderno (pregunta 9): la banda de cada aparato y por qué.',
     crear(ctx) {
       const { el, pantalla } = ctx;
       pantalla.appendChild(el('p', 'sim__ayuda', 'El router emite dos redes: «Casa» (2,4 GHz) y «Casa-5G» (5 GHz). Elige a cuál conectas cada aparato.'));
@@ -121,7 +121,7 @@
       'Apaga el WPS.',
       'Cambia la contraseña de administración del router.',
     ],
-    final: 'Apunta en tu cuaderno (pregunta 10): los cinco cambios que has hecho y para qué sirve cada uno.',
+    final: 'Apunta en tu cuaderno (pregunta 9): los cinco cambios que has hecho y para qué sirve cada uno.',
     crear(ctx) {
       const { el, pantalla } = ctx;
       const s = { ssid: 'Piso3B_Familia_Lopez', seg: 'wep', clave: '12345678', wps: true, oculta: false, admin: 'admin' };

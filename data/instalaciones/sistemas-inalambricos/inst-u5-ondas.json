@@ -61,12 +61,12 @@
           "correcta": 2
         },
         {
-          "pregunta": "En AM cambia…",
+          "pregunta": "Las redes mandan los datos en señal…",
           "opciones": [
-            "La frecuencia",
-            "La altura (amplitud)",
-            "La velocidad",
-            "El color"
+            "Analógica",
+            "Digital (unos y ceros)",
+            "De sonido",
+            "AM"
           ],
           "correcta": 1
         }

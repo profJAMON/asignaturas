@@ -52,11 +52,7 @@
 <h2>Las colisiones</h2>
 <p class="foco">Dos envían a la vez: <strong>colisión</strong>.</p>
 <p>Por un hub solo puede pasar <strong>una trama cada vez</strong>. Si dos ordenadores envían a la vez, sus tramas se mezclan y se estropean las dos: es una <strong>colisión</strong>. Cada uno espera un rato distinto y lo vuelve a enviar.</p>
-<ul>
-<li>Los equipos de un hub trabajan en <strong>semidúplex</strong>: envían o reciben, pero no las dos cosas a la vez (lo viste en la unidad 3).</li>
-<li>Cuantos más equipos hay, <strong>más colisiones</strong> y más repeticiones: la red va cada vez más lenta.</li>
-<li>Los hubs llegan como mucho a <strong>100 Mbps</strong> (Fast Ethernet). No hay hubs Gigabit.</li>
-</ul>
+<p>Cuantos más equipos hay, <strong>más colisiones</strong> y más repeticiones: la red va cada vez más lenta.</p>
 <div class="votacion">
 <p class="votacion__pregunta">Con un hub, dos ordenadores pueden enviar a la vez sin problemas.</p>
 <ol class="votacion__opciones" data-letras="VF"><li>Verdadero</li><li data-correcta>Falso</li></ol>
@@ -67,18 +63,12 @@
 <div class="votacion__porque"><p>Con más equipos hay <strong>más colisiones</strong> y hay que repetir más tramas. Además, todos comparten el mismo camino.</p></div>
 </div>
 
-<h2>Estrella por fuera, bus por dentro</h2>
-<p class="foco">Con hub: estrella por fuera, <strong>bus</strong> por dentro.</p>
-<p>Con un hub, los cables forman una <strong>estrella</strong> (topología física): cada ordenador con su cable hasta el centro. Pero los datos se comportan como en un <strong>bus</strong> (topología lógica): lo que envía uno lo reciben todos y, si dos hablan a la vez, chocan. Lo viste en la unidad 3.</p>
-
-<h2>Hubs en cascada</h2>
-<p class="foco">Sin bocas, se unían hubs en <strong>cascada</strong>.</p>
-<p>Cuando un hub se quedaba sin bocas, se unía con otro: <strong>en cascada</strong>. Había dos formas:</p>
-<ul>
-<li>Por la boca especial <strong>Up-Link</strong> de uno, que ya va cruzada, con un latiguillo directo hasta una boca normal del otro. Algunos hubs tenían un botón para cambiar una boca entre normal y Up-Link.</li>
-<li>Por dos bocas normales, con un <strong>cable cruzado</strong>.</li>
-</ul>
-<p>Con dos hubs unidos, todos los ordenadores de los dos siguen compartiendo el mismo camino: <strong>más equipos chocando</strong>.</p>
+<details>
+<summary>Para saber más: estrella por fuera, bus por dentro, y hubs en cascada</summary>
+<p>Con un hub, los cables forman una <strong>estrella</strong> (topología física), pero los datos se comportan como en un <strong>bus</strong> (topología lógica): lo que envía uno lo reciben todos y, si dos hablan a la vez, chocan.</p>
+<p>Cuando un hub se quedaba sin bocas, se unía con otro <strong>en cascada</strong>: por la boca especial <strong>Up-Link</strong> con un latiguillo directo, o por dos bocas normales con un <strong>cable cruzado</strong>. Todos los ordenadores de los dos seguían compartiendo el mismo camino.</p>
+<p>Los hubs llegan como mucho a <strong>100 Mbps</strong>. No hay hubs Gigabit.</p>
+</details>
 
 <h2>Un problema de seguridad</h2>
 <p class="foco">Con un hub, cualquiera puede ver lo que envían los demás.</p>
@@ -107,19 +97,18 @@
 <li><strong>(Animación)</strong> A envía una trama a C a través de un hub. ¿Quién la recibe? ¿Qué hacen B y D con ella?</li>
 <li>¿Qué es una <strong>colisión</strong>? ¿Qué pasa con las tramas que chocan?</li>
 <li><strong>(Animación)</strong> ¿Por qué una red con hub va más lenta cuantos más ordenadores tiene?</li>
-<li>(V/F) Hay hubs que funcionan a 1 Gbps.</li>
-<li>Un hub forma una estrella física. ¿Qué topología lógica tiene? ¿Por qué?</li>
-<li>¿Qué es conectar dos hubs en cascada? Di las dos formas de hacerlo.</li>
 <li>¿Por qué un hub es un problema de seguridad?</li>
+<li>(V/F) Hoy, en una red nueva, se sigue poniendo un hub en lugar de un switch.</li>
 </ol>
 </div>
 
 <h2>⭐ Sube nota</h2>
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 2 · Sube nota — no entran en el examen</p>
-<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 10.</p>
-<ol start="10">
+<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 8.</p>
+<ol start="8">
 <li>Busca si todavía se venden hubs nuevos. ¿Qué encuentras en su lugar cuando buscas «hub de red»?</li>
+<li>Lee el «Para saber más»: ¿qué topología lógica tiene una red con hub? ¿Cómo se unían dos hubs en cascada?</li>
 <li>La palabra «hub» se usa también para los «hubs USB». Busca qué son y en qué se parecen a un hub de red.</li>
 </ol>
 </div>

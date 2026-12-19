@@ -53,17 +53,17 @@
 <p class="diapo__texto">Un armario de verdad: arriba, los <strong>paneles de parcheo</strong>; debajo, dos <strong>switches de rack</strong> unidos a ellos con latiguillos cortos; abajo, el router. <small>Foto: Dsimic, CC BY-SA 4.0, Wikimedia Commons.</small></p>
 </div>
 </div>
-<div class="nota">Aquí tengo que corregir mi presentación: dice que los switches de rack ocupan de 2 U a 8 U y que tienen 24, 32 o 48 bocas. Lo normal es que ocupen <strong>1 U</strong>; los de 2 U o más son modelos grandes y poco comunes. Y de 32 bocas casi no hay: se venden de 8, 16, 24 y 48.</div>
+<details>
+<summary>Para saber más: lo que dice mi presentación</summary>
+<p>Aquí tengo que corregir mi presentación: dice que los switches de rack ocupan de 2 U a 8 U y que tienen 24, 32 o 48 bocas. Lo normal es que ocupen <strong>1 U</strong>; los de 2 U o más son modelos grandes y poco comunes. Y de 32 bocas casi no hay: se venden de 8, 16, 24 y 48.</p>
+</details>
 <p>Toca las piezas del switch: ya lo viste en la unidad 3. Hoy fíjate en el <strong>hueco SFP</strong>.</p>
 <div class="lab" data-lab="piezas" data-figura="switch" aria-label="Las partes de un switch"></div>
 
 <h2>Cada boca, su velocidad</h2>
 <p class="foco">Hoy se compran bocas <strong>Gigabit</strong>: 1 Gbps.</p>
 <p>Una boca marcada <strong translate="no">10/100/1000</strong> puede ir a 10 Mbps, a 100 Mbps (Fast Ethernet) o a 1000 Mbps = 1 Gbps (Gigabit Ethernet). Hoy se compran Gigabit: las tarjetas de red de los ordenadores ya van a 1 Gbps.</p>
-<ul>
-<li><strong>Autonegociación</strong> (en mi presentación, <em>N-way</em>): al conectar el cable, el switch y la tarjeta se ponen de acuerdo solos en la velocidad más alta que tienen los dos. Cada boca va a la suya.</li>
-<li><strong>Auto-MDIX</strong>: la boca se adapta sola a cable directo o cruzado (unidad 3).</li>
-</ul>
+<p><strong>Autonegociación</strong>: al conectar el cable, el switch y la tarjeta se ponen de acuerdo solos en la velocidad más alta que tienen los dos. Cada boca va a la suya.</p>
 <div class="votacion">
 <p class="votacion__pregunta">Conectas a una boca Gigabit un ordenador viejo con tarjeta de 100 Mbps. ¿A qué velocidad va esa boca?</p>
 <ol class="votacion__opciones"><li data-correcta>100 Mbps</li><li>1000 Mbps</li><li>No funciona</li></ol>
@@ -94,36 +94,19 @@
 
 <h2>Unir varios switches</h2>
 <p class="foco">Si faltan bocas, otro switch en <strong>cascada</strong>.</p>
-<div class="diapos" aria-label="Cascada y pila de switches">
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="Un switch lleno: todas sus bocas ocupadas y un ordenador nuevo sin sitio"><rect x="135" y="30" width="90" height="22" rx="4" class="d-caja-on"/><text x="180" y="46" text-anchor="middle" class="d-t d-peq">switch</text><path d="M 150 52 L 150 70" class="d-linea-d"/><path d="M 162 52 L 162 70" class="d-linea-d"/><path d="M 174 52 L 174 70" class="d-linea-d"/><path d="M 186 52 L 186 70" class="d-linea-d"/><path d="M 198 52 L 198 70" class="d-linea-d"/><path d="M 210 52 L 210 70" class="d-linea-d"/><rect x="270" y="110" width="40" height="26" rx="3" class="d-caja-act"/><text x="290" y="156" text-anchor="middle" class="d-c">¿y este?</text></svg>
-<p class="diapo__texto">El switch del aula tiene todas las bocas ocupadas y llega un ordenador más. Hay que añadir <strong>otro switch</strong>.</p>
+<div class="diapos" aria-label="Switches en cascada">
 </div>
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="Dos switches unidos por un latiguillo desde una boca de cada uno"><rect x="40" y="40" width="90" height="22" rx="4" class="d-caja-on"/><text x="85" y="56" text-anchor="middle" class="d-t d-peq">switch 1</text><rect x="230" y="40" width="90" height="22" rx="4" class="d-caja-act"/><text x="275" y="56" text-anchor="middle" class="d-t d-peq">switch 2</text><path d="M 130 51 L 230 51" class="d-linea-c"/><text x="180" y="40" text-anchor="middle" class="d-c">latiguillo</text><path d="M 60 62 L 50 110 M 100 62 L 110 110 M 250 62 L 240 110 M 290 62 L 300 110" class="d-linea-d"/></svg>
-<p class="diapo__texto"><strong>En cascada</strong>: un latiguillo desde una boca de un switch hasta una boca del otro. Si están lejos, por fibra, con las bocas SFP.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="Un switch principal arriba con tres switches colgando de él, como un árbol"><rect x="135" y="15" width="90" height="22" rx="4" class="d-caja-on"/><text x="180" y="31" text-anchor="middle" class="d-t d-peq">principal</text><rect x="20" y="90" width="90" height="22" rx="4" class="d-caja"/><text x="65" y="106" text-anchor="middle" class="d-t d-peq">planta 1</text><rect x="135" y="90" width="90" height="22" rx="4" class="d-caja"/><text x="180" y="106" text-anchor="middle" class="d-t d-peq">planta 2</text><rect x="250" y="90" width="90" height="22" rx="4" class="d-caja"/><text x="295" y="106" text-anchor="middle" class="d-t d-peq">planta 3</text><path d="M 180 37 L 65 90 M 180 37 L 180 90 M 180 37 L 295 90" class="d-linea-a"/><text x="180" y="150" text-anchor="middle" class="d-a">topología en árbol</text></svg>
-<p class="diapo__texto">Con varios switches en cascada se forma un <strong>árbol</strong>: un switch principal y, colgando de él, el de cada planta.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="Tres switches uno encima de otro, unidos por detrás con un cable especial, que funcionan como uno solo"><rect x="135" y="25" width="90" height="22" rx="4" class="d-caja-act"/><text x="180" y="41" text-anchor="middle" class="d-t d-peq">switch 1</text><rect x="135" y="62" width="90" height="22" rx="4" class="d-caja-act"/><text x="180" y="78" text-anchor="middle" class="d-t d-peq">switch 2</text><rect x="135" y="99" width="90" height="22" rx="4" class="d-caja-act"/><text x="180" y="115" text-anchor="middle" class="d-t d-peq">switch 3</text><path d="M 230 36 C 260 36 260 73 230 73 M 230 73 C 260 73 260 110 230 110" class="d-linea-c"/><text x="300" y="78" text-anchor="middle" class="d-c">cable de pila</text><text x="180" y="150" text-anchor="middle" class="d-a">funcionan como uno solo</text></svg>
-<p class="diapo__texto"><strong>Apilados</strong> (en pila o stack): unidos por detrás con un cable especial y muy rápido. Se configuran y funcionan como <strong>un solo switch</strong>.</p>
-</div>
-</div>
-<div class="votacion">
-<p class="votacion__pregunta">Tres switches unidos por detrás con un cable especial, que se configuran como uno solo, están…</p>
-<ol class="votacion__opciones"><li>en cascada</li><li data-correcta>apilados (en pila)</li><li>en anillo</li></ol>
-<div class="votacion__porque"><p><strong>Apilados</strong>: funcionan como un solo switch con muchas bocas.</p></div>
-</div>
+<details>
+<summary>Para saber más: switches apilados</summary>
+<p><strong>Apilados</strong> (en pila o stack): unidos por detrás con un cable especial y muy rápido. Se configuran y funcionan como <strong>un solo switch</strong>.</p>
+</details>
 
 <h3>Actividad 1 — Elige el switch del aula nueva</h3>
 <ol class="instr" start="1">
 <li data-tipo="mira"><p class="instr__que">Lee lo que necesita el aula</p><p>Cuántos aparatos hay, cuáles van sin enchufe y a qué distancia está el armario principal.</p></li>
 <li data-tipo="toca"><p class="instr__que">Antes de tocar nada, la clase vota cuántas bocas hacen falta</p></li>
 <li data-tipo="toca"><p class="instr__que">Elige cada característica del switch y mira la lista de la derecha</p><p>Dice qué falla.</p></li>
-<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 10)</p><p>Cuando salga «¡Misión cumplida!»: el switch que has elegido, con sus seis características, y para qué sirve cada una en esta aula.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 9)</p><p>Cuando salga «¡Misión cumplida!»: el switch que has elegido, con sus seis características, y para qué sirve cada una en esta aula.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="elige-switch" aria-label="Elige el switch del aula nueva"></div>
 <p><strong>Cómo sabes que está bien:</strong> en la lista de «Tu switch» todas las líneas llevan ✓.</p>
@@ -136,7 +119,6 @@
 <p><strong>(V/F)</strong>: escribe V o F. Si es falsa, cópiala corregida para que diga la verdad. <strong>(ABC)</strong>: escribe la letra y la respuesta entera, no solo la letra.</p>
 <ol>
 <li>Di dos diferencias entre un switch de sobremesa y uno de rack.</li>
-<li>(V/F) Los switches de rack suelen ocupar entre 2 y 8 U.</li>
 <li>¿Qué quiere decir que una boca es <span translate="no">10/100/1000</span>? ¿Qué es la autonegociación?</li>
 <li>Conectas un ordenador con tarjeta de 100 Mbps a una boca Gigabit. ¿A qué velocidad va esa boca? ¿Y las demás?</li>
 <li>¿Para qué sirve una boca SFP? ¿Cuándo hace falta?</li>
@@ -148,7 +130,7 @@
 </ul></li>
 <li>¿Qué diferencia hay entre un switch gestionable y uno no gestionable? ¿Cuál pondrías en casa y cuál en el instituto?</li>
 <li>¿Qué es un switch PoE? Di dos aparatos que se suelen conectar a él.</li>
-<li>¿En qué se diferencian unos switches en cascada de unos switches apilados?</li>
+<li>El switch del aula tiene todas las bocas ocupadas y llega un ordenador más. ¿Qué haces? ¿Cómo se llama esa forma de unir switches?</li>
 <li><strong>(Actividad 1)</strong> En la simulación, ¿qué switch has elegido? Escribe sus seis características y para qué sirve cada una en el aula nueva.</li>
 </ol>
 </div>
@@ -156,8 +138,8 @@
 <h2>⭐ Sube nota</h2>
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 5 · Sube nota — no entran en el examen</p>
-<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 11.</p>
-<ol start="11">
+<p>Solo cuentan si tienes hechas todas las obligatorias. En el cuaderno, sigue la numeración: empiezan en la 10.</p>
+<ol start="10">
 <li>Busca tres modelos de switch distintos (uno de sobremesa, uno de rack no gestionable y uno de rack gestionable con PoE) y apunta su precio y sus características.</li>
 <li>Busca qué es una VLAN y pon un ejemplo de para qué la usaría un instituto.</li>
 </ol>
