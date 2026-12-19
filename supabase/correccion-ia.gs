@@ -846,16 +846,19 @@ function combinar_(a, resultado, est) {
 
 /* nota de la IA = suma de (valor × puntos / 10), como mucho 10.
    Con «parece IA» aplicado (mitad), esa respuesta vale la mitad de lo que sacó.
-   Cada obligatoria en blanco: además, −1 punto; nunca por debajo de 0
-   (Carles, 07/12/2026). Igual que notaIaDe() en revisar.html. */
+   Cada obligatoria en blanco: además, −1 punto, como mucho −4 en total
+   por sesión (Carles, 07/12 y 19/12/2026); nunca por debajo de 0.
+   Igual que notaIaDe() en revisar.html. */
+const RESTA_BLANCO_MAX_ = 4;
 const SIN_RESPONDER_ = 'Sin responder: resta 1 punto.';
 function notaDe_(filas) {
-  let s = 0;
+  let s = 0, blancas = 0;
   filas.forEach(function (f) {
     const p = f.mitad ? Number(f.puntos) * IA.MITAD : Number(f.puntos);
     s += Number(f.valor) * p / 10;
-    if (f.blanco) s -= 1;
+    if (f.blanco) blancas++;
   });
+  s -= Math.min(RESTA_BLANCO_MAX_, blancas);
   return Math.max(0, Math.min(10, Math.round(s * 100) / 100));
 }
 

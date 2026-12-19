@@ -122,7 +122,7 @@ Las preguntas enlazadas a una simulación (la caja lleva `data-pregunta="N"`) **
 
 ## Entregar, círculos del menú, sin internet y aviso de la corrección (07/12/2026)
 
-- **Entregar:** solo cuando el alumno pulsa «Entregar respuestas» y confirma; puede entregar aunque falten preguntas. **Cada obligatoria en blanco vale 0 y además resta 1 punto** a la nota de la sesión, sin bajar de 0 (Carles, 07/12/2026). Se le avisa arriba de las preguntas y al confirmar. La corrección lo marca con el comentario «Sin responder: resta 1 punto.»; «Sube nota» en blanco no resta.
+- **Entregar:** solo cuando el alumno pulsa «Entregar respuestas» y confirma; puede entregar aunque falten preguntas. **Cada obligatoria en blanco vale 0 y además resta 1 punto** a la nota de la sesión, **como mucho 4 puntos en total** y sin bajar de 0 (Carles, 07/12 y 19/12/2026). Se le avisa arriba de las preguntas y al confirmar. La corrección lo marca con el comentario «Sin responder: resta 1 punto.»; «Sube nota» en blanco no resta.
 - **Círculo de cada sesión en el menú:** vacío = sin abrir; gris = abierta sin entregar; verde = entregada (o abierta, si la sesión no tiene preguntas).
 - **Sin internet:** cada tecla se guarda también en el navegador; lo que no llegó al campus se envía solo al volver la conexión o al abrir otra vez la sesión, y se borra del navegador en cuanto llega.
 - **Aviso de la corrección:** cada vez que corre, `correccion-ia.gs` lo apunta en `ia_ejecuciones`. Si quedan entregas de antes de las últimas 23:00 sin corregir, el escritorio avisa arriba del resumen: si no se ejecutó (mira los Activadores), si falló (con el error) o si faltó cupo.
