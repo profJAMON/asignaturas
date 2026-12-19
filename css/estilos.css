@@ -2055,6 +2055,16 @@ footer.pie {
 /* Hoja de bits de subredes (Instalaciones UT1 S8): 9 columnas que caben en el móvil */
 .leccion .hoja-bits th, .leccion .hoja-bits td { padding: 0.45rem 0.3rem; text-align: center; }
 .leccion .hoja-bits td:first-child { text-align: left; }
+/* Tablas en el móvil (19/12/2026): menos relleno, letra algo menor y
+   palabras largas partidas con guion, para que las de 3-4 columnas
+   (comparaciones, glosarios) quepan sin desplazarse de lado. Las que
+   no caben por fuerza (hexadecimal, binario) siguen desplazándose. */
+@media (max-width: 480px) {
+  .leccion table { font-size: 0.86rem; }
+  .leccion th { font-size: 0.82rem; }
+  .leccion th, .leccion td { padding: 0.45rem 0.4rem; hyphens: auto; -webkit-hyphens: auto; }
+  .leccion :is(th, td) :is(code, kbd) { hyphens: manual; }
+}
 /* Hoja doble de clase B (UT7, 15/11/2026): números de hasta 5 cifras; en el móvil, letra y relleno más pequeños para que quepan las 9 columnas. */
 @media (max-width: 640px) {
   .leccion .hoja-bits.hoja-doble { font-size: 0.72rem; }

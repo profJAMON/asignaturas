@@ -126,7 +126,7 @@ botonOcultar.addEventListener("click", function () {
 </ul>
 </div>
 <p>Para <strong>mostrar</strong>, se <strong>quita</strong> la clase <code>oculto</code>. Para <strong>ocultar</strong>, se <strong>pone</strong>.</p>
-<details><summary>🤔 Antes de seguir: escribes trucos.classList.remove(".oculto") y no funciona. ¿Por qué?</summary>
+<details><summary>🤔 Antes de seguir: escribes <code>trucos.classList.remove(".oculto")</code> y no funciona. ¿Por qué?</summary>
 <p>Sobra el punto. En <code>classList</code> el nombre de la clase va sin punto.</p>
 </details>
 
@@ -137,8 +137,8 @@ botonOcultar.addEventListener("click", function () {
 <ul class="checklist">
 <li>① Dos botones, <code>#boton-mostrar</code> y <code>#boton-ocultar</code>, dentro de un párrafo. Ya viene en el HTML.</li>
 <li>② Una <code>&lt;ul id="ingredientes" class="oculto"&gt;</code>. Ya viene en el HTML.</li>
-<li>③ "Mostrar" quita la clase con <code>classList.remove</code>.</li>
-<li>④ "Ocultar" la pone con <code>classList.add</code>.</li>
+<li>③ «Mostrar» quita la clase con <code>classList.remove</code>.</li>
+<li>④ «Ocultar» la pone con <code>classList.add</code>.</li>
 </ul>
 <details><summary>Pista</summary>
 <p>Son dos <code>addEventListener</code>, uno por botón, como en el ejercicio 4 de la <a href="tema.html?id=proy-s13-botones">sesión 13</a>.</p>
@@ -218,8 +218,8 @@ botonModo.addEventListener("click", function () {
 </ul>
 </div>
 <ul>
-<li><code>body.modo-oscuro</code> (sin espacio) es "el <code>body</code> cuando tiene la clase <code>modo-oscuro</code>".</li>
-<li><code>body.modo-oscuro .tarjeta</code> (con espacio) es "las tarjetas que están dentro de ese <code>body</code>".</li>
+<li><code>body.modo-oscuro</code> (sin espacio) es «el <code>body</code> cuando tiene la clase <code>modo-oscuro</code>».</li>
+<li><code>body.modo-oscuro .tarjeta</code> (con espacio) es «las tarjetas que están dentro de ese <code>body</code>».</li>
 <li><code>document.body</code> es el <code>&lt;body&gt;</code> de la página: no hace falta buscarlo con <code>querySelector</code>.</li>
 </ul>
 <div class="nota">El modo oscuro así solo dura <strong>mientras estás en esa página</strong>: al recargar o cambiar de página, vuelve al modo normal.</div>
@@ -233,9 +233,9 @@ botonModo.addEventListener("click", function () {
 <li>① Dos botones, <code>#boton-modo</code> y <code>#boton-lugar</code>, dentro de un párrafo. Ya viene en el HTML.</li>
 <li>② La tarjeta (<code>&lt;div class="tarjeta"&gt;</code>, ya en el HTML): en el CSS, fondo gris claro, <code>padding</code> y esquinas redondeadas.</li>
 <li>③ Dentro de la tarjeta, un <code>&lt;p id="lugar" class="oculto"&gt;</code>. Ya viene en el HTML.</li>
-<li>④ "Cambiar modo" pone y quita <code>modo-oscuro</code> en el <code>body</code>; la tarjeta también cambia de color.</li>
-<li>⑤ "Ver el lugar" muestra el párrafo escondido.</li>
-<li>⑥ Volver a pulsar "Cambiar modo" devuelve los colores claros.</li>
+<li>④ «Cambiar modo» pone y quita <code>modo-oscuro</code> en el <code>body</code>; la tarjeta también cambia de color.</li>
+<li>⑤ «Ver el lugar» muestra el párrafo escondido.</li>
+<li>⑥ Volver a pulsar «Cambiar modo» devuelve los colores claros.</li>
 </ul>
 <details><summary>Pista 1</summary>
 <p>En el CSS van cuatro reglas: <code>.tarjeta</code>, <code>.oculto</code>, <code>body.modo-oscuro</code> y <code>body.modo-oscuro .tarjeta</code>.</p>
@@ -288,7 +288,7 @@ botonModo.addEventListener("click", function () {
 
 <h2>Antes de irte</h2>
 <ul class="checklist">
-<li>Guardado todo en VS Code (ninguna pestaña con el punto blanco de "sin guardar").</li>
+<li>Guardado todo en VS Code (ninguna pestaña con el punto blanco de «sin guardar»).</li>
 <li>Ninguno de tus ejercicios tiene errores en rojo en la consola.</li>
 <li>Has entregado el zip de tu carpeta en Classroom, como en la <a href="tema.html?id=proy-s02-github-textos">sesión 2</a>.</li>
 </ul>
