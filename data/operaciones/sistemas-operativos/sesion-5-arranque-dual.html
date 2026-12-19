@@ -4,16 +4,16 @@
 <li>Lee la sesión de arriba abajo, a tu ritmo. Mira bien los dibujos y las tablas. Las diapositivas se pasan con los botones ‹ ›: míralas paso a paso.</li>
 <li>Cuando llegues a un «🤔 Antes de seguir», piénsalo tú primero y luego abre la respuesta.</li>
 <li>La actividad se hace en el simulador, siguiendo los pasos numerados. Lo que te pido apuntar es una de las preguntas de la sesión.</li>
-<li>Al final tienes las <strong>15 preguntas de la sesión</strong>. Contéstalas <strong>a mano en tu cuaderno</strong>, con el número de cada pregunta. Son obligatorias y van con nota. Todas se contestan con lo que hay en esta página o en sesiones anteriores.</li>
-<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 15 obligatorias. No salen en el examen.</li>
+<li>Al final tienes las <strong>10 preguntas de la sesión</strong>. Contéstalas <strong>a mano en tu cuaderno</strong>, con el número de cada pregunta. Son obligatorias y van con nota. Todas se contestan con lo que hay en esta página o en sesiones anteriores.</li>
+<li>Después vienen las preguntas <strong>⭐ Sube nota</strong>. Solo cuentan si tienes hechas las 10 obligatorias. No salen en el examen.</li>
 <li>Si te atascas, vuelve al dibujo. Si sigues sin entenderlo, <strong>levanta la mano y pregúntamelo</strong>: te lo explico a ti.</li>
-<li>Cuando las corrijamos, arregla en tu cuaderno las que tengas mal. <strong>El examen de la unidad se hace con las 15 preguntas de cada sesión</strong>: tal cual, parecidas o juntando varias.</li>
+<li>Cuando las corrijamos, arregla en tu cuaderno las que tengas mal. <strong>El examen de la unidad se hace con las preguntas obligatorias de cada sesión</strong>: tal cual, parecidas o juntando varias.</li>
 </ol>
 </div>
 
 <h2>Dos sistemas en un ordenador</h2>
 <p class="foco"><strong>Arranque dual</strong>: Windows y Linux en el mismo ordenador.</p>
-<p>Hay gente que quiere Windows y Linux en el mismo ordenador: Windows para los juegos o un programa del trabajo, y Linux para programar o porque va más rápido. Una forma ya la conoces: la <strong>máquina virtual</strong> (sesión 2). La otra es el <strong>arranque dual</strong>. Los dos sistemas están en el disco, cada uno en su partición, y al encender eliges cuál arranca.</p>
+<p>Una forma ya la conoces: la <strong>máquina virtual</strong> (sesión 2). La otra es el <strong>arranque dual</strong>: los dos sistemas en el disco, cada uno en su partición, y al encender eliges cuál arranca.</p>
 <table>
 <tr><th></th><th>Máquina virtual</th><th>Arranque dual</th></tr>
 <tr><td>¿Cuántos funcionan a la vez?</td><td>Los dos: uno dentro de una ventana del otro</td><td><strong>Uno</strong>: el que eliges al encender</td></tr>
@@ -27,11 +27,10 @@
 
 <h2>Antes de tocar el disco</h2>
 <p class="foco">Antes de tocar el disco, <strong>copia de seguridad</strong>.</p>
-<p>Para el arranque dual hay que cambiar las particiones del disco. Es la parte peligrosa. Antes de empezar:</p>
+<p>Hay que cambiar las particiones: es la parte peligrosa.</p>
 <ul class="checklist">
-<li>Haz una <strong>copia de seguridad</strong> de tus archivos en un USB o en la nube (como en la Unidad 1).</li>
-<li>Ten el <strong>USB con Linux Mint</strong> preparado (sesión 2).</li>
-<li>Mira cuánto sitio libre tiene C:. Linux Mint necesita <strong>al menos 60 GB</strong> para ir cómodo.</li>
+<li>Haz una <strong>copia de seguridad</strong> de tus archivos (como en la Unidad 1).</li>
+<li>Mira que C: tiene sitio libre: Linux Mint necesita <strong>al menos 60 GB</strong>.</li>
 </ul>
 
 <h2>Linux junto a Windows, paso a paso</h2>
@@ -57,31 +56,31 @@
 
 <h3>Hacer sitio: reducir el volumen</h3>
 <p class="foco">Clic derecho en C: → <strong>Reducir volumen</strong>.</p>
-<p>En Windows, la herramienta para las particiones es <strong>Administración de discos</strong> (clic derecho en Inicio). Haces clic derecho en C: y eliges <strong>«Reducir volumen…»</strong>.</p>
-<p>Windows te dice cuánto puedes quitar como mucho (lo que está vacío) y tú escribes cuánto quitas, <strong>en MB</strong>. Recuerda: 1 GB = 1024 MB.</p>
+<p>En <strong>Administración de discos</strong> (clic derecho en Inicio): clic derecho en C: → <strong>«Reducir volumen…»</strong>. Escribes cuánto quitas <strong>en MB</strong> (1 GB = 1024 MB).</p>
 <table>
 <tr><th>Si quieres para Linux…</th><th>Escribes</th></tr>
 <tr><td>60 GB</td><td>60 × 1024 = 61 440 MB</td></tr>
 <tr><td>100 GB</td><td>100 × 1024 = 102 400 MB</td></tr>
 </table>
-<p>Lo que quitas se queda como <strong>espacio no asignado</strong>: un trozo del disco sin partición, listo para Linux. No uses «Formatear» ni «Eliminar volumen»: borran Windows.</p>
+<p>Lo que quitas queda como <strong>espacio no asignado</strong>, listo para Linux. No uses «Formatear» ni «Eliminar volumen»: borran Windows.</p>
 <div data-actividad="u5s5-reducir"></div>
 
 <h3>Instalar junto a Windows</h3>
 <p class="foco">Elige «Instalar Linux Mint <strong>junto a</strong> Windows».</p>
-<p>Arrancas desde el USB, como en la sesión 2, y abres el instalador de Linux Mint. En la pantalla «Tipo de instalación» salen tres opciones:</p>
+<p>Arrancas desde el USB de Linux Mint. En «Tipo de instalación»:</p>
 <table>
 <tr><th>Opción</th><th>Qué hace</th></tr>
 <tr><td><strong>Instalar Linux Mint junto a Windows Boot Manager</strong></td><td>Lo instala en el espacio no asignado. Windows y tus archivos se quedan. Es la buena</td></tr>
 <tr><td>Borrar disco e instalar Linux Mint</td><td>Borra el disco entero: Windows y todos tus archivos desaparecen</td></tr>
-<tr><td>Más opciones</td><td>Hacer las particiones a mano. Para expertos</td></tr>
 </table>
 <div class="nota">⚠️ En la sesión 3 elegiste «Borrar disco e instalar» porque la máquina virtual estaba vacía. En un ordenador con Windows, <strong>esa opción lo borra todo</strong>.</div>
-<p><strong>El orden importa:</strong> primero Windows y después Linux. Si instalas Windows después, borra el menú de arranque de Linux y solo arranca Windows.</p>
+<details><summary>Para saber más: el orden importa</summary>
+<p>Primero Windows y después Linux. Si instalas Windows después, borra el menú de arranque de Linux y solo arranca Windows.</p>
+</details>
 
 <h3>El menú de arranque: GRUB</h3>
 <p class="foco"><strong>GRUB</strong> te deja elegir sistema al encender.</p>
-<p>Linux instala <strong>GRUB</strong>, un menú que sale cada vez que enciendes. Se maneja solo con el teclado, como la BIOS: <kbd>↑</kbd> y <kbd>↓</kbd> para elegir, <kbd>Intro</kbd> para arrancar. Si no pulsas nada en unos segundos, arranca la primera opción (Linux Mint).</p>
+<p>Sale cada vez que enciendes. Solo con el teclado: <kbd>↑</kbd> y <kbd>↓</kbd> para elegir, <kbd>Intro</kbd> para arrancar. Si no pulsas nada, arranca la primera opción.</p>
 
 <h3>Actividad 1 — Linux y Windows en el mismo PC</h3>
 <p>Ahora tú, en el ordenador de casa de mentira. Tiene Windows 11 y tus archivos. Tú ya has hecho la copia de seguridad.</p>
@@ -100,44 +99,38 @@
 <li data-tipo="teclea"><p class="instr__que">En GRUB, baja con <kbd>↓</kbd> hasta «<span translate="no">Windows Boot Manager</span>» y pulsa <kbd>Intro</kbd></p><p>Tienes 10 segundos. Toca antes la pantalla negra para usar tu teclado, o usa los botones de debajo.</p></li>
 <li data-tipo="mira"><p class="instr__que">Mira que siguen tus archivos y pulsa «Reiniciar»</p></li>
 <li data-tipo="teclea"><p class="instr__que">En GRUB, deja «<span translate="no">Linux Mint 22 Xfce</span>» y pulsa <kbd>Intro</kbd></p><p>Es la primera línea.</p></li>
-<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 13)</p><p>Cuando salga «¡Misión cumplida!»: cuántos MB redujiste C: y por qué no elegiste «Borrar disco», cómo se llama el menú que sale al encender y qué teclas usas para elegir.</p></li>
+<li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 10)</p><p>Cuando salga «¡Misión cumplida!»: cuántos MB redujiste C: y por qué no elegiste «Borrar disco», cómo se llama el menú que sale al encender y qué teclas usas para elegir.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="arranque-dual" data-pregunta="13" aria-label="Linux y Windows en el mismo PC"></div>
 <p><strong>Cómo sabes que está bien:</strong> en el menú de arranque salen Linux Mint y Windows, y desde Windows ves tus documentos.</p>
 
 <h2>Preguntas de la sesión</h2>
 <div class="papel">
-<p class="papel__titulo">Sesión 5 · 15 preguntas obligatorias — a mano, en el cuaderno</p>
+<p class="papel__titulo">Sesión 5 · 10 preguntas obligatorias — a mano, en el cuaderno</p>
 <p><strong>(V/F)</strong>: escribe V o F. Si es falsa, cópiala corregida para que diga la verdad. <strong>(ABC)</strong>: escribe la letra y la respuesta entera, no solo la letra.</p>
 <ol>
 <li>¿Qué es el arranque dual?</li>
 <li><strong>(ABC)</strong> En un ordenador con arranque dual, ¿cuántos sistemas funcionan a la vez?
 <ul><li>a) Los dos, cada uno en una ventana.</li><li>b) Uno: el que eliges al encender.</li><li>c) Ninguno hasta que entras en la BIOS.</li></ul></li>
-<li>Escribe dos diferencias entre el arranque dual y una máquina virtual.</li>
+<li>Una amiga usa Windows y Linux todos los días y quiere que los dos vayan rápidos. ¿Máquina virtual o arranque dual? Explica por qué.</li>
 <li>¿Qué haces antes de tocar las particiones del disco? ¿Por qué?</li>
 <li>¿Qué herramienta de Windows usas para hacer sitio a Linux? ¿Qué opción eliges?</li>
 <li><strong>(V/F)</strong> Al reducir el volumen C:, se borran los archivos de Windows.</li>
 <li>Quieres 80 GB para Linux. ¿Cuántos MB escribes al reducir C:? Escribe la cuenta.</li>
-<li>¿Qué es el espacio no asignado?</li>
-<li>Escribe las tres opciones de «Tipo de instalación» de Linux Mint y qué hace cada una.</li>
-<li>¿Por qué en un ordenador con Windows no eliges «Borrar disco e instalar»? ¿Por qué en la sesión 3 sí la elegiste?</li>
-<li>¿Qué se instala primero, Windows o Linux? ¿Por qué?</li>
+<li>¿Por qué en un ordenador con Windows no eliges «Borrar disco e instalar»?</li>
 <li>¿Qué es GRUB? ¿Con qué teclas se maneja?</li>
 <li><strong>(Actividad 1)</strong> En la simulación: ¿cuántos MB redujiste C:? ¿Por qué no elegiste «Borrar disco»? ¿Cómo se llama el menú que sale al encender y qué teclas usas para elegir?</li>
-<li><strong>(ABC)</strong> Si en GRUB no pulsas ninguna tecla:
-<ul><li>a) El ordenador se apaga.</li><li>b) A los pocos segundos arranca la primera opción.</li><li>c) Arranca siempre Windows.</li></ul></li>
-<li>Una amiga usa Windows y Linux todos los días y quiere que los dos vayan rápidos. ¿Máquina virtual o arranque dual? Explica por qué.</li>
 </ol>
 </div>
 
 <h2>⭐ Sube nota</h2>
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 5 · Sube nota — no entran en el examen</p>
-<p>Solo cuentan si tienes hechas las 15 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 16.</p>
-<ol start="16">
+<p>Solo cuentan si tienes hechas las 10 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 11.</p>
+<ol start="11">
 <li>Busca qué es «Windows Boot Manager» y para qué sirve.</li>
 <li>Busca para qué sirve la línea «Advanced options» del menú GRUB.</li>
 <li>Busca cómo se llama la herramienta de Apple para tener Windows y macOS en el mismo ordenador.</li>
-<li>¿Qué pasaría si, con el arranque dual hecho, reinstalaras Windows? Explícalo.</li>
+<li>¿Qué pasaría si, con el arranque dual hecho, reinstalaras Windows? Mira el «Para saber más».</li>
 </ol>
 </div>
