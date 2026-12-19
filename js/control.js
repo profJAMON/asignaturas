@@ -187,6 +187,9 @@
       const lis = [...v.querySelectorAll('.votacion__opciones > li')];
       const correcta = lis.findIndex(li => li.hasAttribute('data-correcta'));
       if (!texto || lis.length < 2 || lis.length > 4 || correcta < 0) return;
+      /* Las rondas con dibujo o foto (p. ej. «¿Qué indica esta señal?») no
+         van al control: el banco no se lleva el dibujo y sin él no se entienden. */
+      if (v.querySelector('svg, img')) return;
       const opciones = lis.map(li => li.textContent.replace(/\s+/g, ' ').trim().slice(0, 200));
       const ol = v.querySelector('.votacion__opciones');
       const vf = (ol && ol.dataset.letras === 'VF') || (opciones.length === 2 && /^verdadero$/i.test(opciones[0]) && /^falso$/i.test(opciones[1]));
