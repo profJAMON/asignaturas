@@ -32,10 +32,6 @@
     { s: 'Poner la ventana que estás usando en la mitad derecha de la pantalla', a: 'Windows + →' },
     { s: 'Cerrar la ventana que estás usando', a: 'Alt + F4' },
     { s: 'Bloquear el ordenador cuando te levantas de la silla', a: 'Windows + L' },
-    { s: 'Abrir la Configuración de Windows', a: 'Windows + I' },
-    { s: 'Abrir el Administrador de tareas directamente', a: 'Ctrl + Shift + Esc' },
-    { s: 'Cambiar el nombre del archivo que tienes elegido', a: 'F2' },
-    { s: 'Deshacer lo último que has hecho en el Explorador (por ejemplo, un borrado)', a: 'Ctrl + Z' },
     { s: 'Abrir el menú Inicio sin el ratón', a: 'Windows' },
   ];
   GENERADORES['atajo-windows'] = () => {
@@ -87,7 +83,6 @@
     { s: 'Los alumnos tienen que poder abrir las notas, pero no cambiarlas', a: 'lectura', r: ['lectura', 'leer', 'lectura y ejecucion'] },
     { s: 'El profesor tiene que poder abrir, cambiar y borrar los archivos de su carpeta', a: 'modificar', r: ['modificar'] },
     { s: 'El administrador tiene que poder hacerlo todo, también cambiar los permisos', a: 'control total', r: ['control total'] },
-    { s: 'Una carpeta de entregas: los alumnos dejan archivos, pero no pueden ver lo que han dejado los demás', a: 'escritura', r: ['escritura', 'escribir'] },
     { s: 'Los alumnos tienen que ver qué archivos hay en una carpeta de apuntes y abrirlos', a: 'lectura', r: ['lectura', 'leer', 'lectura y ejecucion'] },
   ];
   GENERADORES['permiso-ntfs'] = () => {

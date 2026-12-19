@@ -31,13 +31,8 @@
     { s: 'Abrir el Gestor de archivos', a: 'Windows + E' },
     { s: 'Cambiar de una ventana abierta a otra', a: 'Alt + Tab' },
     { s: 'Cerrar la ventana que estás usando', a: 'Alt + F4' },
-    { s: 'Ver el escritorio (esconder todas las ventanas de golpe)', a: 'Ctrl + Alt + D' },
     { s: 'Pasar al área de trabajo de la derecha', a: 'Ctrl + Alt + →', extra: ['ctrl + alt + flecha derecha', 'ctrl+alt+flecha derecha'] },
     { s: 'Pasar al área de trabajo de la izquierda', a: 'Ctrl + Alt + ←', extra: ['ctrl + alt + flecha izquierda', 'ctrl+alt+flecha izquierda'] },
-    { s: 'Bloquear la pantalla cuando te levantas de la silla', a: 'Ctrl + Alt + L' },
-    { s: 'Abrir el Gestor de tareas directamente', a: 'Ctrl + Shift + Esc' },
-    { s: 'Enseñar los archivos ocultos en el Gestor de archivos', a: 'Ctrl + H' },
-    { s: 'Cambiar el nombre del archivo que tienes elegido en el Gestor de archivos', a: 'F2' },
   ];
   GENERADORES['atajo-linux'] = () => {
     const d = elige(ATAJOS);
@@ -54,8 +49,6 @@
     u => ({ s: `Un USB llamado CLASE que ha conectado el usuario ${u}`, a: `/media/${u}/CLASE` }),
     () => ({ s: 'La carpeta raíz, de la que cuelga todo', a: '/' }),
     () => ({ s: 'La carpeta donde están las carpetas personales de todos los usuarios', a: '/home' }),
-    () => ({ s: 'La carpeta personal del administrador (root)', a: '/root' }),
-    () => ({ s: 'La carpeta de la configuración del sistema', a: '/etc' }),
     u => ({ s: `El usuario ${u} está en su carpeta personal y escribe cd Documentos. ¿En qué carpeta está ahora?`, a: `/home/${u}/Documentos` }),
     u => ({ s: `El usuario ${u} está en /home/${u}/Documentos y escribe cd .. ¿En qué carpeta está ahora?`, a: `/home/${u}` }),
     u => ({ s: `El usuario ${u} escribe ~/Imágenes. ¿Qué ruta absoluta es?`, a: `/home/${u}/Imágenes` }),
@@ -72,21 +65,16 @@
   const ORDENES = [
     () => ({ s: 'Ver en qué carpeta estás', a: ['pwd'] }),
     () => ({ s: 'Ver qué hay en la carpeta en la que estás', a: ['ls'] }),
-    () => ({ s: 'Ver qué hay en la carpeta, también los archivos ocultos', a: ['ls -a', 'ls -la', 'ls -al'] }),
     () => ({ s: 'Ver qué hay en la carpeta con todos los detalles (permisos, dueño, tamaño)', a: ['ls -l', 'ls -la', 'ls -al'] }),
     () => ({ s: 'Volver a tu carpeta personal estés donde estés', a: ['cd', 'cd ~', 'cd ~/'] }),
     () => ({ s: 'Subir a la carpeta de arriba', a: ['cd ..', 'cd ../'] }),
     () => { const c = elige(CARPETAS); return { s: `Entrar en la carpeta ${c}`, a: [`cd ${c}`, `cd ${c}/`] }; },
     () => { const c = elige(CARPETAS); return { s: `Crear la carpeta ${c}`, a: [`mkdir ${c}`] }; },
-    () => { const f = elige(ARCHIVOS); return { s: `Crear el archivo vacío ${f}`, a: [`touch ${f}`] }; },
     () => { const f = elige(ARCHIVOS), c = elige(CARPETAS); return { s: `Copiar ${f} a la carpeta ${c}`, a: [`cp ${f} ${c}`, `cp ${f} ${c}/`] }; },
     () => { const f = elige(ARCHIVOS), c = elige(CARPETAS); return { s: `Mover ${f} a la carpeta ${c}`, a: [`mv ${f} ${c}`, `mv ${f} ${c}/`] }; },
     () => ({ s: 'Cambiar el nombre de notas.txt a viejo.txt', a: ['mv notas.txt viejo.txt'] }),
     () => { const f = elige(ARCHIVOS); return { s: `Borrar el archivo ${f}`, a: [`rm ${f}`] }; },
     () => { const c = elige(CARPETAS); return { s: `Borrar la carpeta ${c}, que tiene archivos dentro`, a: [`rm -r ${c}`, `rm -rf ${c}`, `rm -r ${c}/`] }; },
-    () => { const c = elige(CARPETAS); return { s: `Copiar la carpeta ${c} entera con el nombre ${c}-copia`, a: [`cp -r ${c} ${c}-copia`] }; },
-    () => ({ s: 'Ver lo que hay escrito dentro de notas.txt', a: ['cat notas.txt'] }),
-    () => ({ s: 'Borrar todo lo que hay escrito en la pantalla de la terminal', a: ['clear'] }),
   ];
   GENERADORES['orden-linux'] = () => {
     const d = elige(ORDENES)();
@@ -124,7 +112,7 @@
   };
 
   const TRIO = { 7: 'rwx', 6: 'rw-', 5: 'r-x', 4: 'r--', 0: '---' };
-  const NUMS = ['755', '644', '600', '700', '640', '750', '777', '664', '400', '444'];
+  const NUMS = ['755', '644', '600', '777', '700', '444'];  // criba 19/12/2026: solo tríos puros (7, 6, 5, 4, 0)
   GENERADORES['permisos-numero'] = () => {
     const n = elige(NUMS);
     const letras = n.split('').map(d => TRIO[d]).join('');

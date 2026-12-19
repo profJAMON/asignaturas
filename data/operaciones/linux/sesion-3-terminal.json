@@ -2,7 +2,7 @@
   "id": "sesion-3-terminal",
   "titulo": "Sesión 3. La terminal",
   "fecha": "",
-  "descripcion": "Qué es la terminal y el prompt, cómo se escribe una orden, moverse con pwd, ls y cd, crear, copiar, mover y borrar con mkdir, touch, cp, mv y rm, Tab y los errores más comunes.",
+  "descripcion": "Qué es la terminal y el prompt, cómo se escribe una orden, moverse con pwd, ls y cd, crear, copiar, mover y borrar con mkdir, cp, mv y rm, Tab y los errores más comunes.",
   "materiales": [],
   "actividades": [
     {
