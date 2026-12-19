@@ -14,7 +14,7 @@
 <h2>Cliente-servidor</h2>
 <p class="foco">El <strong>cliente</strong> pide la página; el <strong>servidor</strong> se la envía.</p>
 
-<p>Cuando escribes una dirección en el navegador, tu ordenador no «va a buscar» la página él solo: le pide esa página a otro ordenador, y ese ordenador se la envía de vuelta. Es como pedir en un restaurante: tú (el <code>cliente</code>) le dices al camarero lo que quieres, el camarero se lo dice a la cocina (el <code>servidor</code>), y la cocina prepara y devuelve el plato. Tu navegador nunca «tiene» la página hasta que el servidor se la manda.</p>
+<p>Cuando escribes una dirección en el navegador, tu ordenador le pide la página a otro ordenador, y ese ordenador se la envía. Es como pedir en un restaurante. Tú (el <code>cliente</code>) le dices al camarero lo que quieres. El camarero se lo dice a la cocina (el <code>servidor</code>), y la cocina te devuelve el plato. Tu navegador no tiene la página hasta que el servidor se la manda.</p>
 
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/restaurante-cliente-servidor.webp" width="900" height="506" alt="Un restaurante en tres partes: a la izquierda, un cliente sentado señala la carta; en el centro, un camarero lleva un plato; a la derecha, un cocinero en la cocina. Una flecha cian va del cliente a la cocina y una flecha magenta trae el plato de vuelta al cliente" loading="lazy">
@@ -35,7 +35,7 @@
 <h2>Dirección IP</h2>
 <p class="foco">La <strong>IP</strong> es la dirección única de un aparato en la red.</p>
 
-<p>Para que una carta te llegue a casa, necesita una dirección exacta: calle, número, ciudad. Sin eso, el cartero no sabría dónde dejarla. Un ordenador conectado a internet funciona igual: necesita una dirección única, la <code>IP</code> (por ejemplo <code>83.45.120.17</code>), para que la información sepa exactamente a qué dispositivo llegar entre millones de dispositivos conectados a la vez.</p>
+<p>Para que una carta te llegue a casa, necesita una dirección exacta: calle, número y ciudad. Sin ella, el cartero no sabe dónde dejarla. En internet pasa lo mismo. Cada aparato conectado necesita una dirección única, la <code>IP</code> (por ejemplo <code>83.45.120.17</code>). Así los datos saben a cuál de los millones de aparatos tienen que llegar.</p>
 
 <div class="diapos" aria-label="La dirección IP, paso a paso">
 <div class="diapo">
@@ -80,7 +80,7 @@
 <h2>DNS</h2>
 <p class="foco">El <strong>DNS</strong> traduce nombres a IP, como la agenda del móvil.</p>
 
-<p>Nadie memoriza el número de teléfono de sus amigos: guardamos su nombre en la agenda y el teléfono busca el número por nosotros. El <code>DNS</code> (Domain Name System) hace justo eso con internet: tú escribes un nombre fácil de recordar (<code>google.com</code>) y el DNS busca, en una especie de agenda gigante de internet, la IP real que le corresponde: todo en milisegundos, sin que lo notes.</p>
+<p>Nadie se sabe de memoria el teléfono de sus amigos. Guardas su nombre en la agenda y el móvil busca el número. El <code>DNS</code> (Domain Name System) hace eso en internet. Tú escribes un nombre fácil de recordar (<code>google.com</code>) y el DNS busca qué IP tiene. Tarda menos de lo que tardas en parpadear.</p>
 
 <div class="diapos" aria-label="El DNS, paso a paso">
 <div class="diapo">
@@ -112,7 +112,7 @@
 <li>Lee el mensaje de error que sale, sobre todo la frase de debajo del título.</li>
 <li>Apunta en tu cuaderno el mensaje y en qué paso del carrusel del DNS se ha quedado el navegador (pregunta 14).</li>
 </ol>
-<p><strong>Comprobación observable:</strong> Chrome dice <em>No se puede acceder a este sitio</em> y, debajo, que <strong>no se ha encontrado la dirección IP del servidor</strong>. El DNS no tiene ese nombre en su lista: el navegador no sabe a quién pedir la página.</p>
+<p><strong>Cómo sabes que está bien:</strong> Chrome dice <em>No se puede acceder a este sitio</em> y, debajo, que <strong>no se ha encontrado la dirección IP del servidor</strong>. El DNS no tiene ese nombre en su lista: el navegador no sabe a quién pedir la página.</p>
 <div class="nota">👀 Lo que puedes ver distinto: si la red del instituto bloquea la dirección, sale una página del filtro del centro en vez del error de Chrome. Prueba entonces con otro nombre inventado o pregúntamelo.</div>
 
 <h3>Actividad 2 — Monta la red de casa</h3>
@@ -129,11 +129,11 @@
 <li data-tipo="apunta"><p class="instr__que">Apunta en tu cuaderno (pregunta 15)</p><p>Cuando salga «¡Misión cumplida!»: las IP que pusiste y explica, paso a paso, el viaje desde que escribiste <code>bloquecraft.es</code> hasta que se cargó.</p></li>
 </ol>
 <div class="lab" data-lab="simulacion" data-sim="red-casa" aria-label="Monta la red de casa"></div>
-<p><strong>Comprobación observable:</strong> las cuatro casillas tienen ✓; <code>tracert</code> enseña los saltos de tu ordenador al router, a la operadora y al servidor de <code>bloquecraft.es</code>, y la web se carga en Chrome.</p>
+<p><strong>Cómo sabes que está bien:</strong> las cuatro casillas tienen ✓; <code>tracert</code> enseña los saltos de tu ordenador al router, a la operadora y al servidor de <code>bloquecraft.es</code>, y la web se carga en Chrome.</p>
 
 <h2>Internet e intranet</h2>
 <p class="foco">Una <strong>intranet</strong> es como Internet, pero solo desde dentro.</p>
-<p>Una <strong>intranet</strong> es una red privada de una empresa o de un centro que usa la misma tecnología que Internet (páginas web, carpetas compartidas, impresoras en red...), pero a la que <strong>solo se puede entrar desde dentro</strong>. En el instituto, por ejemplo, las carpetas compartidas del servidor o una web interna del centro son intranet: desde casa no las ves.</p>
+<p>Una <strong>intranet</strong> es la red privada de una empresa o de un centro. Tiene lo mismo que Internet (páginas web, carpetas compartidas, impresoras en red…), pero <strong>solo se puede entrar desde dentro</strong>. En el instituto, las carpetas compartidas del servidor o una web interna del centro son intranet: desde casa no las ves.</p>
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/intranet-instituto.webp" width="900" height="506" alt="Dibujo de un instituto visto desde arriba, sin techo: dentro, dos alumnos trabajan con ordenadores unidos por líneas de luz a un armario de servidores en la esquina. Una valla de luz magenta cierra la entrada. Fuera, en su casa, un chico en el sofá mira en su portátil la fachada del instituto" loading="lazy">
 <figcaption>Dentro de la valla, las carpetas y la web interna del centro. Desde casa, solo la fachada: la web pública.</figcaption>
@@ -195,7 +195,7 @@
 <h2>⭐ Sube nota</h2>
 <div class="papel papel--extra">
 <p class="papel__titulo">Sesión 1 · Sube nota — no entran en el examen</p>
-<p>Solo cuentan si tienes hechas las 15 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 16.</p>
+<p>Solo cuentan si tienes hechas las 15 obligatorias. En el cuaderno, sigue la numeración: empiezan en la 19.</p>
 <ol start="19">
 <li>¿Por qué sería un problema que dos dispositivos tuvieran la misma IP pública al mismo tiempo?</li>
 <li>¿Qué pasaría si intentaras conectarte a una web y tu propio dispositivo no tuviera ninguna dirección IP asignada? Razona tu respuesta.</li>
