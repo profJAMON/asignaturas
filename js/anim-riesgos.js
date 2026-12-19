@@ -58,8 +58,8 @@
         el('circle', { cx: 436, cy: 214, r: 9, class: 'i-chispa' }, fallo);
         k.bocadillo(fallo, 522, 24, 'Cable pelado dentro', [470, 70]);
         /* lo que sale y lo que vuelve */
-        k.nombre('sale', k.pastilla(k.svg, 240, 192, 'Sale: 10 A', { claseTexto: 'i-mono-a' }));
-        k.nombre('vuelve', k.pastilla(k.svg, 240, 268, 'Vuelve: 10 A', { claseTexto: 'i-mono-a' }));
+        k.nombre('sale', k.pastilla(k.svg, 214, 192, 'Sale: 10 A', { claseTexto: 'i-mono-a' }));
+        k.nombre('vuelve', k.pastilla(k.svg, 214, 268, 'Vuelve: 10 A', { claseTexto: 'i-mono-a' }));
         /* persona (recorte de Canva): la mano toca la lavadora */
         k.nombre('persona', el('image', { href: IMG + 'diferencial-persona.webp', x: 340, y: 100, width: 91, height: 231 }, k.svg));
         k.nombre('salvada', k.marca(k.svg, 330, 92, true));
