@@ -564,7 +564,7 @@
     const primero = preguntas[0].ancla.closest('.papel, .pregunta') || preguntas[0].ancla;
     const aviso = document.createElement('p');
     aviso.className = 'campus-aviso';
-    aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado. Las de dibujar o hacer tablas, a mano en el cuaderno. Cuando acabes, pulsa «Entregar respuestas». Cada pregunta obligatoria en blanco te quita 1 punto (como mucho, 4).';
+    aviso.textContent = 'Campus: responde en los cuadros de cada pregunta. Se guarda solo. Pegar está desactivado. Las de dibujar o hacer tablas, a mano en el cuaderno. Cuando acabes, pulsa «Entregar respuestas». Cada pregunta obligatoria en blanco vale 0 y te quita 1 punto más (por blancos pierdes como mucho 6 puntos).';
     primero.before(aviso);
     if (prueba) {
       const p = document.createElement('p');
@@ -609,7 +609,7 @@
         const sinDato = marcadores.filter(m => m.campo && !m.campo.value.trim()).length;
         nota.textContent = (vacias ? (vacias === 1
           ? 'Te falta 1 pregunta obligatoria: vale 0 y además te quita 1 punto. '
-          : `Te faltan ${vacias} preguntas obligatorias: cada una vale 0 y además te quita 1 punto (−${Math.min(4, vacias)}${vacias > 4 ? ', como mucho se quitan 4' : ''}). `) : '') +
+          : `Te faltan ${vacias} preguntas obligatorias: cada una vale 0 y además te quita 1 punto (−${vacias}; por blancos pierdes como mucho 6 puntos). `) : '') +
           (simsAMedias ? `Tienes ${simsAMedias === 1 ? 'una simulación sin acabar' : simsAMedias + ' simulaciones sin acabar'}. ` : '') +
           (sinDato ? `Falta el dato de ${sinDato === 1 ? 'una simulación' : sinDato + ' simulaciones'}. ` : '') +
           'Después de entregar no se puede cambiar. Pulsa otra vez para confirmar.';

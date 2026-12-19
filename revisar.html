@@ -341,12 +341,19 @@
     function notaIaDe(correo) {
       const filas = Object.values(propuesta[correo] || {});
       if (!filas.length) return null;
-      let s = 0;
-      filas.forEach(f => { s += Number(f.valor) * (f.mitad ? Number(f.puntos) * MITAD : Number(f.puntos)) / 10; });
-      /* Obligatoria en blanco: además −1 punto, como mucho −4 por sesión
-         y sin bajar de 0 (Carles, 07/12 y 19/12/2026). La marca es el
-         comentario que pone correccion-ia.gs. */
-      s -= Math.min(4, filas.filter(f => !f.extra && Number(f.puntos) === 0 && String(f.comentario || '').startsWith('Sin responder: resta')).length);
+      /* Obligatoria en blanco: vale 0 y además −1 punto, pero por blancos
+         se pierden como mucho 6 de los 10; sin ninguna obligatoria
+         contestada, solo cuenta «Sube nota» (Carles, 07/12 y 19/12/2026).
+         Igual que notaDe_() de correccion-ia.gs. La marca de la blanca es
+         el comentario que pone correccion-ia.gs. */
+      const blanca = f => !f.extra && Number(f.puntos) === 0 && String(f.comentario || '').startsWith('Sin responder: resta');
+      let s = 0, valorBlancas = 0, pierde = 0, contestadas = 0;
+      filas.forEach(f => {
+        if (blanca(f)) { valorBlancas += Number(f.valor); pierde += Number(f.valor) + 1; return; }
+        s += Number(f.valor) * (f.mitad ? Number(f.puntos) * MITAD : Number(f.puntos)) / 10;
+        if (!f.extra) contestadas++;
+      });
+      if (pierde && contestadas) s += valorBlancas - Math.min(6, pierde);
       return Math.max(0, Math.min(10, dosDec(s)));
     }
     function automatica(x) {
