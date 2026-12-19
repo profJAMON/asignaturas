@@ -14,7 +14,7 @@
 <h2>Anatomía de una URL</h2>
 <p class="foco">Una <strong>URL</strong> tiene partes fijas, cada una con su trabajo.</p>
 
-<p>Cada vez que escribes una dirección en el navegador, o haces clic en un enlace, en realidad estás usando una <code>URL</code> (Uniform Resource Locator, «localizador uniforme de recursos»). No es un texto suelto: tiene partes fijas, cada una con su función, igual que una dirección postal tiene calle, número y ciudad en un orden concreto.</p>
+<p>Cada vez que escribes una dirección en el navegador o haces clic en un enlace, usas una <code>URL</code> (Uniform Resource Locator, «localizador uniforme de recursos»). Tiene partes fijas, siempre en el mismo orden, como una dirección postal tiene calle, número y ciudad.</p>
 
 <div class="diapos" aria-label="Las cinco partes de una URL, una a una">
 <div class="diapo">
@@ -48,19 +48,19 @@
 <h3>Protocolo</h3>
 <p class="foco"><strong>https</strong>: la información viaja cifrada.</p>
 
-<p><code>http://</code> o <code>https://</code> indican el «idioma» con el que el navegador y el servidor se van a hablar. La <code>s</code> de <code>https</code> significa «seguro»: la información viaja cifrada, para que nadie que intercepte la conexión por el camino pueda leerla. Hoy en día casi todas las páginas usan <code>https</code>; los navegadores modernos avisan con un icono de advertencia cuando una web todavía usa <code>http</code> a secas.</p>
+<p><code>http://</code> o <code>https://</code> es el «idioma» con el que se hablan el navegador y el servidor. La <code>s</code> de <code>https</code> significa «seguro»: la información viaja cifrada, y quien la pille por el camino no puede leerla. Casi todas las páginas usan ya <code>https</code>. Si una web usa <code>http</code> sin la s, el navegador te avisa con un icono.</p>
 <p>Míralo en marcha: te ayuda con la <strong>pregunta 3</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="https-cifrado" aria-label="http y https: lo que ve quien escucha"></div>
 
 <h3>Dominio</h3>
 <p class="foco">El <strong>dominio</strong> dice a qué servidor vas.</p>
 
-<p>Ya lo viste en la sesión 1: el nombre que el DNS traduce a una IP (<code>iesramonllull.net</code>). A veces va precedido de un subdominio como <code>www.</code> o <code>blog.</code>, que identifica una parte concreta dentro de ese mismo dominio: piensa en ello como distintos departamentos de un mismo edificio, todos con la misma dirección postal pero un despacho distinto.</p>
+<p>Es el nombre que el DNS traduce a una IP (<code>iesramonllull.net</code>), como viste en la sesión 1. A veces lleva delante un subdominio, como <code>www.</code> o <code>blog.</code>, que es una parte de ese dominio. Es como los departamentos de un edificio: misma dirección, distinto despacho.</p>
 
 <h3>Ruta (path)</h3>
 <p class="foco">La <strong>ruta</strong> dice qué pides dentro de ese servidor.</p>
 
-<p>Todo lo que viene después del dominio y antes de <code>?</code> o <code>#</code>. Indica qué recurso concreto pides dentro de ese servidor: puede ser un archivo real (<code>/imagenes/logo.png</code>) o, en webs más modernas, una sección organizada por carpetas aunque no exista un archivo físico con ese nombre exacto (<code>/blog/posts</code>).</p>
+<p>Es lo que va después del dominio y antes de <code>?</code> o <code>#</code>. Dice qué pides dentro de ese servidor. Puede ser un archivo de verdad (<code>/imagenes/logo.png</code>) o una sección de la web, aunque no haya ningún archivo con ese nombre (<code>/blog/posts</code>).</p>
 
 <h3>Parámetros (query string)</h3>
 <p class="foco">Los <strong>parámetros</strong> empiezan con ? y van en pares clave=valor.</p>
@@ -81,7 +81,7 @@
 <h3>Fragmento (ancla)</h3>
 <p class="foco">El <strong>fragmento</strong> (#) no se envía al servidor.</p>
 
-<p>Empieza con <code>#</code> y va al final de todo. A diferencia de las demás partes, el fragmento <strong>no se envía al servidor</strong>: lo gestiona solo el navegador, para saltar directamente a un punto concreto dentro de la misma página (por ejemplo, un apartado con ese <code>id</code>). Es exactamente lo mismo que usa el índice «En esta página» de esta propia web.</p>
+<p>Empieza con <code>#</code> y va al final de todo. Es la única parte que <strong>no se envía al servidor</strong>. La usa el navegador para saltar a un punto de la misma página, por ejemplo a un apartado con ese <code>id</code>. El índice «En esta página» de esta web funciona así.</p>
 
 <p>Ahora míralo con tus URLs. Escribe o pega una dirección y cada parte se pinta de un color:</p>
 <div class="lab" data-lab="url" aria-label="Las partes de una URL"></div>
@@ -99,12 +99,12 @@
 <li>En el índice «En esta página» (en el ordenador, a la derecha), pulsa «Códigos de estado».</li>
 <li>Vuelve a mirar la barra de direcciones. Apunta qué ha cambiado (pregunta 5).</li>
 </ol>
-<p><strong>Comprobación observable:</strong> al final de la URL ha aparecido un <code>#</code> con un nombre, y la página ha saltado a ese apartado <strong>sin recargarse</strong>: el navegador no le ha pedido nada al servidor.</p>
+<p><strong>Cómo sabes que está bien:</strong> al final de la URL ha aparecido un <code>#</code> con un nombre, y la página ha saltado a ese apartado <strong>sin recargarse</strong>: el navegador no le ha pedido nada al servidor.</p>
 
 <h2>Cómo se carga una página: petición y respuesta</h2>
 <p class="foco">El navegador hace una <strong>petición</strong> y el servidor da una <strong>respuesta</strong>.</p>
 
-<p>En la sesión 1 viste el esquema básico: el cliente pide, el servidor responde. Ahora que sabes leer una URL completa, puedes ver ese intercambio con más detalle: es una conversación con un formato fijo, llamada <code>HTTP</code> (HyperText Transfer Protocol).</p>
+<p>En la sesión 1 viste que el cliente pide y el servidor responde. Ahora que sabes leer una URL, vas a ver esa conversación más de cerca. Tiene siempre el mismo formato y se llama <code>HTTP</code> (HyperText Transfer Protocol).</p>
 
 <div class="diapos" aria-label="Petición y respuesta HTTP, paso a paso">
 <div class="diapo">
@@ -133,12 +133,12 @@
 <tr><td style="padding:6px 10px"><code>POST</code></td><td style="padding:6px 10px;color:var(--text-dim)">Enviar datos al servidor (por ejemplo, un formulario). Este curso no vais a crear formularios, pero conviene saber que existe.</td></tr>
 </table>
 
-<p>Cuando navegas de página en página o abres imágenes, prácticamente siempre estás usando <code>GET</code>: nunca se lo tienes que indicar tú a mano, el navegador lo hace solo.</p>
+<p>Cuando vas de página en página o abres imágenes, casi siempre usas <code>GET</code>. No tienes que decírselo tú: el navegador lo hace solo.</p>
 
 <h2>Códigos de estado</h2>
 <p class="foco"><strong>200</strong>: todo bien. <strong>404</strong>: no encontrado.</p>
 
-<p>En la sesión 3 ya viste dos códigos en la pestaña Network (Red): <code>200</code> (todo correcto) y <code>404</code> (no encontrado). Son parte de un sistema más amplio: la respuesta del servidor siempre incluye un número de tres cifras que resume qué ha pasado, antes incluso de mirar el contenido.</p>
+<p>En la sesión 3 viste dos códigos en la pestaña Network (Red): <code>200</code> (todo correcto) y <code>404</code> (no encontrado). Hay más. El servidor siempre contesta con un número de tres cifras que dice qué ha pasado.</p>
 
 <div class="salida" style="background:var(--bg);padding:14px">
 <table style="border-collapse:collapse;width:100%;font-family:var(--font-mono);font-size:0.82rem">
@@ -170,7 +170,7 @@
 </table>
 </div>
 
-<p>Fíjate en la diferencia entre <code>404</code> y <code>500</code>: el <code>404</code> significa que el servidor sí ha respondido, pero diciendo «esto no existe aquí»; el <code>500</code> significa que el servidor tenía que responder algo, pero se ha encontrado con un fallo propio al intentarlo. El problema, en el primer caso, casi siempre está en la URL que has pedido; en el segundo, está en el propio servidor.</p>
+<p>Fíjate en la diferencia entre <code>404</code> y <code>500</code>. Con el <code>404</code>, el servidor contesta «esto no existe aquí»: casi siempre la URL está mal. Con el <code>500</code>, el servidor ha tenido un fallo al preparar la respuesta: el problema está en el servidor.</p>
 
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/biblioteca-codigos-estado.webp" width="900" height="506" alt="Cuatro viñetas con el mismo chico con mochila delante del mostrador de una biblioteca y la misma bibliotecaria con gafas. Arriba a la izquierda, ella le da un libro y los dos sonríen. Arriba a la derecha, ella señala con el brazo hacia otra sala al fondo de un pasillo. Abajo a la izquierda, ella abre los brazos junto a una estantería vacía y él se rasca la cabeza. Abajo a la derecha, el ordenador del mostrador echa chispas y humo y ella se lleva las manos a la cabeza" loading="lazy">
@@ -197,7 +197,7 @@
 <li>Apunta en tu cuaderno tus tres direcciones y el código de cada una (pregunta 12).</li>
 </ol>
 <div class="lab" data-lab="peticion" aria-label="Petición y respuesta con un servidor de práctica"></div>
-<p><strong>Comprobación observable:</strong> con tus tres direcciones, la conversación enseña un <code>200</code> con la página, un <code>404 Not Found</code> y un <code>301 Moved Permanently</code>. El <code>500</code> solo sale en la página rota de la tienda.</p>
+<p><strong>Cómo sabes que está bien:</strong> con tus tres direcciones, la conversación enseña un <code>200</code> con la página, un <code>404 Not Found</code> y un <code>301 Moved Permanently</code>. El <code>500</code> solo sale en la página rota de la tienda.</p>
 
 <h2>Actividades en el ordenador</h2>
 
@@ -209,7 +209,7 @@
 <li>Recarga la página con <code>F5</code>.</li>
 <li>Busca en la lista la primera fila, la del propio documento (tipo «document»), y haz clic en ella para ver su URL completa.</li>
 </ol>
-<p><strong>Comprobación observable:</strong> se abre un panel de detalle con la URL completa de esa petición, y puedes ver su código de estado (normalmente <code>200</code>).</p>
+<p><strong>Cómo sabes que está bien:</strong> se abre un panel de detalle con la URL completa de esa petición, y puedes ver su código de estado (normalmente <code>200</code>).</p>
 <p>En tu cuaderno, copia esa URL y separa a mano sus partes: protocolo, dominio, ruta (y parámetros o fragmento, si los tiene). Es la pregunta 13. Cuando la tengas, compruébala pegándola en «Las partes de una URL», más arriba.</p>
 
 <h3>Actividad 4 — Encuentra una URL con parámetros</h3>
@@ -217,7 +217,7 @@
 <li>Con la pestaña Network todavía abierta, ve a un buscador (por ejemplo, el buscador interno de una tienda online o de una web de noticias) y busca algo.</li>
 <li>Mira la barra de direcciones o la nueva fila que aparece en Network: busca el símbolo <code>?</code>.</li>
 </ol>
-<p><strong>Comprobación observable:</strong> aparece una URL con uno o varios pares <code>clave=valor</code> después de <code>?</code>, relacionados con lo que has buscado. Cópiala en el cuaderno (pregunta 14).</p>
+<p><strong>Cómo sabes que está bien:</strong> aparece una URL con uno o varios pares <code>clave=valor</code> después de <code>?</code>, relacionados con lo que has buscado. Cópiala en el cuaderno (pregunta 14).</p>
 
 <div class="nota">🤔 Antes de seguir: ¿por qué crees que muchos buscadores usan parámetros en la URL en vez de, por ejemplo, tener una página distinta para cada búsqueda posible?</div>
 <details><summary>Ver respuesta</summary>Porque sería imposible crear de antemano una página para cada búsqueda que alguien pudiera escribir. Con parámetros, una sola página sabe leer lo que le llega en la URL y adaptar el contenido a partir de ahí.</details>
@@ -227,8 +227,8 @@
 <li>Con Network abierto, escribe a propósito una dirección que no existe en un sitio real que conozcas (por ejemplo, añadiendo <code>/estoNoExiste</code> al final de un dominio).</li>
 <li>Mira la fila del documento en Network.</li>
 </ol>
-<p><strong>Comprobación observable:</strong> el código de estado de esa fila ya no es <code>200</code>: normalmente es <code>404</code>. Apúntalo (pregunta 15).</p>
-<p><strong>¿Dónde miro esto?</strong> Cada vez que algo «no carga» en una web (tuya o ajena), la columna de estado en Network es lo primero que hay que mirar: te dice si el problema es que no se encuentra el recurso (4xx) o que ha fallado el propio servidor (5xx).</p>
+<p><strong>Cómo sabes que está bien:</strong> el código de estado de esa fila ya no es <code>200</code>: normalmente es <code>404</code>. Apúntalo (pregunta 15).</p>
+<p><strong>¿Dónde miro esto?</strong> Cuando algo no carga en una web, tuya o de otro, mira primero la columna de estado en Network. Un 4xx quiere decir que no encuentra lo que pides; un 5xx, que ha fallado el servidor.</p>
 
 <h2>Preguntas de la sesión</h2>
 <div class="papel">

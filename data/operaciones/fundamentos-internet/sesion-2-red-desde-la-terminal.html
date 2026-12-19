@@ -71,14 +71,14 @@ Adaptador de Ethernet:<br>
 <li>Apunta en tu cuaderno tu <em>Dirección IPv4</em> y tu <em>Puerta de enlace predeterminada</em> (pregunta 5).</li>
 <li>Compara las dos con las de un compañero.</li>
 </ol>
-<p><strong>Comprobación observable:</strong> vuestras direcciones IPv4 son distintas (cada ordenador la suya), pero la puerta de enlace es <strong>la misma</strong>: los dos salís por el mismo router.</p>
+<p><strong>Cómo sabes que está bien:</strong> vuestras direcciones IPv4 son distintas (cada ordenador la suya), pero la puerta de enlace es <strong>la misma</strong>: los dos salís por el mismo router.</p>
 
 <h3>Actividad 2 — Y ahora, la IP pública</h3>
 <ol start="4">
 <li>Abre Chrome y busca <code>cuál es mi ip</code>. Entra en cualquiera de las webs que te salgan.</li>
 <li>Apunta la IP que te enseña y compárala con la de tu compañero (pregunta 7).</li>
 </ol>
-<p><strong>Comprobación observable:</strong> esa IP no se parece a la que te dio <code>ipconfig</code>, y a tu compañero le sale <strong>la misma</strong> que a ti: es la IP pública del router del instituto.</p>
+<p><strong>Cómo sabes que está bien:</strong> esa IP no se parece a la que te dio <code>ipconfig</code>, y a tu compañero le sale <strong>la misma</strong> que a ti: es la IP pública del router del instituto.</p>
 <div class="nota">🤔 Antes de seguir: entonces, ¿cuántas IP tiene tu ordenador ahora mismo?</div>
 <details><summary>Ver respuesta</summary>Dos, y cada una sirve para una cosa. La privada (la de <code>ipconfig</code>) lo identifica dentro de la red del aula. La pública es la del router, la que ve Internet, y la compartes con todos los ordenadores del centro.</details>
 
@@ -104,7 +104,7 @@ Estadísticas de ping para 142.250.184.78:<br>
 <li>Escribe <code>ping google.com</code> y apunta la IP y el tiempo.</li>
 <li>Compara los dos tiempos (pregunta 9).</li>
 </ol>
-<p><strong>Comprobación observable:</strong> los dos dominios tienen IP distintas. Si alguno no contesta («Tiempo de espera agotado»), no significa que la web no exista: puede que ese servidor o la red del instituto no respondan a los ping. Si se queda colgado, páralo con <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+<p><strong>Cómo sabes que está bien:</strong> los dos dominios tienen IP distintas. Si alguno no contesta («Tiempo de espera agotado»), la web sí existe. Puede que ese servidor o la red del instituto no respondan al ping. Si se queda colgado, páralo con <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
 
 <h2>nslookup: preguntarle al DNS</h2>
 <p class="foco"><strong>nslookup</strong>: pregúntale al DNS qué IP tiene un dominio.</p>
@@ -130,7 +130,7 @@ Address: &nbsp;<span style="color:#ce9178;">185.15.59.224</span>
 <li>Ejecuta <code>nslookup iesramonllull.net</code>, <code>nslookup wikipedia.org</code> y <code>nslookup google.com</code>.</li>
 <li>Apunta la IP de cada uno y qué servidor DNS te está respondiendo (pregunta 12).</li>
 </ol>
-<p><strong>Comprobación observable:</strong> cada dominio tiene su propia IP, y en los tres casos el servidor que responde es el mismo (el DNS que usa tu ordenador). En alguno pueden salir varias IP: un dominio puede tener más de una.</p>
+<p><strong>Cómo sabes que está bien:</strong> cada dominio tiene su propia IP, y en los tres casos el servidor que responde es el mismo (el DNS que usa tu ordenador). En alguno pueden salir varias IP: un dominio puede tener más de una.</p>
 
 <h2>tracert: por dónde pasa la información</h2>
 <p class="foco"><strong>tracert</strong>: los saltos de router en router.</p>
@@ -178,7 +178,7 @@ Traza completa.
 <li>Apunta la IP del primer salto y cuántos saltos ha hecho en total.</li>
 <li>Compara el primer salto con la <em>puerta de enlace</em> que apuntaste en la Actividad 1 (pregunta 14).</li>
 </ol>
-<p><strong>Comprobación observable:</strong> el primer salto es exactamente la misma IP que tu puerta de enlace: tu router. A partir de ahí, las IP ya no son privadas.</p>
+<p><strong>Cómo sabes que está bien:</strong> el primer salto es exactamente la misma IP que tu puerta de enlace: tu router. A partir de ahí, las IP ya no son privadas.</p>
 
 <h2>Resumen: los cuatro comandos</h2>
 <p class="foco">Cuatro comandos, cuatro preguntas.</p>
@@ -230,7 +230,7 @@ Traza completa.
 <li>Cuando salga «✓ ¡Bien visto!», apunta en tu cuaderno qué comandos escribiste, cuál fue el primero que falló y dónde estaba la avería (pregunta 15).</li>
 </ol>
 <div class="lab" data-lab="terminal" aria-label="Terminal de práctica con averías"></div>
-<p><strong>Comprobación observable:</strong> sale «✓ ¡Bien visto! El fallo estaba en: …». Si sale «✗ No es ahí», vuelve a empezar por <code>ipconfig</code> y no te saltes ningún paso. Puedes repetirlo tantas veces como quieras: cada vez sale una avería distinta.</p>
+<p><strong>Cómo sabes que está bien:</strong> sale «✓ ¡Bien visto! El fallo estaba en: …». Si sale «✗ No es ahí», vuelve a empezar por <code>ipconfig</code> y no te saltes ningún paso. Puedes repetirlo tantas veces como quieras: cada vez sale una avería distinta.</p>
 
 <h2>Preguntas de la sesión</h2>
 <div class="papel">
