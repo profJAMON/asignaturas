@@ -831,8 +831,8 @@ function combinar_(a, resultado, est) {
     }
     if (faltan.length) { a.motivo = 'no ha corregido las preguntas ' + faltan.join(', '); return null; }
   }
-  /* En blanco: 0. Si es obligatoria, además resta 1 punto a la nota
-     de la sesión (Carles, 07/12/2026: las obligatorias son obligatorias). */
+  /* En blanco: 0. Si es obligatoria, además baja 1 punto la nota máxima
+     de la sesión (ver notaDe_; Carles, 07/12 y 19/12/2026). */
   a.vacias.forEach(function (clave) {
     const extra = porClave[clave] && porClave[clave].extra;
     filas.push({ pregunta: clave, puntos: 0, comentario: extra ? 'Sin responder.' : SIN_RESPONDER_, parece_ia: false, motivo_ia: '', blanco: !extra });
@@ -844,27 +844,33 @@ function combinar_(a, resultado, est) {
   return { filas: filas, notaIa: notaDe_(filas) };
 }
 
-/* nota de la IA = suma de (valor × puntos / 10), como mucho 10.
-   Con «parece IA» aplicado (mitad), esa respuesta vale la mitad de lo que sacó.
-   Obligatoria en blanco (Carles, 07/12 y 19/12/2026): vale 0 y además
-   resta 1 punto. Pero por blancos se pierden COMO MUCHO 6 puntos de los
-   10 (lo que vale la pregunta + el punto de castigo): quien contesta
-   alguna parte de un 4 como mínimo, y a eso se le quitan los fallos.
-   Si no contesta ninguna obligatoria, la IA no le da nada (0 + Sube nota).
-   Nunca por debajo de 0. Igual que notaIaDe() en revisar.html. */
-const PIERDE_BLANCO_MAX_ = 6;
-const SIN_RESPONDER_ = 'Sin responder: resta 1 punto.';
+/* nota de la IA (Carles, 07/12 y 19/12/2026, confirmado 19/12 21:39):
+   · Sin blancas: suma de (valor × puntos / 10), como en todas.
+   · Cada obligatoria en blanco baja 1 punto la nota máxima (el techo),
+     como mucho 6: techo = máx(4, 10 − blancas). Lo contestado se puntúa
+     sobre ese techo: techo × (lo que sacó / lo que valía lo contestado).
+     Ej.: 12 obligatorias, 3 en blanco, 6 bien de 9 → 7 × 6/9 = 4,67.
+   · Si no contesta ninguna obligatoria: 0 (más lo de «Sube nota»).
+   · Con parte en el cuaderno, el techo se reparte en proporción: la IA
+     pone su parte y el profesor suma la del cuaderno.
+   · «Parece IA» aplicado (mitad): esa respuesta vale la mitad.
+   · «Sube nota» suma encima. Entre 0 y 10. Igual que notaIaDe() en revisar.html. */
+const TECHO_MIN_ = 4;
+const SIN_RESPONDER_ = 'Sin responder: resta 1 punto a la nota máxima.';
 function notaDe_(filas) {
-  let s = 0, valorBlancas = 0, pierde = 0, contestadas = 0;
+  let blancas = 0, vFilas = 0, vContestado = 0, sacado = 0, extra = 0;
   filas.forEach(function (f) {
-    const p = f.mitad ? Number(f.puntos) * IA.MITAD : Number(f.puntos);
-    if (f.blanco) { valorBlancas += Number(f.valor); pierde += Number(f.valor) + 1; return; }
-    s += Number(f.valor) * p / 10;
-    if (!f.extra) contestadas++;
+    const v = Number(f.valor), p = f.mitad ? Number(f.puntos) * IA.MITAD : Number(f.puntos);
+    if (f.extra) { extra += v * p / 10; return; }
+    vFilas += v;
+    if (f.blanco) { blancas++; return; }
+    vContestado += v; sacado += v * p / 10;
   });
-  /* Con alguna contestada, lo perdido por blancos tiene tope; sin
-     ninguna, solo cuenta lo de «Sube nota». */
-  if (pierde && contestadas) s += valorBlancas - Math.min(PIERDE_BLANCO_MAX_, pierde);
+  let s = extra;
+  if (vContestado > 0) {
+    const techo = Math.max(TECHO_MIN_, 10 - blancas);
+    s += techo * (vFilas / 10) * (sacado / vContestado);
+  }
   return Math.max(0, Math.min(10, Math.round(s * 100) / 100));
 }
 
