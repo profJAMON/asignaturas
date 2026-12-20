@@ -31,6 +31,10 @@
    - En su sitio, la lista se cambia por una línea que dice dónde
      están los pasos. Al imprimir sale la lista de siempre.
    - No guarda nada en el navegador. Sin colores nuevos.
+   - 19/12/2026 (Carles: se pierden y pulsan al azar): botón
+     «🧭 ¿Dónde toco?» debajo del paso. Enciende una flecha verde sobre
+     lo siguiente que hay que tocar (rutas en js/flechas-sim.js) y se
+     apaga al cambiar de paso. Solo sale en los pasos con ruta.
 
    Lo llama js/tema.js (pintarLeccion) después de iniciarLaboratorios.
    ============================================================ */
@@ -128,6 +132,145 @@
        paso están con data-paso-sim (1, 2…, contando desde el primero). */
     const pasoDeLaSim = () => { const v = parseInt(lab.dataset.pasoSim, 10); return v > 0 ? v - 1 : -1; };
     const sigueSim = diceSuPaso || /^(instalador|averias-instalacion)$/.test(lab.dataset.lab);
+
+
+    /* ---------- Flecha «🧭 ¿Dónde toco?» (19/12/2026) ---------- */
+    const clave = lab.dataset.lab === 'simulacion' ? lab.dataset.sim
+      : lab.dataset.lab + ':' + (lab.dataset.actividad || lab.dataset.so || lab.dataset.sim || '');
+    const rutas = (window.RUTAS_FLECHA || {})[clave] || null;
+    const SEL_TEXTO = 'button, a, input, select, textarea, label, summary, [role="menuitem"], [role="tab"], [role="option"], [role="button"], [tabindex], li';
+    const seVe = n => {
+      if (!n || !n.isConnected || !lab.contains(n) || n.disabled) return false;
+      const r = n.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return false;
+      for (let a = n; a && a !== lab; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
+      }
+      /* tapado por una ventana o un menú de la simulación: no cuenta */
+      const cx = r.left + r.width / 2, cy = r.top + Math.min(r.height / 2, 12);
+      if (cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight) return true;
+      const h = document.elementFromPoint(cx, cy);
+      if (!h || h === n || n.contains(h) || h.contains(n)) return true;
+      return !lab.contains(h) || !!h.closest('.pasos-sim');
+    };
+    const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+    function resolver(cosa) {
+      if (cosa && typeof cosa === 'object') return (!cosa.si || cosa.si(lab)) ? resolver(cosa.en) : null;
+      if (typeof cosa === 'function') { const n = cosa(lab); return seVe(n) ? n : null; }
+      const [sel, txt] = String(cosa).split('|');
+      let cand = Array.from(lab.querySelectorAll(sel || SEL_TEXTO)).filter(seVe);
+      if (txt != null) {
+        const t = norm(txt);
+        cand = cand.filter(n => norm(n.textContent || n.value || n.getAttribute('aria-label') || n.title).includes(t) ||
+          norm(n.getAttribute('aria-label')).includes(t) || norm(n.title).includes(t));
+        /* el más pequeño que lo contiene (el botón, no la lista entera) */
+        cand = cand.filter(n => !cand.some(m => m !== n && n.contains(m)));
+        /* si alguno dice justo eso, ese (para «Ver» no vale «Ver más») */
+        const exacto = cand.filter(n => norm(n.textContent || n.value || n.getAttribute('aria-label')) === t);
+        if (exacto.length) cand = exacto;
+      }
+      return cand[0] || null;
+    }
+    function rutaDelPaso(i) {
+      if (!rutas) return null;
+      if (rutas.todos) return pasos[i].tipo === 'apunta' ? null : rutas.todos;
+      if (rutas.pasos) return rutas.pasos[i] || null;
+      const cs = deCasillas[i] || [];
+      const pendiente = cs.find(c => !c.classList.contains('sim__casilla--hecha'));
+      if (!pendiente) return null;
+      return (rutas.mision || [])[casillas.indexOf(pendiente)] || null;
+    }
+    /* Qué señalar: lo último de la ruta que se ve. Pero si ya han tocado
+       algo de la ruta, no más allá de lo que va justo después (así no se
+       salta a «Aplicar» o «Pegar», que se ven desde el principio). */
+    let tocado = -1, rutaTocada = null;
+    function objetivo(i) {
+      const ruta = rutaDelPaso(i);
+      if (!ruta) return null;
+      if (ruta !== rutaTocada) { rutaTocada = ruta; tocado = -1; }
+      const vistos = ruta.map(c => resolver(c));
+      /* una pestaña o un menú que ya está elegido cuenta como tocado */
+      const elegido = n => n && (/--(actual|sel|activa|activo|elegida|elegido|on)\b/.test(n.className) ||
+        ['aria-selected', 'aria-pressed', 'aria-current'].some(a => /^(true|page|step)$/.test(n.getAttribute(a) || '')));
+      while (tocado + 1 < ruta.length && elegido(vistos[tocado + 1])) tocado++;
+      let k = -1;
+      if (tocado >= 0) for (let j = Math.min(tocado + 1, ruta.length - 1); j >= 0; j--) if (vistos[j]) { k = j; break; }
+      if (k < 0) for (let j = ruta.length - 1; j >= 0; j--) if (vistos[j]) { k = j; break; }
+      if (k < 0) return null;
+      return { n: vistos[k], pista: ruta[k] && typeof ruta[k] === 'object' ? ruta[k].pista : '' };
+    }
+    /* lo que tocan dentro de la simulación: ¿es un punto de la ruta? */
+    lab.addEventListener('pointerdown', e => {
+      if (!flechaOn) return;
+      const ruta = rutaDelPaso(flechaPaso);
+      if (!ruta) return;
+      if (ruta !== rutaTocada) { rutaTocada = ruta; tocado = -1; }
+      for (let j = ruta.length - 1; j >= 0; j--) {
+        const n = resolver(ruta[j]);
+        if (n && n.contains(e.target)) { tocado = j; break; }
+      }
+    }, true);
+    const capa = el('div', 'flecha-sim');
+    capa.hidden = true;
+    capa.setAttribute('aria-hidden', 'true');
+    const anillo = el('div', 'flecha-sim__anillo');
+    const flecha = el('div', 'flecha-sim__flecha');
+    flecha.innerHTML = '<svg viewBox="0 0 56 64"><path d="M18 3h20v29h15L28 61 3 32h15z"/></svg>';
+    const pista = el('span', 'flecha-sim__pista');
+    capa.append(anillo, flecha, pista);
+    lab.appendChild(capa);
+    const bDonde = el('button', 'pasos-sim__donde', '🧭 ¿Dónde toco?');
+    bDonde.type = 'button';
+    bDonde.setAttribute('aria-pressed', 'false');
+    let flechaOn = false, flechaPaso = -1, raf = 0;
+    function colocar() {
+      raf = 0;
+      if (!flechaOn) { capa.hidden = true; return; }
+      const o = objetivo(flechaPaso);
+      if (!o) { capa.hidden = true; raf = requestAnimationFrame(colocar); return; }
+      const n = o.n;
+      const rl = lab.getBoundingClientRect(), r = n.getBoundingClientRect();
+      const rb = barra.getBoundingClientRect();
+      const x = r.left - rl.left, y = r.top - rl.top;
+      Object.assign(anillo.style, { left: (x - 5) + 'px', top: (y - 5) + 'px', width: (r.width + 10) + 'px', height: (r.height + 10) + 'px' });
+      /* encima, salvo que la tape la barra de pasos: entonces debajo */
+      const arriba = r.top - 66 < Math.max(rb.bottom, 0) + 4;
+      flecha.classList.toggle('flecha-sim__flecha--arriba', arriba);
+      const fx = Math.max(-rl.left + 4, Math.min(x + r.width / 2 - 24, rl.width - 52));
+      const fy = arriba ? y + r.height + 8 : y - 64;
+      Object.assign(flecha.style, { left: fx + 'px', top: fy + 'px' });
+      /* «clic derecho», «arrastra»…: una etiqueta junto a la flecha */
+      if (pista.textContent !== (o.pista || '')) pista.textContent = o.pista || '';
+      pista.hidden = !o.pista;
+      if (o.pista) {
+        const der = fx + 52 + pista.offsetWidth < rl.width;
+        Object.assign(pista.style, { left: (der ? fx + 52 : fx - pista.offsetWidth - 4) + 'px', top: (fy + 14) + 'px' });
+      }
+      capa.hidden = false;
+      raf = requestAnimationFrame(colocar);
+    }
+    function apagarFlecha() {
+      flechaOn = false;
+      tocado = -1;
+      bDonde.setAttribute('aria-pressed', 'false');
+      bDonde.textContent = '🧭 ¿Dónde toco?';
+      capa.hidden = true;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    bDonde.addEventListener('click', () => {
+      if (flechaOn) { apagarFlecha(); return; }
+      flechaOn = true;
+      flechaPaso = ver;
+      bDonde.setAttribute('aria-pressed', 'true');
+      bDonde.textContent = '🧭 Ocultar la flecha';
+      const o = objetivo(ver);
+      if (o) {
+        const n = o.n, r = n.getBoundingClientRect();
+        if (r.top < barra.getBoundingClientRect().bottom + 70 || r.bottom > innerHeight - 20) n.scrollIntoView({ block: 'center' });
+      }
+      if (!raf) raf = requestAnimationFrame(colocar);
+    });
 
     const total = pasos.length;
     const hechoMano = pasos.map(() => false);
@@ -249,10 +392,14 @@
         });
         ahora.appendChild(ul);
       }
+      /* la flecha es de un paso: al cambiar de paso se apaga */
+      if (flechaOn && flechaPaso !== ver) apagarFlecha();
+      if (flechaOn && rutaDelPaso(ver) == null) apagarFlecha();
       if (comprobado(ver) && !hecho(ver)) {
         const llevas = cs.length > 1 ? ` Llevas ${cs.filter(marcada).length} de ${cs.length}.` : '';
         ahora.appendChild(el('p', 'pasos-sim__solo', (sigueSim ? 'Pasa solo al siguiente cuando lo hagas en la simulación.' : 'Se marca solo cuando lo hagas bien.') + llevas));
       }
+      if (rutaDelPaso(ver) && !hecho(ver)) ahora.appendChild(bDonde);
       bAnt.disabled = ver === 0;
       bHecho.classList.add('pasos-sim__boton--si');
       if (hecho(ver)) {
