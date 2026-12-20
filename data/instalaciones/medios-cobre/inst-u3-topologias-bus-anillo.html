@@ -79,25 +79,15 @@
 </div>
 <p>Míralo en marcha: te ayuda con la <strong>pregunta 7</strong>.</p>
 <div class="anim" data-anim="bus" aria-label="La topología en bus, en marcha"></div>
-<div class="salida">
-<svg viewBox="0 0 600 150" width="100%" role="img" aria-label="Topología en bus: un cable troncal horizontal con un terminador en cada extremo y cinco equipos conectados a él" style="max-width:100%;height:auto;">
-<style>
-.t{font-family:monospace;font-size:11px;fill:#d4d4d4}
-.s{font-family:monospace;font-size:10px;fill:#858585}
-</style>
-<line x1="50" y1="90" x2="550" y2="90" stroke="#4fc1ff" stroke-width="4"/>
-<rect x="36" y="80" width="14" height="20" fill="#f48771"/><rect x="550" y="80" width="14" height="20" fill="#f48771"/>
-<text x="43" y="120" text-anchor="middle" class="s">terminador</text><text x="557" y="120" text-anchor="middle" class="s">terminador</text>
-<g>
-<line x1="130" y1="50" x2="130" y2="90" stroke="#858585" stroke-width="2"/><rect x="108" y="24" width="44" height="28" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="130" y="42" text-anchor="middle" class="t">PC1</text>
-<line x1="230" y1="90" x2="230" y2="118" stroke="#858585" stroke-width="2"/><rect x="208" y="116" width="44" height="28" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="230" y="134" text-anchor="middle" class="t">PC2</text>
-<line x1="330" y1="50" x2="330" y2="90" stroke="#858585" stroke-width="2"/><rect x="308" y="24" width="44" height="28" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="330" y="42" text-anchor="middle" class="t">PC3</text>
-<line x1="430" y1="90" x2="430" y2="118" stroke="#858585" stroke-width="2"/><rect x="408" y="116" width="44" height="28" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="430" y="134" text-anchor="middle" class="t">PC4</text>
-<line x1="500" y1="50" x2="500" y2="90" stroke="#858585" stroke-width="2"/><rect x="478" y="24" width="44" height="28" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="500" y="42" text-anchor="middle" class="t">SRV</text>
-</g>
-<text x="300" y="14" text-anchor="middle" class="s">bus troncal (cable coaxial)</text>
-</svg>
-<p class="pie-figura">Un solo cable para todos. Lo que envía un equipo llega a todos los demás.</p>
+<div class="diapos" aria-label="Topología en bus">
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="Topología en bus: un solo cable con un terminador en cada punta y cinco equipos colgados"><line x1="20" y1="80" x2="340" y2="80" class="d-linea-a d-trazo-4"/><rect x="10" y="72" width="12" height="16" rx="3" class="d-caja-act"/><rect x="338" y="72" width="12" height="16" rx="3" class="d-caja-act"/><line x1="50" y1="60" x2="50" y2="80" class="d-linea-a"/><rect x="28" y="36" width="44" height="24" rx="3" class="d-caja"/><text x="50.0" y="53.0" text-anchor="middle" class="d-t d-peq" translate="no">PC1</text><line x1="110" y1="112" x2="110" y2="80" class="d-linea-a"/><rect x="88" y="112" width="44" height="24" rx="3" class="d-caja"/><text x="110.0" y="129.0" text-anchor="middle" class="d-t d-peq" translate="no">PC2</text><line x1="170" y1="60" x2="170" y2="80" class="d-linea-a"/><rect x="148" y="36" width="44" height="24" rx="3" class="d-caja"/><text x="170.0" y="53.0" text-anchor="middle" class="d-t d-peq" translate="no">PC3</text><line x1="230" y1="112" x2="230" y2="80" class="d-linea-a"/><rect x="208" y="112" width="44" height="24" rx="3" class="d-caja"/><text x="230.0" y="129.0" text-anchor="middle" class="d-t d-peq" translate="no">PC4</text><line x1="290" y1="60" x2="290" y2="80" class="d-linea-a"/><rect x="268" y="36" width="44" height="24" rx="3" class="d-caja"/><text x="290.0" y="53.0" text-anchor="middle" class="d-t d-peq" translate="no">SRV</text><text x="180" y="22" text-anchor="middle" class="d-a d-peq">bus (cable coaxial)</text><text x="16" y="160" text-anchor="start" class="d-c d-peq">terminador</text><text x="344" y="160" text-anchor="end" class="d-c d-peq">terminador</text></svg>
+<p class="diapo__texto">En <strong>bus</strong>, todos cuelgan de un <strong>solo cable</strong>. En cada punta, un <strong>terminador</strong>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 170" role="img" aria-label="Lo que envía PC1 llega a todos los equipos del bus"><line x1="20" y1="80" x2="340" y2="80" class="d-linea-a d-trazo-4"/><rect x="10" y="72" width="12" height="16" rx="3" class="d-caja-act"/><rect x="338" y="72" width="12" height="16" rx="3" class="d-caja-act"/><line x1="50" y1="60" x2="50" y2="80" class="d-linea-c d-trazo-2"/><rect x="28" y="36" width="44" height="24" rx="3" class="d-caja-act"/><text x="50.0" y="53.0" text-anchor="middle" class="d-c d-peq" translate="no">PC1</text><line x1="110" y1="112" x2="110" y2="80" class="d-linea-c d-trazo-2"/><rect x="88" y="112" width="44" height="24" rx="3" class="d-caja"/><text x="110.0" y="129.0" text-anchor="middle" class="d-t d-peq" translate="no">PC2</text><line x1="170" y1="60" x2="170" y2="80" class="d-linea-c d-trazo-2"/><rect x="148" y="36" width="44" height="24" rx="3" class="d-caja"/><text x="170.0" y="53.0" text-anchor="middle" class="d-t d-peq" translate="no">PC3</text><line x1="230" y1="112" x2="230" y2="80" class="d-linea-c d-trazo-2"/><rect x="208" y="112" width="44" height="24" rx="3" class="d-caja"/><text x="230.0" y="129.0" text-anchor="middle" class="d-t d-peq" translate="no">PC4</text><line x1="290" y1="60" x2="290" y2="80" class="d-linea-c d-trazo-2"/><rect x="268" y="36" width="44" height="24" rx="3" class="d-caja"/><text x="290.0" y="53.0" text-anchor="middle" class="d-t d-peq" translate="no">SRV</text><text x="180" y="22" text-anchor="middle" class="d-a d-peq">bus (cable coaxial)</text><text x="180" y="160" text-anchor="middle" class="d-c d-peq">lo que envía PC1 llega a todos</text></svg>
+<p class="diapo__texto">Lo que envía un equipo llega a <strong>todos</strong> los demás.</p>
+</div>
 </div>
 <p>Todos los equipos se conectan a un <strong>único cable troncal</strong>, llamado bus. En cada extremo lleva un <strong>terminador</strong>, una pieza que absorbe la señal para que no rebote y vuelva por el cable.</p>
 <p>El medio típico era el <strong>cable coaxial</strong>.</p>
@@ -131,35 +121,15 @@
 <p class="foco"><strong>Anillo</strong>: los datos pasan por todos los equipos.</p>
 <p>Míralo en marcha: te ayuda con la <strong>pregunta 10</strong>.</p>
 <div class="anim" data-anim="anillo" aria-label="La topología en anillo, en marcha"></div>
-<div class="salida">
-<svg viewBox="0 0 600 220" width="100%" role="img" aria-label="Topología en anillo: seis equipos unidos en círculo, con flechas que indican que la información circula en un solo sentido; a la derecha, la variante de doble anillo con dos círculos en sentidos contrarios" style="max-width:100%;height:auto;">
-<style>
-.t{font-family:monospace;font-size:11px;fill:#d4d4d4}
-.s{font-family:monospace;font-size:10px;fill:#858585}
-</style>
-<defs><marker id="u3fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4fc1ff"/></marker>
-<marker id="u3fl2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dcdcaa"/></marker></defs>
-<circle cx="160" cy="110" r="80" fill="none" stroke="#4fc1ff" stroke-width="3"/>
-<path d="M 240 110 A 80 80 0 0 1 200 179" fill="none" stroke="#4fc1ff" stroke-width="3" marker-end="url(#u3fl)"/>
-<path d="M 80 110 A 80 80 0 0 1 120 41" fill="none" stroke="#4fc1ff" stroke-width="3" marker-end="url(#u3fl)"/>
-<g>
-<rect x="138" y="16" width="44" height="26" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="160" y="33" text-anchor="middle" class="t">PC1</text>
-<rect x="208" y="56" width="44" height="26" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="230" y="73" text-anchor="middle" class="t">PC2</text>
-<rect x="208" y="138" width="44" height="26" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="230" y="155" text-anchor="middle" class="t">PC3</text>
-<rect x="138" y="178" width="44" height="26" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="160" y="195" text-anchor="middle" class="t">PC4</text>
-<rect x="68" y="138" width="44" height="26" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="90" y="155" text-anchor="middle" class="t">PC5</text>
-<rect x="68" y="56" width="44" height="26" rx="3" fill="#252526" stroke="#d4d4d4"/><text x="90" y="73" text-anchor="middle" class="t">PC6</text>
-</g>
-<text x="160" y="114" text-anchor="middle" class="s">un sentido</text>
-
-<circle cx="450" cy="110" r="72" fill="none" stroke="#4fc1ff" stroke-width="2"/>
-<circle cx="450" cy="110" r="58" fill="none" stroke="#dcdcaa" stroke-width="2"/>
-<path d="M 522 110 A 72 72 0 0 1 486 172" fill="none" stroke="#4fc1ff" stroke-width="2" marker-end="url(#u3fl)"/>
-<path d="M 479 160 A 58 58 0 0 0 508 110" fill="none" stroke="#dcdcaa" stroke-width="2" marker-end="url(#u3fl2)"/>
-<text x="450" y="106" text-anchor="middle" class="t">doble</text><text x="450" y="120" text-anchor="middle" class="t">anillo</text>
-<text x="450" y="212" text-anchor="middle" class="s">si uno se corta, queda el otro</text>
-</svg>
-<p class="pie-figura">En el anillo los datos pasan por todos los equipos. El doble anillo añade un segundo camino en sentido contrario.</p>
+<div class="diapos" aria-label="Topología en anillo y doble anillo">
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="Topología en anillo: seis equipos en círculo; los datos dan la vuelta en un solo sentido"><path d="M200.7,29.1 A70,70 0 0 1 227.6,44.6" class="d-linea-a d-trazo-3"/><path d="M248.3,80.5 A70,70 0 0 1 248.3,111.5" class="d-linea-a d-trazo-3"/><path d="M227.6,147.4 A70,70 0 0 1 200.7,162.9" class="d-linea-a d-trazo-3"/><path d="M159.3,162.9 A70,70 0 0 1 132.4,147.4" class="d-linea-a d-trazo-3"/><path d="M111.7,111.5 A70,70 0 0 1 111.7,80.5" class="d-linea-a d-trazo-3"/><path d="M132.4,44.6 A70,70 0 0 1 159.3,29.1" class="d-linea-a d-trazo-3"/><rect x="158.0" y="14.0" width="44" height="24" rx="3" class="d-caja"/><text x="180.0" y="31.0" text-anchor="middle" class="d-t d-peq" translate="no">PC1</text><rect x="218.6" y="49.0" width="44" height="24" rx="3" class="d-caja"/><text x="240.6" y="66.0" text-anchor="middle" class="d-t d-peq" translate="no">PC2</text><rect x="218.6" y="119.0" width="44" height="24" rx="3" class="d-caja"/><text x="240.6" y="136.0" text-anchor="middle" class="d-t d-peq" translate="no">PC3</text><rect x="158.0" y="154.0" width="44" height="24" rx="3" class="d-caja"/><text x="180.0" y="171.0" text-anchor="middle" class="d-t d-peq" translate="no">PC4</text><rect x="97.4" y="119.0" width="44" height="24" rx="3" class="d-caja"/><text x="119.4" y="136.0" text-anchor="middle" class="d-t d-peq" translate="no">PC5</text><rect x="97.4" y="49.0" width="44" height="24" rx="3" class="d-caja"/><text x="119.4" y="66.0" text-anchor="middle" class="d-t d-peq" translate="no">PC6</text><path d="M218.6,38.6 L227.6,44.6 L225.6,33.6" class="d-linea-c d-trazo-3"/><text x="180" y="101" text-anchor="middle" class="d-c d-peq">un sentido</text></svg>
+<p class="diapo__texto">En <strong>anillo</strong>, los datos dan la vuelta en <strong>un sentido</strong> y pasan por todos los equipos.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="Doble anillo: un segundo anillo en sentido contrario"><circle cx="180" cy="96" r="70" class="d-linea-a d-trazo-3"/><circle cx="180" cy="96" r="56" class="d-linea-c d-trazo-3"/><text x="180" y="92" text-anchor="middle" class="d-t d-peq">doble</text><text x="180" y="108" text-anchor="middle" class="d-t d-peq">anillo</text><text x="180" y="190" text-anchor="middle" class="d-c d-peq">si uno se corta, queda el otro</text></svg>
+<p class="diapo__texto">El <strong>doble anillo</strong> añade otro camino en sentido contrario. Si uno se corta, queda el otro.</p>
+</div>
 </div>
 <p>Cada equipo está unido al siguiente y el último al primero, formando un <strong>círculo cerrado</strong>. La información circula siempre <strong>en un sentido</strong> y pasa por todos los equipos que hay entre el emisor y el destinatario; cada uno mira si el mensaje es para él y, si no, lo reenvía.</p>
 <p>La red más conocida con esta forma fue <strong>Token Ring</strong>, de IBM (años 80). Para evitar colisiones usaba un <strong>testigo</strong> (<em>token</em>): una trama pequeña que va dando vueltas, y solo puede transmitir el equipo que lo tiene en ese momento.</p>

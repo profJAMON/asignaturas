@@ -43,38 +43,19 @@
 <tr><td><strong>Par partido</strong> (<em>split pair</em>)</td><td>¡Todo bien! 1-1, 2-2… 8-8</td><td>Los dos extremos tienen el mismo orden, pero equivocado (por ejemplo, 1 y 2 de pares distintos). El téster básico <strong>no lo detecta</strong>; el cable falla o va lento</td></tr>
 </table>
 
-<div class="salida">
-<svg viewBox="0 0 600 190" width="100%" role="img" aria-label="Tres lecturas del comprobador. Circuito abierto: la luz 7 no se enciende en ningún módulo. Hilos cruzados: la luz 3 del principal se enciende con la 4 del remoto. Correcto: cada luz con la misma del otro lado" style="max-width:100%;height:auto;">
-<style>
-.t{font-family:monospace;font-size:11px;fill:#d4d4d4}
-.s{font-family:monospace;font-size:10px;fill:#858585}
-</style>
-<g>
-<text x="100" y="18" text-anchor="middle" class="t" style="fill:#4ec9b0">Correcto</text>
-<text x="10" y="54" class="s">P</text><text x="10" y="94" class="s">R</text>
-<g fill="#4ec9b0"><circle cx="30" cy="50" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="70" cy="50" r="6"/><circle cx="90" cy="50" r="6"/><circle cx="110" cy="50" r="6"/><circle cx="130" cy="50" r="6"/><circle cx="150" cy="50" r="6"/><circle cx="170" cy="50" r="6"/>
-<circle cx="30" cy="90" r="6"/><circle cx="50" cy="90" r="6"/><circle cx="70" cy="90" r="6"/><circle cx="90" cy="90" r="6"/><circle cx="110" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="150" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
-<g stroke="#4ec9b0" stroke-width="1"><line x1="30" y1="56" x2="30" y2="84"/><line x1="50" y1="56" x2="50" y2="84"/><line x1="70" y1="56" x2="70" y2="84"/><line x1="90" y1="56" x2="90" y2="84"/><line x1="110" y1="56" x2="110" y2="84"/><line x1="130" y1="56" x2="130" y2="84"/><line x1="150" y1="56" x2="150" y2="84"/><line x1="170" y1="56" x2="170" y2="84"/></g>
-<text x="100" y="124" text-anchor="middle" class="s">1-1, 2-2 … 8-8</text>
-</g>
-<g transform="translate(200,0)">
-<text x="100" y="18" text-anchor="middle" class="t" style="fill:#f48771">Circuito abierto</text>
-<g fill="#4ec9b0"><circle cx="30" cy="50" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="70" cy="50" r="6"/><circle cx="90" cy="50" r="6"/><circle cx="110" cy="50" r="6"/><circle cx="130" cy="50" r="6"/><circle cx="170" cy="50" r="6"/>
-<circle cx="30" cy="90" r="6"/><circle cx="50" cy="90" r="6"/><circle cx="70" cy="90" r="6"/><circle cx="90" cy="90" r="6"/><circle cx="110" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
-<circle cx="150" cy="50" r="6" fill="#1e1e1e" stroke="#f48771"/><circle cx="150" cy="90" r="6" fill="#1e1e1e" stroke="#f48771"/>
-<text x="100" y="124" text-anchor="middle" class="s">la 7 no se enciende nunca</text>
-</g>
-<g transform="translate(400,0)">
-<text x="100" y="18" text-anchor="middle" class="t" style="fill:#f48771">Hilos cruzados</text>
-<g fill="#4ec9b0"><circle cx="30" cy="50" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="70" cy="50" r="6"/><circle cx="90" cy="50" r="6"/><circle cx="110" cy="50" r="6"/><circle cx="130" cy="50" r="6"/><circle cx="150" cy="50" r="6"/><circle cx="170" cy="50" r="6"/>
-<circle cx="30" cy="90" r="6"/><circle cx="50" cy="90" r="6"/><circle cx="70" cy="90" r="6"/><circle cx="90" cy="90" r="6"/><circle cx="110" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="150" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
-<g stroke="#4ec9b0" stroke-width="1"><line x1="30" y1="56" x2="30" y2="84"/><line x1="50" y1="56" x2="50" y2="84"/><line x1="110" y1="56" x2="110" y2="84"/><line x1="130" y1="56" x2="130" y2="84"/><line x1="150" y1="56" x2="150" y2="84"/><line x1="170" y1="56" x2="170" y2="84"/></g>
-<g stroke="#f48771" stroke-width="2"><line x1="70" y1="56" x2="90" y2="84"/><line x1="90" y1="56" x2="70" y2="84"/></g>
-<text x="100" y="124" text-anchor="middle" class="s">3 con 4 y 4 con 3</text>
-</g>
-<text x="300" y="164" text-anchor="middle" class="s">P = módulo principal · R = módulo remoto · las líneas unen las luces que se encienden a la vez</text>
-</svg>
-<p class="pie-figura">Aprende a reconocer estos dibujos: te dicen qué extremo revisar y qué buscar.</p>
+<div class="diapos" aria-label="Lo que te dice el comprobador">
+<div class="diapo">
+<svg viewBox="0 0 360 136" role="img" aria-label="Cable correcto: cada luz del principal se enciende a la vez que la misma del remoto"><text x="14" y="36" text-anchor="start" class="d-d d-peq">P</text><text x="14" y="96" text-anchor="start" class="d-d d-peq">R</text><line x1="40" y1="38" x2="40" y2="86" class="d-linea-a d-trazo-2"/><circle cx="40" cy="32" r="7" class="d-h-verde"/><circle cx="40" cy="92" r="7" class="d-h-verde"/><line x1="80" y1="38" x2="80" y2="86" class="d-linea-a d-trazo-2"/><circle cx="80" cy="32" r="7" class="d-h-verde"/><circle cx="80" cy="92" r="7" class="d-h-verde"/><line x1="120" y1="38" x2="120" y2="86" class="d-linea-a d-trazo-2"/><circle cx="120" cy="32" r="7" class="d-h-verde"/><circle cx="120" cy="92" r="7" class="d-h-verde"/><line x1="160" y1="38" x2="160" y2="86" class="d-linea-a d-trazo-2"/><circle cx="160" cy="32" r="7" class="d-h-verde"/><circle cx="160" cy="92" r="7" class="d-h-verde"/><line x1="200" y1="38" x2="200" y2="86" class="d-linea-a d-trazo-2"/><circle cx="200" cy="32" r="7" class="d-h-verde"/><circle cx="200" cy="92" r="7" class="d-h-verde"/><line x1="240" y1="38" x2="240" y2="86" class="d-linea-a d-trazo-2"/><circle cx="240" cy="32" r="7" class="d-h-verde"/><circle cx="240" cy="92" r="7" class="d-h-verde"/><line x1="280" y1="38" x2="280" y2="86" class="d-linea-a d-trazo-2"/><circle cx="280" cy="32" r="7" class="d-h-verde"/><circle cx="280" cy="92" r="7" class="d-h-verde"/><line x1="320" y1="38" x2="320" y2="86" class="d-linea-a d-trazo-2"/><circle cx="320" cy="32" r="7" class="d-h-verde"/><circle cx="320" cy="92" r="7" class="d-h-verde"/><text x="180" y="126" text-anchor="middle" class="d-a">1 con 1, 2 con 2… 8 con 8</text></svg>
+<p class="diapo__texto"><strong>Correcto</strong>: cada luz se enciende con la misma del otro lado. P = principal, R = remoto.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 136" role="img" aria-label="Circuito abierto: la luz 7 no se enciende nunca"><text x="14" y="36" text-anchor="start" class="d-d d-peq">P</text><text x="14" y="96" text-anchor="start" class="d-d d-peq">R</text><line x1="40" y1="38" x2="40" y2="86" class="d-linea-a d-trazo-2"/><circle cx="40" cy="32" r="7" class="d-h-verde"/><circle cx="40" cy="92" r="7" class="d-h-verde"/><line x1="80" y1="38" x2="80" y2="86" class="d-linea-a d-trazo-2"/><circle cx="80" cy="32" r="7" class="d-h-verde"/><circle cx="80" cy="92" r="7" class="d-h-verde"/><line x1="120" y1="38" x2="120" y2="86" class="d-linea-a d-trazo-2"/><circle cx="120" cy="32" r="7" class="d-h-verde"/><circle cx="120" cy="92" r="7" class="d-h-verde"/><line x1="160" y1="38" x2="160" y2="86" class="d-linea-a d-trazo-2"/><circle cx="160" cy="32" r="7" class="d-h-verde"/><circle cx="160" cy="92" r="7" class="d-h-verde"/><line x1="200" y1="38" x2="200" y2="86" class="d-linea-a d-trazo-2"/><circle cx="200" cy="32" r="7" class="d-h-verde"/><circle cx="200" cy="92" r="7" class="d-h-verde"/><line x1="240" y1="38" x2="240" y2="86" class="d-linea-a d-trazo-2"/><circle cx="240" cy="32" r="7" class="d-h-verde"/><circle cx="240" cy="92" r="7" class="d-h-verde"/><circle cx="280" cy="32" r="7" class="d-linea-c d-trazo-2"/><circle cx="280" cy="92" r="7" class="d-linea-c d-trazo-2"/><line x1="320" y1="38" x2="320" y2="86" class="d-linea-a d-trazo-2"/><circle cx="320" cy="32" r="7" class="d-h-verde"/><circle cx="320" cy="92" r="7" class="d-h-verde"/><text x="180" y="126" text-anchor="middle" class="d-c">la 7 no se enciende nunca</text></svg>
+<p class="diapo__texto"><strong>Circuito abierto</strong>: una luz no se enciende nunca. Ese hilo no hace contacto.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 136" role="img" aria-label="Hilos cruzados: la 3 se enciende con la 4 y la 4 con la 3"><text x="14" y="36" text-anchor="start" class="d-d d-peq">P</text><text x="14" y="96" text-anchor="start" class="d-d d-peq">R</text><line x1="40" y1="38" x2="40" y2="86" class="d-linea-a d-trazo-2"/><circle cx="40" cy="32" r="7" class="d-h-verde"/><circle cx="40" cy="92" r="7" class="d-h-verde"/><line x1="80" y1="38" x2="80" y2="86" class="d-linea-a d-trazo-2"/><circle cx="80" cy="32" r="7" class="d-h-verde"/><circle cx="80" cy="92" r="7" class="d-h-verde"/><line x1="120" y1="38" x2="160" y2="86" class="d-linea-c d-trazo-2"/><circle cx="120" cy="32" r="7" class="d-h-verde"/><circle cx="120" cy="92" r="7" class="d-h-verde"/><line x1="160" y1="38" x2="120" y2="86" class="d-linea-c d-trazo-2"/><circle cx="160" cy="32" r="7" class="d-h-verde"/><circle cx="160" cy="92" r="7" class="d-h-verde"/><line x1="200" y1="38" x2="200" y2="86" class="d-linea-a d-trazo-2"/><circle cx="200" cy="32" r="7" class="d-h-verde"/><circle cx="200" cy="92" r="7" class="d-h-verde"/><line x1="240" y1="38" x2="240" y2="86" class="d-linea-a d-trazo-2"/><circle cx="240" cy="32" r="7" class="d-h-verde"/><circle cx="240" cy="92" r="7" class="d-h-verde"/><line x1="280" y1="38" x2="280" y2="86" class="d-linea-a d-trazo-2"/><circle cx="280" cy="32" r="7" class="d-h-verde"/><circle cx="280" cy="92" r="7" class="d-h-verde"/><line x1="320" y1="38" x2="320" y2="86" class="d-linea-a d-trazo-2"/><circle cx="320" cy="32" r="7" class="d-h-verde"/><circle cx="320" cy="92" r="7" class="d-h-verde"/><text x="180" y="126" text-anchor="middle" class="d-c">la 3 con la 4 y la 4 con la 3</text></svg>
+<p class="diapo__texto"><strong>Hilos cruzados</strong>: la 3 se enciende con la 4. Dos hilos están cambiados de sitio.</p>
+</div>
 </div>
 
 <p>Pruébalo tú: elige un cable y mira cómo recorre los 8 pines. Compara siempre las dos filas de luces.</p>
