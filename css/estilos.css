@@ -49,6 +49,9 @@
   --accent-warm: #ff6b96;
   /* Tercer acento. Es el del código en línea y el de las pistas. */
   --accent-lima: #5bd46f;
+  --flecha: #5bd46f;                 /* flecha «¿Dónde toco?» de las simulaciones (19/12/2026) */
+  --flecha-borde: #0b1a12;
+  --flecha-halo: rgba(91, 212, 111, 0.55);
   --code-bg: #ffffff;
   --code-text: #1e1e1e;
   --code-tag: #800000;
@@ -530,6 +533,9 @@
   --accent-dim: #004fa8;
   --accent-warm: #b8175a;
   --accent-lima: #2a7a2e;
+  --flecha: #2a9a34;
+  --flecha-borde: #ffffff;
+  --flecha-halo: rgba(42, 154, 52, 0.5);
   --glow-tarjeta: 0 10px 24px -16px var(--color-asig, var(--accent));
   --barra-bg: #ececf0;
   --nota-fondo: rgba(184, 23, 90, 0.05);
@@ -9640,3 +9646,44 @@ button.isim__trozo { cursor: pointer; }
 @media (min-width: 1100px) {
   .leccion .junto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 }
+
+/* ============================================================
+   Flecha «🧭 ¿Dónde toco?» en las simulaciones (19/12/2026, Carles)
+   ============================================================
+   Se pierden y pulsan al azar. En la barra de pasos hay un botón
+   «🧭 ¿Dónde toco?»: al pulsarlo, una flecha verde (pista) y un anillo
+   señalan lo siguiente que hay que tocar. Se apaga al cambiar de paso:
+   primero lo intentan ellos. Lo pone js/pasos-sim.js con las rutas de
+   js/flechas-sim.js. */
+.leccion .lab--con-pasos { position: relative; }
+.leccion .flecha-sim { position: absolute; inset: 0; pointer-events: none; z-index: 15; overflow: visible; }
+.leccion .flecha-sim[hidden] { display: none; }
+.leccion .flecha-sim__anillo {
+  position: absolute; border: 3px solid var(--flecha); border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--flecha-halo);
+}
+.leccion .flecha-sim__flecha { position: absolute; width: 48px; height: 56px; color: var(--flecha); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
+.leccion .flecha-sim__flecha svg { display: block; width: 100%; height: 100%; }
+.leccion .flecha-sim__flecha path { fill: currentColor; stroke: var(--flecha-borde); stroke-width: 2.5; stroke-linejoin: round; }
+.leccion .flecha-sim__flecha--arriba svg { transform: rotate(180deg); }
+.leccion .flecha-sim__pista {
+  position: absolute; white-space: nowrap; padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: var(--flecha); color: var(--flecha-borde); font: 800 0.85rem/1.2 var(--font-titulo);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.leccion .flecha-sim__pista[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .leccion .flecha-sim__flecha { animation: flecha-sim-bota 0.9s ease-in-out infinite; }
+  .leccion .flecha-sim__flecha--arriba { animation-name: flecha-sim-bota-arriba; }
+  .leccion .flecha-sim__anillo { animation: flecha-sim-late 1.2s ease-out infinite; }
+}
+@keyframes flecha-sim-bota { 50% { transform: translateY(-9px); } }
+@keyframes flecha-sim-bota-arriba { 50% { transform: translateY(9px); } }
+@keyframes flecha-sim-late { 0% { box-shadow: 0 0 0 0 var(--flecha-halo); } 100% { box-shadow: 0 0 0 12px transparent; } }
+.leccion .pasos-sim__donde {
+  margin: 0.35rem 0 0.1rem; font: 700 0.9rem/1.2 var(--font-titulo); padding: 0.35rem 0.8rem; min-height: 2.1rem;
+  border-radius: 999px; border: 2px solid var(--accent-lima); background: var(--surface); color: var(--accent-lima); cursor: pointer;
+}
+.leccion .pasos-sim__donde[aria-pressed="true"] { background: var(--accent-lima); color: var(--boton-texto); }
+.leccion .pasos-sim__donde:focus-visible { outline: 3px solid var(--accent-lima); outline-offset: 2px; }
+@media print { .leccion .flecha-sim, .leccion .pasos-sim__donde { display: none; } }
