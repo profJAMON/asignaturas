@@ -199,16 +199,16 @@
 <div class="salida">
 <svg viewBox="0 0 360 200" width="100%" role="img" aria-label="Luz mínima según la tarea: pasillo 50 lux, almacén 100, trabajo normal 200, crimpar y distinguir colores 500, trabajos de precisión 1000" style="max-width:100%;height:auto;">
 <style>
-.famb1-t{font-family:monospace;font-size:12px;fill:#d4d4d4}
-.famb1-s{font-family:monospace;font-size:11px;fill:#858585}
-.famb1-h{font-family:monospace;font-size:11px;fill:#4fc1ff;font-weight:bold}
+.famb1-t{font-family:monospace;font-size:12px;fill:var(--cristal-texto)}
+.famb1-s{font-family:monospace;font-size:11px;fill:var(--figura-pie)}
+.famb1-h{font-family:monospace;font-size:11px;fill:var(--figura-enlace);font-weight:bold}
 </style>
 <text x="10" y="20" class="famb1-t">Luz mínima según la tarea</text>
-<text x="10" y="50" class="famb1-s">pasillo</text><rect x="130" y="40" width="40" height="14" fill="#3c3c3c"/><text x="176" y="51" class="famb1-s">50 lx</text>
-<text x="10" y="78" class="famb1-s">almacén</text><rect x="130" y="68" width="80" height="14" fill="#3c3c3c"/><text x="216" y="79" class="famb1-s">100 lx</text>
-<text x="10" y="106" class="famb1-s">trabajo normal</text><rect x="130" y="96" width="120" height="14" fill="#858585"/><text x="256" y="107" class="famb1-s">200 lx</text>
-<text x="10" y="134" class="famb1-h">crimpar, colores</text><rect x="130" y="124" width="173" height="14" fill="#4fc1ff"/><text x="309" y="135" class="famb1-h">500 lx</text>
-<text x="10" y="162" class="famb1-s">precisión</text><rect x="130" y="152" width="200" height="14" fill="#dcdcaa"/><text x="10" y="186" class="famb1-s">soldar piezas diminutas: 1000 lx</text>
+<text x="10" y="50" class="famb1-s">pasillo</text><rect x="130" y="40" width="40" height="14" style="fill:var(--figura-borde)"/><text x="176" y="51" class="famb1-s">50 lx</text>
+<text x="10" y="78" class="famb1-s">almacén</text><rect x="130" y="68" width="80" height="14" style="fill:var(--figura-borde)"/><text x="216" y="79" class="famb1-s">100 lx</text>
+<text x="10" y="106" class="famb1-s">trabajo normal</text><rect x="130" y="96" width="120" height="14" style="fill:var(--figura-pie)"/><text x="256" y="107" class="famb1-s">200 lx</text>
+<text x="10" y="134" class="famb1-h">crimpar, colores</text><rect x="130" y="124" width="173" height="14" style="fill:var(--figura-enlace)"/><text x="309" y="135" class="famb1-h">500 lx</text>
+<text x="10" y="162" class="famb1-s">precisión</text><rect x="130" y="152" width="200" height="14" style="fill:var(--pz-1)"/><text x="10" y="186" class="famb1-s">soldar piezas diminutas: 1000 lx</text>
 </svg>
 <p class="pie-figura">Cuanto más fina es la tarea, más luz. Crimpar es una tarea de exigencia visual alta.</p>
 </div>
@@ -229,21 +229,21 @@
 <div class="salida">
 <svg viewBox="0 0 360 250" width="100%" role="img" aria-label="Ruido aproximado de distintas fuentes: conversación 60 dB, aspiradora 70, sala de servidores alrededor de 80, taladro percutor 95, radial 100. Líneas en 80 dB informar y formar, 85 dB protectores obligatorios y 87 dB límite" style="max-width:100%;height:auto;">
 <style>
-.famb2-t{font-family:monospace;font-size:12px;fill:#d4d4d4}
-.famb2-s{font-family:monospace;font-size:11px;fill:#858585}
+.famb2-t{font-family:monospace;font-size:12px;fill:var(--cristal-texto)}
+.famb2-s{font-family:monospace;font-size:11px;fill:var(--figura-pie)}
 </style>
 <text x="10" y="20" class="famb2-t">Ruido aproximado, en dB(A)</text>
-<text x="10" y="50" class="famb2-s">conversación</text><rect x="130" y="40" width="40" height="14" fill="#4ec9b0"/><text x="176" y="51" class="famb2-s">60</text>
-<text x="10" y="78" class="famb2-s">aspiradora</text><rect x="130" y="68" width="80" height="14" fill="#4ec9b0"/><text x="216" y="79" class="famb2-s">70</text>
-<text x="10" y="106" class="famb2-s">sala servidores</text><rect x="130" y="96" width="120" height="14" fill="#dcdcaa"/><text x="244" y="107" text-anchor="end" class="famb2-s" style="fill:#1e1e1e">~80</text>
-<text x="10" y="134" class="famb2-s">taladro percutor</text><rect x="130" y="124" width="180" height="14" fill="#f48771"/><text x="316" y="135" class="famb2-s">95</text>
-<text x="10" y="162" class="famb2-s">radial</text><rect x="130" y="152" width="200" height="14" fill="#f48771"/><text x="336" y="163" class="famb2-s">100</text>
-<line x1="250" y1="32" x2="250" y2="172" stroke="#dcdcaa" stroke-width="2" stroke-dasharray="4 3"/>
-<line x1="270" y1="32" x2="270" y2="172" stroke="#ce9178" stroke-width="2" stroke-dasharray="4 3"/>
-<line x1="278" y1="32" x2="278" y2="172" stroke="#f48771" stroke-width="2"/>
-<line x1="10" y1="194" x2="30" y2="194" stroke="#dcdcaa" stroke-width="2" stroke-dasharray="4 3"/><text x="38" y="198" class="famb2-s">80 dB: la empresa informa y da protectores</text>
-<line x1="10" y1="214" x2="30" y2="214" stroke="#ce9178" stroke-width="2" stroke-dasharray="4 3"/><text x="38" y="218" class="famb2-s">85 dB: protectores obligatorios</text>
-<line x1="10" y1="234" x2="30" y2="234" stroke="#f48771" stroke-width="2"/><text x="38" y="238" class="famb2-s">87 dB: límite que no se puede pasar</text>
+<text x="10" y="50" class="famb2-s">conversación</text><rect x="130" y="40" width="40" height="14" style="fill:var(--pz-5)"/><text x="176" y="51" class="famb2-s">60</text>
+<text x="10" y="78" class="famb2-s">aspiradora</text><rect x="130" y="68" width="80" height="14" style="fill:var(--pz-5)"/><text x="216" y="79" class="famb2-s">70</text>
+<text x="10" y="106" class="famb2-s">sala servidores</text><rect x="130" y="96" width="120" height="14" style="fill:var(--pz-1)"/><text x="244" y="107" text-anchor="end" class="famb2-s" style="fill:#1e1e1e">~80</text>
+<text x="10" y="134" class="famb2-s">taladro percutor</text><rect x="130" y="124" width="180" height="14" style="fill:var(--diapo-calido)"/><text x="316" y="135" class="famb2-s">95</text>
+<text x="10" y="162" class="famb2-s">radial</text><rect x="130" y="152" width="200" height="14" style="fill:var(--diapo-calido)"/><text x="336" y="163" class="famb2-s">100</text>
+<line x1="250" y1="32" x2="250" y2="172" stroke-width="2" stroke-dasharray="4 3" style="stroke:var(--pz-1)"/>
+<line x1="270" y1="32" x2="270" y2="172" stroke-width="2" stroke-dasharray="4 3" style="stroke:var(--pz-3)"/>
+<line x1="278" y1="32" x2="278" y2="172" stroke-width="2" style="stroke:var(--diapo-calido)"/>
+<line x1="10" y1="194" x2="30" y2="194" stroke-width="2" stroke-dasharray="4 3" style="stroke:var(--pz-1)"/><text x="38" y="198" class="famb2-s">80 dB: la empresa informa y da protectores</text>
+<line x1="10" y1="214" x2="30" y2="214" stroke-width="2" stroke-dasharray="4 3" style="stroke:var(--pz-3)"/><text x="38" y="218" class="famb2-s">85 dB: protectores obligatorios</text>
+<line x1="10" y1="234" x2="30" y2="234" stroke-width="2" style="stroke:var(--diapo-calido)"/><text x="38" y="238" class="famb2-s">87 dB: límite que no se puede pasar</text>
 </svg>
 <p class="pie-figura">Los valores son aproximados y dependen de la máquina y de la distancia. Las líneas son las de la norma para una jornada de 8 horas.</p>
 </div>
@@ -268,18 +268,18 @@
 <div class="salida">
 <svg viewBox="0 0 360 198" width="100%" role="img" aria-label="Temperatura del local: trabajo sentado entre 17 y 27 grados, trabajo ligero de pie entre 14 y 25 grados. Humedad relativa entre el 30 y el 70 por ciento" style="max-width:100%;height:auto;">
 <style>
-.famb3-t{font-family:monospace;font-size:12px;fill:#d4d4d4}
-.famb3-s{font-family:monospace;font-size:11px;fill:#858585}
-.famb3-h{font-family:monospace;font-size:11px;fill:#4fc1ff;font-weight:bold}
+.famb3-t{font-family:monospace;font-size:12px;fill:var(--cristal-texto)}
+.famb3-s{font-family:monospace;font-size:11px;fill:var(--figura-pie)}
+.famb3-h{font-family:monospace;font-size:11px;fill:var(--figura-enlace);font-weight:bold}
 </style>
 <text x="10" y="20" class="famb3-t">Temperatura del local (°C)</text>
-<line x1="60" y1="94" x2="340" y2="94" stroke="#3c3c3c"/>
+<line x1="60" y1="94" x2="340" y2="94" style="stroke:var(--figura-borde)"/>
 <text x="60" y="110" text-anchor="middle" class="famb3-s">10</text><text x="130" y="110" text-anchor="middle" class="famb3-s">15</text><text x="200" y="110" text-anchor="middle" class="famb3-s">20</text><text x="270" y="110" text-anchor="middle" class="famb3-s">25</text><text x="340" y="110" text-anchor="middle" class="famb3-s">30</text>
-<text x="10" y="48" class="famb3-h">sentado</text><rect x="158" y="38" width="140" height="14" fill="#4fc1ff"/><text x="158" y="34" class="famb3-s">17</text><text x="290" y="34" class="famb3-s">27</text>
-<text x="10" y="80" class="famb3-s">de pie, ligero</text><rect x="116" y="70" width="154" height="14" fill="#dcdcaa"/><text x="116" y="66" class="famb3-s">14</text><text x="262" y="66" class="famb3-s">25</text>
+<text x="10" y="48" class="famb3-h">sentado</text><rect x="158" y="38" width="140" height="14" style="fill:var(--figura-enlace)"/><text x="158" y="34" class="famb3-s">17</text><text x="290" y="34" class="famb3-s">27</text>
+<text x="10" y="80" class="famb3-s">de pie, ligero</text><rect x="116" y="70" width="154" height="14" style="fill:var(--pz-1)"/><text x="116" y="66" class="famb3-s">14</text><text x="262" y="66" class="famb3-s">25</text>
 <text x="10" y="146" class="famb3-t">Humedad relativa (%)</text>
-<rect x="60" y="158" width="280" height="14" fill="#252526" stroke="#3c3c3c"/>
-<rect x="144" y="158" width="112" height="14" fill="#4ec9b0"/>
+<rect x="60" y="158" width="280" height="14" style="fill:var(--figura-bg);stroke:var(--figura-borde)"/>
+<rect x="144" y="158" width="112" height="14" style="fill:var(--pz-5)"/>
 <text x="144" y="192" text-anchor="middle" class="famb3-s">30</text><text x="256" y="192" text-anchor="middle" class="famb3-s">70</text>
 </svg>
 <p class="pie-figura">Trabajo sentado (oficina, puesto con ordenador): de 17 a 27 °C. Trabajo ligero de pie: de 14 a 25 °C. Humedad: del 30 al 70 %.</p>
