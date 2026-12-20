@@ -342,19 +342,21 @@
     function notaIaDe(correo) {
       const filas = Object.values(propuesta[correo] || {});
       if (!filas.length) return null;
-      /* Obligatoria en blanco: vale 0 y además −1 punto, pero por blancos
-         se pierden como mucho 6 de los 10; sin ninguna obligatoria
-         contestada, solo cuenta «Sube nota» (Carles, 07/12 y 19/12/2026).
-         Igual que notaDe_() de correccion-ia.gs. La marca de la blanca es
-         el comentario que pone correccion-ia.gs. */
+      /* Cada obligatoria en blanco baja 1 punto la nota máxima, como
+         mucho 6 (techo = máx(4, 10 − blancas)); lo contestado se puntúa
+         sobre ese techo; sin ninguna contestada, solo «Sube nota»
+         (Carles, 19/12/2026). Igual que notaDe_() de correccion-ia.gs.
+         La marca de la blanca es el comentario «Sin responder: resta…». */
       const blanca = f => !f.extra && Number(f.puntos) === 0 && String(f.comentario || '').startsWith('Sin responder: resta');
-      let s = 0, valorBlancas = 0, pierde = 0, contestadas = 0;
+      let blancas = 0, vFilas = 0, vContestado = 0, sacado = 0, s = 0;
       filas.forEach(f => {
-        if (blanca(f)) { valorBlancas += Number(f.valor); pierde += Number(f.valor) + 1; return; }
-        s += Number(f.valor) * (f.mitad ? Number(f.puntos) * MITAD : Number(f.puntos)) / 10;
-        if (!f.extra) contestadas++;
+        const v = Number(f.valor), p = f.mitad ? Number(f.puntos) * MITAD : Number(f.puntos);
+        if (f.extra) { s += v * p / 10; return; }
+        vFilas += v;
+        if (blanca(f)) { blancas++; return; }
+        vContestado += v; sacado += v * p / 10;
       });
-      if (pierde && contestadas) s += valorBlancas - Math.min(6, pierde);
+      if (vContestado > 0) s += Math.max(4, 10 - blancas) * (vFilas / 10) * (sacado / vContestado);
       return Math.max(0, Math.min(10, dosDec(s)));
     }
     function automatica(x) {
