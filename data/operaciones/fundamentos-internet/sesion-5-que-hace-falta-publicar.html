@@ -28,18 +28,16 @@
 <p>Un mismo servidor de hosting suele guardar <strong>muchas webs a la vez</strong>, de clientes distintos, como un edificio con muchos pisos. Cada dominio apunta a su piso.</p>
 
 <div class="salida" style="background:var(--bg);padding:16px">
-<svg viewBox="0 0 480 135" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;font-family:var(--font-mono)">
-  <rect x="20" y="30" width="130" height="60" rx="6" fill="var(--surface)" stroke="var(--border)"/>
-  <text x="85" y="55" text-anchor="middle" fill="var(--text)" font-size="11">tu ordenador</text>
-  <text x="85" y="72" text-anchor="middle" fill="var(--text-faint)" font-size="9">se apaga cada noche</text>
-
-  <rect x="330" y="20" width="130" height="80" rx="6" fill="var(--surface-2)" stroke="var(--code-inline)" stroke-width="2"/>
-  <text x="395" y="48" text-anchor="middle" fill="var(--text)" font-size="11">hosting</text>
-  <text x="395" y="65" text-anchor="middle" fill="var(--code-inline)" font-size="9">encendido</text>
-  <text x="395" y="78" text-anchor="middle" fill="var(--code-inline)" font-size="9">24 horas, 7 días</text>
-
-  <text x="240" y="108" text-anchor="middle" fill="var(--text-dim)" font-size="10">Un visitante puede llegar a cualquier hora:</text>
-  <text x="240" y="121" text-anchor="middle" fill="var(--text-dim)" font-size="10">el servidor de hosting nunca se apaga</text>
+<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;font-family:var(--font-mono)" role="img" aria-label="Tu ordenador se apaga cada noche; el servidor de hosting está encendido 24 horas, 7 días">
+  <rect x="10" y="14" width="150" height="70" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="85" y="44" text-anchor="middle" fill="var(--text)" font-size="12">tu ordenador</text>
+  <text x="85" y="64" text-anchor="middle" fill="var(--text-faint)" font-size="10">se apaga cada noche</text>
+  <rect x="200" y="8" width="150" height="82" rx="6" fill="var(--surface-2)" stroke="var(--code-inline)" stroke-width="2"/>
+  <text x="275" y="36" text-anchor="middle" fill="var(--text)" font-size="12">hosting</text>
+  <text x="275" y="56" text-anchor="middle" fill="var(--code-inline)" font-size="10">encendido</text>
+  <text x="275" y="72" text-anchor="middle" fill="var(--code-inline)" font-size="10">24 horas, 7 días</text>
+  <text x="180" y="114" text-anchor="middle" fill="var(--text-dim)" font-size="11">Un visitante llega a cualquier hora:</text>
+  <text x="180" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="11">el hosting nunca se apaga</text>
 </svg>
 </div>
 
@@ -53,16 +51,15 @@
 <p>Los certificados <strong>caducan</strong>, como el DNI: duran unos meses y hay que renovarlos. Si nadie lo renueva, el navegador muestra una pantalla de aviso («La conexión no es privada») antes de dejarte entrar.</p>
 
 <div class="salida" style="background:var(--bg);padding:16px">
-<svg viewBox="0 0 480 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;font-family:var(--font-mono)">
-  <rect x="20" y="15" width="200" height="30" rx="15" fill="var(--surface)" stroke="var(--code-inline)" stroke-width="1.5"/>
-  <text x="40" y="35" fill="var(--code-inline)" font-size="12">🔒</text>
-  <text x="60" y="35" fill="var(--text)" font-size="11">https://tu-web.com</text>
-  <text x="120" y="60" text-anchor="middle" fill="var(--text-dim)" font-size="9">con certificado válido</text>
-
-  <rect x="260" y="15" width="200" height="30" rx="15" fill="var(--surface)" stroke="var(--error)" stroke-width="1.5"/>
-  <text x="278" y="35" fill="var(--error)" font-size="11">⚠</text>
-  <text x="296" y="35" fill="var(--text)" font-size="11">http://tu-web.com</text>
-  <text x="360" y="60" text-anchor="middle" fill="var(--text-dim)" font-size="9">sin cifrar — "no seguro"</text>
+<svg viewBox="0 0 360 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;font-family:var(--font-mono)" role="img" aria-label="https://tu-web.com con candado, con certificado válido; http://tu-web.com con aviso, sin cifrar, no seguro">
+  <rect x="60" y="8" width="240" height="30" rx="15" fill="var(--surface)" stroke="var(--code-inline)" stroke-width="1.5"/>
+  <text x="80" y="28" fill="var(--code-inline)" font-size="12">🔒</text>
+  <text x="100" y="28" fill="var(--text)" font-size="12" translate="no">https://tu-web.com</text>
+  <text x="180" y="54" text-anchor="middle" fill="var(--text-dim)" font-size="10">con certificado válido</text>
+  <rect x="60" y="70" width="240" height="30" rx="15" fill="var(--surface)" stroke="var(--error)" stroke-width="1.5"/>
+  <text x="80" y="90" fill="var(--error)" font-size="12">⚠</text>
+  <text x="100" y="90" fill="var(--text)" font-size="12" translate="no">http://tu-web.com</text>
+  <text x="180" y="116" text-anchor="middle" fill="var(--text-dim)" font-size="10">sin cifrar: «no seguro»</text>
 </svg>
 </div>
 
