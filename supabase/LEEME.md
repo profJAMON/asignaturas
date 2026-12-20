@@ -130,6 +130,19 @@ Las preguntas enlazadas a una simulación (la caja lleva `data-pregunta="N"`) **
 
 **Puesta en marcha:** (1) SQL Editor → ejecuta `14-avisos-correccion.sql` (después del 13). (2) En **Copia campus**, sustituye `correccion-ia` y `copia-drive` por los nuevos de `supabase/`.
 
+## Web de pareja de Proyecto (19/12/2026)
+
+La pareja entrega el código de su web en `web-pareja.html` (botón 🌐 «Web» del dock, solo alumnado de Proyecto). Tú la ves y le pones nota en la misma página (enlace «🌐 Web de pareja» en «Poner notas»).
+
+1. Ejecutar `19-web-pareja.sql` una vez (después del 08). Crea `web_parejas`, `web_entregas`, las funciones `web_mi_pareja` y `web_entregar` y el cubo privado `webs` de Storage (25 MB por archivo) con sus reglas.
+2. En **Copia campus** (Apps Script), añadir un archivo `correccion-web` con el contenido de `correccion-web.gs` y sustituir `correccion-ia` por el nuevo (llama a la web de pareja al final de cada noche). Para mirar sin enviar nada: `verWebQueSeEnvia`.
+3. En el campus, «Hacer parejas»: el mismo número a los dos de cada pareja.
+
+- **Alumno:** elige la carpeta (o la suelta encima). El navegador busca `index.html`, comprueba los 12 requisitos y los enseña con ✓ / ? / ✗; entrega uno de los dos y puede volver a entregar mientras la nota no esté enviada. **No se le dice que hay IA ni hay fecha límite** (Carles, 19/12/2026).
+- **Por la noche:** una petición a Gemini por pareja entregada: HTML y CSS (imágenes no, solo el nombre), con los nombres de la clase cambiados por «[nombre]». Devuelve Sí / ½ / No por requisito, un comentario, lo que usa que no se ha visto y datos personales.
+- **Tú:** su web dentro de la página (sin scripts; los enlaces entre sus páginas funcionan), el código, el zip, los 12 requisitos (manda lo que marques), aviso si sale el nombre o apellido de alguien de clase, comentario y nota (cada requisito 10/12, ½ la mitad). «Enviar» pone la nota a los dos en `notas` (`proy-web-pareja`); «Quitar el envío» les deja volver a entregar. Una entrega nueva borra tus marcas de esa pareja.
+- Copia semanal: añadir `web_parejas` y `web_entregas` a `TABLAS` de `copia-drive` si quieres guardarlas (los zips no van a Drive).
+
 ## Fase 2: responder en la web
 
 1. En SQL Editor, ejecuta `supabase/02-respuestas.sql`.

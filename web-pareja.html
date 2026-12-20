@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada" data-escritorio>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web de pareja · Campus</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/ventana-mac.css">
+<link rel="stylesheet" href="css/web-pareja.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body>
+
+<!-- Entrega de la web de pareja de Proyecto (19/12/2026, opción A).
+     Alumno: elige la carpeta, ve los 12 requisitos y entrega.
+     Profesor: parejas, vista de la web, requisitos Sí / ½ / No y nota.
+     Lógica en js/campus-web-pareja.js; tablas en supabase/19-web-pareja.sql.
+     Al alumno no se le dice que corrige la IA ni se pone fecha límite
+     (Carles, 19/12/2026). -->
+
+<header class="barra">
+  <a class="barra__marca" href="panel.html" translate="no">
+    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones del sitio">
+    <a class="barra__enlace" href="panel.html">Escritorio</a>
+    <a class="barra__enlace" href="entrar.html?salir=1">Salir</a>
+  </nav>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+  <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
+</header>
+
+<main class="main-content campus-pagina mac web-pareja">
+  <h1 class="mac-oculto">Web de pareja</h1>
+  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+
+  <!-- ===== Alumno ===== -->
+  <div class="mac-ventana wp-ventana--alumno" id="alumno" hidden>
+    <nav class="mac-lado" aria-label="Proyecto">
+      <div class="mac-semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="mac-seccion">Proyecto</p>
+      <span class="mac-item" aria-current="true"><span aria-hidden="true">🌐</span><span>Web de pareja</span></span>
+      <p class="mac-seccion">Tu pareja</p>
+      <span class="mac-item" id="al-pareja">—</span>
+    </nav>
+    <section class="mac-cuerpo wp-cuerpo" aria-labelledby="al-titulo">
+      <h2 id="al-titulo">Entrega la web de vuestra pareja</h2>
+      <p class="wp-sub">Entrega uno de los dos. Podéis volver a entregarla: vale la última.</p>
+      <p class="wp-estado" id="al-estado" hidden></p>
+      <div class="wp-dos" id="al-zona">
+        <div>
+          <label class="wp-soltar" id="al-soltar">
+            <span class="wp-soltar__ic" aria-hidden="true">📁</span>
+            <span>Elige la carpeta de vuestra web</span>
+            <small>la que tiene <code translate="no">index.html</code> dentro</small>
+            <span class="wp-boton">Elegir carpeta</span>
+            <input type="file" id="al-carpeta" webkitdirectory directory multiple class="mac-oculto">
+          </label>
+          <div class="wp-caja" id="al-archivos" hidden></div>
+        </div>
+        <div class="wp-caja">
+          <h3>Lo que pide la web</h3>
+          <ul class="wp-req" id="al-req"></ul>
+        </div>
+      </div>
+      <p class="wp-aviso" id="al-falta" hidden></p>
+      <div class="wp-acciones">
+        <button type="button" class="wp-boton" id="al-entregar" disabled>Entregar la web</button>
+        <span class="wp-progreso" id="al-progreso" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Profesor ===== -->
+  <div class="mac-ventana wp-ventana--profe" id="profe" hidden>
+    <nav class="mac-lado" aria-label="Parejas">
+      <div class="mac-semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="mac-seccion" id="pr-cuantas">Parejas</p>
+      <div id="pr-lado"></div>
+      <p class="mac-seccion">Ajustes</p>
+      <button type="button" class="mac-item" id="pr-hacer"><span aria-hidden="true">👥</span><span>Hacer parejas</span></button>
+    </nav>
+    <section class="mac-cuerpo wp-vista" aria-label="Su web">
+      <div class="wp-pestanas" id="pr-pestanas" role="tablist" aria-label="Archivos"></div>
+      <div class="wp-lienzo" id="pr-lienzo">
+        <p class="mac-vacio">Elige una pareja.</p>
+      </div>
+    </section>
+    <aside class="mac-inspector" aria-label="Nota">
+      <div class="mac-panel" id="pr-panel"><p class="mac-vacio">Elige una pareja.</p></div>
+    </aside>
+  </div>
+</main>
+
+<nav class="esc-dock" aria-label="Aplicaciones">
+  <a class="esc-app" href="panel.html"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">🖥️</span><span>Escritorio</span></a>
+  <a class="esc-app" href="revisar.html" id="dock-notas" hidden><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span></a>
+  <a class="esc-app" href="cuaderno.html" id="dock-cuaderno" hidden><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+  <a class="esc-app" href="web-pareja.html" aria-current="page"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">🌐</span><span>Web de pareja</span></a>
+</nav>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/web-comprobar.js"></script>
+<script src="js/campus-web-pareja.js"></script>
+<script src="js/escritorio.js"></script>
+</body>
+</html>

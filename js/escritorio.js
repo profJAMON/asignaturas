@@ -204,7 +204,9 @@
     abrir,
     rol(r) {
       document.documentElement.dataset.rol = r;
-      dock.querySelectorAll('[data-rol]').forEach(b => { b.hidden = b.dataset.rol !== r; });
+      const mias = ((window.campus && window.campus.sesion && window.campus.sesion()) || {}).asignaturas || [];
+      /* data-asig: solo si cursa esa asignatura (🌐 Web de pareja → proyecto). */
+      dock.querySelectorAll('[data-rol]').forEach(b => { b.hidden = b.dataset.rol !== r || (!!b.dataset.asig && !mias.includes(b.dataset.asig)); });
       dock.hidden = false;
       if (r === 'profesor') {
         $('zona-alumno').hidden = true; $('zona-profe').hidden = false;

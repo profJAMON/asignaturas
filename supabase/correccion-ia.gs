@@ -37,6 +37,8 @@
  *                              terminadas (cada noche se hace después de corregir).
  *   verErroresQueSeEnvian      como verQueSeEnvia, para los errores frecuentes.
  *
+ * Web de pareja de Proyecto: archivo aparte correccion-web.gs (mismo proyecto).
+ *
  * Pasos: ver supabase/LEEME.md («Corrección con Gemini»).
  */
 
@@ -69,6 +71,12 @@ function corregirEntregas() {
     throw e;
   }
   apuntarEjecucion_(inicio, r, '');
+  /* Web de pareja de Proyecto (correccion-web.gs, 19/12/2026): si ese
+     archivo está en el proyecto, una petición por pareja entregada. */
+  if (typeof corregirWebs_ === 'function') {
+    try { corregirWebs_({ escribir: true, limite: inicio + IA.TIEMPO_MAXIMO + 60000 }); }
+    catch (e) { console.log('Web de pareja: ' + e); }
+  }
   /* Con todo corregido, y si queda tiempo y cupo: los errores más
      frecuentes de las unidades que han terminado (07/12/2026). */
   if (!r.pendientes) {

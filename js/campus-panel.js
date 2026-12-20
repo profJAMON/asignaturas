@@ -89,6 +89,8 @@
     return cal.fechaSesion(asig, sesionId, grupoDe(asig));
   }
   function sesionInfo(asig, sesionId) {
+    /* Web de pareja de Proyecto (web-pareja.html, 19/12/2026). */
+    if (sesionId === 'proy-web-pareja') return { titulo: '🌐 Web de pareja' };
     const d = cal && cal.datos(asig);
     return d && d.sesiones ? d.sesiones[sesionId] || null : null;
   }

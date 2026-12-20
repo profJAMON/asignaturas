@@ -1,0 +1,117 @@
+/* ============================================================
+   Campus — web de pareja de Proyecto (web-pareja.html, 19/12/2026)
+   ============================================================
+   Va después de ventana-mac.css y usa sus variables (--mac-*).
+   Acentos de la web: magenta = aviso, lima = bien, cian = actividad.
+   ============================================================ */
+
+:root[data-escritorio] {
+  --wp-lienzo: #ffffff;            /* fondo de su web, como un navegador */
+  --wp-codigo: #16171b;
+  --wp-ambar: var(--mac-ambar-texto);
+}
+:root[data-escritorio][data-tema="claro"] {
+  --wp-lienzo: #ffffff;
+  --wp-codigo: #f6f6f8;
+}
+
+.wp-ventana--alumno { grid-template-columns: 230px minmax(0, 1fr); height: auto; min-height: 560px; }
+.wp-ventana--profe { grid-template-columns: 230px minmax(0, 1fr) 400px; }
+
+/* ---------- Alumno ---------- */
+.wp-cuerpo { padding: 22px 26px 26px; overflow-y: auto; }
+:root[data-escritorio] .mac .wp-cuerpo h2 { font: 700 22px var(--font-body); margin: 0 0 4px; color: var(--mac-texto); }
+.wp-sub { color: var(--mac-dim); margin: 0 0 16px; }
+.wp-estado { margin: 0 0 16px; padding: 10px 14px; border-radius: 8px; border-left: 4px solid var(--mac-lima); background: color-mix(in srgb, var(--mac-lima) 10%, transparent); }
+.wp-estado[hidden] { display: none; }
+.wp-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.wp-dos[hidden] { display: none; }
+.wp-soltar {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  padding: 26px 18px; border: 2px dashed var(--mac-borde); border-radius: 12px;
+  background: var(--mac-campo); cursor: pointer;
+}
+.wp-soltar:hover, .wp-soltar--encima { border-color: var(--mac-cian); background: var(--mac-sel-suave); }
+.wp-soltar:focus-within { outline: 3px solid var(--mac-cian); outline-offset: 2px; }
+.wp-soltar__ic { font-size: 40px; line-height: 1; }
+.wp-soltar small { color: var(--mac-tenue); font-size: 13px; }
+.wp-soltar .wp-boton { margin-top: 8px; pointer-events: none; }
+.wp-caja { background: var(--mac-lado); border: 1px solid var(--mac-linea); border-radius: 10px; padding: 14px 16px; margin-top: 14px; min-width: 0; }
+.wp-dos > .wp-caja { margin-top: 0; }
+.wp-caja[hidden] { display: none; }
+:root[data-escritorio] .mac .wp-caja h3 { font: 600 15px var(--font-body); margin: 0 0 10px; color: var(--mac-texto); }
+.wp-arbol { list-style: none; margin: 0; padding: 0; font: 13px/1.7 var(--font-mono, ui-monospace, monospace); color: var(--mac-dim); overflow-wrap: anywhere; }
+.wp-arbol li { color: var(--mac-texto); }
+.wp-arbol .wp-arbol__dir { color: var(--mac-dim); }
+.wp-req { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.wp-req__fila { display: grid; grid-template-columns: 24px minmax(0, 1fr); padding: 5px 0; border-bottom: 1px solid var(--mac-linea); }
+.wp-req__fila:last-child { border-bottom: 0; }
+.wp-req__fila small, .wp-reqp__t small { display: block; color: var(--mac-tenue); font-size: 12.5px; }
+.wp-req__ic, .wp-reqp__ic { font-weight: 700; color: var(--mac-tenue); }
+.wp-req--si .wp-req__ic, .wp-reqp__ic.wp-req--si { color: var(--mac-lima); }
+.wp-req--no .wp-req__ic, .wp-reqp__ic.wp-req--no { color: var(--mac-magenta); }
+.wp-req--medio .wp-req__ic, .wp-reqp__ic.wp-req--medio { color: var(--wp-ambar); }
+.wp-aviso { margin: 14px 0; padding: 10px 14px; border-radius: 8px; border-left: 4px solid var(--mac-magenta); background: color-mix(in srgb, var(--mac-magenta) 10%, transparent); font-size: 14px; }
+.wp-aviso[hidden] { display: none; }
+.wp-aviso--info { border-left-color: var(--mac-cian); background: color-mix(in srgb, var(--mac-cian) 10%, transparent); }
+.wp-acciones { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.wp-progreso { color: var(--mac-dim); font-size: 14px; }
+.wp-boton {
+  display: inline-block; border: 0; border-radius: 999px; padding: 9px 18px;
+  background: var(--mac-sel); color: var(--mac-sel-texto); font: 600 14px var(--font-body); cursor: pointer;
+}
+.wp-boton[hidden] { display: none; }
+.wp-boton:disabled { opacity: 0.5; cursor: default; }
+.wp-boton--gris { background: var(--mac-seg-on); color: var(--mac-texto); }
+.mac code { font-family: var(--font-mono, ui-monospace, monospace); color: var(--mac-cian); font-size: 0.92em; }
+
+/* ---------- Profesor ---------- */
+.wp-lado__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wp-lado-vacio { color: var(--mac-dim); font-size: 13px; padding: 4px 8px; margin: 0; }
+.wp-vista { border-right: 1px solid var(--mac-borde); }
+.wp-pestanas { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--mac-barra); border-bottom: 1px solid var(--mac-borde); }
+.wp-pestanas:empty { display: none; }
+.wp-pest {
+  border: 0; border-radius: 6px; padding: 4px 10px; font: 13px var(--font-body);
+  background: var(--mac-campo); color: var(--mac-dim); cursor: pointer;
+}
+.wp-pest:hover { color: var(--mac-texto); }
+.wp-pest[aria-selected="true"] { background: var(--mac-sel); color: var(--mac-sel-texto); }
+.wp-pest--codigo { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; }
+.wp-lienzo { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.wp-marco { flex: 1; width: 100%; min-height: 520px; border: 0; background: var(--wp-lienzo); display: block; }
+.wp-codigo {
+  margin: 0; padding: 12px 0; background: var(--wp-codigo); color: var(--mac-texto); flex: 1;
+  font: 13px/1.55 var(--font-mono, ui-monospace, monospace); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+}
+.wp-codigo__l { display: block; padding: 0 14px 0 0; }
+.wp-codigo__n { display: inline-block; width: 44px; padding-right: 12px; text-align: right; color: var(--mac-tenue); user-select: none; }
+.wp-parejas { padding: 18px 20px; }
+:root[data-escritorio] .mac .wp-parejas h2 { font: 700 19px var(--font-body); margin: 0 0 6px; color: var(--mac-texto); }
+.mac .wp-parejas .mac-tabla tbody tr { cursor: default; }
+.mac .wp-parejas select { height: 30px; border-radius: 7px; border: 1px solid var(--mac-borde); background: var(--mac-campo); color: var(--mac-texto); font: 13px var(--font-body); padding: 0 8px; }
+.wp-cab h2 { margin: 0 !important; }
+.wp-meta { color: var(--mac-dim); font-size: 13px; margin: 2px 0 0; }
+.wp-reqs { display: flex; flex-direction: column; }
+.wp-reqp { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; align-items: start; padding: 7px 0; border-bottom: 1px solid var(--mac-linea); font-size: 14px; }
+.wp-reqp__t .wp-reqp__ia { color: var(--mac-dim); }
+.wp-seg button { padding: 2px 8px; font-size: 12px; }
+.wp-seg button:disabled { cursor: default; }
+.wp-coment textarea { width: 100%; min-height: 80px; border-radius: 8px; border: 1px solid var(--mac-borde); background: var(--mac-campo); color: var(--mac-texto); font: 14px var(--font-body); padding: 8px 10px; resize: vertical; }
+.wp-total { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wp-nota { font: 700 20px var(--font-body); font-variant-numeric: tabular-nums; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--mac-borde); background: var(--mac-campo); }
+
+@media (max-width: 1100px) {
+  .wp-ventana--profe { grid-template-columns: 200px minmax(0, 1fr); }
+  .wp-ventana--profe .mac-inspector { grid-column: 1 / -1; border-top: 1px solid var(--mac-borde); max-height: none; }
+  .wp-vista { border-right: 0; }
+}
+@media (max-width: 899px) {
+  .wp-ventana--alumno, .wp-ventana--profe { display: flex; flex-direction: column; }
+  .wp-dos { grid-template-columns: minmax(0, 1fr); }
+  .wp-cuerpo { padding: 16px 14px 20px; }
+  .wp-marco { min-height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-soltar { transition: none; }
+}
