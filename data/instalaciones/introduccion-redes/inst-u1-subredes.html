@@ -55,22 +55,19 @@
 <tr><td>/30</td><td>2</td><td>4</td><td>2</td></tr>
 </table>
 <p>Fíjate en el patrón: cada bit que le quitas al host <strong>parte la red en dos</strong>. Y el /30, con solo 2 equipos, no es un error: se usa para unir dos routers entre sí, donde no hace falta nada más.</p>
-<div class="salida">
-<svg viewBox="0 0 660 246" width="100%" role="img" aria-label="Una red /24 partida en dos /25 y después en cuatro /26, con el número de equipos que caben en cada caso" style="max-width:100%;height:auto;">
-<style>
-.t{font-family:monospace;font-size:12px;fill:#f3f3f3}
-.b{font-family:monospace;font-size:14px;font-weight:700;fill:#f3f3f3}
-.s{font-family:monospace;font-size:10px;fill:#9099a6}
-.f{font-family:monospace;font-size:9.5px;fill:#6a7280}
-.a{font-family:monospace;font-size:11px;fill:#4fc1ff}
-.w{font-family:monospace;font-size:11px;fill:#ce9178}
-.ok{font-family:monospace;font-size:11px;fill:#89d185}
-.bad{font-family:monospace;font-size:11px;fill:#f14c4c}
-.m{font-family:monospace;font-size:12px;fill:#f3f3f3}
-</style>
-<text x="300" y="24" text-anchor="middle" class="t">Cada bit que le quitas al host parte la red en dos</text><rect x="30" y="44" width="514" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="287" y="67" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/24</text><text x="562" y="67" font-family="monospace" font-size="10" fill="#9099a6">254 equipos</text><rect x="30" y="104" width="254" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="157" y="127" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/25</text><rect x="290" y="104" width="254" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="417" y="127" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/25</text><text x="562" y="127" font-family="monospace" font-size="10" fill="#9099a6">126 equipos</text><rect x="30" y="164" width="124" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="92" y="187" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/26</text><rect x="160" y="164" width="124" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="222" y="187" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/26</text><rect x="290" y="164" width="124" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="352" y="187" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/26</text><rect x="420" y="164" width="124" height="36" rx="4" fill="#252526" stroke="#4fc1ff"/><text x="482" y="187" text-anchor="middle" font-family="monospace" font-size="12" fill="#4fc1ff">/26</text><text x="562" y="187" font-family="monospace" font-size="10" fill="#9099a6">62 equipos</text><text x="300" y="216" text-anchor="middle" class="s">Una red de 254 huecos para una oficina de 20 equipos es tirar 234 direcciones.</text><text x="300" y="232" text-anchor="middle" class="s">Partirla también separa departamentos y reduce el tráfico a todos.</text>
-</svg>
-<p class="pie-figura">Cada bit que pasa de host a red duplica el número de subredes y parte por la mitad los equipos que caben.</p>
+<div class="diapos" aria-label="Cada bit que le quitas al host parte la red en dos">
+<div class="diapo">
+<svg viewBox="0 0 360 70" role="img" aria-label="Una red /24: 254 equipos"><rect x="8.0" y="10" width="344.0" height="30" rx="3" class="d-caja-on"/><text x="180.0" y="30" text-anchor="middle" class="d-a" translate="no">/24</text><text x="180" y="60" text-anchor="middle" class="d-c">1 red de 254 equipos</text></svg>
+<p class="diapo__texto">Una red <strong>/24</strong>: caben <strong>254</strong> equipos.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 114" role="img" aria-label="Con /25, dos subredes de 126 equipos"><rect x="8.0" y="10" width="344.0" height="30" rx="3" class="d-caja"/><text x="180.0" y="30" text-anchor="middle" class="d-d" translate="no">/24</text><rect x="8.0" y="54" width="169.0" height="30" rx="3" class="d-caja-on"/><text x="92.5" y="74" text-anchor="middle" class="d-a" translate="no">/25</text><rect x="183.0" y="54" width="169.0" height="30" rx="3" class="d-caja-on"/><text x="267.5" y="74" text-anchor="middle" class="d-a" translate="no">/25</text><text x="180" y="104" text-anchor="middle" class="d-c">2 redes de 126 equipos</text></svg>
+<p class="diapo__texto">Quitas un bit al host: <strong>/25</strong>. La red se parte en dos de <strong>126</strong>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 158" role="img" aria-label="Con /26, cuatro subredes de 62 equipos"><rect x="8.0" y="10" width="344.0" height="30" rx="3" class="d-caja"/><text x="180.0" y="30" text-anchor="middle" class="d-d" translate="no">/24</text><rect x="8.0" y="54" width="169.0" height="30" rx="3" class="d-caja"/><text x="92.5" y="74" text-anchor="middle" class="d-d" translate="no">/25</text><rect x="183.0" y="54" width="169.0" height="30" rx="3" class="d-caja"/><text x="267.5" y="74" text-anchor="middle" class="d-d" translate="no">/25</text><rect x="8.0" y="98" width="81.5" height="30" rx="3" class="d-caja-on"/><text x="48.8" y="118" text-anchor="middle" class="d-a" translate="no">/26</text><rect x="95.5" y="98" width="81.5" height="30" rx="3" class="d-caja-on"/><text x="136.2" y="118" text-anchor="middle" class="d-a" translate="no">/26</text><rect x="183.0" y="98" width="81.5" height="30" rx="3" class="d-caja-on"/><text x="223.8" y="118" text-anchor="middle" class="d-a" translate="no">/26</text><rect x="270.5" y="98" width="81.5" height="30" rx="3" class="d-caja-on"/><text x="311.2" y="118" text-anchor="middle" class="d-a" translate="no">/26</text><text x="180" y="148" text-anchor="middle" class="d-c">4 redes de 62 equipos</text></svg>
+<p class="diapo__texto">Otro bit: <strong>/26</strong>. Cuatro redes de <strong>62</strong>. Cada bit que pasa de host a red parte la red en dos.</p>
+</div>
 </div>
 
 <h3>Practica: ¿cuántos equipos caben?</h3>

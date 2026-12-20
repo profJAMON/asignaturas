@@ -22,68 +22,20 @@
 
 <h3>Cómo funciona</h3>
 <p class="foco">El emisor <strong>baja</strong> de la capa 7 a la&nbsp;1. El receptor <strong>sube</strong> de la&nbsp;1 a la&nbsp;7.</p>
-<div class="junto">
-<div>
 <p>Cuando el emisor quiere transmitir algo, empieza en la capa más alta (Aplicación) y <strong>va bajando</strong>. En cada capa se le añade a la información una etiqueta con los datos que esa capa necesita. Al llegar a la capa 1 se produce el enlace físico y todo eso sale por el cable.</p>
 <p>En el receptor ocurre lo contrario: la información entra por la capa 1 y <strong>va subiendo</strong>, y cada capa quita su propia etiqueta y hace su comprobación. Cuando llega arriba, el receptor tiene el mensaje original, limpio.</p>
+<div class="diapos" aria-label="El emisor baja por las capas y el receptor sube">
+<div class="diapo">
+<svg viewBox="0 0 360 276" role="img" aria-label="El emisor baja de la capa 7 a la 1"><text x="78" y="16" text-anchor="middle" class="d-a">emisor</text><text x="282" y="16" text-anchor="middle" class="d-d">receptor</text><rect x="8" y="26" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="45" text-anchor="start" class="d-t d-peq">7 · Aplicación</text><rect x="212" y="26" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="45" text-anchor="start" class="d-d d-peq">7 · Aplicación</text><rect x="8" y="62" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="81" text-anchor="start" class="d-t d-peq">6 · Presentación</text><rect x="212" y="62" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="81" text-anchor="start" class="d-d d-peq">6 · Presentación</text><rect x="8" y="98" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="117" text-anchor="start" class="d-t d-peq">5 · Sesión</text><rect x="212" y="98" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="117" text-anchor="start" class="d-d d-peq">5 · Sesión</text><rect x="8" y="134" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="153" text-anchor="start" class="d-t d-peq">4 · Transporte</text><rect x="212" y="134" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="153" text-anchor="start" class="d-d d-peq">4 · Transporte</text><rect x="8" y="170" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="189" text-anchor="start" class="d-t d-peq">3 · Red</text><rect x="212" y="170" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="189" text-anchor="start" class="d-d d-peq">3 · Red</text><rect x="8" y="206" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="225" text-anchor="start" class="d-t d-peq">2 · Enlace de datos</text><rect x="212" y="206" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="225" text-anchor="start" class="d-d d-peq">2 · Enlace de datos</text><rect x="8" y="242" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="261" text-anchor="start" class="d-t d-peq">1 · Física</text><rect x="212" y="242" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="261" text-anchor="start" class="d-d d-peq">1 · Física</text><path d="M164,34 V256 M158,248 L164,256 L170,248" class="d-linea-c d-trazo-2"/><text x="180" y="150" text-anchor="start" class="d-c d-peq">baja</text></svg>
+<p class="diapo__texto">El <strong>emisor</strong> empieza en la capa 7 y <strong>baja</strong>. Cada capa añade su etiqueta.</p>
 </div>
-<div class="salida">
-<svg viewBox="0 0 560 380" width="100%" role="img" aria-label="Las siete capas del modelo OSI: el emisor baja de la capa 7 a la 1 y el receptor sube de la 1 a la 7" style="max-width:100%;height:auto;font-family:monospace;">
-  <text x="110" y="18" text-anchor="middle" fill="#4fc1ff" font-size="13">EMISOR</text>
-  <text x="450" y="18" text-anchor="middle" fill="#4fc1ff" font-size="13">RECEPTOR</text>
-  <g font-size="12">
-    <g>
-      <rect x="20" y="30" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="30" y="53" fill="#d4d4d4">7 · Aplicación</text>
-      <rect x="360" y="30" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="370" y="53" fill="#d4d4d4">7 · Aplicación</text>
-    </g>
-    <g>
-      <rect x="20" y="74" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="30" y="97" fill="#d4d4d4">6 · Presentación</text>
-      <rect x="360" y="74" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="370" y="97" fill="#d4d4d4">6 · Presentación</text>
-    </g>
-    <g>
-      <rect x="20" y="118" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="30" y="141" fill="#d4d4d4">5 · Sesión</text>
-      <rect x="360" y="118" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="370" y="141" fill="#d4d4d4">5 · Sesión</text>
-    </g>
-    <g>
-      <rect x="20" y="162" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="30" y="185" fill="#d4d4d4">4 · Transporte</text>
-      <rect x="360" y="162" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="370" y="185" fill="#d4d4d4">4 · Transporte</text>
-    </g>
-    <g>
-      <rect x="20" y="206" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="30" y="229" fill="#d4d4d4">3 · Red</text>
-      <rect x="360" y="206" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="370" y="229" fill="#d4d4d4">3 · Red</text>
-    </g>
-    <g>
-      <rect x="20" y="250" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="30" y="273" fill="#d4d4d4">2 · Enlace de datos</text>
-      <rect x="360" y="250" width="180" height="36" fill="#252526" stroke="#3c3c3c" rx="4"/>
-      <text x="370" y="273" fill="#d4d4d4">2 · Enlace de datos</text>
-    </g>
-    <g>
-      <rect x="20" y="294" width="180" height="36" fill="#2d2d2d" stroke="#4fc1ff" rx="4"/>
-      <text x="30" y="317" fill="#4fc1ff">1 · Física</text>
-      <rect x="360" y="294" width="180" height="36" fill="#2d2d2d" stroke="#4fc1ff" rx="4"/>
-      <text x="370" y="317" fill="#4fc1ff">1 · Física</text>
-    </g>
-  </g>
-  <path d="M 210 40 L 210 320" stroke="#ce9178" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
-  <path d="M 204 312 L 216 312 L 210 322 z" fill="#ce9178"/>
-  <text x="218" y="180" fill="#ce9178" font-size="11" font-family="monospace">baja</text>
-  <path d="M 350 320 L 350 40" stroke="#ce9178" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
-  <path d="M 350 40 l -4 8 l 8 0 z" fill="#ce9178"/>
-  <text x="300" y="180" fill="#ce9178" font-size="11" font-family="monospace">sube</text>
-  <path d="M 200 312 L 360 312" stroke="#4fc1ff" stroke-width="2" fill="none"/>
-  <text x="280" y="350" text-anchor="middle" fill="#858585" font-size="11" font-family="monospace">el cable, la fibra o las ondas</text>
-</svg>
+<div class="diapo">
+<svg viewBox="0 0 360 306" role="img" aria-label="La información viaja por la capa física: el cable, la fibra o las ondas"><text x="78" y="16" text-anchor="middle" class="d-d">emisor</text><text x="282" y="16" text-anchor="middle" class="d-d">receptor</text><rect x="8" y="26" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="45" text-anchor="start" class="d-d d-peq">7 · Aplicación</text><rect x="212" y="26" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="45" text-anchor="start" class="d-d d-peq">7 · Aplicación</text><rect x="8" y="62" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="81" text-anchor="start" class="d-d d-peq">6 · Presentación</text><rect x="212" y="62" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="81" text-anchor="start" class="d-d d-peq">6 · Presentación</text><rect x="8" y="98" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="117" text-anchor="start" class="d-d d-peq">5 · Sesión</text><rect x="212" y="98" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="117" text-anchor="start" class="d-d d-peq">5 · Sesión</text><rect x="8" y="134" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="153" text-anchor="start" class="d-d d-peq">4 · Transporte</text><rect x="212" y="134" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="153" text-anchor="start" class="d-d d-peq">4 · Transporte</text><rect x="8" y="170" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="189" text-anchor="start" class="d-d d-peq">3 · Red</text><rect x="212" y="170" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="189" text-anchor="start" class="d-d d-peq">3 · Red</text><rect x="8" y="206" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="225" text-anchor="start" class="d-d d-peq">2 · Enlace de datos</text><rect x="212" y="206" width="140" height="28" rx="3" class="d-caja"/><text x="222" y="225" text-anchor="start" class="d-d d-peq">2 · Enlace de datos</text><rect x="8" y="242" width="140" height="28" rx="3" class="d-caja-on"/><text x="18" y="261" text-anchor="start" class="d-t d-peq">1 · Física</text><rect x="212" y="242" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="261" text-anchor="start" class="d-t d-peq">1 · Física</text><line x1="148" y1="256" x2="212" y2="256" class="d-linea-c d-trazo-3"/><text x="180" y="296" text-anchor="middle" class="d-c d-peq">cable, fibra u ondas</text></svg>
+<p class="diapo__texto">Abajo, en la capa 1, la información viaja por el <strong>cable</strong>, la fibra o las ondas.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 276" role="img" aria-label="El receptor sube de la capa 1 a la 7"><text x="78" y="16" text-anchor="middle" class="d-d">emisor</text><text x="282" y="16" text-anchor="middle" class="d-a">receptor</text><rect x="8" y="26" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="45" text-anchor="start" class="d-d d-peq">7 · Aplicación</text><rect x="212" y="26" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="45" text-anchor="start" class="d-t d-peq">7 · Aplicación</text><rect x="8" y="62" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="81" text-anchor="start" class="d-d d-peq">6 · Presentación</text><rect x="212" y="62" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="81" text-anchor="start" class="d-t d-peq">6 · Presentación</text><rect x="8" y="98" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="117" text-anchor="start" class="d-d d-peq">5 · Sesión</text><rect x="212" y="98" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="117" text-anchor="start" class="d-t d-peq">5 · Sesión</text><rect x="8" y="134" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="153" text-anchor="start" class="d-d d-peq">4 · Transporte</text><rect x="212" y="134" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="153" text-anchor="start" class="d-t d-peq">4 · Transporte</text><rect x="8" y="170" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="189" text-anchor="start" class="d-d d-peq">3 · Red</text><rect x="212" y="170" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="189" text-anchor="start" class="d-t d-peq">3 · Red</text><rect x="8" y="206" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="225" text-anchor="start" class="d-d d-peq">2 · Enlace de datos</text><rect x="212" y="206" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="225" text-anchor="start" class="d-t d-peq">2 · Enlace de datos</text><rect x="8" y="242" width="140" height="28" rx="3" class="d-caja"/><text x="18" y="261" text-anchor="start" class="d-d d-peq">1 · Física</text><rect x="212" y="242" width="140" height="28" rx="3" class="d-caja-on"/><text x="222" y="261" text-anchor="start" class="d-t d-peq">1 · Física</text><path d="M196,256 V34 M190,42 L196,34 L202,42" class="d-linea-c d-trazo-2"/><text x="190" y="150" text-anchor="end" class="d-c d-peq">sube</text></svg>
+<p class="diapo__texto">El <strong>receptor</strong> la recibe en la capa 1 y <strong>sube</strong>. Cada capa quita su etiqueta.</p>
 </div>
 </div>
 <p>Míralo en marcha: un mensaje sale de la capa 7 del ordenador A y llega a la capa 7 del ordenador B. Te ayuda con la <strong>pregunta 3</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
