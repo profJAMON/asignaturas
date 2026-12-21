@@ -55,6 +55,17 @@ async function cargarTema() {
     }
     const tema = await sesionResp.json();
 
+    /* Sesiones especiales (p. ej. "especial": "navidad" en el .json):
+       solo ellas cargan su hoja de estilo, css/especial-<nombre>.css,
+       que se activa con <html data-especial="<nombre>">. */
+    if (tema.especial && /^[a-z-]+$/.test(tema.especial)) {
+      const hoja = document.createElement('link');
+      hoja.rel = 'stylesheet';
+      hoja.href = `css/especial-${tema.especial}.css`;
+      document.head.appendChild(hoja);
+      document.documentElement.dataset.especial = tema.especial;
+    }
+
     let contenidoHtml = tema.contenido || '';
     if (!contenidoHtml) {
       // Formato nuevo: el contenido vive en un archivo .html hermano del .json.

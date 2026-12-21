@@ -1,0 +1,138 @@
+/* =====================================================================
+   Sesiones especiales de Navidad (21/12/2026, elegida la opción A
+   «Noche nevada» + la guirnalda de la C).
+   Solo se carga en las sesiones cuyo .json lleva "especial": "navidad"
+   (js/tema.js pone <html data-especial="navidad"> y enlaza este archivo).
+   El resto de la web no cambia. Los acentos por bloque (azul actividad,
+   rosa aviso, verde pista) NO se tocan: la Navidad va solo en el marco
+   (fondo de pantalla, cabecera de la sesión y carteles de los h2).
+   Imágenes: Canva, img/especial/navidad-*.webp.
+   ===================================================================== */
+
+:root {
+  --nav-noche: #0d1b3e;
+  --nav-azul: #2b5fa8;
+  --nav-nieve: #f4f8ff;
+  --nav-hielo: #9fd3ff;
+  --nav-luz-1: #ff5a5a;
+  --nav-luz-2: #ffd54a;
+  --nav-luz-3: #5bd46f;
+  --nav-luz-4: #4aa3ff;
+  --nav-cable: #2c3a2e;
+  --nav-cartel-tinte: rgba(159, 211, 255, 0.10);
+  --nav-guirnalda:
+    radial-gradient(circle at 12px 16px, var(--nav-luz-1) 0 5px, transparent 6px),
+    radial-gradient(circle at 36px 19px, var(--nav-luz-2) 0 5px, transparent 6px),
+    radial-gradient(circle at 60px 16px, var(--nav-luz-3) 0 5px, transparent 6px),
+    radial-gradient(circle at 84px 19px, var(--nav-luz-4) 0 5px, transparent 6px),
+    radial-gradient(ellipse 26px 10px at 24px 0, transparent 0 8px, var(--nav-cable) 9px 10px, transparent 11px);
+  --nav-guirnalda-tam: 96px 26px, 96px 26px, 96px 26px, 96px 26px, 48px 26px;
+}
+:root[data-tema="claro"] {
+  --nav-cartel-tinte: rgba(13, 27, 62, 0.06);
+  --nav-cable: #3d4a3f;
+}
+
+/* ---- Fondo de pantalla de la ventana (desde 1000 px) ---- */
+:root[data-especial="navidad"] body::before {
+  background: var(--nav-noche) url("../img/especial/navidad-noche.webp") center bottom / cover no-repeat;
+}
+
+/* ---- Cabecera: pueblo nevado, nieve que cae y guirnalda ---- */
+:root[data-especial="navidad"] .card--sesion .card__escena,
+:root[data-especial="navidad"] .card--sesion .card__marca-agua { display: none; }
+
+:root[data-especial="navidad"] .card--sesion {
+  background:
+    var(--nav-guirnalda),
+    linear-gradient(90deg, color-mix(in srgb, var(--nav-noche) 93%, transparent) 0 42%, color-mix(in srgb, var(--nav-noche) 55%, transparent) 70%, color-mix(in srgb, var(--nav-noche) 15%, transparent)),
+    url("../img/especial/navidad-noche.webp"),
+    var(--nav-noche);
+  /* 5 capas de la guirnalda + velo + foto (el color no cuenta). */
+  background-size: var(--nav-guirnalda-tam), auto, cover;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, right 30%;
+  box-shadow: 0 18px 40px -24px var(--nav-noche);
+  overflow: hidden;
+  padding-top: 2.4rem;
+}
+/* Nieve (a la derecha, sin tapar el texto) que cae despacio. */
+:root[data-especial="navidad"] .card--sesion::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--nav-nieve) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, var(--nav-nieve) 0 1px, transparent 2px);
+  background-size: 90px 90px, 55px 55px;
+  background-position: 0 0, 20px 30px;
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(90deg, transparent 52%, #000 75%);
+  mask-image: linear-gradient(90deg, transparent 52%, #000 75%);
+  animation: nav-nieve 14s linear infinite;
+}
+@keyframes nav-nieve {
+  to { background-position: 30px 360px, 40px 360px; }
+}
+/* Bombillas que se encienden y apagan (capa encima de la guirnalda). */
+:root[data-especial="navidad"] .card--sesion::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--nav-guirnalda);
+  background-size: var(--nav-guirnalda-tam);
+  background-repeat: repeat-x;
+  background-position: 48px 0, 48px 0, 48px 0, 48px 0, 0 0;
+  animation: nav-luces 1.6s steps(1, end) infinite alternate;
+}
+@keyframes nav-luces {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Carteles h2: guirnalda arriba y número como bola de nieve ---- */
+:root[data-especial="navidad"] .leccion h2 {
+  --asig-1: var(--nav-noche);
+  --asig-2: var(--nav-azul);
+  padding-top: 1.9rem;
+  background-color: var(--nav-cartel-tinte);
+  background-image: var(--nav-guirnalda);
+  background-size: var(--nav-guirnalda-tam);
+  background-repeat: repeat-x;
+  background-position: 10px 0;
+}
+:root[data-especial="navidad"] .leccion h2::before {
+  background: var(--nav-nieve);
+  color: var(--nav-noche);
+  box-shadow: 0 0 0 3px var(--nav-hielo);
+}
+
+/* En móvil el texto ocupa todo el ancho: la nieve solo en el borde. */
+@media (max-width: 760px) {
+  :root[data-especial="navidad"] .card--sesion::after {
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(90deg, transparent 80%, #000 96%);
+    mask-image: linear-gradient(90deg, transparent 80%, #000 96%);
+  }
+}
+
+/* ---- Sin movimiento ---- */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-especial="navidad"] .card--sesion::after,
+  :root[data-especial="navidad"] .card--sesion::before { animation: none !important; }
+}
+/* ---- Impresión: sin adornos ---- */
+@media print {
+  :root[data-especial="navidad"] .card--sesion::after,
+  :root[data-especial="navidad"] .card--sesion::before { display: none !important; }
+  :root[data-especial="navidad"] .leccion h2 { background-image: none; }
+}
