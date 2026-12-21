@@ -1,0 +1,90 @@
+/* =====================================================================
+   Cabeceras de sesión con ilustración de su unidad y cabecera de pizarra
+   en las sesiones de repaso (21/12/2026, Carles eligió la opción A
+   «escena a la derecha» y la pizarra).
+   - js/tema.js pone .card--ilustrada y --unidad-img cuando la unidad
+     lleva "ilustracion" en data/curso-*.json (imágenes de Canva en
+     img/unidades/).
+   - js/tema.js pone .card--repaso cuando el .json de la sesión lleva
+     "repaso": true.
+   Los colores son variables declaradas en :root (valen igual en los dos
+   temas: la cabecera siempre es oscura con texto blanco, como antes).
+   ===================================================================== */
+:root {
+  --unidad-fondo: #0b1a3a;
+  --pizarra-fondo: #22412f;
+  --pizarra-brillo: rgba(255, 255, 255, 0.07);
+  --pizarra-tiza: #f3f1e7;
+  --pizarra-marco: #7a5230;
+  --pizarra-sombra: rgba(0, 0, 0, 0.45);
+}
+
+/* ---- Ilustración de la unidad a la derecha, fundida con el color ---- */
+.card--sesion.card--ilustrada {
+  background:
+    linear-gradient(90deg, var(--asig-1) 0 40%, var(--asig-2) 60%, color-mix(in srgb, var(--asig-2) 40%, transparent) 78%, transparent 95%),
+    var(--unidad-img) right center / auto 105% no-repeat,
+    var(--unidad-fondo);
+}
+@media (min-width: 761px) {
+  .card--sesion.card--ilustrada { padding-right: 28%; }
+}
+.card--sesion.card--ilustrada .card__escena { display: none; }
+
+/* En móvil el texto ocupa todo el ancho: la ilustración pasa a una franja
+   arriba y el color empieza debajo. */
+@media (max-width: 760px) {
+  .card--sesion.card--ilustrada {
+    background:
+      linear-gradient(180deg, transparent 0, transparent 70px, var(--asig-1) 150px, var(--asig-2)),
+      var(--unidad-img) right top / auto 170px no-repeat,
+      var(--unidad-fondo);
+    padding-top: 150px;
+  }
+}
+
+/* ---- Sesiones de repaso: pizarra (como las diapositivas) ---- */
+.card--sesion.card--repaso {
+  background:
+    radial-gradient(ellipse at 30% 20%, var(--pizarra-brillo), transparent 60%),
+    var(--pizarra-fondo);
+  border: 10px solid var(--pizarra-marco);
+  box-shadow: inset 0 0 40px var(--pizarra-sombra), 0 18px 40px -26px var(--pizarra-sombra);
+}
+.card--sesion.card--repaso .card__escena { display: none; }
+.card--sesion.card--repaso h1 {
+  font-family: var(--font-mano);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--pizarra-tiza);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+.card--sesion.card--repaso .numero-sesion {
+  font-family: var(--font-mano);
+  -webkit-text-stroke-color: var(--pizarra-tiza);
+}
+/* Rótulo «Repaso» escrito con tiza (decorativo: el título ya lo dice). */
+.card--sesion.card--repaso::after {
+  content: "Repaso" / "";
+  display: block;
+  position: absolute;
+  right: 2rem;
+  bottom: 1.4rem;
+  z-index: 0;
+  font-family: var(--font-mano);
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: var(--pizarra-tiza);
+  opacity: 0.85;
+  border-bottom: 3px solid var(--pizarra-tiza);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .card--sesion.card--repaso::after { display: none; }
+}
+
+@media print {
+  .card--sesion.card--ilustrada,
+  .card--sesion.card--repaso { background: none; border: 0; }
+  .card--sesion.card--repaso::after { display: none; }
+}

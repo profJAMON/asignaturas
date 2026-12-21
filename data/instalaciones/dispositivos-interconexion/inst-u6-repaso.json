@@ -1,6 +1,7 @@
 {
   "id": "inst-u6-repaso",
   "titulo": "Sesión 11 — Repaso de la unidad",
+  "repaso": true,
   "fecha": "",
   "descripcion": "Toda la unidad de dispositivos de interconexión en una página: ronda rápida, resumen en tarjetas, preguntas de repaso con su respuesta y los generadores (tabla MAC, dominios, aparatos y seguridad).",
   "materiales": [],

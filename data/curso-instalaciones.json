@@ -15,7 +15,8 @@
       "sesiones": [
         "inst-u0-de-que-va-el-modulo",
         "inst-u0-prueba-inicial"
-      ]
+      ],
+      "ilustracion": "img/unidades/inst-evaluacion-inicial.webp"
     },
     {
       "id": "introduccion-redes",
@@ -33,7 +34,8 @@
         "inst-u1-subredes",
         "inst-u1-dhcp-comandos",
         "inst-u1-repaso"
-      ]
+      ],
+      "ilustracion": "img/unidades/inst-introduccion-redes.webp"
     },
     {
       "id": "prevencion-riesgos",
@@ -50,7 +52,8 @@
         "inst-u2-epi-y-senalizacion",
         "inst-u2-raee",
         "inst-u2-repaso"
-      ]
+      ],
+      "ilustracion": "img/unidades/inst-prevencion-riesgos.webp"
     },
     {
       "id": "medios-cobre",
@@ -69,7 +72,8 @@
         "inst-u3-tarjeta-y-enlace",
         "inst-u3-coaxial",
         "inst-u3-repaso"
-      ]
+      ],
+      "ilustracion": "img/unidades/inst-medios-cobre.webp"
     },
     {
       "id": "fibra-optica",
@@ -85,7 +89,8 @@
         "inst-u4-hoja-practica",
         "inst-u4-repaso",
         "inst-navidad-cables-submarinos"
-      ]
+      ],
+      "ilustracion": "img/unidades/inst-fibra-optica.webp"
     },
     {
       "id": "sistemas-inalambricos",
@@ -101,7 +106,8 @@
         "inst-u5-punto-acceso",
         "inst-u5-repetidores",
         "inst-u5-repaso"
-      ]
+      ],
+      "ilustracion": "img/unidades/inst-sistemas-inalambricos.webp"
     },
     {
       "id": "dispositivos-interconexion",
