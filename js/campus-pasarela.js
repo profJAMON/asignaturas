@@ -24,7 +24,7 @@
   try {
     /* Ya ha entrado: no hay portada, la portada es su escritorio
        (Carles, 03/12/2026). Las asignaturas, en sus carpetas. */
-    if (localStorage.getItem('ob-campus')) { location.replace('panel.html'); return; }
+    if (sessionStorage.getItem('ob-campus')) { location.replace('panel.html'); return; }
     if (sessionStorage.getItem('ob-campus-invitado')) return; // «Ver sin entrar»
   } catch (e) { return; }                                     // sin almacenamiento: la web de siempre
   location.replace('entrar.html');

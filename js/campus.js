@@ -12,7 +12,7 @@
 
    Cómo funciona
    -------------
-   · Al entrar, entrar.html guarda en localStorage (clave "ob-campus",
+   · Al entrar, entrar.html guarda en sessionStorage (clave "ob-campus",
      misma convención que el resto del sitio) el correo, el rol y la
      lista de asignaturas. Así la portada puede filtrar las tarjetas
      AL MOMENTO, sin esperar a la red y sin parpadeo.
@@ -35,11 +35,24 @@
   const config = window.CAMPUS_CONFIG || {};
   const activo = !!(config.url && config.claveAnon);
 
+  /* Contraseña cada vez (Carles, 21/12/2026): la sesión del campus
+     (la de Supabase y la copia "ob-campus") vive en sessionStorage, no
+     en localStorage. Dura mientras la pestaña esté abierta (recargar o
+     ir de una página a otra no la cierra); al cerrar la pestaña o el
+     navegador, hay que volver a poner la contraseña. Vale igual para
+     alumnado y profesor. «Te recuerda» (solo nombre y correo) sigue
+     en localStorage: saluda y pide solo la contraseña.
+     Las sesiones guardadas antes en localStorage se borran aquí. */
+  try {
+    localStorage.removeItem(CLAVE);
+    Object.keys(localStorage).forEach(k => { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); });
+  } catch (e) { /* sin almacenamiento: da igual */ }
+
   function leer() {
-    try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; }
+    try { return JSON.parse(sessionStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; }
   }
   function guardar(datos) {
-    try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* sin memoria: da igual */ }
+    try { sessionStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* sin memoria: da igual */ }
     recordar(datos);
   }
 
@@ -61,7 +74,7 @@
     try { localStorage.removeItem(CLAVE_RECUERDO); } catch (e) { /* da igual */ }
   }
   function borrar() {
-    try { localStorage.removeItem(CLAVE); } catch (e) { /* idem */ }
+    try { sessionStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE); } catch (e) { /* idem */ }
   }
 
   let _cliente = null;
@@ -79,7 +92,9 @@
     if (!activo) throw new Error('El campus no está configurado (js/campus-config.js)');
     if (_cliente) return _cliente;
     await cargarLibreria();
-    _cliente = window.supabase.createClient(config.url, config.claveAnon);
+    _cliente = window.supabase.createClient(config.url, config.claveAnon, {
+      auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
     return _cliente;
   }
 
