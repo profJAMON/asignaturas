@@ -6,7 +6,8 @@
       "descripcion": "Cómo se evalúa esta asignatura: el peso de cada parte, las entregas, las faltas y la rúbrica de los resúmenes.",
       "sesiones": [
         "formas-de-evaluar"
-      ]
+      ],
+      "ilustracion": "img/unidades/comun-antes-de-empezar.webp"
     },
     {
       "id": "el-ordenador-y-tus-archivos",
@@ -17,7 +18,8 @@
         "sesion-2-rutas-descargas",
         "sesion-3-propiedades-este-equipo",
         "sesion-4-copia-seguridad-drive"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-el-ordenador-y-tus-archivos.webp"
     },
     {
       "id": "fundamentos-internet",
@@ -31,7 +33,8 @@
         "sesion-5-que-hace-falta-publicar",
         "resumen-fundamentos-internet",
         "glosario-fundamentos-internet"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-fundamentos-internet.webp"
     },
     {
       "id": "publicacion-web",
@@ -43,7 +46,8 @@
         "sesion-4-gestores-contenidos-p2p",
         "resumen-publicacion-web",
         "glosario-publicacion-web"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-publicacion-web.webp"
     },
     {
       "id": "navegador-servicios-internet",
@@ -55,7 +59,8 @@
         "sesion-3-correo-mensajeria",
         "resumen-navegador-servicios-internet",
         "glosario-navegador-servicios-internet"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-navegador-servicios-internet.webp"
     },
     {
       "id": "sistemas-operativos",
@@ -70,7 +75,8 @@
         "sesion-extra-toma-el-control",
         "resumen-sistemas-operativos",
         "glosario-sistemas-operativos"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-sistemas-operativos.webp"
     },
     {
       "id": "windows",
@@ -84,7 +90,8 @@
         "sesion-5-tareas-permisos",
         "resumen-windows",
         "glosario-windows"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-windows.webp"
     },
     {
       "id": "linux",
@@ -99,7 +106,8 @@
         "sesion-6-permisos-procesos",
         "resumen-linux",
         "glosario-linux"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-linux.webp"
     },
     {
       "id": "redes-recursos-compartidos",
@@ -112,7 +120,8 @@
         "sesion-4-impresoras-bluetooth",
         "resumen-redes-recursos-compartidos",
         "glosario-redes-recursos-compartidos"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-redes-recursos-compartidos.webp"
     },
     {
       "id": "html-css-practico",
@@ -130,7 +139,8 @@
         "sesion-9-tu-web-css-publicar",
         "sesion-10-simulacro",
         "glosario-html-css"
-      ]
+      ],
+      "ilustracion": "img/unidades/oper-html-css-practico.webp"
     }
   ]
 }

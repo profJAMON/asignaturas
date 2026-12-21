@@ -79,6 +79,22 @@ async function cargarTema() {
     if (typeof pintarEscenaCabecera === 'function') {
       pintarEscenaCabecera(document.querySelector('.card--sesion'), iconoDeUnidad(unidadDeLaSesion.id, asignatura.id));
     }
+    /* Cabecera: pizarra en los repasos ("repaso": true en el .json de la
+       sesión) o ilustración de Canva de la unidad ("ilustracion" en
+       data/curso-*.json). Las sesiones especiales llevan la suya.
+       Estilos en css/cabeceras.css. */
+    const cabeceraSesion = document.querySelector('.card--sesion');
+    if (cabeceraSesion && !tema.especial) {
+      if (tema.repaso) {
+        cabeceraSesion.classList.add('card--repaso');
+      } else if (unidadDeLaSesion.ilustracion) {
+        cabeceraSesion.classList.add('card--ilustrada');
+        // URL absoluta: un url() relativo dentro de una variable se
+        // resolvería desde css/ (donde se usa) y no encontraría la imagen.
+        const rutaIlustracion = new URL(unidadDeLaSesion.ilustracion, document.baseURI).href;
+        cabeceraSesion.style.setProperty('--unidad-img', `url("${rutaIlustracion}")`);
+      }
+    }
     document.getElementById('tema-titulo').textContent = pintarCabeceraSesion(tema.titulo);
     document.getElementById('tema-descripcion').textContent = tema.descripcion || '';
 

@@ -1,6 +1,7 @@
 {
   "id": "inst-u5-repaso",
   "titulo": "Sesión 9 — Repaso de la unidad",
+  "repaso": true,
   "fecha": "",
   "descripcion": "Toda la unidad de sistemas inalámbricos en una página: ronda rápida, resumen en tarjetas, preguntas de repaso con su respuesta y los generadores (tipo de red, banda, versión de wifi y seguridad).",
   "materiales": [],
