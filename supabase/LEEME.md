@@ -136,7 +136,7 @@ La pareja entrega el código de su web en `web-pareja.html` (botón 🌐 «Web»
 
 1. Ejecutar `19-web-pareja.sql` una vez (después del 08). Crea `web_parejas`, `web_entregas`, las funciones `web_mi_pareja` y `web_entregar` y el cubo privado `webs` de Storage (25 MB por archivo) con sus reglas.
 2. En **Copia campus** (Apps Script), añadir un archivo `correccion-web` con el contenido de `correccion-web.gs` y sustituir `correccion-ia` por el nuevo (llama a la web de pareja al final de cada noche). Para mirar sin enviar nada: `verWebQueSeEnvia`.
-3. En el campus, «Hacer parejas»: el mismo número a los dos de cada pareja.
+3. En el campus, «Hacer parejas»: con quién va cada uno, por el nombre (el número lo pone el campus por dentro).
 
 - **Alumno:** elige la carpeta (o la suelta encima). El navegador busca `index.html`, comprueba los 12 requisitos y los enseña con ✓ / ? / ✗; entrega uno de los dos y puede volver a entregar mientras la nota no esté enviada. **No se le dice que hay IA ni hay fecha límite** (Carles, 19/12/2026).
 - **Por la noche:** una petición a Gemini por pareja entregada: HTML y CSS (imágenes no, solo el nombre), con los nombres de la clase cambiados por «[nombre]». Devuelve Sí / ½ / No por requisito, un comentario, lo que usa que no se ha visto y datos personales.

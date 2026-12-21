@@ -339,28 +339,47 @@
       lienzo.textContent = '';
       const caja = el('div', 'wp-parejas');
       caja.appendChild(el('h2', '', 'Hacer parejas'));
-      caja.appendChild(el('p', 'mac-nota', 'Pon el mismo número a los dos de cada pareja. Quien va solo, un número para él. Se guarda al cambiarlo.'));
+      caja.appendChild(el('p', 'mac-nota', 'Elige con quién va cada uno. Se guarda al elegirlo.'));
       const tabla = el('table', 'mac-tabla');
       const tb = el('tbody');
+      /* Por dentro cada pareja lleva un número (web_parejas.pareja):
+         al hacer una pareja nueva se le da uno libre (ni en parejas ni
+         en entregas viejas), y quien se queda sin compañero sigue con
+         el suyo, solo. */
+      const companero = c => (d.parejas[d.de[c]] || []).find(x => x !== c) || null;
+      function libre() {
+        const usados = new Set(Object.keys(d.parejas).map(Number).concat(Object.keys(d.entregas).map(Number)));
+        let n = 1; while (usados.has(n)) n++;
+        return n;
+      }
+      async function guardar(a, valor) {
+        if (valor === '') return sb.from('web_parejas').delete().eq('correo', a);
+        if (valor === 'solo') {
+          if (d.de[a] && !companero(a)) return { error: null };
+          return sb.from('web_parejas').upsert({ correo: a, asignatura_id: ASIG, pareja: libre() });
+        }
+        if (companero(a) === valor) return { error: null };
+        const n = libre();
+        return sb.from('web_parejas').upsert([a, valor].map(c => ({ correo: c, asignatura_id: ASIG, pareja: n })));
+      }
       d.alumnos.forEach(a => {
         const tr = el('tr');
         tr.appendChild(el('th', '', a.nombre));
         const td = el('td');
         const sel = el('select');
-        sel.setAttribute('aria-label', 'Pareja de ' + a.nombre);
-        sel.appendChild(new Option('—', ''));
-        for (let i = 1; i <= Math.max(10, d.alumnos.length); i++) sel.appendChild(new Option('Pareja ' + i, String(i)));
-        sel.value = d.de[a.correo] ? String(d.de[a.correo]) : '';
+        sel.setAttribute('aria-label', 'Con quién va ' + a.nombre);
+        sel.appendChild(new Option('— Sin pareja —', ''));
+        sel.appendChild(new Option('Va solo', 'solo'));
+        d.alumnos.filter(x => x.correo !== a.correo).forEach(x => sel.appendChild(new Option(x.nombre, x.correo)));
+        sel.value = !d.de[a.correo] ? '' : companero(a.correo) || 'solo';
         sel.addEventListener('change', async () => {
           sel.disabled = true;
-          const r = sel.value
-            ? await sb.from('web_parejas').upsert({ correo: a.correo, asignatura_id: ASIG, pareja: Number(sel.value) })
-            : await sb.from('web_parejas').delete().eq('correo', a.correo);
+          const r = await guardar(a.correo, sel.value);
           sel.disabled = false;
           if (r.error) { avisar('No se ha guardado la pareja de ' + a.nombre + '.', 'error'); return; }
           avisar('');
           await cargar();
-          pintarLado();
+          hacerParejas();
         });
         td.appendChild(sel);
         tr.appendChild(td);
@@ -371,7 +390,7 @@
       lienzo.appendChild(caja);
       const panel = $('pr-panel');
       panel.textContent = '';
-      panel.appendChild(el('p', 'mac-vacio', 'Los alumnos de Proyecto que no tengan número no pueden entregar.'));
+      panel.appendChild(el('p', 'mac-vacio', 'Quien esté «Sin pareja» no puede entregar.'));
     }
     $('pr-hacer').addEventListener('click', hacerParejas);
 
