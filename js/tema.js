@@ -128,7 +128,8 @@ async function cargarTema() {
     }
     /* Aviso grande con la fecha del examen de la unidad (solo donde el
        calendario lo pide con "avisoExamen", ver js/calendario.js). */
-    if (typeof pintarAvisoExamen === 'function') pintarAvisoExamen(asignatura.id, unidadDeLaSesion.id);
+    /* Una sesión voluntaria (data-voluntaria) no lleva el aviso: no entra en el examen. */
+    if (typeof pintarAvisoExamen === 'function' && !raiz.querySelector('[data-voluntaria]')) pintarAvisoExamen(asignatura.id, unidadDeLaSesion.id);
 
     /* La sesión se ha cargado por fetch, después de la primera pasada del
        traductor: hay que avisarle de que hay texto nuevo en pantalla. */
