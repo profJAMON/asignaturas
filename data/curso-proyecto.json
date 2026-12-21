@@ -7,7 +7,8 @@
       "sesiones": [
         "proy-como-se-evalua",
         "proy-cuando-falla"
-      ]
+      ],
+      "ilustracion": "img/unidades/comun-antes-de-empezar.webp"
     },
     {
       "id": "proy-arranque",
@@ -16,7 +17,8 @@
       "sesiones": [
         "proy-s01-arranque",
         "proy-s02-github-textos"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-arranque.webp"
     },
     {
       "id": "proy-html",
@@ -29,7 +31,8 @@
         "proy-s06-taller-html",
         "proy-web-ejemplo",
         "proy-s07-publicar"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-html.webp"
     },
     {
       "id": "proy-css",
@@ -43,7 +46,8 @@
         "proy-s10b-menu-tarjetas",
         "proy-s11-revision-1",
         "proy-web-ejemplo-css"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-css.webp"
     },
     {
       "id": "proy-retos",
@@ -57,7 +61,8 @@
         "proy-r5-tienda-tarjetas",
         "proy-r6-gimnasio-formulario",
         "proy-r7-mini-examen"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-retos.webp"
     },
     {
       "id": "proy-javascript",
@@ -70,7 +75,8 @@
         "proy-s15-if-else",
         "proy-s16-classlist",
         "proy-s17-taller-js"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-javascript.webp"
     },
     {
       "id": "proy-impresora-3d",
@@ -80,7 +86,8 @@
         "proy-3d-s1-llavero",
         "proy-3d-s2-producto",
         "proy-3d-s3-pieza"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-impresora-3d.webp"
     },
     {
       "id": "proy-cierre",
@@ -91,7 +98,8 @@
         "proy-s19-prueba",
         "proy-s20-presentaciones",
         "proy-s21-cierre"
-      ]
+      ],
+      "ilustracion": "img/unidades/proy-proy-cierre.webp"
     }
   ]
 }

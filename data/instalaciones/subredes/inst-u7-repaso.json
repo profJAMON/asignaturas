@@ -1,6 +1,7 @@
 {
   "id": "inst-u7-repaso",
   "titulo": "Sesión 8 — Repaso de la unidad",
+  "repaso": true,
   "fecha": "",
   "descripcion": "Toda la unidad de subredes de clase B en una página: ronda rápida, resumen en tarjetas, preguntas de repaso con su respuesta, los generadores y la hoja doble para comprobar.",
   "materiales": [],
