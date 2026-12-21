@@ -458,3 +458,22 @@
   ]);
   F('monta-armario', { todos: [W.grupo('Panel de parcheo', 'añade las piezas aquí')] });
 })();
+
+/* ============================================================
+   Operaciones · U6 sesión extra «Toma el control del PC»
+   (js/sim-control.js, 21/12/2026)
+   ============================================================ */
+(function () {
+  'use strict';
+  const F = window.FLECHAS;
+  const dbl = en => ({ en, pista: 'doble clic' });
+  const GUARDAR = ['.w11__tb--inicio', '.w11-inicio__fila|Bloc de notas', { en: '.w11-bloc__texto', pista: 'pega aquí el código' }, '.w11-bloc__mb|Archivo', '.w11-menu__item|Guardar como', { en: '.w11-dlg select', pista: 'Todos los archivos' }];
+  F('w-control-bat', [
+    GUARDAR,
+    [dbl('.w11-icono[aria-label="control.bat"]')],
+    GUARDAR.concat([dbl('.w11-icono[aria-label="apagar.bat"]')]),
+    [dbl('.w11-icono[aria-label="salvar.bat"]')],
+  ]);
+  const PS = ['.w11__tb--app[aria-label^="Windows PowerShell"]', { en: '.w11-term--ps .w11-term__in', pista: 'pega aquí el código' }];
+  F('w-control-ps', [PS, PS, PS, PS]);
+})();
