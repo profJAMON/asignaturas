@@ -101,6 +101,11 @@ grant execute on function public.web_mi_pareja(text) to authenticated;
 grant execute on function public.web_entregar(text, jsonb, jsonb, text) to authenticated;
 
 
+-- ---------- Permisos (este proyecto no los da solo a las tablas nuevas) ----------
+grant select, insert, update, delete on public.web_parejas, public.web_entregas to authenticated;
+grant select, insert, update, delete on public.web_parejas, public.web_entregas to service_role;
+grant select on public.notas, public.lista_clase to service_role;
+
 -- ---------- Reglas RLS: tablas, solo el profesor ----------
 alter table public.web_parejas  enable row level security;
 alter table public.web_entregas enable row level security;
@@ -142,3 +147,6 @@ create policy "webs: el profesor todo" on storage.objects
   for all to authenticated
   using (bucket_id = 'webs' and public.soy_profesor())
   with check (bucket_id = 'webs' and public.soy_profesor());
+
+-- Que la API vea ya las tablas nuevas.
+notify pgrst, 'reload schema';

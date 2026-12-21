@@ -97,7 +97,7 @@ function corregirWebs_(op) {
   const db = supabase_(cfg);
   let entregas;
   try { entregas = db.leer('web_entregas', 'asignatura_id,pareja,entregada,comprobacion,ia_corregida,archivos'); }
-  catch (e) { console.log('Web de pareja: no encuentro la tabla web_entregas (¿falta 19-web-pareja.sql?).'); return { corregidas: 0 }; }
+  catch (e) { console.log('Web de pareja: no puedo leer web_entregas (¿falta ejecutar 19-web-pareja.sql entero?). Error: ' + String(e && e.message || e).slice(0, 300)); return { corregidas: 0 }; }
   const parejas = db.leer('web_parejas', 'correo,asignatura_id,pareja');
   const enviadas = {};
   db.leer('notas', 'correo,enviada', 'sesion_id=eq.' + IA.WEB_SESION).forEach(function (n) { if (n.enviada) enviadas[n.correo] = true; });
