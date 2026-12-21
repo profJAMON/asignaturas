@@ -328,6 +328,9 @@ function _enSubeNota(h) {
 
 function marcarTareas(raiz) {
   const destinos = {};
+  /* Sesión voluntaria entera (21/12/2026): sus actividades no llevan
+     «Obligatorio». Se marca con data-voluntaria en el primer aviso. */
+  const voluntaria = !!raiz.querySelector('[data-voluntaria]');
   raiz.querySelectorAll('h3').forEach(h => {
     const texto = h.textContent.trim();
     const m = texto.match(_TAREA);
@@ -338,7 +341,7 @@ function marcarTareas(raiz) {
        todo lo que el alumno tiene que hacer, salvo lo que va detrás de
        un «⭐ Sube nota» (voluntario). Va fuera del h3 para no entrar en
        el índice «En esta página». */
-    if (!_enSubeNota(h) && !(h.previousElementSibling && h.previousElementSibling.classList.contains('etq-obligatorio'))) {
+    if (!voluntaria && !_enSubeNota(h) && !(h.previousElementSibling && h.previousElementSibling.classList.contains('etq-obligatorio'))) {
       const etq = document.createElement('p');
       etq.className = 'etq-obligatorio';
       etq.textContent = 'Obligatorio';

@@ -1,0 +1,234 @@
+<div class="nota" id="sesion-voluntaria" data-voluntaria>
+<p><strong>⭐ Sesión extra: voluntaria y sin nota</strong></p>
+<p>Algunos juegos te sorprenden: de repente sale el escritorio, se abre una ventana o el juego se cierra solo. Hoy vas a hacer que tu ordenador haga cosas así. No hay preguntas ni cuaderno. Todo se deshace solo o con una orden.</p>
+</div>
+
+<h2>Cómo lo hace un juego</h2>
+<p class="foco">El juego no toca la pantalla: se lo <strong>pide a Windows</strong>.</p>
+
+<p>Un juego es un programa como cualquier otro. Cuando quiere esconder las ventanas, mover el ratón o apagar, se lo pide a <strong>Windows</strong>. Y Windows obedece a cualquier programa que se lo pida bien.</p>
+
+<div class="diapos" aria-label="Cómo un juego toma el control del ordenador">
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="un juego a pantalla completa"><rect x="20" y="10" width="320" height="160" rx="6" class="d-caja-act"/><text x="180" y="86" text-anchor="middle" class="d-c d-grande">BloqueCraft</text><text x="180" y="112" text-anchor="middle" class="d-d d-peq">pantalla completa</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">estás jugando</text></svg>
+<p class="diapo__texto">1. Estás jugando. El juego ocupa <strong>toda la pantalla</strong>.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="el juego le pide algo a Windows"><rect x="20" y="50" width="110" height="70" rx="6" class="d-caja-act"/><text x="75" y="90" text-anchor="middle" class="d-c">juego</text><path d="M 138 85 L 222 85 M 212 77 L 222 85 L 212 93" class="d-linea-c"/><text x="180" y="72" text-anchor="middle" class="d-d d-peq">«esconde todo»</text><rect x="230" y="50" width="110" height="70" rx="6" class="d-caja"/><text x="285" y="90" text-anchor="middle" class="d-c">Windows</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">el juego pide</text></svg>
+<p class="diapo__texto">2. El juego le pide a <strong>Windows</strong>: «esconde todas las ventanas».</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="sale el escritorio"><rect x="20" y="10" width="320" height="160" rx="6" class="d-caja"/><rect x="32" y="22" width="26" height="22" rx="3" class="d-caja"/><rect x="32" y="54" width="26" height="22" rx="3" class="d-caja"/><rect x="20" y="146" width="320" height="24" class="d-caja"/><rect x="150" y="150" width="16" height="16" rx="3" class="d-caja-act"/><text x="180" y="96" text-anchor="middle" class="d-c">escritorio</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">Windows obedece</text></svg>
+<p class="diapo__texto">3. Windows obedece y sale el <strong>escritorio</strong>. Parece que el juego se ha cerrado, pero sigue abierto abajo, en la barra de tareas.</p>
+</div>
+<div class="diapo">
+<svg viewBox="0 0 360 200" role="img" aria-label="tu archivo pide lo mismo"><rect x="20" y="60" width="100" height="56" rx="6" class="d-caja-act"/><text x="70" y="93" text-anchor="middle" class="d-c">tu .bat</text><path d="M 126 88 L 166 88 M 157 80 L 166 88 L 157 96" class="d-linea-c"/><rect x="172" y="60" width="80" height="56" rx="6" class="d-caja"/><text x="212" y="93" text-anchor="middle" class="d-c d-peq">Windows</text><path d="M 256 88 L 270 28 M 256 88 L 270 70 M 256 88 L 270 108 M 256 88 L 270 150" class="d-linea-d"/><text x="276" y="32" class="d-c d-peq">escritorio</text><text x="276" y="74" class="d-c d-peq">ratón</text><text x="276" y="112" class="d-c d-peq">voz</text><text x="276" y="154" class="d-c d-peq">apagar</text><text x="180" y="194" text-anchor="middle" class="d-c d-peq">tú pides lo mismo</text></svg>
+<p class="diapo__texto">4. Un <strong>archivo .bat</strong> o <strong>PowerShell</strong> le pide a Windows lo mismo. Es lo que vas a hacer hoy.</p>
+</div>
+</div>
+
+<table>
+<tr><th>Herramienta</th><th>Qué es</th></tr>
+<tr><td><strong>Archivo .bat</strong></td><td>Un archivo de texto con órdenes de la terminal. Con doble clic, Windows las hace una detrás de otra</td></tr>
+<tr><td><strong>PowerShell</strong></td><td>Una terminal de Windows más potente que la de siempre. Mueve el ratón, habla y escribe sola</td></tr>
+</table>
+
+<div class="nota">
+<p><strong>⚠️ Antes de empezar</strong></p>
+<ul>
+<li><strong>Solo en tu ordenador.</strong> Hacérselo a otro sin que lo sepa no es una broma: le puedes hacer perder su trabajo.</li>
+<li>Guarda lo que tengas abierto.</li>
+<li>Si algo se descontrola: en PowerShell, <kbd>Ctrl</kbd> + <kbd>C</kbd> lo para. Para no apagarte, la orden <code translate="no">shutdown /a</code>.</li>
+</ul>
+</div>
+
+<h2>Tu primer archivo .bat</h2>
+<p class="foco">Un <strong>archivo .bat</strong> hace sus órdenes con un doble&nbsp;clic.</p>
+
+<p>Se escribe en el Bloc de notas. Lo único especial es el nombre: tiene que acabar en <strong>.bat</strong> y no en .txt.</p>
+
+<table>
+<tr><th>Orden</th><th>Qué hace</th></tr>
+<tr><td><code translate="no">@echo off</code></td><td>No enseña las órdenes, solo lo que hacen. Va siempre la primera</td></tr>
+<tr><td><code translate="no">echo Hola</code></td><td>Escribe «Hola» en la ventana negra</td></tr>
+<tr><td><code translate="no">timeout /t 3</code></td><td>Espera 3 segundos</td></tr>
+<tr><td><code translate="no">explorer shell:::{3080F90D-…}</code></td><td>Esconde todas las ventanas y enseña el escritorio (como <kbd>Windows</kbd> + <kbd>D</kbd>)</td></tr>
+<tr><td><code translate="no">start notepad</code></td><td>Abre el Bloc de notas</td></tr>
+</table>
+
+<h3>Actividad 1 — El archivo que enseña el escritorio</h3>
+<p>En tu ordenador de verdad. Si no te deja, tienes un plan B en una simulación después de la Actividad 2.</p>
+<div class="instr-ojo"><p class="instr-ojo__titulo">💡 Ten en cuenta</p><ul>
+<li>Copia el código tal cual, también las llaves <code translate="no">{ }</code>. Puedes seleccionarlo aquí y pegarlo con <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+</ul></div>
+<ol class="instr" start="1">
+<li data-tipo="toca"><p class="instr__que">Abre el Bloc de notas</p><p>Inicio → escribe «bloc» → Bloc de notas.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Escribe o pega este código</p></li>
+</ol>
+<pre><code>@echo off
+echo Hola. Ahora mando yo.
+timeout /t 3
+explorer shell:::{3080F90D-D7AD-11D9-BD98-0000947B0257}
+echo Te estoy vigilando &gt; "%TEMP%\aviso.txt"
+start notepad "%TEMP%\aviso.txt"</code></pre>
+<ol class="instr" start="3">
+<li data-tipo="toca"><p class="instr__que">Archivo → Guardar como</p><p>Elige el <strong>Escritorio</strong>. En «Tipo», elige <strong>Todos los archivos</strong>. Nombre: <code translate="no">control.bat</code>.</p></li>
+<li data-tipo="toca"><p class="instr__que">Haz doble clic en control.bat, en el escritorio</p></li>
+<li data-tipo="mira"><p class="instr__que">Mira qué pasa</p><p>Sale una ventana negra, cuenta 3 segundos, se esconde todo y se abre un Bloc de notas.</p></li>
+</ol>
+<p><strong>Cómo sabes que está bien:</strong> el icono de control.bat es una ventanita con engranajes, no una hoja de texto. Al abrirlo, las ventanas desaparecen y sale un Bloc de notas que dice «Te estoy vigilando».</p>
+<details><summary>Pista 1: al hacer doble clic se abre el Bloc de notas con el código</summary>
+<p>Se ha guardado como <code translate="no">control.bat.txt</code>. Vuelve a guardarlo y mira que en «Tipo» pone <strong>Todos los archivos</strong>.</p>
+</details>
+<details><summary>Pista 2: sigo sin ver si acaba en .txt</summary>
+<p>En el Explorador: <strong>Vista</strong> → <strong>Mostrar</strong> → <strong>Extensiones de nombre de archivo</strong> (en Windows 10, Vista → Extensiones de nombre de archivo). Ahora ves el final del nombre. Si pone .txt, cámbiale el nombre y bórralo.</p>
+</details>
+<details><summary>Pista 3: quiero cambiar el código</summary>
+<p>Clic derecho en control.bat → <strong>Editar</strong> (en Windows 11, primero «Mostrar más opciones»). Cambia, guarda con <kbd>Ctrl</kbd> + <kbd>S</kbd> y vuelve a hacer doble clic.</p>
+</details>
+
+<h2>Apagar solo y cancelarlo</h2>
+<p class="foco">Con <strong>shutdown</strong> el PC se apaga solo, y con <code translate="no">/a</code> se&nbsp;cancela.</p>
+
+<table>
+<tr><th>Orden</th><th>Qué hace</th></tr>
+<tr><td><code translate="no">shutdown /s /t 120</code></td><td>Apaga el ordenador dentro de 120 segundos (2 minutos)</td></tr>
+<tr><td><code translate="no">/c "mensaje"</code></td><td>El mensaje que enseña Windows en el aviso</td></tr>
+<tr><td><code translate="no">shutdown /a</code></td><td>Cancela el apagado (a de «abortar»)</td></tr>
+</table>
+
+<h3>Actividad 2 — Amenaza con apagarse (y sálvalo)</h3>
+<p>Vas a hacer dos archivos: uno que programa el apagado y otro que lo cancela.</p>
+<div class="nota">⚠️ Guarda todo antes. Si no llegas a tiempo, el ordenador se apaga: no se rompe nada, solo hay que volver a encenderlo.</div>
+
+<ol class="instr" start="6">
+<li data-tipo="teclea"><p class="instr__que">Crea salvar.bat en el escritorio, primero</p><p>Así lo tienes a mano antes de que empiece la cuenta atrás.</p></li>
+</ol>
+<pre><code>@echo off
+shutdown /a
+echo Salvado. Ya no me apago.
+pause</code></pre>
+<ol class="instr" start="7">
+<li data-tipo="teclea"><p class="instr__que">Crea apagar.bat en el escritorio</p></li>
+</ol>
+<pre><code>@echo off
+shutdown /s /t 120 /c "Me apago en 2 minutos. Corre!"</code></pre>
+<ol class="instr" start="8">
+<li data-tipo="toca"><p class="instr__que">Doble clic en apagar.bat</p><p>Windows enseña un aviso con tu mensaje.</p></li>
+<li data-tipo="toca"><p class="instr__que">Doble clic en salvar.bat, antes de 2 minutos</p></li>
+</ol>
+<p><strong>Cómo sabes que está bien:</strong> después de apagar.bat sale el aviso «Me apago en 2 minutos». Después de salvar.bat, la ventana negra dice «Salvado. Ya no me apago» y pasados los 2 minutos el ordenador sigue encendido.</p>
+<details><summary>Pista: no encuentro salvar.bat y el tiempo corre</summary>
+<p>Pulsa <kbd>Windows</kbd> + <kbd>R</kbd>, escribe <code translate="no">shutdown /a</code> y pulsa <kbd>Intro</kbd>.</p>
+</details>
+
+<h3>Plan B — Si tu ordenador no te deja</h3>
+<p>Si en el aula no puedes guardar un .bat, no se abre o no deja apagar, haz las actividades 1 y 2 en este Windows de mentira. Funciona igual: Bloc de notas, Guardar como y doble clic en el escritorio. También vale para la Actividad 6.</p>
+<ol class="instr" start="10">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Crea control.bat en el escritorio</p><p>Inicio → Bloc de notas. Pega el código de la Actividad 1. Archivo → Guardar como, con «Todos los archivos».</p></li>
+<li data-tipo="toca"><p class="instr__que">Ábrelo con doble clic y mira qué pasa</p></li>
+<li data-tipo="teclea"><p class="instr__que">Crea salvar.bat y apagar.bat, y programa el apagado con apagar.bat</p></li>
+<li data-tipo="toca"><p class="instr__que">Cancela el apagado con salvar.bat antes de que se apague</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="w-control-bat" aria-label="El .bat que toma el control"></div>
+<p><strong>Cómo sabes que está bien:</strong> se marcan los cuatro puntos del pósit.</p>
+
+<h2>PowerShell: el ordenador habla y se mueve solo</h2>
+<p class="foco">En <strong>PowerShell</strong>, pocas líneas hacen hablar al PC o mueven el&nbsp;ratón.</p>
+
+<p>Aquí no hace falta guardar ningún archivo: se pega el código en la ventana y se pulsa <kbd>Intro</kbd>.</p>
+
+<table>
+<tr><th>Quieres…</th><th>Haces…</th></tr>
+<tr><td>Abrir PowerShell</td><td>Inicio → escribe «powershell» → <strong>Windows PowerShell</strong> (no hace falta como administrador)</td></tr>
+<tr><td>Pegar el código</td><td><kbd>Ctrl</kbd> + <kbd>V</kbd> o clic derecho dentro de la ventana</td></tr>
+<tr><td>Pararlo</td><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td></tr>
+</table>
+
+<h3>Actividad 3 — El ordenador habla</h3>
+<p>Ponte los cascos o baja el volumen. Si PowerShell no se abre, tienes un plan B después de la Actividad 5.</p>
+<ol class="instr" start="15">
+<li data-tipo="toca"><p class="instr__que">Abre Windows PowerShell</p></li>
+<li data-tipo="teclea"><p class="instr__que">Pega este código y pulsa Intro</p></li>
+</ol>
+<pre><code>Add-Type -AssemblyName System.Speech
+$voz = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voz.Speak("Hola. Te estoy vigilando.")</code></pre>
+<ol class="instr" start="17">
+<li data-tipo="teclea"><p class="instr__que">Cambia la frase</p><p>Pega solo la última línea con otra frase entre las comillas.</p></li>
+</ol>
+<p><strong>Cómo sabes que está bien:</strong> se oye tu frase. Si suena con acento inglés, es que ese Windows tiene la voz en inglés: funciona igual.</p>
+
+<h3>Actividad 4 — El ratón se vuelve loco</h3>
+<ol class="instr" start="18">
+<li data-tipo="teclea"><p class="instr__que">Pega este código en PowerShell y pulsa Intro</p><p>No toques el ratón: dura unos 6 segundos.</p></li>
+</ol>
+<pre><code>Add-Type -AssemblyName System.Windows.Forms
+1..20 | ForEach-Object {
+  $x = Get-Random -Maximum 1200
+  $y = Get-Random -Maximum 700
+  [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point($x, $y)
+  Start-Sleep -Milliseconds 300
+}</code></pre>
+<p><strong>Cómo sabes que está bien:</strong> el puntero salta 20 veces por la pantalla y después vuelve a ser tuyo.</p>
+<details><summary>Pista: quiero que salte más veces o más rápido</summary>
+<p>El <code translate="no">20</code> es cuántas veces salta. El <code translate="no">300</code> es cuánto espera entre salto y salto, en milésimas de segundo. Cambia uno de los dos y vuelve a pegarlo.</p>
+</details>
+
+<h3>Actividad 5 — El ordenador escribe solo</h3>
+<p>Abre el Bloc de notas, escribe una frase como si alguien tocara el teclado y lo cierra.</p>
+<ol class="instr" start="19">
+<li data-tipo="teclea"><p class="instr__que">Pega este código en PowerShell y pulsa Intro</p><p>No toques nada hasta que se cierre el Bloc de notas.</p></li>
+</ol>
+<pre><code>$teclado = New-Object -ComObject WScript.Shell
+Start-Process notepad
+Start-Sleep -Seconds 2
+$teclado.SendKeys("No toques nada. Escribo yo.")
+Start-Sleep -Seconds 3
+Stop-Process -Name notepad</code></pre>
+<p><strong>Cómo sabes que está bien:</strong> se abre el Bloc de notas, aparece la frase sola y a los 3 segundos se cierra.</p>
+<details><summary>Pista: la frase sale en otra ventana</summary>
+<p>No has esperado a que se abra el Bloc de notas: la frase va a la ventana que está delante. Cambia el <code translate="no">2</code> de la tercera línea por un <code translate="no">4</code> y no toques nada.</p>
+</details>
+
+<h3>Plan B — PowerShell en la simulación</h3>
+<p>Si en el aula no se abre PowerShell, haz las actividades 3, 4 y 5 aquí. Abre Windows PowerShell desde la barra de tareas y pega el código como en tu ordenador.</p>
+<ol class="instr" start="20">
+<li data-tipo="mira"><p class="instr__que">Mira tu misión</p><p>Está en el pósit amarillo. Cada punto se marca solo cuando lo haces bien.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Abre Windows PowerShell y haz que el ordenador hable</p><p>Pega el código de la Actividad 3 y pulsa Intro.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Cámbiale la frase</p></li>
+<li data-tipo="teclea"><p class="instr__que">Haz que el puntero del ratón salte solo</p><p>Pega el código de la Actividad 4.</p></li>
+<li data-tipo="teclea"><p class="instr__que">Haz que se abra el Bloc de notas, escriba solo y se cierre</p><p>Pega el código de la Actividad 5.</p></li>
+</ol>
+<div class="lab" data-lab="simulacion" data-sim="w-control-ps" aria-label="PowerShell toma el control"></div>
+<p><strong>Cómo sabes que está bien:</strong> se marcan los cuatro puntos del pósit. La voz suena si tu navegador tiene voz en castellano; si no, sale escrita en un aviso.</p>
+
+<h2>Tu susto completo</h2>
+<p class="foco">Un <strong>.bat</strong> también puede llamar a PowerShell para que&nbsp;hable.</p>
+<p>Esta línea, metida en un .bat, hace hablar al ordenador:</p>
+<pre><code>powershell -c "Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).Speak('Te estoy vigilando')"</code></pre>
+
+<h3>Actividad 6 — Tu propio susto</h3>
+<p>Haz un archivo <code translate="no">susto.bat</code> en el escritorio. Elige tú el orden y los mensajes.</p>
+<ul class="checklist">
+<li>Escribe un mensaje en la ventana negra.</li>
+<li>Espera unos segundos.</li>
+<li>Esconde todas las ventanas.</li>
+<li>Habla.</li>
+<li>Abre el Bloc de notas con un mensaje tuyo.</li>
+</ul>
+<p><strong>Cómo sabes que está bien:</strong> con un solo doble clic pasan las cinco cosas, una detrás de otra.</p>
+<details><summary>Pista 1: por dónde empiezo</summary>
+<p>Abre control.bat con «Editar» y guárdalo como susto.bat. Ya tienes casi todo: solo falta la línea que habla.</p>
+</details>
+<details><summary>Pista 2: no habla</summary>
+<p>Mira las comillas: la línea entera va entre comillas dobles <code translate="no">" "</code> y la frase, entre comillas simples <code translate="no">' '</code>. Prueba la línea sola, sin nada más en el .bat.</p>
+</details>
+
+<h2>Antes de irte</h2>
+<ul class="checklist">
+<li>Si has lanzado apagar.bat, comprueba que lo has cancelado.</li>
+<li>Borra del escritorio control.bat, apagar.bat, salvar.bat y susto.bat.</li>
+<li>Cierra PowerShell.</li>
+</ul>

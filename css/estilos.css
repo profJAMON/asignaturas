@@ -395,6 +395,9 @@
   --term-fondo: #0c0c0c;
   --term-texto: #cccccc;
   --term-prompt: #f2f2f2;
+  --term-ps-fondo: #012456;
+  --term-ps-texto: #eeedf0;
+  --term-ps-error: #ff9a9a;
   /* Linux Mint (Xfce) de mentira (16/11/2026, js/mint.js): colores de
      Mint-Y en claro, iguales en los dos temas, como los de Windows 11. */
   --mint-fondo-1: #18231b;
@@ -837,6 +840,9 @@
   --term-fondo: #0c0c0c;
   --term-texto: #cccccc;
   --term-prompt: #f2f2f2;
+  --term-ps-fondo: #012456;
+  --term-ps-texto: #eeedf0;
+  --term-ps-error: #ff9a9a;
   /* Linux Mint (Xfce) de mentira (16/11/2026, js/mint.js): colores de
      Mint-Y en claro, iguales en los dos temas, como los de Windows 11. */
   --mint-fondo-1: #18231b;
@@ -9687,3 +9693,23 @@ button.isim__trozo { cursor: pointer; }
 .leccion .pasos-sim__donde[aria-pressed="true"] { background: var(--accent-lima); color: var(--boton-texto); }
 .leccion .pasos-sim__donde:focus-visible { outline: 3px solid var(--accent-lima); outline-offset: 2px; }
 @media print { .leccion .flecha-sim, .leccion .pasos-sim__donde { display: none; } }
+
+/* ============================================================
+   Sesión extra «Toma el control del PC» (Operaciones U6,
+   21/12/2026): js/sim-control.js. PowerShell azul, puntero de
+   mentira, Guardar como del Bloc de notas y pantalla apagada.
+   Mismos colores en los dos temas (--term-*, --w11-*).
+   ============================================================ */
+.w11-term--ps { background: var(--term-ps-fondo); color: var(--term-ps-texto); }
+.w11-term--ps .w11-term__prompt, .w11-term--ps .w11-term__in { color: var(--term-ps-texto); caret-color: var(--term-ps-texto); }
+.w11-term__err { color: var(--term-ps-error); }
+.w11-bloc__mb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.w11-bloc__mb:hover, .w11-bloc__mb:focus-visible { text-decoration: underline; }
+.w11-guardar__fila { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 8px; }
+.w11-puntero { position: absolute; z-index: 60; width: 16px; height: 24px; pointer-events: none; transition: left .12s, top .12s; }
+.w11-puntero svg { width: 100%; height: 100%; fill: var(--w11-blanco); stroke: var(--w11-negro); stroke-width: 1.2; stroke-linejoin: round; }
+.w11-apagado { position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--term-fondo); color: var(--term-texto); }
+.leccion .w11 .w11-apagado__t, .leccion .w11 .w11-apagado__n { margin: 0; color: var(--term-texto); font-size: 14px; }
+.w11-apagado__b { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--term-texto); background: none; color: var(--term-texto); font-size: 26px; cursor: pointer; }
+.w11-apagado__b:focus-visible { outline: 3px solid var(--w11-acento); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .w11-puntero { transition: none; } }
