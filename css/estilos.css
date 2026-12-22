@@ -10455,3 +10455,9 @@ a.panel-chip:hover { text-decoration: underline; }
 .w11-apagado__b { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--term-texto); background: none; color: var(--term-texto); font-size: 26px; cursor: pointer; }
 .w11-apagado__b:focus-visible { outline: 3px solid var(--w11-acento); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .w11-puntero { transition: none; } }
+
+/* Campus: segunda oportunidad (22/12/2026) */
+.leccion .campus-resp--segunda .campus-resp__label { color: var(--hoja-rojo); font-weight: 700; }
+.leccion .papel .campus-resp .campus-resp__antes { font-family: var(--font-mono); font-size: 0.82rem; color: var(--hoja-dim); margin: 0; }
+.panel-nota__segunda { font-size: 0.85rem; font-weight: 700; color: var(--accent-warm); }
+.campus-segunda > .campus-r__texto { border-left: 4px solid var(--accent-warm); padding-left: 0.7rem; }

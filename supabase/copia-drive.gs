@@ -12,7 +12,7 @@
 
 const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos', 'avisos_para', 'notas', 'comentarios', 'cuaderno_ajustes', 'examenes', 'examen_notas', 'unidad_alumno', 'correccion_ia', 'sim_checks', 'ajustes', 'errores_unidad', 'profesor_visitas', 'ia_ejecuciones',
   'ritmo', 'quiz_preguntas', 'quiz_partidas', 'quiz_jugadores', 'quiz_respuestas',
-  'control_partidas', 'control_hojas', 'control_respuestas', 'web_parejas', 'web_entregas'];
+  'control_partidas', 'control_hojas', 'control_respuestas', 'web_parejas', 'web_entregas', 'segunda'];
 const COPIAS_A_CONSERVAR = 12; // unas 12 semanas
 const POR_PAGINA = 1000;
 

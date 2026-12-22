@@ -167,8 +167,10 @@
       if (s.id === sesionId) a.setAttribute('aria-current', 'true');
       const t = el('span', 'mac-item__t', s.id);
       const pend = s.entregas - s.enviadas;
-      a.append(el('span', 'mac-punto'), t, el('span', 'mac-item__n', pend > 0 ? String(pend) : ''));
-      if (pend > 0) a.title = pend + ' entregas sin nota enviada';
+      const n2 = s.segundas.size;
+      a.append(el('span', 'mac-punto'), t, el('span', 'mac-item__n', (pend > 0 ? String(pend) : '') + (n2 ? ' 🔁' + n2 : '')));
+      const tit2 = [pend > 0 ? pend + ' entregas sin nota enviada' : '', n2 ? n2 + ' segundas oportunidades por revisar' : ''].filter(Boolean).join(' · ');
+      if (tit2) a.title = tit2;
       infoSesion(s.asig, s.id).then(info => { if (info) t.textContent = info.titulo; });
       caja.append(a);
     });
@@ -187,9 +189,11 @@
 
     /* Las que solo tienen pasos de simulación también salen (06/12/2026). */
     const sc = await sb.from('sim_checks').select('sesion_id, asignatura_id, correo, actualizada');
+    /* Segundas oportunidades entregadas y sin decidir (21-segunda.sql). */
+    const sg = await sb.from('segunda').select('sesion_id, correo, entregada, aplicada');
     const sesiones = {};
     r.data.concat(sc.error ? [] : sc.data).forEach(x => {
-      const s = sesiones[x.sesion_id] || (sesiones[x.sesion_id] = { id: x.sesion_id, asig: x.asignatura_id, alumnos: new Set(), ultima: x.actualizada, entregas: 0, ia: 0, enviadas: 0 });
+      const s = sesiones[x.sesion_id] || (sesiones[x.sesion_id] = { id: x.sesion_id, asig: x.asignatura_id, alumnos: new Set(), ultima: x.actualizada, entregas: 0, ia: 0, enviadas: 0, segundas: new Set() });
       s.alumnos.add(x.correo);
       if (x.actualizada > s.ultima) s.ultima = x.actualizada;
     });
@@ -200,6 +204,8 @@
       if (x.nota_ia !== null && x.nota_ia !== undefined) s.ia += 1;
       if (x.enviada) s.enviadas += 1;
     });
+
+    (sg.error ? [] : sg.data).forEach(x => { if (x.entregada && !x.aplicada && sesiones[x.sesion_id]) sesiones[x.sesion_id].segundas.add(x.correo); });
 
     return Object.values(sesiones).sort((a, b) => (a.ultima < b.ultima ? 1 : -1));
   }
@@ -233,6 +239,7 @@
       const chips = el('span', 'campus-sesion__chips');
       if (s.entregas) chips.append(s.ia ? chip(`🤖 ${s.ia} ${s.ia === 1 ? 'corregida' : 'corregidas'}`, 'ia') : chip('🤖 sin corregir', 'tenue', 'La IA corrige cada noche a las 23:00'));
       if (s.enviadas) chips.append(chip(`✓ ${s.enviadas} ${s.enviadas === 1 ? 'enviada' : 'enviadas'}`, 'ok'));
+      if (s.segundas.size) chips.append(chip(`🔁 ${s.segundas.size} por revisar`, 'aviso', 'Segundas oportunidades entregadas'));
       der.append(chips, el('span', 'campus-sesion__fecha', fecha(s.ultima)));
 
       a.append(izq, der, el('span', 'campus-fila__flecha', '›'));
@@ -329,6 +336,10 @@
       } catch (err) { /* sin saberlo, sin aviso */ }
     }
     const interruptores = [];
+    /* Segundas oportunidades (supabase/21-segunda.sql). Sin la tabla, nada. */
+    const segundas = {};
+    const sg = await sb.from('segunda').select('correo, pregunta, texto, intentos_pegar, cambios_pestana, segundos, entregada, puntos, comentario, parece_ia, motivo_ia, corregida, aplicada, aceptada').eq('sesion_id', id);
+    if (!sg.error) sg.data.forEach(x => { if (x.entregada) (segundas[x.correo] || (segundas[x.correo] = {}))[x.pregunta] = x; });
 
     /* ---------- Propuesta de la IA (supabase/correccion-ia.gs) ----------
        nota de la IA = suma de (valor de la pregunta × puntos / 10), máx. 10.
@@ -422,6 +433,88 @@
         guardarNota(a.correo, { nota: v }, estado);
       });
       return nota;
+    }
+
+    /* ---------- Segunda oportunidad ----------
+       En cada pregunta rehecha, lo que escribió y lo que propone la IA
+       (como mucho 5, y nunca menos que antes). Abajo, en el pie, se
+       acepta o se descarta entera. */
+    const TOPE2 = 5;
+    const porDecidir = correo => Object.values(segundas[correo] || {}).filter(x => !x.aplicada);
+    const lista2 = correo => porDecidir(correo).filter(x => x.corregida);
+    function nuevaConSegunda(correo) {
+      const antes = propuesta[correo] || {};
+      const despues = {};
+      Object.keys(antes).forEach(k => {
+        const s2 = (segundas[correo] || {})[k];
+        despues[k] = s2 && hay(s2.puntos) ? Object.assign({}, antes[k], { puntos: Math.max(Number(antes[k].puntos), Math.min(TOPE2, Number(s2.puntos))) }) : antes[k];
+      });
+      const iaAntes = notaIaDe(correo);
+      propuesta[correo] = despues;
+      const iaDespues = notaIaDe(correo);
+      propuesta[correo] = antes;
+      const y = notas[correo] || {};
+      /* Se suma lo que gana: así se respetan tus puntos y tus cambios. */
+      const sube = Math.max(0, (iaDespues || 0) - (iaAntes || 0));
+      return { filas: despues, notaIa: iaDespues, nota: Math.min(10, dosDec((Number(y.nota) || 0) + sube)) };
+    }
+    async function decidirSegunda(correo, aceptar) {
+      const n = aceptar ? nuevaConSegunda(correo) : null;
+      const { error } = await sb.rpc('segunda_aceptar', { p_correo: correo, p_sesion: id, p_aceptar: aceptar, p_nota_ia: n ? n.notaIa : null, p_nota: n ? n.nota : null });
+      if (error) { console.warn('[campus]', error); return false; }
+      if (n) {
+        propuesta[correo] = n.filas;
+        notas[correo] = Object.assign(notas[correo] || {}, { nota_ia: n.notaIa, nota: n.nota });
+      }
+      porDecidir(correo).forEach(x => { x.aplicada = new Date().toISOString(); x.aceptada = aceptar; });
+      refrescar(correo);
+      return true;
+    }
+    function bloqueSegunda(a, x) {
+      const caja = el('div', 'campus-ia campus-segunda');
+      caja.append(el('p', 'campus-ia__puntos', '🔁 Segunda oportunidad'));
+      const vacia = !String(x.texto || '').trim();
+      caja.append(el('p', 'campus-r__texto' + (vacia ? ' campus-r__texto--vacia' : ''), vacia ? '(no la rehízo)' : x.texto));
+      if (!vacia) caja.append(el('p', 'campus-r__ind', `pegar: ${x.intentos_pegar} · otra pestaña: ${x.cambios_pestana} · ${x.texto.length} caracteres en ${x.segundos} s`));
+      if (!vacia && !x.corregida) caja.append(el('p', 'campus-r__ind', 'La IA la corrige esta noche.'));
+      if (hay(x.puntos)) caja.append(el('p', 'campus-ia__puntos', `🤖 IA: ${coma(x.puntos)} / 10${Number(x.puntos) > TOPE2 ? ' → cuenta como 5' : ''}`));
+      if (x.comentario) caja.append(el('p', 'campus-ia__coment', `💬 ${x.comentario}`));
+      if (x.parece_ia) {
+        const sosp = el('div', 'campus-ia__sospecha');
+        sosp.append(el('p', null, `⚠ Parece IA: ${x.motivo_ia || 'sin motivo'}`));
+        caja.append(sosp);
+      }
+      return caja;
+    }
+    function pieSegunda(a) {
+      const todas = Object.values(segundas[a.correo] || {});
+      if (!todas.length) return null;
+      const caja = el('div', 'campus-notas campus-segunda');
+      caja.append(el('h3', 'campus-notas__titulo', '🔁 Segunda oportunidad'));
+      const texto = el('p', 'campus-ia__pie');
+      caja.append(texto);
+      if (todas.every(x => x.aplicada)) { texto.textContent = todas.some(x => x.aceptada) ? 'Aceptada: ya está en la nota.' : 'Descartada: la nota no ha cambiado.'; return caja; }
+      if (!porDecidir(a.correo).every(x => x.corregida)) { texto.textContent = 'Entregada. La IA la corrige cada noche a las 23:00.'; return caja; }
+      const n = nuevaConSegunda(a.correo);
+      const antes = Number((notas[a.correo] || {}).nota) || 0;
+      texto.textContent = n.nota > antes ? `La nota pasa de ${coma(antes)} a ${coma(n.nota)}.` : `La nota se queda en ${coma(antes)}.`;
+      const fila = el('div', 'campus-notas__fila');
+      const si = el('button', 'boton', 'Aceptar');
+      const no = el('button', 'campus-form__secundario', 'Descartar');
+      const estado = el('span', 'campus-alumno__estado');
+      estado.setAttribute('role', 'status');
+      [[si, true], [no, false]].forEach(([b, v]) => {
+        b.type = 'button';
+        b.addEventListener('click', async () => {
+          si.disabled = no.disabled = true;
+          if (await decidirSegunda(a.correo, v)) { abrirCajon(a); pintarSegundas(); return; }
+          si.disabled = no.disabled = false;
+          estado.textContent = 'No se ha podido guardar. Recarga la página.'; estado.dataset.tipo = 'error';
+        });
+      });
+      fila.append(si, no, estado);
+      caja.append(fila);
+      return caja;
     }
 
     function pieNota(a, entregada) {
@@ -586,6 +679,8 @@
         });
         bloque.append(com);
       }
+      const s2 = (segundas[a.correo] || {})[f.pregunta];
+      if (s2) bloque.append(bloqueSegunda(a, s2));
       return bloque;
     }
 
@@ -645,6 +740,8 @@
       }
       if (!a.filas.length) cajonCuerpo.append(el('p', 'campus-cajon__vacio', 'No ha respondido nada en la web (quizá lo hizo en papel). Puedes ponerle la nota igual.'));
       a.filas.slice().sort((x, y) => ordenPregunta(x.pregunta, y.pregunta)).forEach(f => cajonCuerpo.append(bloqueRespuesta(a, f)));
+      const p2 = corregir ? pieSegunda(a) : null;
+      if (p2) cajonCuerpo.append(p2);
       if (corregir) cajonCuerpo.append(pieNota(a, !!entregada));
       cajonCuerpo.scrollTop = 0;
       const nuevo = cajon.hidden;
@@ -727,6 +824,8 @@
         const pest = a.filas.reduce((s, f) => s + (f.cambios_pestana || 0), 0);
         if (pest) tdAlertas.append(chip(`↗ pestaña ${pest}`, 'aviso', 'Veces que se fue a otra pestaña'));
 
+        if (lista2(a.correo).length) tdAlertas.append(chip('🔁 por revisar', 'aviso', 'Segunda oportunidad sin aceptar'));
+
         if (nota && document.activeElement !== nota) nota.value = hay(x.nota) ? coma(x.nota) : '';
         if (enviar) pintarInterruptor(enviar, !!x.enviada, true);
         tr.dataset.enviada = x.enviada ? 'si' : '';
@@ -795,6 +894,32 @@
       const conIa = todos.filter(a => hay((notas[a.correo] || {}).nota_ia)).length;
       if (ent && !conIa) contenido.append(el('p', 'campus-ia__aviso campus-ia__aviso--tenue', '🤖 La IA todavía no ha corregido esta sesión. Corrige cada noche a las 23:00; mañana verás aquí su nota propuesta.'));
       else if (conIa) contenido.append(el('p', 'campus-ia__aviso', `🤖 La IA ha propuesto nota a ${conIa} ${conIa === 1 ? 'alumno' : 'alumnos'}. Nadie ve nada hasta que envíes. Los «⚠ parece IA» no restan hasta que pulses «Aplicar» (en las respuestas del alumno).`));
+    }
+
+    /* Botón de arriba: aceptar de golpe las que no «parecen IA». */
+    let pintarSegundas = () => {};
+    if (corregir && Object.keys(segundas).length) {
+      const barra = el('div', 'campus-notas__barra');
+      const b = el('button', 'boton');
+      b.type = 'button';
+      const info3 = el('span', 'campus-alumno__estado');
+      info3.setAttribute('role', 'status');
+      const limpias = () => todos.filter(a => { const l = porDecidir(a.correo); return l.length && l.every(x => x.corregida && !x.parece_ia); });
+      pintarSegundas = () => {
+        const n = limpias().length;
+        b.textContent = n ? `🔁 Aceptar segundas oportunidades (${n})` : '🔁 No hay segundas oportunidades para aceptar de golpe';
+        b.disabled = !n;
+      };
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        let cuantas = 0;
+        for (const a of limpias()) if (await decidirSegunda(a.correo, true)) cuantas++;
+        info3.textContent = `Aceptadas ${cuantas}.`; info3.dataset.tipo = 'ok';
+        pintarSegundas();
+      });
+      barra.append(b, info3);
+      contenido.append(barra);
+      pintarSegundas();
     }
 
     let todasBtn = null;

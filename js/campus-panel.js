@@ -361,10 +361,12 @@
   async function pintarNotas() {
     const caja = $('notas');
     const sb = await campus.cliente();
-    const [n, c, r] = await Promise.all([
+    const [n, c, r, sg] = await Promise.all([
       sb.from('notas').select('asignatura_id, sesion_id, nota, comentario, enviada_en').eq('correo', yo.correo).eq('enviada', true).order('enviada_en', { ascending: false }),
       sb.from('comentarios').select('sesion_id, pregunta, texto').eq('correo', yo.correo),
-      sb.from('respuestas').select('sesion_id, pregunta, enunciado, texto').eq('correo', yo.correo)
+      sb.from('respuestas').select('sesion_id, pregunta, enunciado, texto').eq('correo', yo.correo),
+      /* Segunda oportunidad (21-segunda.sql). Sin ella, error y nada. */
+      sb.rpc('segunda_mias', {})
     ]);
     caja.textContent = '';
     if (n.error) { caja.appendChild(el('p', 'panel__vacio', 'Todavía no hay notas.')); return; }
@@ -397,6 +399,10 @@
       if (x.enviada_en && new Date(x.enviada_en).getTime() > semana) t.appendChild(el('span', 'panel-nota__nueva', 'Nueva'));
       txt.appendChild(t);
       txt.appendChild(el('span', 'panel-nota__meta', nombreCorto(x.asignatura_id)));
+      const seg = ((sg && sg.data) || []).filter(f => f.sesion_id === x.sesion_id);
+      const abierta = seg.length && !seg.some(f => f.entregada) && new Date(seg[0].hasta).getTime() > Date.now();
+      if (abierta) txt.appendChild(el('span', 'panel-nota__segunda', '🔁 Puedes rehacer ' + (seg.length === 1 ? 'una respuesta' : 'dos respuestas') + ' hasta el ' + new Date(seg[0].hasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })));
+      else if (seg.some(f => f.entregada && !f.aplicada)) txt.appendChild(el('span', 'panel-nota__meta', '🔁 Segunda oportunidad entregada, sin revisar'));
       if (x.comentario) txt.appendChild(el('span', 'panel-nota__coment', x.comentario));
       if (conControl) txt.appendChild(el('span', 'panel-nota__meta', 'Cuaderno ' + String(x.nota).replace('.', ',') + ' · control ' + String(controles[base]).replace('.', ',') + ' (70 % + 30 %)'));
       sum.appendChild(txt);
@@ -413,7 +419,7 @@
         if (cm) b.appendChild(el('p', 'panel-nota__coment', cm));
         cuerpo.appendChild(b);
       });
-      const ir = el('a', 'panel-nota__ir', 'Abrir la sesión →');
+      const ir = el('a', 'panel-nota__ir', abierta ? '🔁 Hacer la segunda oportunidad →' : 'Abrir la sesión →');
       ir.href = enlace(x.asignatura_id, base);
       cuerpo.appendChild(ir);
       det.appendChild(cuerpo);

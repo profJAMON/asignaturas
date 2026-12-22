@@ -71,6 +71,11 @@ function corregirEntregas() {
     throw e;
   }
   apuntarEjecucion_(inicio, r, '');
+  /* Segunda oportunidad (22/12/2026): las respuestas rehechas. */
+  if (!r.pendientes) {
+    try { corregirSegundas_({ escribir: true, limite: inicio + IA.TIEMPO_MAXIMO }); }
+    catch (e) { console.log('Segunda oportunidad: ' + e); }
+  }
   /* Web de pareja de Proyecto (correccion-web.gs, 19/12/2026): si ese
      archivo está en el proyecto, una petición por pareja entregada. */
   if (typeof corregirWebs_ === 'function') {
@@ -110,6 +115,87 @@ function apuntarEjecucion_(inicio, r, error) {
 /* A mano: solo los errores frecuentes (sin corregir nada). */
 function generarErroresFrecuentes() {
   return erroresFrecuentes_({ limite: Date.now() + IA.TIEMPO_MAXIMO });
+}
+
+/* ---------- Segunda oportunidad (supabase/21-segunda.sql) ----------
+   El alumno ha rehecho sus dos peores respuestas. Se corrigen con el
+   mismo criterio y se guardan en «segunda»; la nota no cambia hasta que
+   el profesor la acepta en «Respuestas» (allí se pone el tope de 5).
+   A mano: corregirSegundas. Las que no quepan, otra noche. */
+function corregirSegundas() {
+  return corregirSegundas_({ escribir: true, limite: Date.now() + IA.TIEMPO_MAXIMO });
+}
+function corregirSegundas_(op) {
+  const cfg = config_();
+  const simulado = !cfg.clave;
+  if (simulado && !cfg.simular) return 0;
+  const db = supabase_(cfg);
+  let filas;
+  try {
+    filas = db.leer('segunda', 'correo,asignatura_id,sesion_id,pregunta,texto,intentos_pegar,cambios_pestana,segundos', 'entregada=not.is.null&corregida=is.null');
+  } catch (e) { console.log('Sin tabla «segunda» (falta 21-segunda.sql): ' + e); return 0; }
+  if (!filas.length) return 0;
+
+  const nombrePorCorreo = {};
+  db.leer('lista_clase', 'correo,nombre').forEach(function (x) { nombrePorCorreo[x.correo] = x.nombre || ''; });
+  const porSesion = {};
+  filas.forEach(function (f) {
+    const g = porSesion[f.sesion_id] || (porSesion[f.sesion_id] = { asignatura: f.asignatura_id, alumnos: {} });
+    (g.alumnos[f.correo] || (g.alumnos[f.correo] = [])).push(f);
+  });
+
+  let hechas = 0, peticiones = 0;
+  const sesiones = Object.keys(porSesion);
+  for (let s = 0; s < sesiones.length; s++) {
+    const sesionId = sesiones[s], g = porSesion[sesionId];
+    const est = estructuraSesion_(cfg, g.asignatura, sesionId);
+    if (!est) { console.log('· ' + sesionId + ': no encuentro la sesión en la web; se queda pendiente.'); continue; }
+    const claves = {};
+    est.preguntas.forEach(function (p) { claves[p.clave] = true; });
+    const correos = Object.keys(g.alumnos);
+    for (let i = 0; i < correos.length; i += IA.ALUMNOS_POR_PETICION) {
+      if (op.limite && Date.now() > op.limite) return hechas;
+      const lote = correos.slice(i, i + IA.ALUMNOS_POR_PETICION).map(function (correo, k) {
+        const preguntas = g.alumnos[correo].filter(function (f) { return String(f.texto || '').trim() && claves[f.pregunta]; }).map(function (f) {
+          const texto = String(f.texto).trim();
+          return { clave: f.pregunta, texto: anonimizar_(texto, nombrePorCorreo[correo]).slice(0, 6000), caracteres: texto.length, segundos: f.segundos || 0, pegar: f.intentos_pegar || 0, pestana: f.cambios_pestana || 0 };
+        });
+        return { correo: correo, num: k + 1, preguntas: preguntas, vacias: [], simFilas: [] };
+      });
+      const conTexto = lote.filter(function (a) { return a.preguntas.length; });
+      let resultado = null, props = {};
+      if (conTexto.length) {
+        if (simulado) resultado = simular_(conTexto);
+        else {
+          if (peticiones) Utilities.sleep(IA.ESPERA_ENTRE_PETICIONES);
+          const r = pedirConCupo_(cfg, construirPrompt_(est, conTexto), op.limite ? op.limite + 60000 : 0);
+          peticiones++;
+          if (!r.ok) { console.log('Segunda oportunidad: ' + r.motivo + ' → lo que falta, otro día.'); return hechas; }
+          resultado = r.datos;
+        }
+        resultado.cuantos = conTexto.length;
+        resultado.orden = conTexto.map(function (a) { return a.num; });
+      }
+      const ahora = new Date().toISOString();
+      lote.forEach(function (a) {
+        if (a.preguntas.length) {
+          const prop = combinar_(a, resultado, est);
+          if (!prop) { console.log('· ' + sesionId + ': la respuesta de la IA no cuadra para una entrega; se queda pendiente.'); return; }
+          props = {};
+          prop.filas.forEach(function (f) { props[f.pregunta] = f; });
+        } else props = {};
+        if (!op.escribir) return;
+        g.alumnos[a.correo].forEach(function (f) {
+          const p = props[f.pregunta];
+          db.cambiar('segunda', 'correo=eq.' + urlSegura_(a.correo) + '&sesion_id=eq.' + urlSegura_(sesionId) + '&pregunta=eq.' + urlSegura_(f.pregunta),
+            { puntos: p ? p.puntos : null, comentario: p ? p.comentario : '', parece_ia: p ? p.parece_ia : false, motivo_ia: p ? p.motivo_ia : '', corregida: ahora });
+        });
+        hechas++;
+      });
+    }
+  }
+  console.log('Segunda oportunidad: corregidas ' + hechas + (peticiones ? ', peticiones a Gemini: ' + peticiones : '') + '.');
+  return hechas;
 }
 
 function verQueSeEnvia() {
@@ -940,6 +1026,16 @@ function supabase_(cfg) {
         filas.push.apply(filas, pag);
         if (pag.length < 1000) return filas;
       }
+    },
+    cambiar: function (tabla, filtro, campos) {
+      const resp = UrlFetchApp.fetch(cfg.url + '/rest/v1/' + tabla + '?' + filtro, {
+        method: 'patch',
+        contentType: 'application/json',
+        headers: Object.assign({ Prefer: 'return=minimal' }, cab),
+        payload: JSON.stringify(campos),
+        muteHttpExceptions: true
+      });
+      comprobar(resp, 'cambiando ' + tabla);
     },
     upsert: function (tabla, filas, conflicto) {
       if (!filas.length) return;

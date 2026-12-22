@@ -138,11 +138,11 @@
 
   /* ---------- Un cuadro de respuesta ---------- */
 
-  function crearCuadro(p, guardado, alGuardar) {
+  function crearCuadro(p, guardado, alGuardar, sufijo) {
     const caja = document.createElement('div');
     caja.className = 'campus-resp';
 
-    const id = `campus-resp-${p.clave.replace(/\W/g, '-')}`;
+    const id = `campus-resp-${p.clave.replace(/\W/g, '-')}${sufijo ? '-' + sufijo : ''}`;
     const label = document.createElement('label');
     label.className = 'campus-resp__label';
     label.htmlFor = id;
@@ -285,6 +285,120 @@
       }
       q.textContent = `Responde la pregunta ${m[1]}, en su cuadro`;
     });
+  }
+
+  /* ---------- Segunda oportunidad (22/12/2026, supabase/21-segunda.sql) ----------
+     Con la nota enviada, debajo de sus dos peores respuestas sale un
+     segundo cuadro. La anterior se queda a la vista, sin tocar. La base
+     de datos decide cuáles son, el plazo y que solo haya un intento. */
+  const diaCorto = (iso) => new Date(iso).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  async function segundaOportunidad(sb, raiz, preguntas, sesionId) {
+    const { data, error } = await sb.rpc('segunda_mias', { p_sesion: sesionId });
+    /* Sin 21-segunda.sql (o sin nada que rehacer): no se enseña nada. */
+    if (error) { console.warn('[campus] segunda', error); return; }
+    if (!data || !data.length) return;
+    const filas = data.map(f => ({ f, p: preguntas.find(x => x.clave === f.pregunta) })).filter(x => x.p);
+    if (!filas.length) return;
+
+    const hecha = filas.some(x => x.f.entregada);
+    const vencida = !hecha && new Date(filas[0].f.hasta).getTime() <= Date.now();
+    const cerrada = hecha || vencida;
+
+    let fallo = false;
+    async function guardar(d) {
+      d.pendiente = false;
+      d.estado.textContent = 'Guardando…';
+      d.estado.dataset.tipo = '';
+      const { error } = await sb.rpc('segunda_guardar', {
+        p_sesion: sesionId, p_pregunta: d.clave, p_texto: d.area.value,
+        p_pegar: d.intentos_pegar, p_pestana: d.cambios_pestana, p_segundos: Math.round(d.segundos)
+      });
+      if (error) {
+        console.warn('[campus]', error);
+        fallo = true;
+        d.pendiente = true;
+        d.estado.textContent = /cerrada/.test(error.message || '') ? 'Ya está cerrada: no se guarda.' : 'No se ha podido guardar. Se volverá a intentar.';
+        d.estado.dataset.tipo = 'error';
+        if (!/cerrada/.test(error.message || '')) { clearTimeout(d.temporizador); d.temporizador = setTimeout(() => guardar(d), 8000); }
+        return;
+      }
+      fallo = false;
+      if (!d.pendiente) { d.estado.textContent = 'Guardada'; d.estado.dataset.tipo = 'ok'; }
+    }
+
+    const cuadros = filas.map(({ f, p }) => {
+      const { caja, datos } = crearCuadro(p, f, guardar, 'segunda');
+      caja.classList.add('campus-resp--segunda');
+      caja.querySelector('label').textContent = `🔁 Segunda oportunidad: rehaz la ${p.n}`;
+      if (f.comentario_antes) {
+        const c = document.createElement('p');
+        c.className = 'campus-resp__antes';
+        c.textContent = `En la primera: ${f.comentario_antes}`;
+        caja.insertBefore(c, datos.area);
+      }
+      if (cerrada) datos.area.readOnly = true;
+      if (f.aplicada) datos.estado.textContent = f.aceptada ? (f.comentario || 'Corregida.') : 'Revisada: tu nota se queda como estaba.';
+      else if (hecha) datos.estado.textContent = f.entregada && f.texto ? 'Entregada. Falta corregirla.' : '';
+      p.ancla.appendChild(caja);
+      return datos;
+    });
+
+    const aviso = document.createElement('p');
+    aviso.className = 'campus-aviso';
+    aviso.textContent = hecha ? '🔁 Segunda oportunidad entregada.'
+      : vencida ? '🔁 El plazo de la segunda oportunidad ya ha pasado.'
+      : `🔁 Segunda oportunidad: puedes rehacer ${cuadros.length === 1 ? 'una respuesta' : 'dos respuestas'} hasta el ${diaCorto(filas[0].f.hasta)}. En cada una puedes sacar como mucho un 5. Tu nota no baja. Solo se entrega una vez.`;
+    (filas[0].p.ancla.closest('.papel, .pregunta') || filas[0].p.ancla).before(aviso);
+    if (cerrada) return;
+
+    const ultima = filas[filas.length - 1].p.ancla;
+    const pie = document.createElement('div');
+    pie.className = 'campus-entrega campus-entrega--segunda';
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'boton';
+    boton.textContent = 'Entregar segunda oportunidad';
+    const nota = document.createElement('p');
+    nota.className = 'campus-entrega__nota';
+    nota.setAttribute('aria-live', 'polite');
+    pie.append(boton, nota);
+    /* Detrás del mensaje de «Entregada» de la primera vez, si va ahí. */
+    let detras = ultima.closest('.papel, .pregunta') || ultima;
+    if (detras.nextElementSibling && detras.nextElementSibling.matches('.campus-entrega')) detras = detras.nextElementSibling;
+    detras.after(pie);
+
+    let confirmando = false;
+    boton.addEventListener('click', async () => {
+      const vacias = cuadros.filter(d => !d.area.value.trim()).length;
+      if (vacias === cuadros.length) { nota.textContent = 'Escribe algo antes de entregar.'; nota.dataset.tipo = 'aviso'; return; }
+      if (!confirmando) {
+        confirmando = true;
+        boton.textContent = 'Sí, entregar';
+        nota.textContent = (vacias ? 'Te falta una. ' : '') + 'Solo se entrega una vez. Pulsa otra vez para confirmar.';
+        nota.dataset.tipo = 'aviso';
+        setTimeout(() => { if (confirmando) { confirmando = false; boton.textContent = 'Entregar segunda oportunidad'; nota.textContent = ''; } }, 8000);
+        return;
+      }
+      confirmando = false;
+      boton.disabled = true;
+      nota.textContent = 'Entregando…';
+      for (const d of cuadros) { clearTimeout(d.temporizador); if (d.pendiente) await guardar(d); }
+      const { error } = fallo ? { error: new Error('sin guardar') } : await sb.rpc('segunda_entregar', { p_sesion: sesionId });
+      boton.disabled = false;
+      if (error) {
+        console.warn('[campus]', error);
+        boton.textContent = 'Entregar segunda oportunidad';
+        nota.textContent = /cerrada/.test(error.message || '') ? 'El plazo ya ha pasado.' : 'No se ha podido entregar. Inténtalo otra vez.';
+        nota.dataset.tipo = 'error';
+        return;
+      }
+      cuadros.forEach(d => { d.area.readOnly = true; });
+      boton.hidden = true;
+      nota.textContent = 'Entregada. Cuando esté revisada, lo verás en tu nota.';
+      nota.dataset.tipo = 'ok';
+    });
+    window.addEventListener('pagehide', () => { cuadros.forEach(d => { if (d.pendiente) guardar(d); }); });
   }
 
   /* ---------- Para el profesor ---------- */
@@ -597,7 +711,12 @@
       nota.dataset.tipo = 'ok';
     }
     if (typeof retraducir === 'function') retraducir();
-    if (entregada) { cerrar(entregada); return; }
+    if (entregada) {
+      cerrar(entregada);
+      if (!prueba) await segundaOportunidad(sb, raiz, preguntas, sesionId);
+      if (typeof retraducir === 'function') retraducir();
+      return;
+    }
 
     let confirmando = false;
     boton.addEventListener('click', async () => {

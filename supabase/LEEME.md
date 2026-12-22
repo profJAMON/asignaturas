@@ -168,3 +168,10 @@ El plan gratuito de Supabase no deja descargar copias, así que la copia la hace
 ## Pendiente
 
 - Proteger también los apuntes (middleware de Cloudflare), si se decide que no sean públicos.
+
+## Segunda oportunidad (22/12/2026)
+
+- Ejecutar `21-segunda.sql` una vez (después de 02, 08 y 11).
+- En Apps Script, sustituir `correccion-ia` y `copia-drive` por los nuevos (no hace falta volver a programar nada).
+- Con la nota enviada, el alumno ve en la sesión un segundo cuadro debajo de sus dos peores respuestas (tecleadas, obligatorias, con menos de 5; ni en blanco, ni con «parece IA» aplicado). Un intento, 7 días (`segunda_dias()`).
+- La IA la corrige de noche. En «Respuestas»: 🔁 en la lista; «Aceptar» o «Descartar» por alumno, o «Aceptar segundas oportunidades» (deja fuera las que parecen IA). Cada respuesta cuenta como mucho 5 y la nota nunca baja.
