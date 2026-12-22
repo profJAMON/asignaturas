@@ -155,6 +155,16 @@
   --fibra-aguamarina: #3ac8c8;
   --fibra-violeta: #a060d0;
   --fibra-lima: #9ae040;
+  /* averías de los repasos (js/sim-averias.js): iguales en los dos temas */
+  --av-fondo: #12233f;
+  --av-caja: #1e3557;
+  --av-borde: #6f88ad;
+  --av-texto: #eef3fb;
+  --av-medida: #7df0a0;
+  --av-ferula: #dfe5ee;
+  --av-reves: #9fb0c8;
+  --av-mota: #3a2a1c;
+  --av-laser: #ff4b4b;
   --conector-upc: #2f6fd6;
   --conector-apc: #23a55a;
   --pizarra-marco: #7a5532;
@@ -10461,3 +10471,58 @@ a.panel-chip:hover { text-decoration: underline; }
 .leccion .papel .campus-resp .campus-resp__antes { font-family: var(--font-mono); font-size: 0.82rem; color: var(--hoja-dim); margin: 0; }
 .panel-nota__segunda { font-size: 0.85rem; font-weight: 700; color: var(--accent-warm); }
 .campus-segunda > .campus-r__texto { border-left: 4px solid var(--accent-warm); padding-left: 0.7rem; }
+
+/* ============================================================
+   Averías que abren el repaso (22/12/2026): js/sim-averias.js.
+   Dentro del marco de las simulaciones; colores --av-*.
+   ============================================================ */
+.av { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.av__cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; }
+.leccion .av__num { font: 700 1.15rem/1.2 var(--font-titulo); color: var(--text); }
+.av__num:focus { outline: none; }
+.leccion .av__reloj { font-weight: 700; color: var(--accent-warm); font-variant-numeric: tabular-nums; }
+.av__parte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+@media (min-width: 640px) { .av__parte { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.av__foto { position: relative; border-radius: 8px; overflow: hidden; background: var(--av-fondo); }
+.leccion .av__foto img { display: block; width: 100%; height: auto; margin: 0; }
+.av__luz {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); white-space: nowrap;
+  display: flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.6rem; border-radius: 999px;
+  background: var(--av-fondo); color: var(--av-texto); border: 1px solid var(--av-borde); font-size: 0.8rem; font-weight: 700;
+}
+.av__luz::before { content: ''; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sim-boton-rojo); }
+.av__luz--ratos::before { background: var(--sim-boton-ambar); }
+.av__luz--bien::before { background: var(--sim-boton-verde); }
+.av__dice { border-left: 4px solid var(--accent-warm); padding: 0.2rem 0 0.2rem 0.8rem; }
+.leccion .av__quien { font-weight: 700; color: var(--accent-warm); }
+.leccion .av__texto { font-size: 1.1rem; line-height: 1.4; color: var(--text); }
+.av__botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.av__mirar { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+.av__mirar .lab__boton { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; padding: 0.5rem; line-height: 1.2; }
+.av__icono { font-size: 1.4rem; }
+.av__arreglos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.av__arreglos .lab__boton { text-align: left; padding: 0.5rem 0.8rem; line-height: 1.25; }
+.av__vista { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.av-svg { display: block; width: 100%; max-width: 52rem; height: auto; margin: 0 auto; border-radius: 6px; background: var(--av-fondo); }
+.leccion .av__vista .av-img { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 6px; }
+.leccion .av__ves, .leccion .av__pregunta { text-align: center; color: var(--text); }
+.leccion .av__pregunta { font-weight: 700; }
+.av__opciones { justify-content: center; }
+.av__dicho { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.leccion .av__total { font-weight: 700; color: var(--text); }
+.av-t { fill: var(--av-texto); font: 700 17px var(--font-body); }
+.av-t--peq { font-size: 14px; font-weight: 500; }
+.av-t--cifra { font-size: 36px; }
+.av-t--medida { fill: var(--av-medida); }
+.av-caja, .av-pantalla { fill: var(--av-caja); stroke: var(--av-borde); stroke-width: 1.5; }
+.av-pantalla { stroke: var(--av-medida); stroke-width: 3; }
+.av-panel, .av-tapa { fill: var(--av-borde); }
+.av-hilo { fill: none; stroke-width: 6; stroke-linecap: round; }
+.av-hilo--amarillo { stroke: var(--fibra-amarillo); }
+.av-hilo--aguamarina { stroke: var(--fibra-aguamarina); }
+.av-upc { fill: var(--conector-upc); stroke: var(--av-texto); stroke-width: 1; }
+.av-ferula { fill: var(--av-ferula); }
+.av-reves { fill: var(--av-reves); }
+.av-nucleo { fill: var(--av-fondo); }
+.av-mota { fill: var(--av-mota); }
+.av-laser { fill: var(--av-laser); }

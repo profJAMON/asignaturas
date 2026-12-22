@@ -423,6 +423,10 @@
     [W.control(5)],
   ]);
 
+  /* Averías de los repasos (js/sim-averias.js): la caja dice qué toca */
+  const averia = (que, pista) => ({ en: '.av[data-toca="' + que + '"] .av__' + que, pista });
+  F('averias-fibra', { todos: [averia('mirar', 'elige con qué miras'), averia('opciones', 'haz la cuenta'), averia('arreglos', 'elige el arreglo'), averia('siguiente', '')] });
+
   /* UT5 · Inalámbricos */
   F('elige-banda', { todos: [sig('elige la red')] });
   F('router-seguro', { todos: [sig()] });
