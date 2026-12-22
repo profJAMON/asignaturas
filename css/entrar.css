@@ -449,3 +449,12 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --inv-boom: #ffd93d;
   --inv-marcador: #ffffff;
 }
+
+/* ---------- Lluvia de código en la entrada (22/12/2026) ----------
+   La dibuja js/entrar-matrix.js. */
+:root {
+  --mtx-fondo-1: #03120a;
+  --mtx-fondo-2: #010604;
+  --mtx-letra: #5aff8c;
+  --mtx-cabeza: #e8fff0;
+}
