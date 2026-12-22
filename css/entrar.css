@@ -458,3 +458,52 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --mtx-letra: #5aff8c;
   --mtx-cabeza: #e8fff0;
 }
+
+/* ---------- Mundo de bloques en la entrada (22/12/2026) ----------
+   Lo dibuja js/entrar-bloques.js. */
+:root {
+  --blq-cielo-1: #050a22;
+  --blq-cielo-2: #1b2b57;
+  --blq-estrella: #ffffff;
+  --blq-luna: #e9eefc;
+  --blq-brillo-luna: rgba(190, 210, 255, 0.35);
+  --blq-brillo-luna-fin: rgba(190, 210, 255, 0);
+  --blq-nube: rgba(150, 170, 220, 0.16);
+  --blq-noche: #030818;
+  --blq-luz: rgba(255, 255, 255, 0.12);
+  --blq-canto: rgba(0, 0, 0, 0.28);
+  --blq-tierra: #765234;
+  --blq-tierra-1: #6b4a2f;
+  --blq-tierra-2: #8a6440;
+  --blq-tierra-3: #5a3d27;
+  --blq-hierba-1: #4f8f34;
+  --blq-hierba-2: #6fb444;
+  --blq-hierba-3: #3f7a2a;
+  --blq-piedra: #707277;
+  --blq-piedra-1: #6d6f73;
+  --blq-piedra-2: #85878c;
+  --blq-piedra-3: #5b5d61;
+  --blq-hoja: #3c7a2c;
+  --blq-hoja-1: #2e6121;
+  --blq-hoja-2: #4f9638;
+  --blq-hoja-3: #27521c;
+  --blq-tronco: #6a4a2b;
+  --blq-tronco-1: #553a21;
+  --blq-tronco-2: #7d5a35;
+  --blq-tabla: #a9824f;
+  --blq-tabla-1: #9a7444;
+  --blq-tabla-2: #b8915c;
+  --blq-veta: #4a321c;
+  --blq-palo: #6a4a2b;
+  --blq-llama: #ff9a2a;
+  --blq-llama-viva: #ffe27a;
+  --blq-fuego: rgba(255, 170, 50, 0.5);
+  --blq-fuego-fin: rgba(255, 170, 50, 0);
+  --blq-ventana: #ffd76a;
+  --blq-bicho: #7b3fb5;
+  --blq-bicho-claro: #a566dc;
+  --blq-bicho-sombra: #4d2478;
+  --blq-ojo: #ffe35c;
+  --blq-pupila: #1a0b2b;
+  --blq-destello: #ffffff;
+}
