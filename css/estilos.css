@@ -10399,10 +10399,51 @@ a.panel-chip:hover { text-decoration: underline; }
 }
 /* La palabra clave no se parte entre dos líneas (18/12/2026). */
 .leccion .foco strong { white-space: nowrap; }
-.leccion .junto { display: grid; gap: 0.5rem 1.75rem; align-items: center; margin-bottom: 1.25rem; }
+/* Imagen a la izquierda y su texto a la derecha (22/12/2026, Carles): nunca la
+   imagen con el texto debajo. Si la imagen lleva partes numeradas, el texto va
+   en ol.tarjetas, una por número y en el mismo orden. */
+.leccion .junto { display: grid; gap: 0.75rem 1.75rem; align-items: center; margin-bottom: 1.4rem; }
+.leccion .junto > *, .leccion .junto > div:not(.salida) > :last-child { margin-bottom: 0; }
 .leccion .junto > .salida { margin: 0; }
+.leccion .junto > .foto-partes .foto-partes__lienzo { max-width: none; }
+.leccion ol.tarjetas { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.55rem; counter-reset: tarjeta; }
+.leccion ol.tarjetas > li {
+  counter-increment: tarjeta;
+  position: relative;
+  margin: 0;
+  padding: 0.6rem 0.8rem 0.6rem 3.4rem;
+  min-height: 3.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.leccion ol.tarjetas > li::before {
+  content: counter(tarjeta);
+  position: absolute; left: 0.8rem; top: 0.6rem;
+  display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--fp-linea); color: var(--fp-fondo);
+  font-weight: 700;
+}
 @media (min-width: 1100px) {
-  .leccion .junto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .leccion .junto { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  /* Animaciones: la frase del paso, a la izquierda del dibujo, como en la
+     pizarra (antes, debajo). El orden sale solo: cabecera, vistas, dibujo. */
+  .leccion .anim.anim--iso {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.3fr);
+    grid-template-areas: "cab cab" "vistas vistas" "texto escena" "ficha ficha" "mandos mandos" "registro registro";
+    column-gap: 1rem;
+    align-items: center;
+  }
+  .leccion .anim--iso > .diapos__cabecera { grid-area: cab; }
+  .leccion .anim--iso > .anim__vistas { grid-area: vistas; }
+  .leccion .anim--iso > :is(.anim__escena, .anim__secuencia) { grid-area: escena; }
+  .leccion .anim--iso > .anim__ficha { grid-area: ficha; }
+  .leccion .anim--iso > .anim__mandos { grid-area: mandos; }
+  .leccion .anim--iso > .anim__registro { grid-area: registro; }
+  .leccion .anim--iso > .anim__texto { grid-area: texto; text-align: left; font-size: 1.3rem; margin: 0; padding: 0 0 0 1.4rem; overflow-wrap: anywhere; }
 }
 
 /* ============================================================

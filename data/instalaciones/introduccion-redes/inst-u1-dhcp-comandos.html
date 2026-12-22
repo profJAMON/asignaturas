@@ -74,12 +74,16 @@
 <p>Mira la animación: te ayuda con la <strong>pregunta 8 y la 9</strong>. Si va muy rápido, pulsa <strong>Pausa</strong> y pasa los pasos con ‹ ›.</p>
 <div class="anim" data-anim="dhcp" aria-label="Cómo consigue un equipo su IP por DHCP, y qué pasa si nadie contesta"></div>
 <p>La dirección se cede durante un tiempo (el <em>lease</em>); al caducar se renueva. Por eso a veces la IP de un portátil cambia de un día para otro.</p>
-<p>Funciona como la <strong>recepción de un hotel</strong>. Llegas y el recepcionista te da la llave de una habitación libre; la usas mientras dura tu estancia; al irte, la llave vuelve al tablero para el siguiente.</p>
-<p>El recepcionista es el <strong>servidor DHCP</strong>, la llave es la <strong>IP</strong> y la estancia es el <strong>lease</strong>.</p>
+<div class="junto">
 <figure class="captura">
 <img src="data/instalaciones/introduccion-redes/img/u1/dhcp-hotel.webp" width="900" height="506" alt="La recepción de un hotel: una recepcionista entrega una llave luminosa a un cliente con maleta; detrás de ella, un tablero con llaves colgadas y algunos ganchos vacíos; tres personas más esperan en la cola" loading="lazy">
 <figcaption>Cada equipo que llega a la red pide su llave (su IP) al DHCP.</figcaption>
 </figure>
+<div>
+<p>Funciona como la <strong>recepción de un hotel</strong>. Llegas y el recepcionista te da la llave de una habitación libre; la usas mientras dura tu estancia; al irte, la llave vuelve al tablero para el siguiente.</p>
+<p>El recepcionista es el <strong>servidor DHCP</strong>, la llave es la <strong>IP</strong> y la estancia es el <strong>lease</strong>.</p>
+</div>
+</div>
 
 <h3>¿Y si nadie contesta?</h3>
 <p class="foco">Una IP que empieza por <strong>169.254</strong> = nadie te ha dado IP.</p>
@@ -131,10 +135,12 @@
 </div>
 </div>
 <p><strong>IANA</strong> quiere decir <em>Internet Assigned Numbers Authority</em> (autoridad de números asignados de Internet). Es de las instituciones más antiguas de la red: ya repartía direcciones antes de que existiera Internet tal como lo conoces. Los <strong>RIR</strong> (<em>Registros Regionales de Internet</em>) son organizaciones sin ánimo de lucro. Cada uno se ocupa de una región:</p>
+<div class="junto">
 <figure class="captura">
 <img src="data/instalaciones/introduccion-redes/img/u1/rir-mapa.webp" width="900" height="397" alt="Mapamundi con las cinco regiones de los RIR, cada una de un color: ARIN en azul (Estados Unidos y Canadá), LACNIC en verde (México, Centroamérica, el Caribe y Sudamérica), RIPE NCC en amarillo (Europa, Rusia y Oriente Medio), AFRINIC en naranja (África) y APNIC en rojo (resto de Asia y Oceanía)" loading="lazy">
 <figcaption>Los 5 RIR. España está en la zona amarilla: RIPE NCC.</figcaption>
 </figure>
+<div>
 <table>
 <tr><th>RIR</th><th>Su región</th></tr>
 <tr><td>ARIN</td><td>Estados Unidos y Canadá</td></tr>
@@ -143,6 +149,8 @@
 <tr><td>AFRINIC</td><td>África</td></tr>
 <tr><td>APNIC</td><td>Asia y Oceanía</td></tr>
 </table>
+</div>
+</div>
 <div class="nota">Internet <strong>no tiene un dueño</strong> ni nadie que lo mande todo. Pero hay unas pocas cosas, como las direcciones IP y los nombres de dominio, que <strong>sí</strong> hay que coordinar en todo el planeta para que no se repitan. De eso se ocupan la IANA y los RIR.</div>
 
 <h2>Los comandos que vas a usar siempre</h2>
