@@ -24,9 +24,7 @@
 <h3>Un hosting</h3>
 <p class="foco">El <strong>hosting</strong> es el servidor que guarda tu web.</p>
 
-<p>Un dominio es solo un nombre: necesita apuntar a <strong>algún ordenador real</strong> que tenga tu página guardada y responda cuando alguien la pida. Ese ordenador se llama <code>servidor</code>, y contratar uno para que guarde y sirva tu web se llama <code>hosting</code> («alojamiento»).</p>
-<p>Un mismo servidor de hosting suele guardar <strong>muchas webs a la vez</strong>, de clientes distintos, como un edificio con muchos pisos. Cada dominio apunta a su piso.</p>
-
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;font-family:var(--font-mono)" role="img" aria-label="Tu ordenador se apaga cada noche; el servidor de hosting está encendido 24 horas, 7 días">
   <rect x="10" y="14" width="150" height="70" rx="6" fill="var(--surface)" stroke="var(--border)"/>
@@ -40,6 +38,11 @@
   <text x="180" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="11">el hosting nunca se apaga</text>
 </svg>
 </div>
+<div>
+<p>Un dominio es solo un nombre: necesita apuntar a <strong>algún ordenador real</strong> que tenga tu página guardada y responda cuando alguien la pida. Ese ordenador se llama <code>servidor</code>, y contratar uno para que guarde y sirva tu web se llama <code>hosting</code> («alojamiento»).</p>
+<p>Un mismo servidor de hosting suele guardar <strong>muchas webs a la vez</strong>, de clientes distintos, como un edificio con muchos pisos. Cada dominio apunta a su piso.</p>
+</div>
+</div>
 
 <div class="nota">🤔 Antes de seguir: ¿por qué crees que no bastaría con dejar tu propio ordenador de casa encendido y conectado para «publicar» tu web ahí?</div>
 <details><summary>Ver respuesta</summary>Porque tendría que estar encendido y conectado permanentemente (si lo apagas o se corta la conexión, la web deja de responder), y además la mayoría de conexiones domésticas no están pensadas para eso: no tienen una dirección fija y estable pensada para recibir muchas visitas. El hosting resuelve justo eso: es un servidor profesional, siempre encendido, preparado para responder peticiones constantemente.</details>
@@ -47,9 +50,7 @@
 <h3>Un certificado HTTPS</h3>
 <p class="foco">El <strong>certificado</strong> pone el candado del HTTPS.</p>
 
-<p>En la sesión 4 viste que con <code>https://</code> la conexión viaja cifrada. Para eso hace falta un <code>certificado</code>: un documento digital que dice que el servidor es quien dice ser. Lo da una entidad de confianza. Sin él, el navegador avisa a todo el que entre en tu web.</p>
-<p>Los certificados <strong>caducan</strong>, como el DNI: duran unos meses y hay que renovarlos. Si nadie lo renueva, el navegador muestra una pantalla de aviso («La conexión no es privada») antes de dejarte entrar.</p>
-
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;font-family:var(--font-mono)" role="img" aria-label="https://tu-web.com con candado, con certificado válido; http://tu-web.com con aviso, sin cifrar, no seguro">
   <rect x="60" y="8" width="240" height="30" rx="15" fill="var(--surface)" stroke="var(--code-inline)" stroke-width="1.5"/>
@@ -62,6 +63,11 @@
   <text x="180" y="116" text-anchor="middle" fill="var(--text-dim)" font-size="10">sin cifrar: «no seguro»</text>
 </svg>
 </div>
+<div>
+<p>En la sesión 4 viste que con <code>https://</code> la conexión viaja cifrada. Para eso hace falta un <code>certificado</code>: un documento digital que dice que el servidor es quien dice ser. Lo da una entidad de confianza. Sin él, el navegador avisa a todo el que entre en tu web.</p>
+<p>Los certificados <strong>caducan</strong>, como el DNI: duran unos meses y hay que renovarlos. Si nadie lo renueva, el navegador muestra una pantalla de aviso («La conexión no es privada») antes de dejarte entrar.</p>
+</div>
+</div>
 
 <div class="nota">🤔 Antes de seguir: si entras en una web y el navegador avisa de que «no es segura», pero decides continuar igualmente, ¿qué es exactamente lo que esa web no te está garantizando?</div>
 <details><summary>Ver respuesta</summary>No te garantiza que la información que viaja entre tu navegador y ese servidor esté cifrada: alguien que intercepte la conexión por el camino (por ejemplo, en una red wifi pública) podría llegar a leerla.</details>
@@ -69,12 +75,16 @@
 <h2>Los tres ingredientes juntos</h2>
 <p class="foco">Hosting = el local. Dominio = el rótulo.</p>
 
-<p>Piensa en una <strong>tienda</strong>. El <strong>local</strong> es el hosting: sin él no tienes dónde poner nada.</p>
-<p>El <strong>rótulo</strong> de la puerta es el dominio: sin él, nadie sabe cómo encontrarte. Y lo que hay en las <strong>estanterías</strong> son tus páginas, el contenido. El HTTPS sería la cerradura de la puerta.</p>
+<div class="junto">
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/tienda-publicar.webp" width="900" height="506" alt="Una tienda de noche vista desde arriba: un rótulo grande y luminoso en blanco sobre la puerta, estanterías llenas de productos detrás del escaparate, un dependiente colocándolos y tres personas que se acercan por la acera" loading="lazy">
 <figcaption>El rótulo aún está en blanco: es una tienda sin nombre, como una web sin dominio.</figcaption>
 </figure>
+<div>
+<p>Piensa en una <strong>tienda</strong>. El <strong>local</strong> es el hosting: sin él no tienes dónde poner nada.</p>
+<p>El <strong>rótulo</strong> de la puerta es el dominio: sin él, nadie sabe cómo encontrarte. Y lo que hay en las <strong>estanterías</strong> son tus páginas, el contenido. El HTTPS sería la cerradura de la puerta.</p>
+</div>
+</div>
 
 
 <ul class="checklist">

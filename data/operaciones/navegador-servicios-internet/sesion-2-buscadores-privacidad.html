@@ -14,9 +14,7 @@
 <h2>Navegador y buscador no son lo mismo</h2>
 <p class="foco">El <strong>navegador</strong> es un programa. El <strong>buscador</strong> es una web.</p>
 
-<p>Es la confusión más típica de esta unidad. El <strong>navegador</strong> es un <strong>programa</strong> que tienes instalado.</p>
-<p>El <strong>buscador</strong> es una <strong>web</strong> que abres <strong>dentro</strong> del navegador.</p>
-
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="Una caja grande, Chrome, el navegador, que es un programa. Dentro, una caja más pequeña, google.com, el buscador, que es una web.">
   <rect x="6" y="6" width="348" height="138" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
@@ -29,6 +27,11 @@
   <text x="102" y="116" fill="var(--text-faint)" font-size="9">Buscar…</text>
 </svg>
 <p class="pie-figura">El buscador vive dentro del navegador, igual que cualquier otra web.</p>
+</div>
+<div>
+<p>Es la confusión más típica de esta unidad. El <strong>navegador</strong> es un <strong>programa</strong> que tienes instalado.</p>
+<p>El <strong>buscador</strong> es una <strong>web</strong> que abres <strong>dentro</strong> del navegador.</p>
+</div>
 </div>
 
 <table>
@@ -74,6 +77,7 @@
 
 <p>No todo lo que sale en los resultados es igual. Fíjate en estas tres cosas:</p>
 
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 236" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="Página de resultados de la búsqueda portátil barato: 1 un resultado marcado como Patrocinado, 2 un recuadro Vista creada con IA, 3 un resultado normal con su dirección, su título y una descripción.">
   <rect x="6" y="6" width="348" height="24" rx="12" fill="var(--surface)" stroke="var(--border)"/>
@@ -102,13 +106,14 @@
 </svg>
 <p class="pie-figura">Dibujo simplificado. En tu pantalla cambiarán los colores y el orden.</p>
 </div>
-
-<table>
-<tr><th>Nº</th><th>Qué es</th><th>Ojo</th></tr>
-<tr><td>1</td><td><strong>Patrocinado</strong>: un anuncio. Esa tienda ha <strong>pagado</strong> para salir arriba.</td><td>Sale primero porque paga, no porque sea lo mejor.</td></tr>
-<tr><td>2</td><td><strong>Vista creada con IA</strong>: un resumen que escribe una inteligencia artificial con lo que ha leído en varias webs.</td><td>Puede equivocarse. Si es importante, compruébalo en las webs de abajo. No siempre sale.</td></tr>
-<tr><td>3</td><td><strong>Resultado normal</strong>: la dirección de la web, el título (se pulsa) y un trocito del texto.</td><td>Mira la dirección antes de entrar: te dice de quién es la web.</td></tr>
-</table>
+<div>
+<ol class="tarjetas">
+<li><strong>Patrocinado</strong>: un anuncio. Esa tienda ha <strong>pagado</strong> para salir arriba. <em>Sale primero porque paga, no porque sea lo mejor.</em></li>
+<li><strong>Vista creada con IA</strong>: un resumen que escribe una inteligencia artificial con lo que ha leído en varias webs. <em>Puede equivocarse. Si es importante, compruébalo en las webs de abajo. No siempre sale.</em></li>
+<li><strong>Resultado normal</strong>: la dirección de la web, el título (se pulsa) y un trocito del texto. <em>Mira la dirección antes de entrar: te dice de quién es la web.</em></li>
+</ol>
+</div>
+</div>
 
 <h3>Actividad 1 — Encuentra los anuncios</h3>
 <ol>
@@ -223,11 +228,15 @@
 <tr><td>❌ Seguirte para enseñarte publicidad</td><td>Miras unas zapatillas y luego te salen anuncios de esas zapatillas en todas las webs.</td></tr>
 </table>
 
-<p>Las cookies que te siguen de una web a otra se llaman <strong>cookies de terceros</strong>. No son de la web que visitas. Son de empresas de publicidad que están metidas en muchas webs a la vez, y así saben por qué webs pasas.</p>
+<div class="junto">
 <figure class="captura">
 <img src="data/operaciones/navegador-servicios-internet/img/u4/cookies-terceros.webp" width="900" height="506" alt="Una chica navega con el portátil; a su alrededor flotan una web de noticias, una de vídeos y una de juegos, y en todas sale el anuncio de las mismas zapatillas rojas; detrás de cada ventana, un detective toma notas, y los detectives están unidos por líneas de puntos" loading="lazy">
 <figcaption>Miró unas zapatillas una vez. Ahora le salen en todas partes, porque los «detectives» de las cookies de terceros se pasan las notas.</figcaption>
 </figure>
+<div>
+<p>Las cookies que te siguen de una web a otra se llaman <strong>cookies de terceros</strong>. No son de la web que visitas. Son de empresas de publicidad que están metidas en muchas webs a la vez, y así saben por qué webs pasas.</p>
+</div>
+</div>
 
 <p>En Europa, la ley obliga a las webs a <strong>pedirte permiso</strong> para las cookies que no son necesarias. Por eso salen esos avisos con botones como <em>Aceptar</em>, <em>Rechazar</em> o <em>Configurar</em>. Las <strong>necesarias</strong> (las de iniciar sesión o el carrito) no se pueden rechazar: sin ellas la web no funciona.</p>
 
@@ -245,6 +254,7 @@
 
 <p>Se abre con <code>Ctrl + Shift + N</code> (o Menú ⋮ → <strong>Nueva ventana de incógnito</strong>). Sale una ventana oscura con un dibujo de un sombrero y unas gafas. Lo importante es qué hace… y qué <strong>no</strong> hace:</p>
 
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="Modo incógnito. Al cerrar la ventana no guarda: historial, cookies y lo que escribes en formularios. Pero te siguen viendo: la web que visitas, el instituto y tu compañía de Internet.">
   <rect x="6" y="6" width="168" height="156" rx="6" fill="var(--surface)" stroke="var(--accent-lima)" stroke-width="1.5"/>
@@ -265,12 +275,14 @@
   <text x="214" y="148" fill="var(--text)" font-size="10">de Internet</text>
 </svg>
 </div>
-
+<div>
 <ul>
 <li><strong>Incógnito no es invisible.</strong> Solo evita que quede rastro <strong>en ese ordenador</strong>. Fuera del ordenador, todo el camino de la Unidad 2 (router, servidores) sigue igual.</li>
 <li>Lo que <strong>descargas</strong> y los <strong>favoritos</strong> que guardas en incógnito <strong>sí</strong> se quedan en el ordenador.</li>
 <li>Para qué sirve de verdad: entrar en <strong>tu cuenta</strong> desde un ordenador que no es tuyo sin que se quede guardada al cerrar.</li>
 </ul>
+</div>
+</div>
 
 <h3>Actividad 6 — Comprueba que no deja rastro</h3>
 <ol>

@@ -29,6 +29,7 @@
 <h2>Todo es una caja</h2>
 <p class="foco">Cada etiqueta es una <strong>caja</strong>: contenido, padding, borde y margin.</p>
 <p>Para el navegador, <strong>cada etiqueta es una caja</strong>: un título, un párrafo, una lista. Cada caja tiene cuatro capas, de dentro hacia fuera:</p>
+<div class="junto">
 <div class="salida">
 <svg viewBox="0 0 360 200" width="100%" role="img" aria-label="Modelo de caja: contenido en el centro, rodeado de padding, después el borde y por fuera el margin" style="max-width:360px;height:auto;">
 <style>.pf-t{font-family:monospace;font-size:13px;font-weight:700;fill:var(--cristal-texto)}.pf-s{font-family:monospace;font-size:10px;fill:var(--figura-pie)}.pf-a{font-family:monospace;font-size:11px;fill:var(--figura-enlace)}.pf-c{font-family:monospace;font-size:11px;fill:var(--diapo-calido)}.pf-v{font-family:monospace;font-size:11px;fill:var(--pz-2)}.pf-n{font-family:monospace;font-size:11px;fill:var(--pz-3)}
@@ -46,14 +47,14 @@
 </svg>
 <p class="pie-figura">El padding está dentro del borde; el margin, fuera.</p>
 </div>
-<table>
-<thead><tr><th>Capa</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
-<tbody>
-<tr><td><code>padding</code></td><td>Relleno: espacio entre el texto y el borde. Se pinta con el color de fondo.</td><td><code>padding: 15px;</code></td></tr>
-<tr><td><code>border</code></td><td>La línea que rodea la caja.</td><td><code>border: 2px solid orange;</code></td></tr>
-<tr><td><code>margin</code></td><td>Espacio por fuera, que separa la caja de las demás. Siempre transparente.</td><td><code>margin: 20px;</code></td></tr>
-</tbody>
-</table>
+<div>
+<ul>
+<li><code>padding</code>: relleno, el espacio entre el texto y el borde. Se pinta con el color de fondo.<br>Ejemplo: <code>padding: 15px;</code></li>
+<li><code>border</code>: la línea que rodea la caja.<br>Ejemplo: <code>border: 2px solid orange;</code></li>
+<li><code>margin</code>: espacio por fuera, que separa la caja de las demás. Siempre transparente.<br>Ejemplo: <code>margin: 20px;</code></li>
+</ul>
+</div>
+</div>
 <p>Mueve los mandos y mira qué capa crece. Hay <strong>dos cajas iguales</strong> para que veas el margen que las separa:</p>
 <div class="probador" aria-label="Laboratorio de la caja">
 <textarea data-lengua="html">

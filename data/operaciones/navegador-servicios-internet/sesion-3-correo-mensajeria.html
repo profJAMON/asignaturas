@@ -17,6 +17,7 @@
 <p>Toda dirección de correo tiene tres piezas.</p>
 <p>La de en medio, la <strong>arroba</strong>, separa <strong>quién</strong> eres de <strong>dónde</strong> está tu buzón:</p>
 
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="La dirección ana.serra arroba iesramonllull.net dividida en tres partes: usuario, quién eres; arroba; dominio, dónde está el buzón.">
   <text x="180" y="40" text-anchor="middle" font-size="17"><tspan fill="var(--accent)">ana.serra</tspan><tspan fill="var(--accent-lima)">@</tspan><tspan fill="var(--accent-warm)">iesramonllull.net</tspan></text>
@@ -32,12 +33,14 @@
 </svg>
 <p class="pie-figura">Una dirección inventada, con el dominio del instituto.</p>
 </div>
-
+<div>
 <ul>
 <li>El <strong>dominio</strong> es el mismo concepto que en la Unidad 2: el nombre que el DNS traduce a la IP del servidor de correo.</li>
 <li>Dentro de un mismo dominio, <strong>no puede haber dos usuarios iguales</strong>. Por eso cada dirección es única en todo el mundo.</li>
 <li>La <code>@</code> se escribe con <code>Alt Gr + 2</code>.</li>
 </ul>
+</div>
+</div>
 
 <h3>Cómo viaja un correo</h3>
 <p class="foco">El correo va de servidor en servidor hasta el <strong>buzón</strong>.</p>
@@ -73,6 +76,7 @@
 
 <p>En Gmail (con tu cuenta del instituto, la misma de Drive y Classroom), al pulsar <strong>Redactar</strong> sale algo así:</p>
 
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="Ventana de mensaje nuevo con siete partes numeradas: 1 Para, 2 CC, 3 CCO, 4 Asunto, 5 cuerpo del mensaje, 6 botón de adjuntar con un clip, 7 botón Enviar.">
   <rect x="6" y="6" width="348" height="218" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
@@ -107,17 +111,18 @@
 </svg>
 <p class="pie-figura">CC y CCO no salen hasta que pulsas «Cc» o «Cco» a la derecha de «Para».</p>
 </div>
-
-<table>
-<tr><th>Nº</th><th>Parte</th><th>Para qué</th></tr>
-<tr><td>1</td><td><strong>Para</strong></td><td>La persona a la que va dirigido: la que tiene que leerlo y hacer algo.</td></tr>
-<tr><td>2</td><td><strong>CC</strong> (con copia)</td><td>Gente que tiene que <strong>estar enterada</strong>, pero no tiene que hacer nada. Todos ven que la has puesto.</td></tr>
-<tr><td>3</td><td><strong>CCO</strong> (con copia oculta)</td><td>Gente que lo recibe <strong>sin que los demás lo sepan</strong>. Nadie ve su dirección.</td></tr>
-<tr><td>4</td><td><strong>Asunto</strong></td><td>De qué va el correo, en pocas palabras. Es lo primero que se lee en la bandeja.</td></tr>
-<tr><td>5</td><td><strong>Cuerpo</strong></td><td>El mensaje.</td></tr>
-<tr><td>6</td><td><strong>Adjuntar</strong> (el clip)</td><td>Añadir archivos.</td></tr>
-<tr><td>7</td><td><strong>Enviar</strong></td><td>Lo manda. Gmail te deja unos segundos para <em>Deshacer</em> justo después.</td></tr>
-</table>
+<div>
+<ol class="tarjetas">
+<li><strong>Para</strong>: la persona a la que va dirigido: la que tiene que leerlo y hacer algo.</li>
+<li><strong>CC</strong> (con copia): gente que tiene que <strong>estar enterada</strong>, pero no tiene que hacer nada. Todos ven que la has puesto.</li>
+<li><strong>CCO</strong> (con copia oculta): gente que lo recibe <strong>sin que los demás lo sepan</strong>. Nadie ve su dirección.</li>
+<li><strong>Asunto</strong>: de qué va el correo, en pocas palabras. Es lo primero que se lee en la bandeja.</li>
+<li><strong>Cuerpo</strong>: el mensaje.</li>
+<li><strong>Adjuntar</strong> (el clip): añadir archivos.</li>
+<li><strong>Enviar</strong>: lo manda. Gmail te deja unos segundos para <em>Deshacer</em> justo después.</li>
+</ol>
+</div>
+</div>
 
 <h3>¿Quién ve a quién?</h3>
 <p class="foco">Los de <strong>CCO</strong> no los ve nadie.</p>
@@ -260,14 +265,18 @@
 <h2>Correos trampa: el phishing</h2>
 <p class="foco">El <strong>phishing</strong> se hace pasar por alguien de confianza para robarte.</p>
 
-<p>El <strong>spam</strong> es publicidad que no has pedido: molesta, pero ya está.</p>
-<p>El <strong>phishing</strong> es otra cosa: un correo <strong>falso</strong> que se hace pasar por alguien de confianza (tu banco, una tienda, una plataforma de series…) para <strong>robarte</strong> la contraseña o el dinero.</p>
-
+<div class="junto">
 <figure class="captura">
 <img src="data/operaciones/navegador-servicios-internet/img/u4/phishing-anzuelo.webp" width="900" height="506" alt="Un chico frente a su portátil alarga la mano hacia un sobre brillante que cuelga de un anzuelo; detrás de la pantalla, una figura encapuchada sujeta la caña de pescar" loading="lazy">
 <figcaption><em>Phishing</em> viene de <em>fishing</em>, pescar: el correo es el cebo.</figcaption>
 </figure>
+<div>
+<p>El <strong>spam</strong> es publicidad que no has pedido: molesta, pero ya está.</p>
+<p>El <strong>phishing</strong> es otra cosa: un correo <strong>falso</strong> que se hace pasar por alguien de confianza (tu banco, una tienda, una plataforma de series…) para <strong>robarte</strong> la contraseña o el dinero.</p>
+</div>
+</div>
 
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="Correo falso con tres señales numeradas: 1 el remitente es de un dominio raro, bancomas-seguridad24.com; 2 mete prisa y amenaza: su cuenta será bloqueada hoy; 3 el botón Entrar ahora lleva, si pasas el ratón por encima, a bancomas-login.xyz.">
   <rect x="6" y="6" width="348" height="188" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
@@ -288,13 +297,14 @@
 </svg>
 <p class="pie-figura">BancoMás no existe: es un ejemplo inventado.</p>
 </div>
-
-<table>
-<tr><th>Nº</th><th>Señal</th></tr>
-<tr><td>1</td><td>El <strong>remitente</strong> tiene un dominio raro, que no es el de la empresa de verdad.</td></tr>
-<tr><td>2</td><td>Mete <strong>prisa</strong> o te <strong>amenaza</strong> («hoy», «urgente», «perderá el acceso») para que no pienses.</td></tr>
-<tr><td>3</td><td>El <strong>enlace no va a donde dice</strong>. Pasa el ratón por encima <strong>sin hacer clic</strong>: abajo a la izquierda sale la dirección de verdad (recuerda cómo se lee una URL, Unidad 2).</td></tr>
-</table>
+<div>
+<ol class="tarjetas">
+<li>El <strong>remitente</strong> tiene un dominio raro, que no es el de la empresa de verdad.</li>
+<li>Mete <strong>prisa</strong> o te <strong>amenaza</strong> («hoy», «urgente», «perderá el acceso») para que no pienses.</li>
+<li>El <strong>enlace no va a donde dice</strong>. Pasa el ratón por encima <strong>sin hacer clic</strong>: abajo a la izquierda sale la dirección de verdad (recuerda cómo se lee una URL, Unidad 2).</li>
+</ol>
+</div>
+</div>
 
 <p>Otras señales: te piden la <strong>contraseña</strong> o los datos de la <strong>tarjeta</strong>; te ha tocado un <strong>premio</strong> en un sorteo en el que no participaste; trae un <strong>adjunto raro</strong> (<code>.exe</code>); tiene <strong>faltas de ortografía</strong>.</p>
 
@@ -352,6 +362,7 @@
 
 <p>Una <strong>videollamada</strong> es una conversación con vídeo y audio por Internet, entre dos o muchas personas. Con tu cuenta del instituto tienes <strong>Google Meet</strong>. Los botones de abajo son estos:</p>
 
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 360 96" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;font-family:var(--font-mono)" role="img" aria-label="Barra de botones de Google Meet numerada: 1 micrófono, 2 cámara, 3 levantar la mano, 4 compartir pantalla, 5 colgar, en rojo; y a la derecha 6 personas y 7 chat.">
   <rect x="6" y="20" width="348" height="52" rx="26" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
@@ -384,17 +395,18 @@
   <text x="180" y="90" text-anchor="middle" fill="var(--text-faint)" font-size="9">Dibujo simplificado: los iconos de tu pantalla pueden cambiar</text>
 </svg>
 </div>
-
-<table>
-<tr><th>Nº</th><th>Botón</th><th>Para qué</th></tr>
-<tr><td>1</td><td><strong>Micrófono</strong></td><td>Activar o silenciar tu voz. Si sale tachado, no te oyen.</td></tr>
-<tr><td>2</td><td><strong>Cámara</strong></td><td>Activar o apagar tu vídeo.</td></tr>
-<tr><td>3</td><td><strong>Levantar la mano</strong></td><td>Pedir la palabra sin interrumpir.</td></tr>
-<tr><td>4</td><td><strong>Compartir pantalla</strong></td><td>Que los demás vean lo que tienes en tu pantalla.</td></tr>
-<tr><td>5</td><td><strong>Colgar</strong> (rojo)</td><td>Salir de la llamada.</td></tr>
-<tr><td>6</td><td><strong>Personas</strong></td><td>La lista de quién está conectado.</td></tr>
-<tr><td>7</td><td><strong>Chat</strong></td><td>Escribir mensajes a todos los de la llamada.</td></tr>
-</table>
+<div>
+<ol class="tarjetas">
+<li><strong>Micrófono</strong>: activar o silenciar tu voz. Si sale tachado, no te oyen.</li>
+<li><strong>Cámara</strong>: activar o apagar tu vídeo.</li>
+<li><strong>Levantar la mano</strong>: pedir la palabra sin interrumpir.</li>
+<li><strong>Compartir pantalla</strong>: que los demás vean lo que tienes en tu pantalla.</li>
+<li><strong>Colgar</strong> (rojo): salir de la llamada.</li>
+<li><strong>Personas</strong>: la lista de quién está conectado.</li>
+<li><strong>Chat</strong>: escribir mensajes a todos los de la llamada.</li>
+</ol>
+</div>
+</div>
 
 <p>Las normas de una videollamada de clase o de trabajo:</p>
 <ul class="checklist">
