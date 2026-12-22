@@ -45,6 +45,7 @@
 <h2>Cómo llega tu web a una pantalla</h2>
 <p class="foco">Ordenador, GitHub, Cloudflare, <strong>DNS</strong> y navegador.</p>
 <p>Cuando alguien escribe la dirección de vuestra web en su móvil, pasan muchas cosas en menos de un segundo. Esto está muy relacionado con lo que veis en <strong>Instalación y mantenimiento de redes</strong>:</p>
+<div class="junto">
 <div class="salida">
 <svg viewBox="0 0 360 330" width="100%" role="img" aria-label="Arriba, publicar: vuestro ordenador sube a GitHub y Cloudflare copia los archivos a sus servidores. Abajo, visitar: el navegador pregunta al DNS la IP de la dirección, pide los archivos a esa IP y el servidor de Cloudflare se los envía" style="max-width:360px;height:auto;">
 <style>.pf-t{font-family:monospace;font-size:13px;font-weight:700;fill:var(--cristal-texto)}.pf-s{font-family:monospace;font-size:10px;fill:var(--figura-pie)}.pf-a{font-family:monospace;font-size:11px;fill:var(--figura-enlace)}.pf-c{font-family:monospace;font-size:11px;fill:var(--diapo-calido)}.pf-v{font-family:monospace;font-size:11px;fill:var(--pz-2)}.pf-n{font-family:monospace;font-size:11px;fill:var(--pz-3)}
@@ -55,13 +56,16 @@
 </svg>
 <p class="pie-figura">Publicar pasa una vez por cambio; visitar pasa cada vez que alguien abre la web.</p>
 </div>
-<ol>
+<div>
+<ol class="tarjetas">
 <li><strong>Subís</strong> los archivos a GitHub.</li>
 <li><strong>Cloudflare los copia</strong> a sus servidores. Un <strong>servidor</strong> es un ordenador encendido día y noche que entrega archivos a quien se los pide.</li>
 <li>El visitante escribe la dirección. Pero los ordenadores no se buscan por nombres, sino por <strong>direcciones IP</strong> (números como <code>104.21.35.12</code>). Por eso el navegador pregunta a un servidor <strong>DNS</strong>: «¿qué IP tiene esta dirección?». El DNS es como la agenda de contactos de Internet.</li>
 <li>Con la IP, el navegador <strong>pide los archivos</strong> al servidor de Cloudflare.</li>
 <li>El servidor se los envía y el navegador <strong>lee el HTML, el CSS y el JavaScript y dibuja la página</strong>.</li>
 </ol>
+</div>
+</div>
 
 <p>Miradlo en marcha. Si va muy rápido, pulsad <strong>Pausa</strong> y pasad los pasos con ‹ ›. Debajo se apunta cada viaje: tocadlo para ver qué lleva. Os servirá para vuestra página «Cómo llega mi web a tu pantalla».</p>
 <div class="anim" data-anim="publicar-web" aria-label="Publicar y visitar vuestra web, paso a paso"></div>

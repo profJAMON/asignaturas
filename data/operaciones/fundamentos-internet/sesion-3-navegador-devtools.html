@@ -19,15 +19,18 @@
 <h3>HTML y CSS: las dos palabras que vas a ver hoy</h3>
 <p class="foco"><strong>HTML</strong>: qué hay. <strong>CSS</strong>: cómo se ve.</p>
 <p>Toda página web está escrita con dos tipos de código:</p>
-<table>
-<tr><th>Código</th><th>Qué decide</th><th>Ejemplo</th></tr>
-<tr><td><strong>HTML</strong></td><td><strong>Qué hay</strong> en la página: títulos, textos, imágenes, enlaces.</td><td><code>&lt;h1&gt;Mi web&lt;/h1&gt;</code> → un título</td></tr>
-<tr><td><strong>CSS</strong></td><td><strong>Cómo se ve</strong>: colores, tamaños, posiciones.</td><td><code>color: red;</code> → texto en rojo</td></tr>
-</table>
+<div class="junto">
 <figure class="captura">
 <img src="data/operaciones/fundamentos-internet/img/u2/casa-html-css-js.webp" width="900" height="506" alt="La misma casa dibujada tres veces: a la izquierda, solo las paredes grises, el tejado y los huecos de puerta y ventana; en el centro, pintada de colores, con puerta, cortinas, flores y jardín; a la derecha, la misma casa con las luces encendidas, la puerta abierta y humo saliendo de la chimenea" loading="lazy">
 <figcaption>Primero la estructura (HTML), después cómo se ve (CSS). Lo de la derecha, que las cosas funcionen y se muevan, es un tercer código, JavaScript, que verás más adelante.</figcaption>
 </figure>
+<div>
+<ul>
+<li><strong>HTML</strong>: <strong>qué hay</strong> en la página: títulos, textos, imágenes, enlaces.<br><code>&lt;h1&gt;Mi web&lt;/h1&gt;</code> → un título</li>
+<li><strong>CSS</strong>: <strong>cómo se ve</strong>: colores, tamaños, posiciones.<br><code>color: red;</code> → texto en rojo</li>
+</ul>
+</div>
+</div>
 <p>Juntos, así:</p>
 <div class="probador" aria-label="HTML y CSS juntos" data-alto="70">
 <textarea data-lengua="html">
@@ -94,8 +97,7 @@
 <h3>Console (Consola): mensajes y errores</h3>
 <p class="foco"><strong>Console</strong>: avisos y errores.</p>
 
-<p>Es donde el navegador «habla». Avisa cuando algo ha ido mal, como un archivo que no encuentra o un código que falla. También sirve para escribir instrucciones sueltas y ver el resultado al momento. Por ahora solo la usarás para leer.</p>
-
+<div class="junto">
 <div class="salida" style="background:var(--bg);padding:16px">
 <svg viewBox="0 0 320 132" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;font-family:var(--font-mono)" role="img" aria-label="Consola con dos mensajes normales en gris y un error en color: no encuentra foto-perfil.jpg, en la línea 12 de index.html">
   <rect x="4" y="4" width="312" height="124" rx="6" fill="var(--surface)" stroke="var(--border)"/>
@@ -108,6 +110,10 @@
   </g>
 </svg>
 <p class="pie-figura">Un mensaje en color suele ser un error: indica qué archivo y en qué línea ha fallado.</p>
+</div>
+<div>
+<p>Es donde el navegador «habla». Avisa cuando algo ha ido mal, como un archivo que no encuentra o un código que falla. También sirve para escribir instrucciones sueltas y ver el resultado al momento. Por ahora solo la usarás para leer.</p>
+</div>
 </div>
 
 <h3>Network (Red): lo que se ha descargado</h3>
