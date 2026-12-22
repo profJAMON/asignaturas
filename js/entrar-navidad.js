@@ -8,7 +8,7 @@
      entradaNavidad.dibujar(cx, ancho, alto, quieto)  cada fotograma
      entradaNavidad.apagar()                          al cambiar de fondo
    El fondo va en el lienzo #fondo; lo que va DELANTE de la máquina,
-   en un segundo lienzo que no se puede tocar (.pas__nieve).
+   en un segundo lienzo que no se puede tocar (.pas__tema).
    Colores: variables --nav-* de css/entrar.css.
    Las posiciones son píxeles del PNG de la recreativa (1152 de
    ancho; franjas arriba 0-360, medio 360-560, abajo 560-864).
@@ -43,7 +43,7 @@
     ['arriba', 'medio', 'abajo'].forEach(n => cargar(piezas, n, `img/recreativa-${n}.webp`));
     ['gorro', 'muneco', 'regalos', 'arbol'].forEach(n => cargar(fig, n, `img/especial/entrada-${n}.webp`));
     frente = lienzo();
-    frente.className = 'pas__nieve';
+    frente.className = 'pas__tema';
     frente.setAttribute('aria-hidden', 'true');
     document.body.appendChild(frente);
     fx = frente.getContext('2d');
@@ -191,7 +191,7 @@
       if (!frente) preparar();
       ultimo = [cx, w, h, quieto];
       frente.hidden = false;
-      document.body.classList.add('es-navidad');
+      document.body.classList.add('es-tema');
       const dpr = window.devicePixelRatio || 1;
       const W = Math.round(w), H = Math.round(h);
       const P = q('.rec__mueble').getBoundingClientRect();
@@ -237,9 +237,10 @@
       tiempo++;
     },
     apagar() {
+      if (!ultimo) return;
       ultimo = null;
       if (frente) frente.hidden = true;
-      document.body.classList.remove('es-navidad');
+      document.body.classList.remove('es-tema');
     }
   };
   window.entradaNavidad = api;

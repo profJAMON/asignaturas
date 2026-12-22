@@ -10,10 +10,11 @@
       «Hola de nuevo, Nombre» con su inicial, el correo ya puesto
       (escondido) y solo pide la contraseña. «No soy Nombre» lo olvida.
    2. Fondo que elige el profesor: tabla `ajustes` de Supabase
-      (clave fondo_entrada: auto | red | navidad | liso; ver
+      (clave fondo_entrada: auto | red | navidad | santantoni | liso; ver
       supabase/04-ajustes.sql). Sin la tabla, o sin red, «auto»:
       Navidad del 15/12 al 10/01
-      (js/entrar-navidad.js) y la red neón el resto del año.
+      (js/entrar-navidad.js), Sant Antoni del 11/01 al 20/01
+      (js/entrar-santantoni.js) y la red neón el resto del año.
       Para probar uno: entrar.html?fondo=navidad
    3. «Ver los apuntes sin entrar»: deja ver la web el resto de la
       visita sin volver a la entrada (ver js/campus-pasarela.js).
@@ -75,11 +76,14 @@
 
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
+    if (m === 1 && dia >= 11 && dia <= 20) return 'santantoni';
     return (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : 'red';
   }
   function poner(valor) {
-    modo = valor === 'auto' || !['red', 'navidad', 'liso'].includes(valor) ? porFecha() : valor;
-    $('titulo').textContent = modo === 'navidad' ? 'Feliz Navidad' : 'Entrar';
+    modo = valor === 'auto' || !['red', 'navidad', 'santantoni', 'liso'].includes(valor) ? porFecha() : valor;
+    const d = new Date(), sebastia = d.getMonth() === 0 && d.getDate() >= 18 && d.getDate() <= 20;
+    $('titulo').textContent = modo === 'navidad' ? 'Feliz Navidad'
+      : modo === 'santantoni' ? (sebastia ? 'Sant Sebastià' : 'Sant Antoni') : 'Entrar';
     if (quieto) dibujar();
   }
 
@@ -122,12 +126,11 @@
       if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); }
       cx.setTransform(k, 0, 0, k, 0, 0);
       cx.clearRect(0, 0, w, h);
-      const navidad = window.entradaNavidad;
-      if (modo === 'navidad' && navidad) navidad.dibujar(cx, w, h, quieto);
-      else {
-        if (navidad) navidad.apagar();
-        if (modo === 'red') red(w, h);
-      }
+      /* Temas por fechas, cada uno en su archivo. */
+      const temas = { navidad: window.entradaNavidad, santantoni: window.entradaSantAntoni };
+      for (const n in temas) if (n !== modo && temas[n]) temas[n].apagar();
+      if (temas[modo]) temas[modo].dibujar(cx, w, h, quieto);
+      else if (modo === 'red') red(w, h);
     }
   }
   function bucle() {

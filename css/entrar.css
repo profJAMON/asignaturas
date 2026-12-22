@@ -353,7 +353,7 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
 
 /* ---------- Navidad en la entrada (22/12/2026) ----------
    Lo dibuja js/entrar-navidad.js: fondo en #fondo y, delante de la
-   máquina, el lienzo .pas__nieve (bombillas, figuras y nieve). */
+   máquina, el lienzo .pas__tema (bombillas, figuras y nieve). */
 :root {
   --nav-cielo-1: #050b22;
   --nav-cielo-2: #123463;
@@ -375,11 +375,35 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
   --nav-luz-4: #4aa3ff;
   --nav-pie: rgba(6, 8, 20, 0.8);
 }
-.pas__nieve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-.pas__nieve[hidden] { display: none; }
-body.es-navidad::after { display: none; }
+.pas__tema { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.pas__tema[hidden] { display: none; }
+body.es-tema::after { display: none; }
 /* El pie, por delante de la nieve para que se lea. */
-body.es-navidad .pas { z-index: auto; }
-body.es-navidad .pas__cab { position: relative; z-index: 1; }
-body.es-navidad .rec { position: relative; z-index: 1; }
-body.es-navidad .pas__pie { position: relative; z-index: 3; justify-self: center; padding: 3px 14px; border-radius: 999px; background: var(--nav-pie); color: var(--pas-texto); }
+body.es-tema .pas { z-index: auto; }
+body.es-tema .pas__cab { position: relative; z-index: 1; }
+body.es-tema .rec { position: relative; z-index: 1; }
+body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; padding: 3px 14px; border-radius: 999px; background: var(--nav-pie); color: var(--pas-texto); }
+
+/* ---------- Sant Antoni y Sant Sebastià en la entrada (22/12/2026) ----------
+   Lo dibuja js/entrar-santantoni.js. */
+:root {
+  --sa-cielo-1: #14122e;
+  --sa-cielo-2: #4a2038;
+  --sa-cielo-3: #8a3d25;
+  --sa-estrella: rgba(255, 240, 220, 0.7);
+  --sa-pueblo: #1c1020;
+  --sa-ventana: #ffc14d;
+  --sa-suelo: #4a2a1c;
+  --sa-resplandor: rgba(255, 140, 40, 0.5);
+  --sa-resplandor-fin: rgba(255, 90, 0, 0);
+  --sa-humo: rgb(235, 225, 215);
+  --sa-cuerda: #d8c7a8;
+  --sa-fiesta-1: #e23b3b;
+  --sa-fiesta-2: #ffd54a;
+  --sa-fiesta-3: #5bd46f;
+  --sa-fiesta-4: #4aa3ff;
+  --sa-fiesta-5: #ff9a2e;
+  --sa-chispa-1: #ffd54a;
+  --sa-chispa-2: #ff9a2e;
+  --sa-chispa-3: #ff5a2a;
+}
