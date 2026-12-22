@@ -1,7 +1,7 @@
 /* ============================================================
    Entrada del campus: fondo marino con barco hundido (maqueta C,
-   elegida por Carles el 22/12/2026). Tema sin fecha: se turna por
-   semanas con la red neón. Suben burbujas, nadan los peces y el
+   elegida por Carles el 22/12/2026). Tema sin fecha: sale al azar,
+   igual que la red neón. Suben burbujas, nadan los peces y el
    tiburón, se mecen las algas y por el cable submarino viajan datos.
 
    Lo llama js/entrar-aspecto.js (fondo «mar»), igual que

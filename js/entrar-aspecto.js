@@ -15,7 +15,7 @@
       Navidad del 15/12 al 10/01
       (js/entrar-navidad.js), Sant Antoni del 11/01 al 20/01
       (js/entrar-santantoni.js). El resto del año, los temas sin fecha se
-      turnan por semanas: red neón y fondo marino (js/entrar-mar.js).
+      eligen al azar en cada visita: red neón y fondo marino (js/entrar-mar.js).
       Para probar uno: entrar.html?fondo=navidad
    3. «Ver los apuntes sin entrar»: deja ver la web el resto de la
       visita sin volver a la entrada (ver js/campus-pasarela.js).
@@ -75,16 +75,14 @@
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let modo = 'red';
 
-  /* Temas sin fecha: uno por semana (de lunes a domingo). */
+  /* Temas sin fecha: uno al azar en cada visita (el mismo mientras
+     no se recargue). Un tema nuevo sin fecha se añade a esta lista. */
   const SIN_FECHA = ['red', 'mar'];
-  function deLaSemana(d) {
-    const semana = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7);
-    return SIN_FECHA[semana % SIN_FECHA.length];
-  }
+  const alAzar = SIN_FECHA[Math.floor(Math.random() * SIN_FECHA.length)];
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
     if (m === 1 && dia >= 11 && dia <= 20) return 'santantoni';
-    return (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : deLaSemana(d);
+    return (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : alAzar;
   }
   function poner(valor) {
     modo = valor === 'auto' || !['red', 'navidad', 'santantoni', 'mar', 'liso'].includes(valor) ? porFecha() : valor;
