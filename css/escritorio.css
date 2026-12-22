@@ -1,0 +1,672 @@
+/* ============================================================
+   Campus — el escritorio (panel.html), 03/12/2026
+   ============================================================
+   Diseño «I · Escritorio», variante 1 de las maquetas del campus
+   (a partir de la propuesta de Gemini), en su versión suave: cristal
+   muy difuminado, colores apagados, sombras ligeras y el color solo en
+   lo importante (icono y anillo de cada carpeta, botón azul).
+
+   Va DESPUÉS de estilos.css y solo sirve a panel.html
+   (data-pagina="escritorio"), así que no toca el resto de la web.
+   Los bloques de dentro de las ventanas (notas, mes, pendientes,
+   avisos) usan sus clases de siempre de estilos.css; aquí solo se
+   cambian las variables para que se vean sobre cristal.
+
+   Dos aspectos, los de la web: oscuro (#16161a) y claro, que aquí es
+   «cuaderno» (papel hueso #f8f7f4). Todo color, como variable en los
+   dos (guia-web.md §4).
+   ============================================================ */
+
+:root:is([data-escritorio], [data-escritorio-web]) {
+  --esc-fondo: #16161a;
+  --esc-fondo-a: #2b3447;
+  --esc-fondo-b: #251f30;
+  --esc-fondo-c: #1c1e23;
+  --esc-fondo-d: #121317;
+  --esc-cristal: rgba(70, 72, 80, 0.38);
+  --esc-brillo: rgba(255, 255, 255, 0.07);
+  --esc-brillo-2: rgba(255, 255, 255, 0.015);
+  --esc-borde: rgba(255, 255, 255, 0.08);
+  --esc-campo: rgba(255, 255, 255, 0.045);
+  --esc-barra: rgba(20, 21, 25, 0.35);
+  --esc-sombra: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --esc-sombra-chica: 0 4px 10px rgba(0, 0, 0, 0.18);
+  --esc-texto: #ececf0;
+  --esc-dim: #a9abb4;
+  --esc-azul: #4b8ef0;
+  --esc-azul-texto: #ffffff;
+  --esc-lima: #b5d98a;
+  --esc-cian: #7dd3e0;
+  --esc-ventana-llena: rgba(30, 31, 37, 0.94);
+  --esc-globo: #c86aa8;          /* magenta apagado: los globos son avisos */
+  --esc-globo-texto: #ffffff;
+  --esc-anillo-fondo: rgba(127, 127, 140, 0.22);
+  --esc-velo-capa: rgba(10, 10, 14, 0.35);
+  /* Iconos del dock */
+  --esc-ic-notas: #7c3aed;
+  --esc-ic-avisos: #d97706;
+  --esc-ic-cal: #0891b2;
+  --esc-ic-entregas: #2563eb;
+  --esc-ic-ajustes: #52525b;
+  --esc-ic-cuaderno: #7c3aed;
+  --esc-ic-fondo: #db2777;
+  --esc-ic-errores: #0e7490;
+}
+:root:is([data-escritorio], [data-escritorio-web])[data-tema="claro"] {
+  --esc-fondo: #f8f7f4;
+  --esc-fondo-a: #ece6d8;
+  --esc-fondo-b: #e8ecef;
+  --esc-fondo-c: #f8f7f4;
+  --esc-fondo-d: #f3f1eb;
+  --esc-cristal: rgba(255, 255, 255, 0.55);
+  --esc-brillo: rgba(255, 255, 255, 0.35);
+  --esc-brillo-2: rgba(255, 255, 255, 0.1);
+  --esc-borde: rgba(60, 50, 30, 0.09);
+  --esc-campo: rgba(255, 255, 255, 0.6);
+  --esc-barra: rgba(255, 255, 255, 0.45);
+  --esc-sombra: 0 14px 40px rgba(60, 50, 30, 0.10);
+  --esc-sombra-chica: 0 3px 8px rgba(60, 50, 30, 0.14);
+  --esc-texto: #1f1d19;
+  --esc-dim: #57534a;
+  --esc-azul: #2f6fd6;
+  --esc-azul-texto: #ffffff;
+  --esc-lima: #4d6b1f;
+  --esc-cian: #0e6f80;
+  --esc-ventana-llena: rgba(252, 251, 248, 0.96);
+  --esc-globo: #a8558f;
+  --esc-globo-texto: #ffffff;
+  --esc-anillo-fondo: rgba(60, 50, 30, 0.12);
+  --esc-velo-capa: rgba(248, 247, 244, 0.35);
+  --esc-ic-notas: #7c3aed;
+  --esc-ic-avisos: #d97706;
+  --esc-ic-cal: #0891b2;
+  --esc-ic-entregas: #2563eb;
+  --esc-ic-ajustes: #6b6b74;
+  --esc-ic-cuaderno: #7c3aed;
+  --esc-ic-fondo: #db2777;
+  --esc-ic-errores: #0e7490;
+}
+
+/* Las variables de la web, pasadas a cristal dentro del escritorio. */
+:root[data-escritorio] .esc {
+  --surface: var(--esc-campo);
+  --surface-2: var(--esc-campo);
+  --border: transparent;
+  --text: var(--esc-texto);
+  --text-dim: var(--esc-dim);
+}
+
+/* ---------- Página ---------- */
+:root[data-escritorio] body {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 700px at 78% 25%, var(--esc-fondo-a) 0%, transparent 65%),
+    radial-gradient(800px 600px at 10% 100%, var(--esc-fondo-b) 0%, transparent 60%),
+    linear-gradient(165deg, var(--esc-fondo-c), var(--esc-fondo-d));
+  background-attachment: fixed;
+  color: var(--esc-texto);
+  font-size: 18px;
+}
+:root[data-escritorio] body::before { display: none; }
+:root[data-escritorio] .barra {
+  background: var(--esc-barra);
+  border-bottom-color: var(--esc-borde);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+.esc-reloj { font: 500 0.9rem var(--font-mono); color: var(--esc-dim); min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+.esc-profe {
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--esc-lima); background: color-mix(in srgb, var(--esc-lima) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--esc-lima) 40%, transparent);
+}
+.esc-profe[hidden] { display: none; }
+
+.esc {
+  position: relative;
+  min-height: calc(100vh - var(--alto-barra, 56px));
+  padding: 26px 26px 140px;
+}
+.esc-mensaje:empty { display: none; }
+.esc-zona {
+  display: grid; grid-template-columns: 310px minmax(0, 720px); gap: 40px; align-items: start;
+  /* Centrado en la pantalla, como en la maqueta (Carles, 03/12/2026). */
+  justify-content: center; align-content: center;
+  min-height: calc(100vh - var(--alto-barra, 56px) - 190px);
+}
+.esc-zona[hidden] { display: none; }
+
+/* ---------- Cristal ---------- */
+.esc-cristal {
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 20px;
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+}
+
+/* ---------- Carpetas ---------- */
+.esc-carpetas { display: grid; gap: 26px; padding-top: 10px; }
+.esc-carpeta {
+  /* Cada asignatura en su degradado de siempre (--asig-*, css/estilos.css),
+     con texto blanco: lo pidió Carles el 03/12/2026 («vuelve a poner
+     los colores»). */
+  --c: var(--asig-op-1); --c2: var(--asig-op-2);
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  min-height: 100px; padding: 18px 16px;
+  border-radius: 6px 18px 18px 18px;
+  color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, var(--c), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: var(--esc-sombra);
+  transition: transform 0.15s ease;
+}
+.esc-carpeta::before {
+  content: ""; position: absolute; left: -1px; top: -10px; width: 40%; height: 11px;
+  border-radius: 10px 12px 0 0; background: var(--c);
+}
+.esc-carpeta:hover { transform: translateY(-2px); }
+.esc-carpeta.panel-asig--op { --c: var(--asig-op-1); --c2: var(--asig-op-2); }
+.esc-carpeta.panel-asig--inst { --c: var(--asig-inst-1); --c2: var(--asig-inst-2); }
+.esc-carpeta.panel-asig--proy { --c: var(--asig-proy-1); --c2: var(--asig-proy-2); }
+.esc-carpeta__ic {
+  width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center;
+  color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.esc-carpeta__ic svg { width: 30px; height: 30px; }
+.esc-carpeta__t { font-weight: 500; font-size: 1.08rem; line-height: 1.2; overflow-wrap: break-word; min-width: 0; }
+.esc-anillo { width: 64px; height: 64px; }
+.esc-anillo circle { fill: none; stroke-width: 6; }
+.esc-anillo .fondo { stroke: rgba(255, 255, 255, 0.28); }
+.esc-anillo .valor { stroke: #fff; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.esc-anillo text { fill: #fff; font: 500 12.5px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* ---------- Tu misión de hoy / Actividad de clase ---------- */
+.esc-mision { padding: 30px 32px; display: grid; gap: 14px; justify-items: start; }
+.esc-etq { margin: 0; font: 500 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--esc-dim); }
+.esc-mision__titulo { margin: 0; font: 500 clamp(1.6rem, 3.2vw, 2.1rem)/1.15 var(--font-body); letter-spacing: -0.01em; color: var(--esc-texto); text-wrap: balance; }
+.esc-mision__texto { margin: 0; color: var(--esc-dim); font-size: 1.1rem; }
+.esc-mision__texto:empty { display: none; }
+.esc-boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px;
+  border-radius: 999px; background: var(--esc-azul); color: var(--esc-azul-texto); text-decoration: none;
+  font-weight: 500; font-size: 1.1rem;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--esc-azul) 25%, transparent);
+}
+.esc-boton:hover { filter: brightness(1.08); }
+.esc-boton[hidden] { display: none; }
+.esc-seguir { width: 100%; color: var(--esc-dim); }
+.esc-seguir summary { cursor: pointer; font-size: 0.95rem; padding: 4px 0; }
+.esc-seguir .panel-seguirs { margin-top: 10px; }
+.esc-cifras { display: flex; flex-wrap: wrap; gap: 12px; }
+.esc-cifra {
+  display: grid; gap: 2px; min-width: 150px; padding: 14px 18px; border-radius: 16px;
+  background: var(--esc-campo); color: var(--esc-texto); text-decoration: none;
+}
+a.esc-cifra:hover { background: var(--esc-brillo); }
+.esc-cifra b { font: 500 2rem/1 var(--font-body); }
+.esc-cifra span { color: var(--esc-dim); font-size: 0.95rem; }
+
+/* ---------- Dock ---------- */
+.esc-dock {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  display: flex; gap: 6px; padding: 10px 12px;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde); border-radius: 22px; box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+}
+.esc-dock[hidden], .esc-app[hidden] { display: none; }
+.esc-app {
+  position: relative; display: grid; justify-items: center; gap: 4px; width: 88px; padding: 6px 2px;
+  border: 0; border-radius: 14px; background: none; color: var(--esc-texto); text-decoration: none;
+  font: 500 0.82rem var(--font-body); cursor: pointer;
+}
+.esc-app:hover { background: var(--esc-campo); }
+.esc-app__ic {
+  --ic: var(--esc-ic-ajustes);
+  width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 1.5rem;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ic) 85%, #fff), color-mix(in srgb, var(--ic) 75%, #000));
+  box-shadow: var(--esc-sombra-chica);
+}
+.esc-ic--notas { --ic: var(--esc-ic-notas); }
+.esc-ic--avisos { --ic: var(--esc-ic-avisos); }
+.esc-ic--cal { --ic: var(--esc-ic-cal); }
+.esc-ic--entregas { --ic: var(--esc-ic-entregas); }
+.esc-ic--ajustes { --ic: var(--esc-ic-ajustes); }
+.esc-ic--cuaderno { --ic: var(--esc-ic-cuaderno); }
+.esc-ic--fondo { --ic: var(--esc-ic-fondo); }
+.esc-ic--errores { --ic: var(--esc-ic-errores); }
+.esc-app[aria-expanded="true"]::after { content: ""; position: absolute; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--esc-texto); }
+.esc-badge {
+  position: absolute; top: 0; right: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  display: grid; place-items: center; font: 600 0.72rem var(--font-mono);
+  background: var(--esc-globo); color: var(--esc-globo-texto);
+}
+.esc-badge[hidden] { display: none; }
+
+/* ---------- Ventanas ---------- */
+.esc-ventana {
+  position: absolute; z-index: 30;
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100vh - var(--alto-barra, 56px) - 150px);
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+}
+.esc-ventana--ancha { width: min(900px, calc(100% - 24px)); }
+/* El calendario, a toda la pantalla entre la barra y el dock (Carles,
+   03/12/2026). No se arrastra. */
+@media (min-width: 900px) {
+  .esc-ventana--llena {
+    position: fixed; left: 24px !important; right: 24px; top: calc(var(--alto-barra, 44px) + 14px) !important; bottom: 130px;
+    width: auto; max-height: none;
+    background: var(--esc-ventana-llena);
+  }
+  .esc-ventana--llena .esc-vbarra { cursor: default; }
+  .esc-ventana--llena .panel-mes__dia { min-height: max(92px, calc((100vh - 360px) / 5)); }
+}
+.esc-ventana[hidden] { display: none; }
+.esc-vbarra { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px 22px; cursor: grab; user-select: none; touch-action: none; }
+.esc-vbarra.arrastrando { cursor: grabbing; }
+.esc-vbarra h2 { margin: 0; flex: 1; font: 500 1.2rem var(--font-body); color: var(--esc-texto); }
+.esc-vbarra .panel-mes__flechas { margin: 0; }
+.esc-cerrar {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0;
+  background: var(--esc-campo); color: var(--esc-texto); font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.esc-cerrar:hover { background: var(--esc-brillo); }
+.esc-vcuerpo { overflow: auto; padding: 4px 22px 22px; display: grid; gap: 12px; align-content: start; }
+.esc-vcuerpo h3 { margin: 10px 0 0; font: 500 1.05rem var(--font-body); }
+.esc-vcuerpo .postit-minis { margin: 0; }
+.esc-fila {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px;
+  background: var(--esc-campo); color: var(--esc-texto); text-decoration: none;
+}
+a.esc-fila:hover { background: var(--esc-brillo); }
+.esc-fila > span:first-child { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.esc-fila b { font-weight: 600; }
+.esc-fila span span { color: var(--esc-dim); font-size: 0.92rem; }
+.esc-fondos { display: grid; gap: 8px; }
+.esc-fondos button {
+  display: grid; gap: 2px; text-align: left; padding: 12px 16px; border-radius: 14px; cursor: pointer;
+  border: 2px solid transparent; background: var(--esc-campo); color: var(--esc-texto); font: inherit;
+}
+.esc-fondos button span { color: var(--esc-dim); font-size: 0.9rem; }
+.esc-fondos button[aria-checked="true"] { border-color: var(--esc-azul); }
+.esc-enlace { color: var(--esc-dim); }
+
+/* ---------- Respuestas, Avisos y Cuaderno: una ventana grande ----------
+   Las páginas del profesor (data-escritorio, data-pagina="portada")
+   llevan el mismo fondo, la barra de cristal y el dock; su contenido va
+   en una ventana centrada. Sus bloques (.card, tablas, formularios) son
+   los de siempre: aquí solo se pasan a cristal. */
+:root[data-escritorio][data-pagina="portada"] .main-content {
+  --surface: var(--esc-campo);
+  --surface-2: var(--esc-campo);
+  --border: var(--esc-borde);
+  --text: var(--esc-texto);
+  --text-dim: var(--esc-dim);
+  --accent: var(--esc-azul);
+  display: block;   /* la portada usa rejilla de 2 columnas; aquí no */
+  max-width: 1180px;
+  margin: 26px auto 150px;
+  padding: 30px 34px;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 22px;
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+}
+:root[data-escritorio][data-pagina="portada"] .main-content .card {
+  background: var(--esc-campo); border: 0; border-radius: 16px; box-shadow: none;
+}
+:root[data-escritorio][data-pagina="portada"] .main-content h1,
+:root[data-escritorio][data-pagina="portada"] .main-content h2 { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.01em; }
+:root[data-escritorio][data-pagina="portada"] .main-content .badge { font-weight: 500; }
+:root[data-escritorio][data-pagina="portada"] .main-content .boton {
+  border-radius: 999px; padding: 0.75rem 1.4rem; font: 500 1rem var(--font-body);
+  background: var(--esc-azul); color: var(--esc-azul-texto);
+}
+:root[data-escritorio][data-pagina="portada"] .main-content :is(input, select, textarea) { border-radius: 12px; }
+.esc-app[aria-current="page"]::after { content: ""; position: absolute; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--esc-texto); }
+.esc-dock:not([id]) { display: flex; }
+
+/* Foco bien visible sobre el cristal. */
+.esc :focus-visible, .barra :focus-visible { outline: 3px solid var(--esc-azul); outline-offset: 2px; }
+
+/* El post-it grande, encima del escritorio difuminado. */
+:root[data-escritorio] .postit-capa { background: var(--esc-velo-capa); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* ---------- Pantalla estrecha ---------- */
+@media (max-width: 899px) {
+  :root[data-escritorio][data-pagina="portada"] .main-content { margin: 12px 8px 120px; width: auto; padding: 20px 16px; border-radius: 18px; }
+  .esc { padding: 16px 14px 120px; }
+  .esc-zona { min-height: 0; align-content: start; }
+  .esc-zona { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .esc-carpetas { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; order: 2; }
+  .esc-carpeta { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; padding: 14px 12px; min-height: 0; }
+  .esc-carpeta__ic { width: 40px; height: 40px; border-radius: 11px; }
+  .esc-carpeta__ic svg { width: 24px; height: 24px; }
+  .esc-carpeta__t { font-size: 0.95rem; }
+  .esc-anillo { width: 50px; height: 50px; }
+  .esc-mision { padding: 22px 20px; }
+  .esc-dock { left: 0; right: 0; bottom: 0; transform: none; border-radius: 18px 18px 0 0; justify-content: space-around; gap: 0; padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); }
+  .esc-app { width: auto; flex: 1; font-size: 0.72rem; }
+  .esc-app__ic { width: 42px; height: 42px; border-radius: 12px; font-size: 1.25rem; }
+  .esc-badge { right: 4px; }
+  .esc-ventana, .esc-ventana--ancha {
+    position: fixed; left: 8px !important; right: 8px; top: calc(var(--alto-barra, 56px) + 8px) !important; bottom: 96px;
+    width: auto; max-height: none; z-index: 70;
+  }
+  .esc-vbarra { cursor: default; touch-action: auto; }
+  .esc-reloj { display: none; }
+}
+@media (max-width: 420px) {
+  .esc-carpetas { grid-template-columns: minmax(0, 1fr); }
+  .esc-carpeta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esc-carpeta { transition: none; }
+  .esc-carpeta:hover { transform: none; }
+}
+
+/* ---------- Barra de arriba fina (03/12/2026) ----------
+   La navegación va en el dock: arriba solo «Campus FP · dónde estás»,
+   idioma, aspecto, modo, nombre, Salir y la hora (js/escritorio.js). */
+:root[data-escritorio] .barra { min-height: 44px; gap: 14px; padding: 0 18px; }
+:root[data-escritorio] { --alto-barra: 44px; }
+:root[data-escritorio] .barra :is(.barra__marca, .barra__nav) { display: none; }
+.esc-titulo { margin-right: auto; color: var(--esc-dim); text-decoration: none; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.esc-titulo b { color: var(--esc-texto); font-weight: 600; }
+.esc-titulo:hover b { text-decoration: underline; }
+.esc-rol {
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--esc-cian); background: color-mix(in srgb, var(--esc-cian) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--esc-cian) 40%, transparent);
+}
+.esc-rol--profe { color: var(--esc-lima); background: color-mix(in srgb, var(--esc-lima) 16%, transparent); border-color: color-mix(in srgb, var(--esc-lima) 40%, transparent); }
+.esc-yo { font-size: 0.92rem; color: var(--esc-texto); white-space: nowrap; }
+.esc-salir { font-size: 0.88rem; color: var(--esc-dim); text-decoration: none; white-space: nowrap; }
+.esc-salir:hover { color: var(--esc-texto); text-decoration: underline; }
+@media (max-width: 599px) {
+  :root[data-escritorio] .barra { gap: 8px; padding: 0 10px; flex-wrap: nowrap; }
+  .esc-titulo__sep, .esc-titulo b, .esc-yo, .esc-rol { display: none; }
+}
+
+
+/* ============================================================
+   Los apuntes con el aire del escritorio (03/12/2026)
+   ============================================================
+   index.html, tema.html y calendario.html llevan data-escritorio-web.
+   Toda la web: el fondo y la barra de cristal del escritorio.
+   Portada general y portada de cada asignatura: las tarjetas pasan a
+   cristal, con el color solo en el icono (como las carpetas).
+   Las sesiones se quedan con su lectura de siempre (menú, índice,
+   bloques): solo cambian fondo y barra. */
+:root[data-escritorio-web] body {
+  background:
+    radial-gradient(1100px 700px at 78% 25%, var(--esc-fondo-a) 0%, transparent 65%),
+    radial-gradient(800px 600px at 10% 100%, var(--esc-fondo-b) 0%, transparent 60%),
+    linear-gradient(165deg, var(--esc-fondo-c), var(--esc-fondo-d));
+  background-attachment: fixed;
+}
+:root[data-escritorio-web] body::before { display: none; }
+:root[data-escritorio-web] .barra {
+  background: var(--esc-barra);
+  border-bottom-color: var(--esc-borde);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+:root[data-escritorio-web]:is([data-pagina="portada"], [data-pagina="asignatura"]) .main-content {
+  --surface: var(--esc-campo);
+  --surface-2: var(--esc-brillo);
+  --border: var(--esc-borde);
+}
+:root[data-escritorio-web]:is([data-pagina="portada"], [data-pagina="asignatura"]) :is(.main-content > .card, .terminal, .unidad-card, .continuar-asig) {
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  border-radius: 20px;
+  box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+}
+:root[data-escritorio-web]:is([data-pagina="portada"], [data-pagina="asignatura"]) .main-content > .card--asignatura {
+  /* Sobre cristal, el texto sigue al tema (antes era blanco sobre el degradado). */
+  --asig-texto: var(--text);
+  --asig-texto-suave: var(--text-dim);
+  --asig-velo: var(--esc-brillo);
+  --asig-velo-borde: var(--esc-borde);
+}
+:root[data-escritorio-web][data-pagina="portada"] .main-content > .card h1 { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.02em; }
+
+/* Las tarjetas de asignatura, como carpetas de cristal. */
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card { --c: var(--asig-op-1); --c2: var(--asig-op-2); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="1"] { --c: var(--asig-inst-1); --c2: var(--asig-inst-2); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card[data-color="2"] { --c: var(--asig-proy-1); --c2: var(--asig-proy-2); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card,
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, var(--c), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px 20px 20px 20px;
+  box-shadow: var(--esc-sombra);
+  color: #fff;
+  margin-top: 12px;
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card::after {
+  content: ""; position: absolute; left: -1px; top: -11px; width: 40%; height: 12px;
+  border-radius: 10px 12px 0 0; background: var(--c);
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover { transform: translateY(-3px); }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card__icono {
+  width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; color: #fff;
+  background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25);
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card__icono svg { width: 40px; height: 40px; }
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card .asignatura-card__titulo,
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover .asignatura-card__titulo {
+  color: #fff; font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em;
+}
+:root[data-escritorio-web][data-pagina="portada"] .asignatura-card :is(.asignatura-card__descripcion, .asignatura-card__meta, .asignatura-card__numero) { color: rgba(255, 255, 255, 0.88); -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-escritorio-web][data-pagina="portada"] .asignatura-card:hover { transform: none; }
+}
+
+/* «Esta semana» en el escritorio (la pinta js/main.js con
+   data-solo-semana): debajo de la misión, en cristal. */
+.esc-col { display: grid; gap: 22px; min-width: 0; }
+.esc-semana { padding: 22px 26px 24px; min-width: 0; }
+.esc-semana[hidden] { display: none; }
+.esc-semana .seccion__titulo { margin: 0 0 14px; font: 500 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--esc-dim); }
+.esc-semana .vacio { margin: 10px 0 0; color: var(--esc-dim); }
+
+/* ---------- Pantallas grandes (Carles, 32", 03/12/2026) ----------
+   El escritorio usa todo el ancho: carpetas y misión arriba y «Esta
+   semana» debajo, a lo ancho de las dos columnas, con columnas anchas. */
+.esc-semana .semana__titulo { line-height: 1.35; }
+@media (min-width: 1400px) {
+  .esc-zona {
+    grid-template-columns: 360px minmax(0, 1fr);
+    width: min(100%, 2000px); margin-inline: auto; justify-content: stretch;
+  }
+  .esc-col { display: contents; }
+  .esc-semana { grid-column: 1 / -1; padding: 26px 34px 30px; }
+  .esc-semana .semana__titulo { font-size: 1.05rem; }
+  /* La misión / Actividad, a la altura de las carpetas y sin huecos:
+     las cifras se reparten a lo ancho, en grande. */
+  .esc-mision { align-self: stretch; align-content: center; padding: 34px 40px; }
+  .esc-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; justify-self: stretch; }
+  .esc-cifra { padding: 22px 26px; gap: 8px; }
+  .esc-cifra b { font-size: 3rem; }
+  .esc-cifra span { font-size: 1.05rem; }
+  .esc-mision__titulo { font-size: 2.4rem; }
+}
+
+/* ============================================================
+   «Ventana sobre wallpaper» (04/12/2026, maqueta de Carles)
+   ============================================================
+   · Fondo de pantalla: malla de degradados suave (mesh gradient) con
+     una rejilla muy tenue, en todas las páginas del campus.
+   · Barra de arriba más translúcida; en el modo profesor, con el
+     estado del servidor y de la IA en vivo (js/escritorio.js).
+   · Escritorio del profesor: todo dentro de una ventana flotante con
+     bordes redondeados y desenfoque, como Poner notas.
+   · Asignaturas: fuera los degradados neón. Carpeta de cristal y el
+     color de la asignatura solo como indicador limpio (pestaña,
+     icono y anillo).
+   · Las cifras grandes, con más aire.
+   ============================================================ */
+:root[data-escritorio] {
+  --esc-malla-base: #0b1020;
+  --esc-malla-1: rgba(56, 97, 196, 0.45);
+  --esc-malla-2: rgba(22, 150, 140, 0.28);
+  --esc-malla-3: rgba(110, 72, 190, 0.30);
+  --esc-malla-4: rgba(30, 60, 120, 0.35);
+  --esc-malla-reja: rgba(140, 170, 255, 0.045);
+  --esc-barra: rgba(12, 16, 30, 0.42);
+  --esc-ok: #4fd17a;
+  --esc-mal: #ff6b6b;
+}
+:root[data-escritorio][data-tema="claro"] {
+  --esc-malla-base: #eef0f5;
+  --esc-malla-1: rgba(120, 160, 235, 0.35);
+  --esc-malla-2: rgba(110, 200, 190, 0.28);
+  --esc-malla-3: rgba(185, 160, 235, 0.30);
+  --esc-malla-4: rgba(235, 215, 180, 0.40);
+  --esc-malla-reja: rgba(40, 60, 120, 0.05);
+  --esc-barra: rgba(255, 255, 255, 0.5);
+  --esc-ok: #1a7f37;
+  --esc-mal: #c62828;
+}
+:root[data-escritorio] body {
+  background:
+    radial-gradient(900px 600px at 15% 10%, var(--esc-malla-1), transparent 70%),
+    radial-gradient(800px 600px at 85% 25%, var(--esc-malla-2), transparent 70%),
+    radial-gradient(900px 700px at 70% 95%, var(--esc-malla-3), transparent 70%),
+    radial-gradient(700px 500px at 5% 85%, var(--esc-malla-4), transparent 70%),
+    repeating-linear-gradient(0deg, var(--esc-malla-reja) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, var(--esc-malla-reja) 0 1px, transparent 1px 56px),
+    var(--esc-malla-base);
+  background-attachment: fixed;
+}
+:root[data-escritorio] .barra { backdrop-filter: blur(28px) saturate(1.3); -webkit-backdrop-filter: blur(28px) saturate(1.3); }
+
+/* Estado del servidor y de la IA, en la barra (solo profesor). */
+.esc-estado { display: inline-flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--esc-dim); white-space: nowrap; }
+.esc-estado__p { display: inline-flex; align-items: center; gap: 6px; }
+.esc-estado__punto { width: 8px; height: 8px; border-radius: 50%; background: var(--esc-dim); flex: none; }
+.esc-estado__p[data-tipo="ok"] .esc-estado__punto { background: var(--esc-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--esc-ok) 22%, transparent); }
+.esc-estado__p[data-tipo="mal"] .esc-estado__punto { background: var(--esc-mal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--esc-mal) 22%, transparent); }
+.esc-estado__p[data-tipo="mal"] { color: var(--esc-mal); }
+.esc-estado b { color: var(--esc-texto); font-weight: 600; }
+@media (max-width: 1100px) { .esc-estado__ia { display: none; } }
+@media (max-width: 599px) { .esc-estado__txt { display: none; } }
+
+/* El escritorio del profesor, en una ventana flotante. Dentro, los
+   bloques dejan de ser cristal sobre cristal: campos suaves. */
+#zona-profe {
+  width: min(calc(100% - 8px), 1800px); margin: 6px auto 0; padding: 34px;
+  min-height: 0; align-content: start;
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde); border-radius: 24px; box-shadow: var(--esc-sombra);
+  backdrop-filter: blur(34px) saturate(1.15); -webkit-backdrop-filter: blur(34px) saturate(1.15);
+}
+#zona-profe .esc-cristal {
+  background: var(--esc-campo); border: 1px solid var(--esc-borde); box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+
+/* Carpetas: cristal neutro; el color de la asignatura, solo en la
+   pestaña, el icono y el anillo. */
+.esc-carpeta {
+  color: var(--esc-texto);
+  background: linear-gradient(180deg, var(--esc-brillo), var(--esc-brillo-2)), var(--esc-cristal);
+  border: 1px solid var(--esc-borde);
+  box-shadow: var(--esc-sombra-chica);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+#zona-profe .esc-carpeta { background: var(--esc-campo); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.esc-carpeta::before { top: -7px; height: 7px; width: 34%; border-radius: 8px 10px 0 0; }
+.esc-carpeta:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+.esc-carpeta__ic { color: #fff; background: var(--c); border: 0; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 35%, transparent); }
+.esc-anillo .fondo { stroke: var(--esc-anillo-fondo); }
+.esc-anillo .valor { stroke: var(--c); }
+.esc-anillo text { fill: var(--esc-texto); }
+
+/* Cifras grandes con más aire. */
+.esc-cifras { gap: 16px; }
+.esc-cifra { padding: 24px 28px; gap: 10px; min-width: 170px; border: 1px solid var(--esc-borde); }
+.esc-cifra b { font-size: 2.6rem; letter-spacing: -0.02em; }
+@media (min-width: 1400px) {
+  .esc-cifra { padding: 30px 34px; gap: 12px; }
+  .esc-cifra b { font-size: 3.2rem; }
+}
+@media (max-width: 899px) {
+  #zona-profe { width: auto; margin: 0; padding: 18px 14px; border-radius: 18px; }
+  .esc-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; justify-self: stretch; }
+  .esc-cifra { padding: 18px 20px; min-width: 0; }
+  .esc-cifra b { font-size: 2.2rem; }
+}
+
+/* ---------- Profesor: «Desde tu última conexión» y «Errores» (07/12/2026) ----------
+   Bloques plegables (lima = desplegable); «⚠ parece IA» en magenta
+   (aviso), como en el resto de la web. Sin porcentajes: «3 de 9». */
+.esc-resumen { padding: 22px 26px 24px; min-width: 0; display: grid; gap: 12px; }
+.esc-resumen[hidden] { display: none; }
+.esc-resumen__titulo { margin: 0; font: 600 1.35rem var(--font-body); color: var(--esc-texto); }
+.esc-resumen__bloques { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.esc-res, .esc-err { border-radius: 16px; background: var(--esc-campo); border: 1px solid var(--esc-borde); min-width: 0; }
+.esc-res summary, .esc-err summary {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; list-style: none;
+  font-weight: 600; color: var(--esc-texto); border-radius: 16px;
+}
+.esc-res summary::-webkit-details-marker, .esc-err summary::-webkit-details-marker { display: none; }
+.esc-res summary::before, .esc-err summary::before {
+  content: "›"; display: inline-block; width: 1ch; color: var(--esc-lima); font-weight: 700;
+  transition: transform 0.15s ease;
+}
+.esc-res[open] > summary::before, .esc-err[open] > summary::before { transform: rotate(90deg); }
+.esc-res__t { flex: 1; min-width: 0; }
+.esc-res__n {
+  min-width: 2em; padding: 2px 8px; border-radius: 999px; text-align: center; font: 600 0.85rem var(--font-mono);
+  background: var(--esc-brillo); color: var(--esc-texto);
+}
+.esc-res--ia .esc-res__n:not(:empty) { background: var(--esc-globo); color: var(--esc-globo-texto); }
+.esc-res--ia summary { color: var(--esc-texto); }
+.esc-res__filas { display: grid; gap: 6px; padding: 0 10px 12px; }
+.esc-res__fila { padding: 10px 14px; border-radius: 12px; background: var(--esc-brillo-2); border: 1px solid var(--esc-borde); width: 100%; font: inherit; text-align: left; cursor: pointer; }
+div.esc-res__fila { cursor: default; }
+.esc-res__fila:hover { background: var(--esc-brillo); }
+.esc-res__fila b { overflow-wrap: anywhere; }
+.esc-res__fila span span { overflow-wrap: anywhere; }
+.esc-res__dato { flex: none; font: 600 0.95rem var(--font-mono); color: var(--esc-texto); white-space: nowrap; }
+.esc-res--bajas .esc-res__dato, .esc-res--ia .esc-res__dato { color: var(--esc-globo); }
+.esc-res__vacio { margin: 0; padding: 4px 8px; color: var(--esc-dim); font-size: 0.95rem; }
+.esc-res__mas {
+  justify-self: start; padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+  border: 1px solid var(--esc-borde); background: transparent; color: var(--esc-lima);
+}
+.esc-alerta {
+  margin: 0; padding: 12px 16px; border-radius: 14px; color: var(--esc-texto);
+  border: 1px solid var(--esc-globo); border-left-width: 4px;
+  background: color-mix(in srgb, var(--esc-globo) 14%, transparent);
+}
+.esc-alerta b { color: var(--esc-globo); }
+.esc-errores { display: grid; gap: 10px; }
+.esc-err__t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.esc-err__t span { color: var(--esc-dim); font-weight: 400; font-size: 0.92rem; }
+.esc-err__cuerpo { display: grid; gap: 10px; padding: 0 14px 14px; }
+.esc-err__resumen { margin: 0; padding: 10px 14px; border-radius: 12px; border-left: 3px solid var(--esc-cian); background: var(--esc-brillo-2); }
+.esc-err__preg { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--esc-brillo-2); border: 1px solid var(--esc-borde); min-width: 0; }
+.esc-err__cab { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; color: var(--esc-dim); font-size: 0.92rem; text-decoration: none; }
+.esc-err__cab:hover span { text-decoration: underline; }
+.esc-err__fallan { color: var(--esc-texto); font-weight: 600; }
+.esc-err__enun { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.esc-err__lista { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.esc-err__cuantos { margin-left: 8px; font: 500 0.85rem var(--font-mono); color: var(--esc-dim); white-space: nowrap; }
+.esc-err__repaso { margin: 0; color: var(--esc-texto); }
+.esc-err__repaso b, .esc-err__resumen b { color: var(--esc-cian); }
+@media (min-width: 1400px) {
+  .esc-resumen { grid-column: 1 / -1; padding: 26px 34px 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esc-res summary::before, .esc-err summary::before { transition: none; }
+}

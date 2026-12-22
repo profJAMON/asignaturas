@@ -9,8 +9,14 @@
 
 const _asignaturaPortada = asignaturaDeLaUrl();
 
-cargarBarraLateral(null, _asignaturaPortada);
-arrancarPortada();
+/* En el escritorio del campus (panel.html, data-solo-semana) solo se
+   usa el bloque «Esta semana»: allí no hay portada (Carles, 03/12/2026). */
+if (document.documentElement.hasAttribute('data-solo-semana')) {
+  pintarSemana();
+} else {
+  cargarBarraLateral(null, _asignaturaPortada);
+  arrancarPortada();
+}
 
 function arrancarPortada() {
   if (_asignaturaPortada) {
@@ -30,6 +36,8 @@ function arrancarPortada() {
     if (typeof pintarSelectorGrupo === 'function') pintarSelectorGrupo(_asignaturaPortada.id);
     pintarContinuarAsignatura(_asignaturaPortada);
     cargarUnidades(_asignaturaPortada);
+    /* Rama campus (08/12/2026): portada «panel» (js/portada-asig.js). */
+    if (typeof pintarPortadaRetro === 'function') pintarPortadaRetro(_asignaturaPortada);
   } else {
     pintarCabecera(
       'Material de clase',
@@ -87,6 +95,11 @@ function pintarAsignaturas() {
   if (!contenedor) return;
 
   ASIGNATURAS.forEach(async (asignatura, indice) => {
+    /* Campus: con un alumno dentro, solo sus asignaturas (js/campus.js).
+       Se salta la tarjeta en vez de quitarla de ASIGNATURAS para que
+       cada una conserve su color, que sale de la posición. */
+    if (window.campus && !window.campus.visible(asignatura.id)) return;
+
     const tarjeta = document.createElement('a');
     tarjeta.className = 'asignatura-card';
     tarjeta.href = urlPortadaAsignatura(asignatura);
@@ -760,6 +773,7 @@ function _entradasDeLaSemana(desde, hasta) {
   const entradas = [];
 
   ASIGNATURAS.forEach((asignatura, indice) => {
+    if (window.campus && !window.campus.visible(asignatura.id)) return;
     const datos = ritmo.datos(asignatura.id);
     if (!datos) return;
     const color = String(indice % 3);

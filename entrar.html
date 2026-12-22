@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" class="pasarela">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar · Material de clase</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/entrar.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+</head>
+<body>
+
+<!-- Entrada del campus: recreativa (08/12/2026, Carles). La máquina es
+     un PNG hecho con Gemini (img/recreativa-arriba/medio/abajo.webp,
+     cortado en tres para que la pantalla pueda crecer) y el formulario
+     va DENTRO de su pantalla. Antes, diseño «H · Neón» (03/12/2026). El aspecto está aquí, en css/entrar.css y en
+     js/entrar-aspecto.js (saludo, fondo y «Ver sin entrar").
+     La lógica de entrar está en js/campus-entrar.js y solo depende
+     de los id de los formularios: no cambiarlos. -->
+
+<canvas class="pas__fondo" id="fondo" aria-hidden="true"></canvas>
+
+<main class="pas">
+  <header class="pas__cab"><span class="pas__led" aria-hidden="true"></span>IES Ramon Llull · Campus virtual</header>
+
+  <div class="rec">
+  <div class="rec__mueble">
+  <div class="rec__pieza rec__pieza--arriba" aria-hidden="true"></div>
+  <div class="rec__pieza rec__pieza--medio" aria-hidden="true"></div>
+  <div class="rec__pieza rec__pieza--abajo" aria-hidden="true"></div>
+  <p class="rec__marquesina" aria-hidden="true"><span>La Llorer<span class="rec__tilde">i</span>a</span></p>
+  <div class="rec__crt" aria-hidden="true"><div class="rec__vidrio"></div></div>
+
+  <div class="pas__cuerpo rec__pantalla">
+    <h1 class="pas__titulo" id="titulo">Entrar</h1>
+
+    <div class="pas__quien" id="quien" hidden>
+      <div class="pas__av" id="avatar" aria-hidden="true"></div>
+      <p class="pas__hola">Hola de nuevo, <span id="nombre"></span></p>
+    </div>
+
+    <!-- Paso 1: correo y contraseña -->
+    <form class="pas__form" id="form-entrar" novalidate>
+      <div class="pas__campo" id="campo-correo">
+        <label for="correo">Correo del instituto</label>
+        <input id="correo" name="correo" type="email" autocomplete="username" inputmode="email" placeholder="el mismo de Classroom" required>
+      </div>
+      <div class="pas__campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="pas__boton" type="submit">Entrar</button>
+      <div class="pas__enlaces">
+        <button type="button" id="pedir-codigo">¿Primera vez? Envíame un código</button>
+        <button type="button" id="no-soy" hidden>No soy yo</button>
+      </div>
+    </form>
+
+    <!-- Paso 2: el código del correo -->
+    <form class="pas__form" id="form-codigo" novalidate hidden>
+      <p class="pas__ayuda">Te he escrito a <strong id="correo-enviado"></strong>. Escribe el código del correo (míralo también en spam).</p>
+      <div class="pas__campo">
+        <label for="codigo">Código</label>
+        <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+      </div>
+      <button class="pas__boton" type="submit">Seguir</button>
+      <div class="pas__enlaces"><button type="button" id="otro-correo">Usar otro correo</button></div>
+    </form>
+
+    <!-- Paso 3: crear (o cambiar) la contraseña, después del código -->
+    <form class="pas__form" id="form-clave" novalidate hidden>
+      <p class="pas__ayuda">Ahora crea tu contraseña. Desde mañana entrarás con ella, sin esperar ningún correo. Apúntala en tu agenda.</p>
+      <input type="email" id="correo-clave" autocomplete="username" hidden>
+      <div class="pas__campo">
+        <label for="clave-nueva">Contraseña nueva (6 letras o números, como mínimo)</label>
+        <input id="clave-nueva" name="clave-nueva" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <label class="pas__ver-clave"><input type="checkbox" id="ver-clave"> Ver la contraseña</label>
+      <button class="pas__boton" type="submit">Guardar y entrar</button>
+    </form>
+
+    <p class="pas__msg" id="mensaje" role="status" aria-live="polite"></p>
+    <a class="pas__dentro" id="ir-dentro" href="panel.html" hidden>Ir a mi escritorio →</a>
+
+    <a class="pas__sin" id="ver-sin-entrar" href="index.html">Ver los apuntes sin entrar</a>
+  </div>
+  </div>
+  </div>
+
+  <footer class="pas__pie">Aprobar sin estudiar: inserta un jamón 5 Jotas.</footer>
+</main>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/entrar-aspecto.js"></script>
+<script src="js/campus-entrar.js"></script>
+</body>
+</html>

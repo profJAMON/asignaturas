@@ -1,0 +1,352 @@
+/* ============================================================
+   Entrada del campus (entrar.html) — diseño «H · Neón»
+   Elegido por Carles el 03/12/2026 entre las maquetas del campus
+   (a partir de dos propuestas de Gemini: «Terminal» y «Red de nodos»).
+
+   Hoja propia: la entrada no lleva la ventana de macOS ni la barra
+   de la web. Es SIEMPRE oscura (el neón no se ve sobre blanco), así
+   que los colores van una sola vez en :root, iguales en los dos temas
+   (como la pizarra o las hojas de cuaderno; ver guia-web.md §4).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --pas-cristal: rgba(16, 21, 26, 0.55);        /* tarjeta de cristal (03/12/2026) */
+  --pas-cristal-borde: rgba(255, 255, 255, 0.10);
+  --pas-cristal-brillo: rgba(255, 255, 255, 0.06);
+  --pas-cristal-sombra: rgba(0, 0, 0, 0.45);
+  --pas-negro: #06080a;
+  --pas-texto: #e9f5ee;
+  --pas-dim: #a9bdb2;          /* 9,6:1 sobre el negro */
+  --pas-lima: #a6ff4d;         /* acento: botón, foco, avatar */
+  --pas-cian: #2de2e6;
+  --pas-campo: #10151a;
+  --pas-borde: #3a4d44;
+  --pas-error: #ff7a9c;        /* el rosa de aviso, en versión neón */
+  --pas-ok: #a6ff4d;
+  --pas-velo: rgba(6, 8, 10, 0.62);
+
+  --font-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--pas-negro);
+  color: var(--pas-texto);
+  font: 1rem/1.5 var(--font-body);
+}
+
+/* Fondo animado (js/entrar-aspecto.js). Detrás, un degradado que
+   oscurece la columna del formulario para que siempre se lea. */
+.pas__fondo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--pas-negro) 0 28%, transparent 62%);
+}
+
+.pas {
+  position: relative; z-index: 1;
+  min-height: 100%;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: 18px max(20px, env(safe-area-inset-right)) 18px max(20px, env(safe-area-inset-left));
+}
+.pas__cab {
+  display: flex; align-items: center; gap: 10px;
+  font: 700 0.8rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--pas-dim);
+}
+.pas__led { width: 8px; height: 8px; border-radius: 50%; background: var(--pas-lima); box-shadow: 0 0 10px var(--pas-lima); }
+
+.pas__cuerpo {
+  align-self: center;
+  width: min(420px, 100%);
+  margin-left: clamp(0px, 7vw, 110px);
+  padding-block: 24px;
+  display: grid; justify-items: center; gap: 14px;
+  text-align: center;
+}
+.pas__titulo {
+  margin: 0 0 6px;
+  font: 800 clamp(2.8rem, 8vw, 4.6rem)/0.92 var(--font-titulo);
+  letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--pas-lima) 35%, transparent);
+}
+
+.pas__quien { display: grid; justify-items: center; gap: 10px; }
+.pas__quien[hidden] { display: none; }
+.pas__av {
+  width: 116px; height: 116px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--pas-lima) 22%, var(--pas-campo)) center / cover no-repeat;
+  border: 3px solid var(--pas-lima);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--pas-lima) 14%, transparent), 0 0 30px color-mix(in srgb, var(--pas-lima) 40%, transparent);
+  font: 800 3rem var(--font-titulo); color: var(--pas-lima);
+}
+.pas__hola { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.pas__form { width: 100%; display: grid; gap: 12px; text-align: left; }
+.pas__form[hidden] { display: none; }
+.pas__campo { display: grid; gap: 5px; }
+.pas__campo[hidden] { display: none; }
+.pas__campo label { font-weight: 600; font-size: 0.92rem; color: var(--pas-dim); }
+.pas__campo input {
+  width: 100%; min-height: 48px;
+  font: 500 1.05rem var(--font-body);
+  padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid var(--pas-borde); background: var(--pas-campo); color: var(--pas-texto);
+}
+.pas__campo input::placeholder { color: var(--pas-dim); opacity: 0.75; }
+.pas__campo input:focus { outline: none; border-color: var(--pas-lima); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pas-lima) 28%, transparent); }
+.pas__campo input#codigo { font: 700 1.6rem var(--font-mono); letter-spacing: 0.45em; text-align: center; color: var(--pas-lima); }
+
+.pas__boton {
+  min-height: 48px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--pas-lima); color: var(--pas-negro);
+  font: 800 1.05rem var(--font-titulo); letter-spacing: 0.06em; text-transform: uppercase;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--pas-lima) 45%, transparent);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.pas__boton:hover { box-shadow: 0 0 32px color-mix(in srgb, var(--pas-lima) 65%, transparent); }
+.pas__boton:active { transform: scale(0.98); }
+.pas__boton:disabled { opacity: 0.6; cursor: wait; }
+
+.pas__enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.pas__enlaces button, .pas__sin, .pas__dentro {
+  background: none; border: 0; padding: 6px 2px; cursor: pointer;
+  font: 500 0.95rem var(--font-body); color: var(--pas-dim);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.pas__enlaces button[hidden], .pas__dentro[hidden] { display: none; }
+.pas__enlaces button:hover, .pas__sin:hover { color: var(--pas-cian); }
+.pas__dentro { color: var(--pas-lima); font-weight: 600; font-size: 1.05rem; }
+.pas__sin { margin-top: 4px; }
+
+.pas__ayuda { margin: 0; color: var(--pas-dim); }
+.pas__ayuda strong { color: var(--pas-texto); }
+.pas__ver-clave { display: flex; align-items: center; gap: 8px; color: var(--pas-dim); cursor: pointer; }
+.pas__ver-clave input { width: 20px; height: 20px; accent-color: var(--pas-lima); }
+
+.pas__msg { margin: 0; min-height: 1.5em; font-weight: 600; }
+.pas__msg[data-tipo="error"] { color: var(--pas-error); }
+.pas__msg[data-tipo="ok"] { color: var(--pas-ok); }
+
+.pas__pie { font: 0.78rem var(--font-mono); color: var(--pas-dim); text-align: center; }
+
+:focus-visible { outline: 2px solid var(--pas-lima); outline-offset: 3px; }
+
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tarjeta de cristal (03/12/2026): el formulario va en una tarjeta
+   difuminada en el centro, como el escritorio del campus (panel.html,
+   css/escritorio.css). La red de nodos sigue detrás, entera. */
+body::after { background: radial-gradient(ellipse at center, transparent 0 30%, color-mix(in srgb, var(--pas-negro) 55%, transparent) 100%); }
+.pas__cuerpo {
+  margin-inline: auto;
+  width: min(440px, 100%);
+  padding: 34px 30px 26px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--pas-cristal-brillo), transparent 60%), var(--pas-cristal);
+  border: 1px solid var(--pas-cristal-borde);
+  box-shadow: 0 24px 60px var(--pas-cristal-sombra);
+  backdrop-filter: blur(22px) saturate(1.1); -webkit-backdrop-filter: blur(22px) saturate(1.1);
+}
+.pas__titulo { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+.pas__campo input { border-radius: 14px; background: color-mix(in srgb, var(--pas-campo) 80%, transparent); }
+.pas__boton { border-radius: 999px; min-height: 54px; }
+
+/* Móvil: el formulario en el centro, la red de fondo más apagada. */
+@media (max-width: 760px) {
+  body::after { background: var(--pas-velo); }
+  .pas__cuerpo { margin-inline: auto; padding: 26px 18px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pas__boton { transition: none; }
+}
+
+/* ---------- Tu imagen (imagen.html, 03/12/2026) ---------- */
+.img__titulo { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.img__botones { width: 100%; display: grid; gap: 10px; }
+.pas__cuerpo.img { margin-inline: auto; }
+.img__elegir { display: grid; place-items: center; background: transparent; color: var(--pas-lima); border: 2px solid var(--pas-lima); box-shadow: none; }
+.img__elegir:focus-within { outline: 2px solid var(--pas-lima); outline-offset: 3px; }
+.img__botones .pas__boton[hidden], .img__botones button[hidden] { display: none; }
+.img__todas { position: relative; z-index: 1; width: min(720px, 100%); margin: 10px auto 30px; padding: 18px; border: 1px solid var(--pas-borde); border-radius: 14px; background: var(--pas-campo); }
+.img__todas[hidden] { display: none; }
+.img__todas h2 { margin: 0 0 4px; font: 800 1.3rem var(--font-titulo); }
+.img__lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.img__lista:not(:has(li)) { display: block; color: var(--pas-dim); }
+.img__item { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.img__mini { width: 72px; height: 72px; font-size: 1.6rem; border-width: 2px; box-shadow: none; }
+.img__item button { background: none; border: 1px solid var(--pas-error); color: var(--pas-error); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: 600 0.85rem var(--font-body); }
+.img__item button:disabled { opacity: 0.5; }
+
+/* ============================================================
+   Recreativa (08/12/2026, Carles): el formulario va DENTRO de la
+   pantalla de una máquina recreativa. La máquina es un PNG de Gemini
+   (1152 × 864, fondo transparente) cortado en tres franjas:
+   arriba (0-360), medio (360-560) y abajo (560-864). La de en medio
+   se estira en alto si el formulario no cabe, así la pantalla crece
+   y nunca se sale nada. Las medidas en cqw son píxeles del PNG
+   pasados a ancho de la máquina (100cqw = 1152 px del PNG):
+   pantalla útil x 300-852, y 282-670; marquesina x 240-912, y 76-158.
+   Solo esta página: imagen.html usa la misma hoja sin .rec.
+   ============================================================ */
+:root {
+  --rec-titulo: #ffd27a;            /* letras de la marquesina y «ENTRAR» */
+  --rec-titulo-brillo: rgba(255, 140, 40, 0.75);
+  --rec-crt: #9cf6ff;               /* texto verde-cian de pantalla */
+  --rec-campo: rgba(8, 14, 30, 0.85);
+  --rec-campo-borde: #2f4a7a;
+  /* Efecto de pantalla de tubo (CRT), 11/12/2026 */
+  --rec-crt-raya: rgba(0, 0, 0, 0.32);          /* líneas de barrido */
+  --rec-crt-rejilla: rgba(120, 255, 255, 0.045); /* fósforo RGB */
+  --rec-crt-vineta: rgba(0, 0, 0, 0.65);         /* bordes oscuros del tubo */
+  --rec-crt-reflejo: rgba(160, 240, 255, 0.09);  /* brillo del cristal */
+  --rec-crt-barrido: rgba(150, 245, 255, 0.1);  /* franja que baja */
+  --rec-crt-halo: rgba(156, 246, 255, 0.45);     /* resplandor del texto */
+}
+
+.rec { width: min(980px, 100%, calc((100svh - 80px) * 1.25)); min-width: min(560px, 100%); margin: 0 auto; align-self: center; overflow: hidden; }
+.rec__mueble {
+  position: relative; container-type: inline-size;
+  display: grid; grid-template-columns: 100%; grid-template-rows: auto 1fr auto;
+}
+.rec__pieza { grid-column: 1; background: center / 100% 100% no-repeat; }
+.rec__pieza--arriba { grid-row: 1; aspect-ratio: 1152 / 360; background-image: url("../img/recreativa-arriba.webp"); }
+.rec__pieza--medio  { grid-row: 2; min-height: calc(100cqw * 200 / 1152); background-image: url("../img/recreativa-medio.webp"); }
+.rec__pieza--abajo  { grid-row: 3; aspect-ratio: 1152 / 304; background-image: url("../img/recreativa-abajo.webp"); }
+
+.rec__marquesina {
+  position: absolute; z-index: 1; margin: 0;
+  left: calc(100cqw * 240 / 1152); width: calc(100cqw * 672 / 1152);
+  top: calc(100cqw * 76 / 1152); height: calc(100cqw * 82 / 1152);
+  display: grid; place-items: center;
+  font: 400 clamp(0.8rem, 4cqw, 2.3rem)/1 'Press Start 2P', var(--font-mono);
+  color: var(--rec-titulo); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 0 6px var(--rec-titulo-brillo), 0 0 18px var(--rec-titulo-brillo);
+}
+
+/* La pantalla: ocupa las tres franjas y deja el margen del cristal */
+.pas__cuerpo.rec__pantalla {
+  grid-row: 1 / 4; grid-column: 1; z-index: 1;
+  width: auto; max-width: none;
+  margin: calc(100cqw * 282 / 1152) calc(100cqw * 300 / 1152) calc(100cqw * 194 / 1152);
+  padding: clamp(10px, 2.2cqw, 26px) clamp(10px, 3cqw, 40px);
+  align-content: center; gap: 10px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.rec__pantalla .pas__titulo {
+  font: 400 clamp(1.1rem, 2.6cqw, 1.7rem)/1.3 'Press Start 2P', var(--font-mono);
+  color: var(--rec-titulo); letter-spacing: 0; text-transform: uppercase;
+  text-shadow: 0 0 10px var(--rec-titulo-brillo);
+}
+.rec__pantalla .pas__av { width: 64px; height: 64px; font-size: 1.8rem; border-width: 2px; border-radius: 10px; box-shadow: none; }
+.rec__pantalla .pas__hola { font: 400 1.5rem/1.1 'VT323', var(--font-mono); color: var(--rec-crt); }
+.rec__pantalla .pas__quien { gap: 6px; }
+.rec__pantalla .pas__form { gap: 9px; }
+.rec__pantalla .pas__campo label { font: 400 1.3rem/1 'VT323', var(--font-mono); letter-spacing: .05em; color: var(--pas-dim); }
+.rec__pantalla .pas__campo input { min-height: 44px; padding: 9px 12px; border-radius: 6px; border: 2px solid var(--rec-campo-borde); background: var(--rec-campo); }
+.rec__pantalla .pas__boton {
+  min-height: 48px; border-radius: 8px;
+  font: 400 .85rem/1.3 'Press Start 2P', var(--font-mono); letter-spacing: .02em;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--pas-lima) 45%, #000), 0 0 22px color-mix(in srgb, var(--pas-lima) 40%, transparent);
+}
+.rec__pantalla .pas__boton:active { transform: translateY(3px); }
+.rec__pantalla .pas__ayuda { font-size: .95rem; }
+.rec__pantalla .pas__enlaces { gap: 2px 16px; }
+.rec__pantalla .pas__enlaces button, .rec__pantalla .pas__sin { font-size: .9rem; padding: 3px 2px; }
+.rec__pantalla .pas__sin { margin-top: 0; }
+.rec__pantalla .pas__msg:empty { min-height: 0; }
+
+/* Que la máquina no quede pegada arriba ni corte el pie */
+.pas:has(.rec) { padding-top: 12px; padding-bottom: 12px; gap: 8px; }
+
+/* Móvil: se recortan los laterales del mueble (se ve de x 226 a 926
+   del PNG) para que la pantalla ocupe casi todo el ancho. */
+@media (max-width: 640px) {
+  .pas:has(.rec) { padding-inline: 6px; }
+  .rec__mueble { width: calc(100% * 1152 / 700); margin-left: calc(-100% * 226 / 700); }
+  .pas__cuerpo.rec__pantalla { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rec__pantalla .pas__boton:active { transform: none; }
+}
+
+/* ---------- Efecto de pantalla retro (CRT), 11/12/2026 ----------
+   Pedido de Carles: que la pantalla de la recreativa parezca un tubo.
+   Dos capas encima del formulario que no se pueden tocar
+   (pointer-events: none): ::before = líneas de barrido, rejilla de
+   fósforo, viñeta y reflejo del cristal; ::after = una franja de luz
+   que baja despacio y un parpadeo muy leve. El texto brilla un poco.
+   Al cargar, la pantalla «se enciende» (raya que se abre).
+   Con prefers-reduced-motion: sin movimiento, solo las capas quietas. */
+/* El efecto va en una capa aparte (.rec__crt, encima de la pantalla)
+   recortada con la forma EXACTA del cristal del PNG: contorno de tubo
+   abombado, esquinas redondeadas y el hueco de la bola del joystick,
+   que en el dibujo tapa la esquina. La máscara va en tres franjas
+   (img/crt-arriba|medio|abajo.svg), igual que la máquina, para que
+   la del medio se estire con ella sin deformar las esquinas.
+   Cristal en píxeles del PNG: x 275-876, y 238-684. */
+.rec__crt {
+  grid-row: 1 / 4; grid-column: 1; z-index: 2; position: relative; pointer-events: none;
+  -webkit-mask-image: url("../img/crt-arriba.svg"), url("../img/crt-medio.svg"), url("../img/crt-abajo.svg");
+          mask-image: url("../img/crt-arriba.svg"), url("../img/crt-medio.svg"), url("../img/crt-abajo.svg");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% calc(100cqw * 360 / 1152), 100% calc(100% - 100cqw * 664 / 1152), 100% calc(100cqw * 304 / 1152);
+          mask-size: 100% calc(100cqw * 360 / 1152), 100% calc(100% - 100cqw * 664 / 1152), 100% calc(100cqw * 304 / 1152);
+  -webkit-mask-position: 0 0, 0 calc(100cqw * 360 / 1152), 0 100%;
+          mask-position: 0 0, 0 calc(100cqw * 360 / 1152), 0 100%;
+}
+.rec__vidrio {
+  position: absolute;
+  left: calc(100cqw * 275 / 1152); right: calc(100cqw * 276 / 1152);
+  top: calc(100cqw * 238 / 1152); bottom: calc(100cqw * 180 / 1152);
+}
+.rec__vidrio::before,
+.rec__vidrio::after { content: ""; position: absolute; inset: 0; }
+.rec__vidrio::before {
+  background:
+    radial-gradient(110% 85% at 50% 45%, transparent 48%, var(--rec-crt-vineta) 100%),
+    linear-gradient(160deg, var(--rec-crt-reflejo) 0%, transparent 28%),
+    repeating-linear-gradient(180deg, transparent 0 2px, var(--rec-crt-raya) 2px 3px),
+    repeating-linear-gradient(90deg, var(--rec-crt-rejilla) 0 1px, transparent 1px 3px);
+}
+.rec__vidrio::after {
+  background: linear-gradient(180deg, transparent 0%, var(--rec-crt-barrido) 48%, transparent 52%, transparent 100%) 0 0 / 100% 300% no-repeat;
+  animation: rec-barrido 5s linear infinite, rec-parpadeo 3s steps(1) infinite;
+}
+.rec__pantalla :is(.pas__titulo, .pas__hola, .pas__campo label, .pas__ayuda, .pas__enlaces button, .pas__sin) {
+  text-shadow: 0 0 6px var(--rec-crt-halo);
+}
+.rec__pantalla > * { animation: rec-encender 0.7s ease-out both; }
+.rec__pantalla .pas__titulo { text-shadow: -1px 0 rgba(255, 60, 90, 0.4), 1px 0 rgba(60, 220, 255, 0.4), 0 0 12px var(--rec-titulo-brillo); }
+.rec__pantalla > :not(.pas__form) { animation: rec-encender 0.7s ease-out both, rec-temblor 6s steps(1) 1s infinite; }
+@keyframes rec-temblor { 0%, 100% { transform: none; } 62% { transform: translateX(1px); } 63% { transform: translateX(-1px); } 64% { transform: none; } }
+@keyframes rec-barrido { from { background-position: 0 100%; } to { background-position: 0 0%; } }
+@keyframes rec-parpadeo { 0%, 100% { opacity: 1; } 47% { opacity: 0.7; } 48% { opacity: 1; } 83% { opacity: 0.8; } 84% { opacity: 1; } }
+@keyframes rec-encender {
+  0% { opacity: 0; transform: scaleY(0.02) scaleX(0.6); filter: brightness(3); }
+  45% { opacity: 1; transform: scaleY(0.02) scaleX(1); filter: brightness(3); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rec__vidrio::after { animation: none; background: none; }
+  .rec__pantalla > * { animation: none; }
+}
+
+/* «La Llorería» en la marquesina (11/12/2026): la Í de Press Start 2P
+   sale como una i pequeña; se pinta una I normal con la tilde encima. */
+.rec__tilde { position: relative; display: inline-block; }
+.rec__tilde::after {
+  content: ""; position: absolute; left: 50%; top: -0.32em; width: 0.42em; height: 0.18em;
+  background: currentColor; transform: translateX(-35%) skewX(-45deg);
+  box-shadow: 0 0 6px var(--rec-titulo-brillo);
+}

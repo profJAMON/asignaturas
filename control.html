@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada" data-escritorio>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de entrada · Campus</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body class="quiz-pagina">
+
+<!-- Control de entrada (campus, 14/12/2026). Lógica en js/control.js;
+     tablas y reglas en supabase/18-control.sql. El profesor lo abre y lo
+     sigue en su portátil (salen nombres: no proyectar); cada alumno lo
+     hace en su ordenador, con preguntas al azar de la sesión anterior. -->
+
+<header class="barra">
+  <a class="barra__marca" href="panel.html" translate="no">
+    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones del sitio">
+    <a class="barra__enlace" href="panel.html">Escritorio</a>
+  </nav>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+  <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
+</header>
+
+<main class="quiz" id="quiz" aria-live="polite">
+  <h1 class="q-oculto">Control de entrada</h1>
+  <p class="q-msg" id="mensaje">Cargando…</p>
+</main>
+
+<!-- Dock del profesor (como en cuaderno.html). Se esconde mientras se
+     juega, para que no tape las opciones en el proyector. -->
+<nav class="esc-dock" id="quiz-dock" aria-label="Aplicaciones" hidden>
+  <a class="esc-app" href="panel.html"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">🖥️</span><span>Escritorio</span></a>
+  <a class="esc-app" href="revisar.html"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span></a>
+  <a class="esc-app" href="cuaderno.html"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+  <a class="esc-app" href="quiz.html"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">🎮</span><span>Quiz</span></a>
+  <a class="esc-app" href="control.html" aria-current="page"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">📝</span><span>Control</span></a>
+  <a class="esc-app" href="avisos.html"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
+</nav>
+
+<script src="js/campus-config.js"></script>
+<script src="data/calendario-operaciones.js"></script>
+<script src="data/calendario-instalaciones.js"></script>
+<script src="data/calendario-proyecto.js"></script>
+<script src="data/no-lectivo.js"></script>
+<script src="js/ritmo.js"></script>
+<script src="js/calendario.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/escritorio.js"></script>
+<script src="js/control.js"></script>
+</body>
+</html>

@@ -103,6 +103,7 @@
     { red: [165, 3], bits: 9 }     // 255.255.255.128, salto 128 en el 4º
   ];
   registrarSimulacion('da-ip', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'ip-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Gestor de direcciones del instituto',
     mision: [
       'Da una IP que sí se puede dar.',
@@ -182,6 +183,7 @@
      S7 · Las subredes de la empresa
      ============================================================ */
   registrarSimulacion('empresa-subredes', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'subred-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Plan de direcciones · 172.30.0.0',
     mision: [
       'Elige cuántos bits coges: que haya 6 subredes y quepan 900 equipos en cada una.',

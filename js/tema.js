@@ -120,6 +120,11 @@ async function cargarTema() {
     window.SESION_ACTUAL = id;
 
     pintarLeccion(contenidoHtml);
+    /* Campus: cuadros para responder las preguntas en la web, si el
+       alumno ha entrado y cursa esta asignatura. Ver js/campus-actividades.js. */
+    if (typeof window.campusActividades === 'function') {
+      window.campusActividades(document.getElementById('leccion-contenido'), asignatura, id);
+    }
     pintarMateriales(tema.materiales || []);
     pintarActividades(tema.actividades || []);
     pintarIndicePagina();
@@ -142,10 +147,9 @@ async function cargarTema() {
     if (typeof pintarFechaPrevista === 'function') {
       pintarFechaPrevista(asignatura.id, id, unidadDeLaSesion.id);
     }
-    /* Aviso grande con la fecha del examen de la unidad (solo donde el
-       calendario lo pide con "avisoExamen", ver js/calendario.js). */
-    /* Una sesión voluntaria (data-voluntaria) no lleva el aviso: no entra en el examen. */
-    if (typeof pintarAvisoExamen === 'function' && !raiz.querySelector('[data-voluntaria]')) pintarAvisoExamen(asignatura.id, unidadDeLaSesion.id);
+    /* El aviso grande «Examen … · faltan N días» de cada sesión se quitó
+       el 09/12/2026 (Carles): los exámenes se avisan con los post-its
+       del tablón de avisos del campus. */
 
     /* La sesión se ha cargado por fetch, después de la primera pasada del
        traductor: hay que avisarle de que hay texto nuevo en pantalla. */

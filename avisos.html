@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="portada" data-escritorio>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avisos · Campus</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/ventana-mac.css">
+<link rel="icon" href="img/wifi.svg" type="image/svg+xml">
+<link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
+<script src="js/aspecto.js"></script>
+</head>
+<body>
+
+<!-- Avisos del campus (profesor, 03/12/2026). Lógica en
+     js/campus-avisos-profe.js; el post-it, en js/campus-avisos.js;
+     tablas en supabase/06-avisos.sql. -->
+
+<header class="barra">
+  <a class="barra__marca" href="panel.html" translate="no">
+    <span class="barra__prompt">~/</span><span>asignaturas</span><span class="barra__cursor" aria-hidden="true">_</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones del sitio">
+    <a class="barra__enlace" href="panel.html">Escritorio</a>
+    <a class="barra__enlace" href="revisar.html">Respuestas</a>
+    <a class="barra__enlace" href="avisos.html" aria-current="page">Avisos</a>
+    <a class="barra__enlace" href="cuaderno.html">Cuaderno</a>
+    <a class="barra__enlace" href="entrar.html?salir=1">Salir</a>
+  </nav>
+  <div class="selector-aspecto" id="selector-aspecto"></div>
+  <span class="esc-reloj" id="reloj" aria-hidden="true"></span>
+</header>
+
+<main class="main-content campus-pagina mac">
+  <h1 class="mac-oculto">Avisos</h1>
+  <p class="campus-mensaje" id="mensaje" role="status" aria-live="polite">Cargando…</p>
+
+  <!-- Ventana estilo Mail (04/12/2026, css/ventana-mac.css): buzones,
+       lista de avisos y el aviso abierto (o el formulario). -->
+  <div class="mac-ventana mac-ventana--mail" id="contenido" hidden>
+    <nav class="mac-lado" aria-label="Buzones">
+      <div class="mac-semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="buzones"></div>
+    </nav>
+
+    <section class="mac-lista" aria-labelledby="titulo-lista">
+      <div class="mac-lista__cab">
+        <b id="titulo-lista">Próximos</b>
+        <button class="mac-boton" type="button" id="nuevo">✎ Nuevo aviso</button>
+      </div>
+      <ul class="mac-mensajes" id="lista"></ul>
+    </section>
+
+    <section class="mac-leer" id="leer" aria-live="polite" hidden></section>
+
+    <section class="mac-leer" id="panel-nuevo" aria-labelledby="titulo-nuevo">
+      <p class="mac-leer__cab">Nuevo</p>
+      <h2 id="titulo-nuevo">Poner un aviso</h2>
+      <p class="mac-leer__meta">Al alumno le sale como un post-it que tapa la pantalla hasta que pulsa su botón («Vale», «Que sí, pesado»…). Después sigue pegado en pequeño en «Avisos» de su escritorio y en la portada hasta que pasa el día.</p>
+      <form class="campus-form" id="form-aviso" novalidate>
+        <fieldset class="campus-avisos__tipo">
+          <legend>Tipo</legend>
+          <label><input type="radio" name="tipo" value="examen" checked> Examen</label>
+          <label><input type="radio" name="tipo" value="aviso"> Aviso</label>
+        </fieldset>
+        <div class="campus-avisos__dos">
+          <label>Asignatura<select id="asignatura"><option value="">Todas</option></select></label>
+          <label>Grupo<select id="grupo"><option value="">Todos</option></select></label>
+        </div>
+        <fieldset class="campus-avisos__tipo" id="para">
+          <legend>Para quién</legend>
+          <label><input type="radio" name="para" value="todos" checked> Todo el grupo</label>
+          <label><input type="radio" name="para" value="algunos"> Algunos alumnos</label>
+        </fieldset>
+        <details class="campus-avisos__alumnos" id="alumnos-caja" hidden open>
+          <summary id="alumnos-resumen">Elige los alumnos</summary>
+          <div id="alumnos-lista" class="campus-avisos__alumnos-lista"></div>
+        </details>
+        <div class="campus-avisos__dos">
+          <label><span id="etq-dia">Día del examen</span><input id="dia" type="date" required></label>
+          <label>Sale a partir del<input id="desde" type="date" required></label>
+        </div>
+        <label for="titulo" id="etq-titulo">Qué entra</label>
+        <input id="titulo" maxlength="120" required placeholder="Unidad 4: dispositivos de red">
+        <label for="texto">Más detalles (si hace falta)</label>
+        <textarea id="texto" maxlength="600" placeholder="Trae calculadora."></textarea>
+        <p class="campus-form__ayuda">Así lo verá en su portada:</p>
+        <div id="vista-previa"></div>
+        <div class="campus-form__botones">
+          <button class="mac-boton" type="submit" id="publicar">Publicar aviso</button>
+          <button class="mac-boton mac-boton--suave" type="button" id="probar">Ver el post-it grande</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<!-- Dock del escritorio del profesor (css/escritorio.css, 03/12/2026) -->
+<nav class="esc-dock" aria-label="Aplicaciones">
+  <a class="esc-app" href="panel.html"><span class="esc-app__ic esc-ic--cal" aria-hidden="true">🖥️</span><span>Escritorio</span></a>
+  <a class="esc-app" href="revisar.html"><span class="esc-app__ic esc-ic--notas" aria-hidden="true">✅</span><span>Poner notas</span></a>
+  <a class="esc-app" href="cuaderno.html"><span class="esc-app__ic esc-ic--cuaderno" aria-hidden="true">📒</span><span>Cuaderno</span></a>
+  <a class="esc-app" href="quiz.html"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">🎮</span><span>Quiz</span></a>
+  <a class="esc-app" href="control.html"><span class="esc-app__ic esc-ic--entregas" aria-hidden="true">📝</span><span>Control</span></a>
+  <a class="esc-app" href="avisos.html" aria-current="page"><span class="esc-app__ic esc-ic--avisos" aria-hidden="true">📣</span><span>Avisos</span></a>
+</nav>
+
+<script src="js/campus-config.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/campus-avisos.js"></script>
+<script src="js/campus-avisos-profe.js"></script>
+<script src="js/escritorio.js"></script>
+</body>
+</html>

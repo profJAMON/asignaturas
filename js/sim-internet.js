@@ -541,6 +541,7 @@
       'La pestaña de Wikipedia está al 150 %: déjala al 100 %.',
     ],
     final: 'Apunta en tu cuaderno cómo has hecho cada una de las cuatro cosas: el atajo de teclado que has pulsado o dónde has hecho clic (pregunta 12).',
+    dato: { pregunta: 'Según el historial, ¿a qué hora visitaste el martes la tienda de bicis?', generar: () => `18:${SIM_AZAR.entre(21, 59)}` },
     crear(ctx) {
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
       const DE_CLASE = ['Web de materiales', 'Classroom', 'Gmail del instituto'];
@@ -562,7 +563,7 @@
           { d: 'Hoy · jueves, 19 de noviembre', h: '16:02', n: 'Wikipedia: Navegador web', url: 'es.wikipedia.org' },
           { d: 'Hoy · jueves, 19 de noviembre', h: '15:40', n: 'YouTube', url: 'youtube.com' },
           { d: 'Hoy · jueves, 19 de noviembre', h: '15:05', n: 'Web de materiales', url: 'asignaturas.profesorjamon.workers.dev' },
-          { d: 'Martes, 17 de noviembre', h: '18:31', n: 'Pedalea: tienda de bicis', url: 'pedalea-bicis.es', bici: true },
+          { d: 'Martes, 17 de noviembre', h: ctx.dato, n: 'Pedalea: tienda de bicis', url: 'pedalea-bicis.es', bici: true },
           { d: 'Martes, 17 de noviembre', h: '18:20', n: 'Gmail del instituto', url: 'mail.google.com' },
           { d: 'Martes, 17 de noviembre', h: '18:15', n: 'El tiempo en Palma', url: 'eltiempo-palma.es' },
           { d: 'Lunes, 16 de noviembre', h: '15:10', n: 'Classroom', url: 'classroom.google.com' },
@@ -683,8 +684,10 @@
       'Recetas de tortilla o de croquetas, las dos a la vez.',
     ],
     final: 'Apunta en tu cuaderno la búsqueda exacta que escribiste para cada reto (pregunta 8).',
+    dato: { pregunta: 'En el reto del PDF, ¿qué número de tema ponía en el título de los apuntes de redes?', generar: () => String(SIM_AZAR.entre(11, 49)) },
     crear(ctx) {
       const { el } = ctx;
+      PAGINAS.find(p => p.pdf).t = `Apuntes de redes locales · tema ${ctx.dato}`;
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
       W.aviso('Este buscador solo tiene unas pocas webs inventadas, pero entiende los cinco operadores de la tabla. Escribe en su cuadro o en la barra de direcciones y pulsa Intro.', 'cuidado');
       function buscarEn(t, texto) {
@@ -772,7 +775,9 @@
       'Manda a spam la publicidad.',
     ],
     final: 'Apunta en tu cuaderno los tres correos de phishing y, de cada uno, la señal que te hizo sospechar (pregunta 13).',
+    dato: { pregunta: '¿Cuánto dinero te pedía pagar el correo del paquete retenido?', generar: () => `${SIM_AZAR.entre(1, 4)},${SIM_AZAR.entre(10, 99)}` },
     crear(ctx) {
+      CORREOS[2].cu = CORREOS[2].cu.replace(/\d+,\d+ €/, ctx.dato + ' €');
       const { el, boton } = ctx;
       const ic = WIN11.icono;
       const W = WIN11.escritorio(ctx, { fs: WIN11.fs.equipo(WIN11.fs.usuario({})), barra: ['explorador', 'navegador'] });
@@ -916,9 +921,10 @@
       'Mira el camino hasta bloquecraft.es (tracert) y abre la web en Chrome.',
     ],
     final: 'Apunta en tu cuaderno la IP que diste a cada aparato, la IP pública del router y la IP de bloquecraft.es. Después explica, paso a paso, el viaje desde que escribiste bloquecraft.es hasta que se cargó (pregunta 15).',
+    dato: { pregunta: '¿Cuál era la IP pública de tu router?', generar: () => `83.45.${SIM_AZAR.entre(20, 230)}.${SIM_AZAR.entre(2, 250)}` },
     crear(ctx) {
       const { el, boton } = window.LAB;
-      const PUBLICA = '83.45.120.17', SERVIDOR = '91.45.7.33', ROUTER = '192.168.1.1';
+      const PUBLICA = ctx.dato, SERVIDOR = '91.45.7.33', ROUTER = '192.168.1.1';
       const AP = [
         { k: 'pc', n: 'Ordenador (PC-SALON)', mac: 'A4:5E:60:1B:22:7F', ic: '🖥️' },
         { k: 'movil', n: 'Móvil (Galaxy-de-Pau)', mac: '3C:28:6D:90:11:AB', ic: '📱' },

@@ -213,6 +213,7 @@
   ];
 
   registrarSimulacion('mapa-dibuja', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'mapa-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Mapas de la academia',
     mision: [
       'Mapa físico: une los seis aparatos de cable con su roseta y su puerto, como dice el parte.',
@@ -528,6 +529,7 @@
   const NOMBRE_M = { f: 'solo el mapa físico', l: 'solo el mapa lógico', d: 'los dos mapas' };
 
   registrarSimulacion('mapa-cambios', {
+    dato: { pregunta: '¿Qué clave te ha salido al acabar la simulación?', generar: () => 'averia-' + window.SIM_AZAR.codigo(3), alFinal: true },
     ventana: 'Mapas de la academia',
     mision: [
       'Pon al día los mapas con los tres cambios de la oficina.',

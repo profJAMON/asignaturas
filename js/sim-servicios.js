@@ -102,14 +102,16 @@
       'Hay un tema repetido: márcalo como duplicado del original.',
     ],
     final: 'Apunta en tu cuaderno qué mensaje moviste y adónde, qué respuesta marcaste como solución y por qué, y qué tema estaba repetido (pregunta 6).',
+    dato: { pregunta: '¿Qué usuario abrió el tema repetido?', generar: () => `tigre_${SIM_AZAR.entre(12, 98)}` },
     crear(ctx) {
       const W = escritorio(ctx);
+      const TIGRE = ctx.dato;
       const HOST = 'comunidad.bloquecraft.es';
       const T = {
         cierra: { titulo: 'Minecraft se cierra al arrancar', cat: 'Ayuda', autor: 'nube_azul', hace: '2 h', msgs: [] },
         mods: { titulo: '¿Qué mod me recomendáis para empezar?', cat: 'Mods', autor: 'rayo77', hace: '5 h', msgs: [] },
         nether: { titulo: 'Trucos para sobrevivir en el Nether', cat: 'Trucos', autor: 'mar_gris', hace: '1 d', msgs: [] },
-        repe: { titulo: '¡¡¡SE ME CIERRA EL MINECRAFT!!!', cat: 'Ayuda', autor: 'tigre_99', hace: '20 min', msgs: [] },
+        repe: { titulo: '¡¡¡SE ME CIERRA EL MINECRAFT!!!', cat: 'Ayuda', autor: TIGRE, hace: '20 min', msgs: [] },
       };
       T.cierra.msgs = [
         { id: 'c0', autor: 'nube_azul', hace: '2 h', t: 'Abro Minecraft y a los dos segundos se cierra. Tengo Windows 11. ¿Alguien sabe qué pasa?' },
@@ -128,7 +130,7 @@
         { id: 'h1', autor: 'luna_8', hace: '1 d', t: 'Y lleva siempre bloques de sobra para taparte si cae lava.' },
       ];
       T.repe.msgs = [
-        { id: 'r0', autor: 'tigre_99', hace: '20 min', t: 'Se me cierra nada más abrirlo, ayudaaa' },
+        { id: 'r0', autor: TIGRE, hace: '20 min', t: 'Se me cierra nada más abrirlo, ayudaaa' },
       ];
       const SLUG = { cierra: 'minecraft-se-cierra-al-arrancar', mods: 'que-mod-me-recomendais', nether: 'trucos-nether', repe: 'se-me-cierra-el-minecraft' };
       const orden = ['repe', 'cierra', 'mods', 'nether'];
@@ -228,7 +230,7 @@
               }
               C.pintar();
             }) },
-            { t: 'Eliminar el tema', f: () => { ctx.falla(`Intentar eliminar «${tm.titulo}».`); W.aviso('Si lo eliminas, tigre_99 no sabrá qué ha pasado. Mejor ciérralo como duplicado: así le lleva a la respuesta.', 'cuidado'); } },
+            { t: 'Eliminar el tema', f: () => { ctx.falla(`Intentar eliminar «${tm.titulo}».`); W.aviso(`Si lo eliminas, ${TIGRE} no sabrá qué ha pasado. Mejor ciérralo como duplicado: así le lleva a la respuesta.`, 'cuidado'); } },
           ]);
         });
         h.append(ht, llave);
@@ -322,10 +324,11 @@
       'Cambia la biografía: dice dónde vives.',
     ],
     final: 'Apunta en tu cuaderno las cinco cosas que cambiaste y por qué es peligrosa una de ellas (pregunta 6).',
+    dato: { pregunta: 'Al principio, la biografía decía tu calle. ¿Qué número de portal ponía?', generar: () => String(SIM_AZAR.entre(3, 97)) },
     crear(ctx) {
       const W = escritorio(ctx);
       const HOST = 'fotogram.com';
-      const BIO0 = 'Vivo en C/ Major 14, 2.º B, Palma · 1.º de FP en el Ramon Llull · Minecraft, música y dibujo 🎨';
+      const BIO0 = `Vivo en C/ Major ${ctx.dato}, 2.º B, Palma · 1.º de FP en el Ramon Llull · Minecraft, música y dibujo 🎨`;
       const s = { privada: false, ubic: true, msg: 'todos', datos: true, bio: BIO0, tema: false, sec: 'editar' };
       // ¿la biografía dice dónde vive o dónde está?
       function problemaBio(b) {
@@ -473,6 +476,7 @@
     ventana: 'Windows 11 · Google Chrome',
     mision: ['trabajo-grupo', 'fotos-excursion', 'dni-escaneado', 'apuntes-u3'].map((n, i) => `${n}: ${PIDE[i]}.`),
     final: 'Apunta en tu cuaderno cómo dejaste compartido cada uno de los cuatro archivos y por qué (pregunta 14).',
+    dato: { pregunta: 'En la ventana de compartir, ¿cuál era el apellido de Ana?', generar: () => SIM_AZAR.elige(['Vidal', 'Ferrer', 'Pons', 'Soler', 'Riera', 'Coll', 'Mas', 'Roig', 'Serra', 'Mir', 'Oliver', 'Cabot']) },
     crear(ctx) {
       const W = escritorio(ctx);
       const ic = WIN11.icono;
@@ -482,7 +486,7 @@
         { n: 'dni-escaneado.pdf', i: 'pdf', tipo: 'PDF', general: 'enlace', rolG: 'lector', gente: [] },
         { n: 'apuntes-u3', i: 'word', tipo: 'Documento', general: 'restringido', rolG: 'lector', gente: [['leo', 'editor']] },
       ];
-      const PERSONAS = { ana: 'Ana Ruiz', leo: 'Leo Martín', mar: 'Mar Torres' };
+      const PERSONAS = { ana: `Ana ${ctx.dato}`, leo: 'Leo Martín', mar: 'Mar Torres' };
       const ROLES = [['lector', 'Lector'], ['comentador', 'Comentador'], ['editor', 'Editor']];
       const rol = (a, q) => (a.gente.find(g => g[0] === q) || [])[1];
       const COMPRUEBA = [
@@ -719,6 +723,7 @@
       'Explica en el resumen de edición qué has hecho.',
     ],
     final: 'Apunta en tu cuaderno qué versión estropeó el artículo, quién la hizo, qué cambió y por qué no bastaba con volver a la versión anterior (pregunta 9).',
+    dato: { pregunta: '¿Desde qué IP se hizo la versión que estropeó el artículo?', generar: () => `83.45.${SIM_AZAR.entre(20, 230)}.${SIM_AZAR.entre(2, 250)}` },
     crear(ctx) {
       const W = escritorio(ctx);
       const HOST = 'wiki.iesramonllull.net';
@@ -732,14 +737,14 @@
         { n: 1, cuando: '18:05 2 nov 2026', quien: 'ana_k', que: 'Creo el artículo', texto: [P1], bytes: 62 },
         { n: 2, cuando: '18:20 2 nov 2026', quien: 'leo_m', que: 'Añado un ejemplo', texto: [P1, P2], bytes: 42 },
         { n: 3, cuando: '17:12 5 nov 2026', quien: 'mar_t', que: 'Añado los comentarios', texto: [P1, P2, P3], bytes: 56 },
-        { n: 4, cuando: '23:47 9 nov 2026', quien: '83.45.12.7', que: '', texto: [P1, MALO], bytes: -50 },
+        { n: 4, cuando: '23:47 9 nov 2026', quien: ctx.dato, que: '', texto: [P1, MALO], bytes: -50 },
         { n: 5, cuando: '10:31 12 nov 2026', quien: 'pau_r', que: 'Añado un enlace', texto: [P1, MALO, P4], bytes: 56 },
       ];
       let actual = V[4].texto.slice(), arreglado = false, vista = { p: 'leer' };
       const C = WIN11.web(W, { pestanas: [{ url: URL }], sitios: { [HOST]: pagina } });
       function ir(p) { vista = p; C.pintar(); }
       const ver = v => () => {
-        if (v.n === 4) ctx.cumple(0, `Historial → (ant) de la versión de las ${v.cuando.split(' ')[0]} del 9 nov: la hizo 83.45.12.7 (sin cuenta), sin resumen y con −50 bytes. Quitó el ejemplo y los comentarios y escribió una tontería.`);
+        if (v.n === 4) ctx.cumple(0, `Historial → (ant) de la versión de las ${v.cuando.split(' ')[0]} del 9 nov: la hizo ${ctx.dato} (sin cuenta), sin resumen y con −50 bytes. Quitó el ejemplo y los comentarios y escribió una tontería.`);
         ir({ p: 'diff', n: v.n });
       };
       function pagina(t, cont) {
@@ -836,7 +841,7 @@
             actual = nuevo;
             arreglado = true;
             V.push({ n: 6, cuando: '16:05 16 nov 2026', quien: 'profesorcabron', que: r, texto: nuevo.slice(), bytes: 98 });
-            ctx.cumple(1, 'Historial → «deshacer» en la versión de 83.45.12.7: vuelven el ejemplo y los comentarios, y se queda el enlace de pau_r.');
+            ctx.cumple(1, `Historial → «deshacer» en la versión de ${ctx.dato}: vuelven el ejemplo y los comentarios, y se queda el enlace de pau_r.`);
             ctx.cumple(2, `Resumen de edición: «${r}». Queda como la versión más nueva del historial.`);
             ir({ p: 'leer' });
             W.notificacion('Wiki de clase', 'Se ha guardado tu edición.');
@@ -866,6 +871,7 @@
       'Busca tu cambio en el historial y mira qué datos guarda.',
     ],
     final: 'Apunta en tu cuaderno qué artículo completaste, qué añadiste y en qué sección, y qué datos guarda el historial de tu cambio (pregunta 8).',
+    dato: { pregunta: 'En el historial del artículo, ¿a qué hora hizo leo_m su cambio?', generar: () => `17:${SIM_AZAR.entre(21, 59)}` },
     crear(ctx) {
       const W = escritorio(ctx);
       const HOST = 'wiki.iesramonllull.net';
@@ -888,7 +894,7 @@
       const tam = a => SEC.reduce((s, [k]) => s + a[k].join('').length, 0);
       const V = [
         { n: 1, cuando: '17:05 10 oct 2026', quien: 'ana_k', que: 'Creo el artículo', a: { que: [Q1], ejemplo: [], mas: [] } },
-        { n: 2, cuando: '17:20 10 oct 2026', quien: 'leo_m', que: 'Empiezo el ejemplo y añado «Para saber más»', a: { que: [Q1], ejemplo: [E1], mas: [M1] } },
+        { n: 2, cuando: `${ctx.dato} 10 oct 2026`, quien: 'leo_m', que: 'Empiezo el ejemplo y añado «Para saber más»', a: { que: [Q1], ejemplo: [E1], mas: [M1] } },
       ];
       V.forEach((v, i) => { v.bytes = tam(v.a) - (i ? tam(V[i - 1].a) : 0); });
       let actual = copia(V[1].a), guardado = false, vista = { p: 'portada' };

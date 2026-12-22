@@ -323,10 +323,12 @@
       'Cuando tengas lo demás, apaga el ordenador desde el menú.',
     ],
     final: 'Apunta en tu cuaderno cómo has hecho cada una de las cinco cosas: el atajo que has pulsado o dónde has hecho clic (pregunta 15).',
+    dato: { pregunta: 'En la Terminal pone alumno@aula-pc… ¿Qué número lleva el nombre del ordenador?', generar: () => String(SIM_AZAR.entre(11, 39)) },
     crear(ctx) {
       const L = MINT.escritorio(ctx, {
         documentos: [arch('horario.pdf', 210 * KB)],
         apps: APPS_EXTRA,
+        equipo: 'aula-pc' + ctx.dato,
       });
       let menuTeclado = false;
       L.on('menu', d => { menuTeclado = d.origen === 'atajo'; ctx.apunta('Abrir el menú ' + (d.origen === 'atajo' ? 'con la tecla Windows (Super).' : 'con el ratón (botón Menú).')); });
@@ -376,9 +378,10 @@
       'Escribe en la barra de ruta (Ctrl + L) la ruta absoluta de la carpeta minecraft y pulsa Intro.',
     ],
     final: 'Apunta en tu cuaderno la ruta absoluta de la carpeta minecraft, qué dice el archivo oculto y por qué en Linux pueden estar Mapa.png y mapa.png en la misma carpeta (pregunta 15).',
+    dato: { pregunta: 'El archivo oculto de Descargas decía un puerto. ¿Cuál?', generar: () => String(SIM_AZAR.entre(25500, 25999)) },
     crear(ctx) {
       const m1 = arch('Mapa.png', 845 * KB), m2 = arch('mapa.png', 812 * KB);
-      const oculto = arch('.servidor.txt', 64, { contenido: 'Servidor de BloqueCraft\ndirección: bloquecraft.es\npuerto: 25565' });
+      const oculto = arch('.servidor.txt', 64, { contenido: 'Servidor de BloqueCraft\ndirección: bloquecraft.es\npuerto: ' + ctx.dato });
       const L = MINT.escritorio(ctx, {
         descargas: [m1, m2, arch('lista-mods.txt', 2 * KB, { contenido: 'OptiFine\nJourneyMap' }), oculto],
         documentos: [arch('apuntes-u6.odt', 48 * KB)],
@@ -432,9 +435,10 @@
       'Dentro de practicas-u7, mira lo que hay con todos los detalles (ls -l).',
     ],
     final: 'Apunta en tu cuaderno, en orden, las órdenes que has escrito para cada punto de la misión (pregunta 15).',
+    dato: { pregunta: 'Con ls -l en practicas-u7, ¿cuántos bytes ocupaba lista-mods.txt?', generar: () => String(SIM_AZAR.entre(31, 99)) },
     crear(ctx) {
       const L = MINT.escritorio(ctx, {
-        descargas: [arch('castillo.png', 1.2 * MB), arch('aldea.png', 940 * KB), arch('lista-mods.txt', 2 * KB, { contenido: 'OptiFine\nJourneyMap\nJEI' }), arch('basura.tmp', 18 * KB)],
+        descargas: [arch('castillo.png', 1.2 * MB), arch('aldea.png', 940 * KB), arch('lista-mods.txt', Number(ctx.dato), { contenido: 'OptiFine\nJourneyMap\nJEI' }), arch('basura.tmp', 18 * KB)],
         documentos: [arch('apuntes-u6.odt', 48 * KB)],
         apps: APPS_EXTRA,
       });
@@ -483,13 +487,14 @@
       'Expulsa el USB para poder quitarlo.',
     ],
     final: 'Apunta en tu cuaderno dónde estaba montado el USB, qué sistema de archivos tenía, cuál has elegido al formatear y por qué, y cómo lo has expulsado (pregunta 15).',
+    dato: { pregunta: '¿De cuántos GB era el USB KINGSTON?', generar: () => String(SIM_AZAR.elige([8, 32, 64, 128])) },
     crear(ctx) {
       const L = MINT.escritorio(ctx, {
         documentos: [arch('apuntes-u6.odt', 48 * KB)],
-        usb: { etiqueta: 'KINGSTON', capacidad: 16 * GB, formato: 'ext4', hijos: [arch('mapa-servidor.zip', 120 * MB), arch('leeme.txt', 1 * KB, { contenido: 'Te paso el mapa del servidor.\nEl USB lo formateé en mi Linux, en ext4.' })] },
+        usb: { etiqueta: 'KINGSTON', capacidad: Number(ctx.dato) * GB, formato: 'ext4', hijos: [arch('mapa-servidor.zip', 120 * MB), arch('leeme.txt', 1 * KB, { contenido: 'Te paso el mapa del servidor.\nEl USB lo formateé en mi Linux, en ext4.' })] },
         apps: APPS_EXTRA,
       });
-      setTimeout(() => { if (L.dom.isConnected) L.notificacion('Se ha conectado un dispositivo', 'KINGSTON (16 GB). Lo verás en el Gestor de archivos, en Dispositivos.', 'usb'); }, 300);
+      setTimeout(() => { if (L.dom.isConnected) L.notificacion('Se ha conectado un dispositivo', 'KINGSTON (' + ctx.dato + ' GB). Lo verás en el Gestor de archivos, en Dispositivos.', 'usb'); }, 300);
       let formateado = false;
       L.on('cambio', () => {
         const doc = L.resolver('~/Documentos').nodo;
@@ -518,7 +523,7 @@
         if (d.formato === 'ext4') { ctx.falla('Formatear en Ext4.'); L.aviso('Ext4 es de Linux: el Windows del instituto y la tele no lo leen. Formatea otra vez.', 'cuidado'); return; }
         if (d.formato === 'ntfs') { ctx.falla('Formatear en NTFS.'); L.aviso('Windows y Linux leen NTFS, pero muchas teles no. Mejor exFAT (en «Otro») o FAT.', 'cuidado'); return; }
         if (d.etiqueta !== 'CLASE') { ctx.apunta('Formatear en ' + NOMBRE_FS[d.formato] + ' con el nombre ' + d.etiqueta + '.'); L.aviso('El sistema de archivos está bien, pero la misión pide el nombre CLASE (en mayúsculas).', 'cuidado'); return; }
-        ctx.cumple(2, 'Discos → la unidad de 16 GB → ⚙ → Formatear partición… → ' + NOMBRE_FS[d.formato] + ', nombre CLASE → contraseña.');
+        ctx.cumple(2, 'Discos → la unidad de ' + ctx.dato + ' GB → ⚙ → Formatear partición… → ' + NOMBRE_FS[d.formato] + ', nombre CLASE → contraseña.');
       });
     },
   });
@@ -536,8 +541,9 @@
       'Mira con groups tus grupos y los de ana: ¿quién está en el grupo sudo?',
     ],
     final: 'Apunta en tu cuaderno la orden de cada punto, qué error salió sin sudo y quién está en el grupo sudo (pregunta 15).',
+    dato: { pregunta: 'En la Terminal pone alumno@aula-pc… ¿Qué número lleva el nombre del ordenador?', generar: () => String(SIM_AZAR.entre(11, 39)) },
     crear(ctx) {
-      const L = MINT.escritorio(ctx, { apps: APPS_EXTRA, instalados: ['firefox', 'thunar', 'mousepad', 'libreoffice-writer', 'xfce4-terminal', 'bash', 'nano', 'cowsay'] });
+      const L = MINT.escritorio(ctx, { equipo: 'aula-pc' + ctx.dato, apps: APPS_EXTRA, instalados: ['firefox', 'thunar', 'mousepad', 'libreoffice-writer', 'xfce4-terminal', 'bash', 'nano', 'cowsay'] });
       L.abrirApp('terminal', { origen: 'inicio' });
       let sinSudo = false, gYo = false, gAna = false;
       L.on('cmd', d => {
@@ -585,8 +591,9 @@
       'Haz que lista-blanca.txt la puedan leer todos, pero solo tú la puedas cambiar.',
     ],
     final: 'Apunta en tu cuaderno los permisos que tenía cada archivo al principio (con letras) y las órdenes chmod que has usado (pregunta 10).',
+    dato: { pregunta: 'Con ls -l, ¿cuántos bytes ocupaba arrancar.sh?', generar: () => String(SIM_AZAR.entre(281, 399)) },
     crear(ctx) {
-      const arranca = arch('arrancar.sh', 312, { perm: 'rw-r--r--', contenido: '#!/bin/bash\n# arranca el servidor de BloqueCraft\njava -jar bloquecraft.jar', salida: 'Arrancando el servidor de BloqueCraft...\nServidor listo en bloquecraft.es, puerto 25565.' });
+      const arranca = arch('arrancar.sh', Number(ctx.dato), { perm: 'rw-r--r--', contenido: '#!/bin/bash\n# arranca el servidor de BloqueCraft\njava -jar bloquecraft.jar', salida: 'Arrancando el servidor de BloqueCraft...\nServidor listo en bloquecraft.es, puerto 25565.' });
       const claves = arch('claves.txt', 120, { perm: 'rw-r--r--', contenido: 'admin: Cr33per!2027\nconsola: bloque-1234' });
       const lista = arch('lista-blanca.txt', 90, { perm: 'rw-rw-rw-', contenido: 'ProfesorCabron\nCreeperVerde\nAldeanoFeliz' });
       const L = MINT.escritorio(ctx, {
@@ -634,6 +641,7 @@
       'En la Terminal, busca el PID de bloquecraft-chat con ps aux | grep bloque y ciérralo con kill.',
     ],
     final: 'Apunta en tu cuaderno cómo abriste el Gestor de tareas, qué programa gastaba más CPU y cuánta, qué pasó con Terminar y con Matar, y las dos órdenes de la Terminal, con el PID (pregunta 15).',
+    dato: { pregunta: '¿Qué PID tenía bloquecraft-chat?', generar: () => String(SIM_AZAR.entre(3501, 3999)) },
     crear(ctx) {
       const L = MINT.escritorio(ctx, {
         apps: Object.assign({ juego: { n: 'Minecraft Launcher', icono: 'juego', cat: 'Accesorios', buscar: ['minecraft', 'juego'] } }, APPS_EXTRA),
@@ -641,7 +649,7 @@
         procesos: [
           { pid: 2210, n: 'firefox', cpu: 1.8, mem: 612 },
           { pid: 3412, n: 'minecraft-launcher', cpu: 97.6, mem: 1450, terco: true, colgado: true },
-          { pid: 3520, n: 'bloquecraft-chat', cpu: 0.3, mem: 118 },
+          { pid: Number(ctx.dato), n: 'bloquecraft-chat', cpu: 0.3, mem: 118 },
         ],
       });
       const p = L.procesos.find(x => x.n === 'minecraft-launcher');
@@ -668,7 +676,7 @@
           if (d.tipo === 'matar' || d.tipo === 'terminar') ctx.cumple(2, (probadoTerminar ? 'Terminar no funciona; ' : '') + (d.origen === 'terminal' ? 'kill -9 3412' : 'clic derecho → Matar') + ': el juego se cierra.');
         }
         if (d.p.n === 'bloquecraft-chat') {
-          if (d.origen === 'terminal') ctx.cumple(3, 'ps aux | grep bloque → PID 3520 → kill 3520.');
+          if (d.origen === 'terminal') ctx.cumple(3, `ps aux | grep bloque → PID ${ctx.dato} → kill ${ctx.dato}.`);
           else { ctx.apunta('Cerrar bloquecraft-chat desde el Gestor de tareas.'); L.aviso('Lo has cerrado con el Gestor de tareas. La misión pedía la Terminal: pulsa «Empezar otra vez» para practicarlo.', 'cuidado'); }
         }
         if (d.p.n === 'firefox') { ctx.apunta('Cerrar firefox.'); L.aviso('Firefox no estaba colgado: se ha cerrado sin motivo.', 'cuidado'); }

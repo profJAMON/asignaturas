@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-escritorio-web>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Campus: sin nadie dentro, la portada es la entrada (ver js/campus-pasarela.js) -->
+<script src="js/campus-config.js"></script>
+<script src="js/campus-pasarela.js"></script>
 <title>Material de clase</title>
 <meta name="description" content="Apuntes y actividades de las asignaturas de informática.">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/escritorio.css">
 <link rel="icon" href="img/wifi.svg" type="image/svg+xml">
 <link rel="icon" href="img/wifi-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/wifi-apple-touch-icon.png">
 <script src="js/aspecto.js"></script>
+<script src="js/finder.js"></script>
+<link rel="stylesheet" href="css/finder.css">
+<link rel="stylesheet" href="css/portada-asig.css">
 <script src="js/columnas.js"></script>
 <script src="js/pagina.js"></script>
 <script type="speculationrules">
@@ -44,6 +51,8 @@
 
   <div class="portada-terminal" id="portada-terminal" hidden></div>
 
+  <section class="postit-minis" id="avisos-mini" aria-label="Avisos" hidden></section>
+
   <div id="indice-portada"></div>
 
   <section class="seccion" id="portada-semana" hidden></section>
@@ -58,9 +67,13 @@
 <script src="data/calendario-instalaciones.js"></script>
 <script src="data/calendario-proyecto.js"></script>
 <script src="data/no-lectivo.js"></script>
+<script src="js/ritmo.js"></script>
 <script src="js/calendario.js"></script>
 <script src="js/sidebar.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/campus-avisos.js"></script>
 <script src="js/barra.js"></script>
+<script src="js/portada-asig.js"></script>
 <script src="js/main.js"></script>
 <script src="js/progreso.js"></script>
 <script src="js/zoom.js"></script>

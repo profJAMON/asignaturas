@@ -231,10 +231,19 @@
   --hoja-tinta-2: #163d8a;
   --hoja-rojo: #b0185a;
   --hoja-verde: #2f6b12;
+  --campus-cuadro: #ffffff;
+  --campus-cuadro-off: rgba(176, 24, 90, 0.06);
   --hoja-cuadro: rgba(29, 79, 176, 0.10);
   --hoja-linea: rgba(29, 79, 176, 0.20);
   --hoja-margen: rgba(200, 30, 80, 0.45);
   --hoja-fila: rgba(29, 79, 176, 0.05);
+  /* Post-it de avisos (campus, 03/12/2026): papel, igual en los dos temas. */
+  --postit: #fff2a8;
+  --postit-tinta: #3b3200;
+  --postit-2: #d6ecff;
+  --postit-2-tinta: #0b2a4a;
+  --postit-cinta: rgba(214, 204, 170, 0.8);
+  --postit-velo: rgba(10, 10, 14, 0.72);
   --cinta-actividad: rgba(74, 163, 255, 0.5);
   /* 06/10/2026: fondo del bloque de una actividad de la explicación. */
   --tarea-fondo: rgba(74, 163, 255, 0.07);
@@ -317,6 +326,7 @@
   --sim-boton-rojo: #ff5f57;
   --sim-boton-ambar: #febc2e;
   --sim-boton-verde: #28c840;
+  --sim-poe: #9a6700;          /* boca PoE y su cable (07/12/2026), igual en los dos temas */
   /* Windows 11 de mentira (15/11/2026, js/win11.js): los colores de
      Windows 11 en claro, iguales en los dos temas, como las simulaciones */
   --w11-fondo-1: #0a3a8f;
@@ -489,6 +499,10 @@
   --cartel-manchas: 0.6;
   --resalte: #ffd54a;
   --resalte-raya: #ffcf3f;
+  /* Lo importante en caja ámbar tipo tecla (08/12/2026, Carles, campus) */
+  --resalte-caja: #ff9100;
+  --resalte-caja-borde: #ffb347;
+  --resalte-caja-texto: #1a0e00;
   --tinte-asig: 20%;
   --letra-asig-mezcla: #ffffff;
   --letra-asig: 42%;
@@ -694,10 +708,19 @@
   --hoja-tinta-2: #163d8a;
   --hoja-rojo: #b0185a;
   --hoja-verde: #2f6b12;
+  --campus-cuadro: #ffffff;
+  --campus-cuadro-off: rgba(176, 24, 90, 0.06);
   --hoja-cuadro: rgba(29, 79, 176, 0.10);
   --hoja-linea: rgba(29, 79, 176, 0.20);
   --hoja-margen: rgba(200, 30, 80, 0.45);
   --hoja-fila: rgba(29, 79, 176, 0.05);
+  /* Post-it de avisos (campus, 03/12/2026): papel, igual en los dos temas. */
+  --postit: #fff2a8;
+  --postit-tinta: #3b3200;
+  --postit-2: #d6ecff;
+  --postit-2-tinta: #0b2a4a;
+  --postit-cinta: rgba(214, 204, 170, 0.8);
+  --postit-velo: rgba(10, 10, 14, 0.72);
   --cinta-actividad: rgba(0, 98, 209, 0.3);
   --tarea-fondo: rgba(0, 98, 209, 0.05);
   --tarea-texto: #0b1220;
@@ -779,6 +802,7 @@
   --sim-boton-rojo: #ff5f57;
   --sim-boton-ambar: #febc2e;
   --sim-boton-verde: #28c840;
+  --sim-poe: #9a6700;          /* boca PoE y su cable (07/12/2026), igual en los dos temas */
   /* Windows 11 de mentira (15/11/2026, js/win11.js): los colores de
      Windows 11 en claro, iguales en los dos temas, como las simulaciones */
   --w11-fondo-1: #0a3a8f;
@@ -907,6 +931,9 @@
   --cartel-manchas: 0.7;
   --resalte: #8f4a00;
   --resalte-raya: #f5b301;
+  --resalte-caja: #ffd08a;
+  --resalte-caja-borde: #c46a00;
+  --resalte-caja-texto: #2a1700;
   --tinte-asig: 10%;
   --letra-asig-mezcla: #000000;
   --letra-asig: 82%;
@@ -6493,58 +6520,6 @@ a.semana__item:hover .semana__titulo { color: var(--color-asig, var(--accent)); 
   .leccion .lab__tabla td:nth-child(3) { grid-column: 1 / -1; padding-top: 0; color: var(--text-dim); }
 }
 
-/* ============================================================
-   Aviso del examen al principio de cada sesión (08/10/2026)
-   ============================================================
-   js/calendario.js (pintarAvisoExamen). Solo en Operaciones
-   ("avisoExamen" en su calendario). Magenta = aviso, como .nota,
-   pero grande: tiene que verse nada más abrir la sesión.
-   ============================================================ */
-.leccion .aviso-examen {
-  border: 2px solid var(--accent-warm);
-  border-left-width: 8px;
-  border-radius: 6px;
-  background: var(--nota-fondo);
-  padding: 0.9rem 1.2rem;
-  margin: 0 0 1.4rem;
-  text-align: center;
-}
-.leccion .aviso-examen p { margin: 0; }
-.leccion .aviso-examen__rotulo {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-warm);
-  font-weight: 700;
-}
-.leccion .aviso-examen__fecha {
-  font-family: var(--font-titulo);
-  font-size: clamp(1.7rem, 6vw, 2.8rem);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--text);
-  margin: 0.2rem 0;
-}
-.leccion .aviso-examen__cuenta {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--boton-texto);
-  background: var(--accent-warm);
-  border-radius: 999px;
-  padding: 0.2rem 0.9rem;
-  margin-top: 0.3rem;
-}
-.leccion .aviso-examen__nota { font-size: 0.82rem; color: var(--text-dim); margin-top: 0.5rem; }
-.leccion .aviso-examen--cerca .aviso-examen__cuenta { animation: aviso-latido 1.6s ease-in-out infinite; }
-@keyframes aviso-latido { 50% { transform: scale(1.08); } }
-.leccion .aviso-examen--pasado { border-color: var(--border); background: transparent; }
-.leccion .aviso-examen--pasado .aviso-examen__rotulo { color: var(--text-faint); }
-.leccion .aviso-examen--pasado .aviso-examen__fecha { font-size: 1.3rem; color: var(--text-dim); }
-@media (prefers-reduced-motion: reduce) { .leccion .aviso-examen--cerca .aviso-examen__cuenta { animation: none; } }
-@media print { .leccion .aviso-examen__cuenta, .leccion .aviso-examen__nota { display: none; } }
 .leccion .reto__url { margin: 0; font-family: var(--font-mono); font-size: 1rem; overflow-wrap: anywhere; padding: 0.6rem 0.7rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; }
 .reto__opcion--texto { font-size: 0.95rem; line-height: 1.4; }
 /* En la hoja de papel (actividades) los colores de las partes de una URL
@@ -7178,31 +7153,47 @@ html { overflow-y: auto; }
   opacity: 0.85;
 }
 
-/* ---- Lo importante: color y raya ---- */
+/* ---- Lo importante: caja ámbar tipo tecla (08/12/2026, Carles) ----
+   Antes, ámbar con raya. Sigue sin ser solo color: negrita + caja
+   con borde (más grueso abajo, como una tecla de recreativa). Misma
+   regla de uso: solo lo de examen, una o dos veces por párrafo. */
 .leccion strong {
-  color: var(--resalte);
+  color: var(--resalte-caja-texto);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--resalte-raya);
-  text-decoration-thickness: 0.16em;
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: none;
+  text-decoration: none;
+  background: var(--resalte-caja);
+  border: 1.5px solid var(--resalte-caja-borde);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 0 0.28em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 /* Dentro de los objetos con aspecto propio (hoja, escritorio, «Toca y
    mira»…) y en los pasos de las actividades (ahí la negrita marca el
    botón o el menú que hay que pulsar, no algo que estudiar), como
    antes: el color de su acento y sin raya. */
-.leccion :is(.papel, .actividad, .lab, .probador, .pasos, .aviso-examen, .ejemplo-web, .subseccion--tarea, .h3--tarea, .salida, .instr, .instr-ojo) strong {
+.leccion :is(.papel, .actividad, .lab, .probador, .pasos, .ejemplo-web, .subseccion--tarea, .h3--tarea, .salida, .instr, .instr-ojo) strong {
   color: var(--accent);
   text-decoration: none;
+  background: none; border: 0; padding: 0; border-radius: 0;
 }
 /* El resumen pone el color de cada bloque; aquí solo se quita la raya.
    Las diapositivas no se tocan: llevan su tiza amarilla ondulada. */
-.leccion .resumen strong { text-decoration: none; }
+/* Sin caja dentro de los objetos con aspecto propio (pizarra,
+   animaciones, escenas, simulaciones, «Toca y mira», Windows y Linux
+   de mentira, resúmenes) ni en la primera columna de las tablas: allí
+   cada uno tiene su manera de marcar. Solo se quita la caja; el color
+   lo pone la regla de cada objeto. */
+.leccion :is(.diapos, .diapo__texto, .anim, .escena, .sim, .simd, .isim, .tm, .w11, .mint, .rs-bloque, .rs-alcance, .rs-tabla, .lab, figure, code, pre, [translate="no"]) strong,
+.leccion table:not(.rs-tabla) td:first-child > strong:only-child {
+  background: none; border: 0; padding: 0; border-radius: 0;
+}
+.leccion .resumen strong { text-decoration: none; background: none; border: 0; padding: 0; color: inherit; }
 
 /* El título en negrita de un aviso («📋 Cómo trabajar esta sesión»)
    es un rótulo, no algo que estudiar: sin raya, en el rosa del aviso. */
-.leccion .nota > p:first-child > strong:only-child { color: var(--accent-warm); text-decoration: none; }
+.leccion .nota > p:first-child > strong:only-child { color: var(--accent-warm); text-decoration: none; background: none; border: 0; padding: 0; }
 
 /* ---- Tablas (17/11/2026, 20:40, Carles: las cabeceras aún no se veían) ----
    La fila de cabecera va en el degradado de la asignatura con letra blanca,
@@ -9388,6 +9379,443 @@ button.isim__trozo { cursor: pointer; }
   .isim__trozo span { display: none; }
 }
 
+/* ============================================================
+   Campus: página de entrar (entrar.html)
+   Formulario de correo + código. Usa los colores de siempre, así
+   que el modo claro funciona sin tocar nada.
+   ============================================================ */
+.campus-entrar { max-width: 560px; margin-inline: auto; }
+.campus-form { display: flex; flex-direction: column; gap: 0.6rem; }
+.campus-form label { font-weight: 600; color: var(--text); }
+.campus-form input {
+  font: 1rem var(--font-mono);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.campus-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.campus-form input#codigo { letter-spacing: 0.4em; font-size: 1.3rem; }
+.campus-form__ver { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; color: var(--text-dim); cursor: pointer; }
+.campus-form .campus-form__ver input { width: 1.2rem; height: 1.2rem; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }
+.campus-form .boton { align-self: flex-start; min-height: 44px; }
+.campus-form__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.campus-form__secundario {
+  font: 0.85rem var(--font-mono);
+  background: none; border: none; color: var(--accent);
+  cursor: pointer; padding: 0.6rem 0.2rem; margin-top: 0.6rem; min-height: 44px;
+}
+.campus-form__secundario:hover { text-decoration: underline; }
+.campus-mensaje { min-height: 1.5em; font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-dim); }
+.campus-mensaje[data-tipo="ok"] { color: var(--ok); }
+.campus-mensaje[data-tipo="error"] { color: var(--error); }
+.campus-form__ayuda { margin: 0; color: var(--text-dim); line-height: 1.5; }
+
+/* ============================================================
+   Campus: responder en la web (js/campus-actividades.js)
+   El cuadro va dentro de la hoja de cuaderno, así que usa los
+   colores de la hoja (--hoja-*), que son los mismos en modo claro
+   y oscuro.
+   ============================================================ */
+/* Todo en múltiplos de --paso-linea: así el texto de la hoja sigue
+   cayendo encima de las rayas aunque se metan los cuadros. */
+.leccion .campus-resp { margin: 0 0 var(--paso-linea, 1.75rem); display: block; }
+.leccion .papel .campus-resp p,
+.leccion .papel .campus-resp label {
+  display: block;
+  margin: 0;
+  line-height: var(--paso-linea, 1.75rem);
+  min-height: var(--paso-linea, 1.75rem);
+}
+.leccion .campus-resp__label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--hoja-dim); }
+.leccion .campus-resp__texto {
+  display: block;
+  font: 1rem/var(--paso-linea, 1.75rem) var(--font-body);
+  color: var(--hoja-texto);
+  background: var(--campus-cuadro);
+  /* El borde va con outline (no ocupa sitio): así el alto del cuadro es
+     justo N rayas y la última línea no se corta ni se mueve 2 px. */
+  border: 0;
+  outline: 1px solid var(--hoja-borde);
+  outline-offset: -1px;
+  border-radius: 6px;
+  padding: 0 0.7rem;
+  height: calc(3 * var(--paso-linea, 1.75rem));
+  min-height: calc(3 * var(--paso-linea, 1.75rem));
+  resize: none;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+/* Crece solo mientras escribe (07/12/2026): sin scroll y de raya en raya.
+   Con field-sizing lo hace el navegador; donde no hay, js/campus-actividades.js. */
+@supports (field-sizing: content) {
+  .leccion .campus-resp__texto { field-sizing: content; height: auto; }
+}
+.leccion .campus-resp__cuaderno {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hoja-rojo);
+}
+.leccion .campus-resp--cuaderno .campus-resp__texto {
+  height: var(--paso-linea, 1.75rem);
+  min-height: var(--paso-linea, 1.75rem);
+  background: var(--campus-cuadro-off);
+  outline-style: dashed;
+  cursor: not-allowed;
+}
+/* Pregunta de simulación (06/12/2026): sin cuadro, se puntúa con los pasos. */
+.leccion .campus-resp__sim {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hoja-tinta);
+}
+.leccion .campus-resp--sim .campus-resp__estado { font-size: 0.85rem; font-weight: 700; }
+.leccion .campus-resp__dato {
+  display: block;
+  font: 1rem/calc(var(--paso-linea, 1.75rem) - 2px) var(--font-mono);
+  color: var(--hoja-texto);
+  background: var(--campus-cuadro);
+  border: 1px solid var(--hoja-borde);
+  border-radius: 6px;
+  padding: 0 0.7rem;
+  height: var(--paso-linea, 1.75rem);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0;
+}
+.leccion .campus-resp__dato:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
+.leccion .campus-resp__dato[readonly] { background: transparent; border-style: dashed; }
+.leccion .campus-resp__texto:focus-visible { outline: 2px solid var(--hoja-tinta); outline-offset: 1px; }
+.leccion .campus-resp__texto[readonly] { background: transparent; outline-style: dashed; }
+.leccion .campus-resp__estado { font-family: var(--font-mono); font-size: 0.72rem; color: var(--hoja-faint); }
+.leccion .campus-resp__estado[data-tipo="ok"] { color: var(--hoja-verde); }
+.leccion .campus-resp__estado[data-tipo="aviso"],
+.leccion .campus-resp__estado[data-tipo="error"] { color: var(--hoja-rojo); }
+.leccion .campus-aviso { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-warm); margin: 1.2rem 0 0.4rem; }
+.leccion .campus-aviso--error { color: var(--error); }
+.leccion .campus-aviso__boton { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 0.35rem 0.8rem; min-height: 36px; cursor: pointer; }
+.leccion .campus-aviso__boton:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.leccion .campus-aviso__boton:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.leccion .campus-aviso--prueba { border: 2px dashed currentColor; border-radius: 10px; padding: 0.6rem 0.8rem; line-height: 1.9; }
+.leccion .campus-entrega { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0 2rem; }
+.leccion .campus-entrega .boton { min-height: 44px; margin-top: 0; }
+.leccion .campus-entrega__nota { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); flex: 1 1 260px; }
+.leccion .campus-entrega__nota[data-tipo="ok"] { color: var(--ok); }
+.leccion .campus-entrega__nota[data-tipo="aviso"] { color: var(--accent-warm); }
+.leccion .campus-entrega__nota[data-tipo="error"] { color: var(--error); }
+@media print { .leccion .campus-resp, .leccion .campus-entrega, .leccion .campus-aviso { display: none; } }
+
+/* ---- Campus: respuestas para el profesor (revisar.html) ---- */
+.campus-revisar { max-width: 1000px; margin-inline: auto; }
+.campus-tabla-caja { overflow-x: auto; position: relative; }
+.campus-tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.campus-tabla th, .campus-tabla td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); }
+.campus-tabla th { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); font-weight: 600; }
+.campus-alumno { display: flex; flex-direction: column; gap: 0.9rem; }
+.campus-alumno__cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
+.campus-alumno__cab h2 { margin: 0; font-size: 1.25rem; }
+.campus-alumno__estado { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); }
+.campus-alumno__estado[data-tipo="ok"] { color: var(--ok); }
+.campus-alumno__estado[data-tipo="error"] { color: var(--error); }
+.campus-r { border-top: 1px solid var(--border); padding-top: 0.8rem; }
+.campus-r__enunciado { margin: 0 0 0.4rem; color: var(--text-dim); font-size: 0.92rem; }
+.campus-r__texto { margin: 0 0 0.4rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); line-height: 1.5; }
+.campus-r__ind { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint); }
+.campus-r__alerta { color: var(--accent-warm); font-weight: 600; }
+
+/* ============================================================
+   Campus: avisos en post-it (js/campus-avisos.js, 03/12/2026)
+   Al alumno le tapa la pantalla hasta que pulsa «Vale». Después
+   sigue pegado en pequeño en la portada hasta que pasa el día.
+   Papel amarillo = examen; azul = aviso. Colores --postit-*,
+   iguales en los dos temas (como las hojas de cuaderno).
+   ============================================================ */
+.postit-capa {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; overflow-y: auto;
+  padding: 40px 16px; background: var(--postit-velo);
+}
+.postit-capa[hidden] { display: none; }
+.postit-capa__lista { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: start; }
+.postit {
+  position: relative; width: min(400px, 100%);
+  padding: 34px 28px 24px;
+  background: var(--postit); color: var(--postit-tinta);
+  font-family: var(--font-mano);
+  transform: rotate(-2.5deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  animation: postit-pegar 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.postit::before {
+  content: ""; position: absolute; top: -14px; left: 50%;
+  width: 130px; height: 32px; background: var(--postit-cinta);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.postit--aviso { background: var(--postit-2); color: var(--postit-2-tinta); transform: rotate(2deg); animation-name: postit-pegar-2; }
+.postit__tipo { font: 700 0.8rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.postit__grande { margin: 4px 0 8px; font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 0.95; text-transform: uppercase; overflow-wrap: anywhere; }
+.postit--aviso .postit__grande { font-size: clamp(2rem, 5.5vw, 2.6rem); }
+.postit__cuando { font-size: 1.9rem; line-height: 1.05; }
+.postit__que { margin-top: 10px; font-size: 1.4rem; line-height: 1.2; overflow-wrap: anywhere; }
+.postit__texto { margin-top: 6px; font-size: 1.25rem; line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; }
+.postit__faltan {
+  display: inline-block; margin-top: 14px; padding: 5px 12px; border-radius: 999px;
+  font: 700 1rem var(--font-mono);
+  background: currentColor;
+}
+.postit__faltan span { color: var(--postit); }
+.postit--aviso .postit__faltan span { color: var(--postit-2); }
+.postit__vale {
+  display: block; width: 100%; margin-top: 20px; padding: 10px; min-height: 48px;
+  border: 2px solid currentColor; border-radius: 999px; background: transparent; color: inherit;
+  font: 1.45rem var(--font-mano); cursor: pointer;
+}
+.postit__vale:hover { background: rgba(0, 0, 0, 0.06); }
+.postit__vale:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@keyframes postit-pegar { from { transform: translateY(-40px) rotate(-8deg) scale(1.05); opacity: 0; } }
+@keyframes postit-pegar-2 { from { transform: translateY(-40px) rotate(8deg) scale(1.05); opacity: 0; } }
+
+/* En pequeño, en la portada */
+.postit-minis { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 1.6rem; padding-top: 10px; }
+.postit-minis[hidden] { display: none; }
+.postit-mini {
+  position: relative; width: min(240px, 100%); padding: 14px 16px 12px;
+  background: var(--postit); color: var(--postit-tinta);
+  font-family: var(--font-mano); transform: rotate(1.5deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+.postit-mini:nth-child(even) { transform: rotate(-1.5deg); }
+.postit-mini::before {
+  content: ""; position: absolute; top: -9px; left: 50%;
+  width: 70px; height: 20px; background: var(--postit-cinta);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.postit-mini--aviso { background: var(--postit-2); color: var(--postit-2-tinta); }
+.postit-mini b { display: block; font-size: 1.35rem; line-height: 1.1; font-weight: 400; overflow-wrap: anywhere; }
+.postit-mini span { display: block; font-size: 1.1rem; line-height: 1.2; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .postit { animation: none; }
+}
+
+/* ---------- avisos.html (profesor) ---------- */
+.campus-avisos { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .campus-avisos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.campus-avisos .campus-form select,
+.campus-avisos .campus-form textarea {
+  width: 100%; min-height: 44px; padding: 0.55rem 0.7rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit;
+}
+.campus-avisos .campus-form textarea { min-height: 80px; resize: vertical; }
+.campus-avisos__dos { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.campus-avisos__dos label { display: grid; gap: 0.3rem; min-width: 0; }
+.campus-avisos .campus-avisos__dos input { width: 100%; min-width: 0; }
+.campus-avisos__tipo { display: flex; flex-direction: row; gap: 0.5rem; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.campus-avisos__tipo legend { font-weight: 600; margin-bottom: 0.3rem; }
+.campus-avisos__tipo label { display: inline-flex; gap: 0.4rem; align-items: center; font-weight: 500; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.campus-avisos__tipo label:has(input:checked) { border-color: var(--accent-warm); color: var(--accent-warm); }
+.campus-avisos .campus-avisos__tipo input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent-warm); }
+.campus-avisos__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+.campus-avisos__item { display: grid; gap: 0.5rem; padding-top: 10px; }
+.campus-avisos__item .postit-mini { transform: rotate(-1deg); width: 100%; max-width: 320px; }
+.campus-avisos__visto { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+.campus-avisos__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.campus-avisos__acciones button {
+  min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.92rem;
+  background: transparent; color: var(--text-dim); border: 1px solid var(--border);
+}
+.campus-avisos__acciones button.borrar { color: var(--error); border-color: var(--error); }
+.campus-avisos__pasados { color: var(--text-dim); }
+
+/* ============================================================
+   Campus: panel del alumno (panel.html, js/campus-panel.js, 03/12/2026)
+   Las sesiones llevan el color de su asignatura (--asig-*-1, los
+   mismos en los dos temas, con texto blanco); el examen, el papel
+   amarillo del post-it; el aviso, el azul.
+   ============================================================ */
+:root[data-pagina="portada"] .main-content.campus-pagina { display: block; }
+:root[data-pagina="portada"] .main-content > .postit-minis { grid-column: 1 / -1; }
+.postit-minis { align-items: flex-start; }
+.panel__bloque h2 { margin-bottom: 0.8rem; }
+.panel__vacio { margin: 0; color: var(--text-dim); }
+.panel-seguirs { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.panel-seguir {
+  display: grid; gap: 0.25rem; padding: 0.9rem 1.1rem; border-radius: 12px; text-decoration: none;
+  background: linear-gradient(135deg, var(--panel-c1), var(--panel-c2)); color: var(--asig-texto);
+}
+.panel-seguir:hover { filter: brightness(1.08); }
+.panel-seguir__asig { font: 600 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--asig-texto-suave); }
+.panel-seguir__titulo { font-weight: 600; line-height: 1.3; }
+.panel-seguir__ir { font-weight: 600; justify-self: end; }
+.panel-asig--op { --panel-c1: var(--asig-op-1); --panel-c2: var(--asig-op-2); }
+.panel-asig--inst { --panel-c1: var(--asig-inst-1); --panel-c2: var(--asig-inst-2); }
+.panel-asig--proy { --panel-c1: var(--asig-proy-1); --panel-c2: var(--asig-proy-2); }
+
+.panel-pend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.panel-pend__item { display: grid; gap: 0.2rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-left: 4px solid var(--accent-warm); border-radius: 10px; background: var(--surface); }
+.panel-pend__titulo { font-weight: 600; color: var(--text); }
+.panel-pend__meta { color: var(--text-dim); font-size: 0.92rem; }
+.panel-pend__estado { font: 600 0.85rem var(--font-mono); }
+.panel-pend__estado--ok { color: var(--ok); }
+.panel-pend__estado--tarde { color: var(--accent-warm); }
+.panel-pend__estado--cero { color: var(--error); }
+
+.panel-mes__cab { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-bottom: 0.8rem; }
+.panel-mes__cab h2 { margin: 0; }
+.panel-mes__leyenda { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.88rem; color: var(--text-dim); }
+.panel-mes__ley { display: inline-flex; align-items: center; gap: 0.35rem; }
+.panel-mes__ley i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.panel-mes__flechas { margin-left: auto; display: flex; gap: 0.4rem; }
+.panel-mes__flechas button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; }
+.panel-mes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.panel-mes__dsem { font: 600 0.78rem var(--font-mono); text-transform: uppercase; color: var(--text-dim); padding: 0 4px; }
+.panel-mes__dia { min-height: 92px; padding: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.panel-mes__dia--pasado { opacity: 0.6; }
+.panel-mes__dia--hoy { border: 2px solid var(--accent); opacity: 1; }
+.panel-mes__dia--libre { background: var(--surface-2); }
+.panel-mes__num { font: 600 0.85rem var(--font-mono); color: var(--text-dim); }
+.panel-mes__ds { display: none; }
+.panel-mes__libre { font-size: 0.8rem; color: var(--text-dim); line-height: 1.2; }
+.panel-chip {
+  display: block; padding: 2px 6px; border-radius: 6px; font-size: 0.8rem; line-height: 1.25;
+  text-decoration: none; overflow-wrap: anywhere; color: var(--asig-texto);
+}
+a.panel-chip:hover { text-decoration: underline; }
+.panel-chip--op { background: var(--asig-op-1); color: var(--asig-texto); }
+.panel-chip--inst { background: var(--asig-inst-1); color: var(--asig-texto); }
+.panel-chip--proy { background: var(--asig-proy-1); color: var(--asig-texto); }
+.panel-chip--examen { background: var(--postit); color: var(--postit-tinta); font-family: var(--font-mano); font-size: 0.98rem; }
+.panel-chip--aviso { background: var(--postit-2); color: var(--postit-2-tinta); font-family: var(--font-mano); font-size: 0.98rem; }
+.panel-mes__ley i.panel-chip--examen { outline: 1px solid var(--postit-tinta); }
+
+/* Tus notas: el sello y el comentario, en tinta roja de corregir
+   (--accent-warm = preguntas a mano y aviso). */
+.panel-notas { display: grid; gap: 0.6rem; }
+.panel-nota { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.panel-nota__fila { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem; cursor: pointer; list-style: none; }
+.panel-nota__fila::-webkit-details-marker { display: none; }
+.panel-nota__texto { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.panel-nota__titulo { font-weight: 600; overflow-wrap: anywhere; }
+.panel-nota__meta { color: var(--text-dim); font-size: 0.9rem; }
+.panel-nota__nueva { margin-left: 0.5rem; padding: 1px 8px; border-radius: 999px; font: 600 0.7rem var(--font-mono); text-transform: uppercase; vertical-align: 2px; background: var(--accent-warm); color: var(--bg); }
+.panel-nota__coment { font-family: var(--font-mano); font-size: 1.15rem; line-height: 1.2; color: var(--accent-warm); margin: 0.2rem 0 0; }
+.panel-nota__sello {
+  flex: none; min-width: 58px; height: 52px; padding: 0 6px; display: grid; place-items: center;
+  font: 1.9rem/1 var(--font-mano); color: var(--accent-warm); border: 2.5px solid var(--accent-warm);
+  border-radius: 50% 46% 52% 44%; transform: rotate(-6deg); font-variant-numeric: tabular-nums;
+}
+.panel-nota__cuerpo { padding: 0 0.9rem 0.9rem; display: grid; gap: 0.7rem; }
+.panel-nota__preg { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.panel-nota__enun { margin: 0 0 0.3rem; color: var(--text-dim); font-size: 0.92rem; }
+.panel-nota__resp { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.panel-nota__ir { justify-self: start; font-weight: 600; }
+
+/* Tus unidades */
+.panel-unis { display: grid; gap: 0.6rem; }
+.panel-uni { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.panel-uni__texto { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.panel-uni__titulo { font-weight: 600; overflow-wrap: anywhere; }
+.panel-uni__pista { margin-top: 0.3rem; color: var(--text-dim); font-size: 0.92rem; }
+.panel-uni__nec { margin: 0.1rem 0 0; padding-left: 1.2rem; font-weight: 600; }
+
+/* Móvil: el mes pasa a lista, solo los días con algo. */
+@media (max-width: 640px) {
+  .panel-mes { grid-template-columns: minmax(0, 1fr); }
+  .panel-mes__dsem, .panel-mes__dia--vacio { display: none; }
+  .panel-mes__dia { min-height: 0; grid-column-start: auto !important; }
+  .panel-mes__ds { display: inline; }
+  .panel-mes__flechas { margin-left: 0; }
+}
+
+/* ---------- Corregir y enviar notas (revisar.html, 03/12/2026) ---------- */
+.campus-notas__barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 0 0 1.2rem; }
+.campus-notas__com, .campus-notas__general textarea {
+  width: 100%; margin-top: 0.4rem; padding: 0.45rem 0.6rem; border-radius: 8px; resize: vertical;
+  border: 1px dashed var(--accent-warm); background: var(--bg); color: var(--text); font: inherit; font-size: 0.92rem;
+}
+.campus-notas__com[data-tipo="ok"] { border-style: solid; }
+.campus-notas__com[data-tipo="error"] { border-color: var(--error); }
+/* Aviso en «Respuestas» de las sesiones con parte en el cuaderno
+   (03/12/2026): magenta, como todo aviso. */
+.campus-cuaderno-aviso { margin: 0 0 1rem; padding: 0.7rem 1rem; border-left: 4px solid var(--accent-warm); border-radius: 8px; background: color-mix(in srgb, var(--accent-warm) 12%, transparent); color: var(--text); }
+.campus-cuaderno-aviso--mini { flex-basis: 100%; margin: 0; padding: 0.4rem 0.8rem; font-size: 0.92rem; }
+.campus-notas { display: flex; flex-wrap: wrap; align-items: end; gap: 0.8rem 1.2rem; border-top: 1px solid var(--border); padding-top: 0.9rem; margin-top: 0.4rem; }
+.campus-notas__nota { font-weight: 600; white-space: nowrap; }
+.campus-notas__nota input { width: 4.2em; min-height: 44px; padding: 0.3rem 0.5rem; margin: 0 0.3rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 600 1.1rem var(--font-mono); text-align: center; }
+.campus-notas__general { flex: 1 1 260px; display: grid; font-weight: 600; }
+.campus-notas__enviar {
+  min-height: 44px; padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer; font: 600 0.92rem var(--font-body, inherit);
+  border: 1px solid var(--border); background: transparent; color: var(--text-dim);
+}
+.campus-notas__enviar[aria-checked="true"] { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+
+/* ============================================================
+   Campus: cuaderno de notas (cuaderno.html, 03/12/2026)
+   Estados de cada entrega con los acentos de siempre: verde = bien,
+   rosa = tarde, rojo de error = 0; la columna GestIB en azul.
+   ============================================================ */
+.cuaderno .card { margin-bottom: 1.4rem; }
+.cuaderno__elegir { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin-bottom: 1.2rem; }
+.cuaderno__elegir label, .cuaderno__elegir-u, .cuaderno__nuevo label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-weight: 600; max-width: 100%; }
+.cuaderno select, .cuaderno input[type="date"], .cuaderno input[type="number"] {
+  min-height: 44px; padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.cuaderno input[type="number"] { width: 5em; }
+.cuaderno select { max-width: 100%; }
+.cuaderno__elegir-u { max-width: 100%; }
+.cuaderno__dos { display: grid; gap: 0 1.4rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .cuaderno__dos { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.cuaderno__regla { line-height: 1.5; }
+.cuaderno__nota { margin: 0.4rem 0; color: var(--text-dim); font-size: 0.92rem; }
+.cuaderno__otra td { color: var(--text-faint); }
+.cuaderno__examenes { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.cuaderno__examenes li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; }
+.cuaderno__borrar { min-height: 36px; padding: 0.2rem 0.8rem; border-radius: 999px; border: 1px solid var(--error); color: var(--error); background: transparent; cursor: pointer; font: inherit; font-size: 0.88rem; }
+.cuaderno__nuevo { display: grid; gap: 0.7rem; justify-items: start; }
+.cuaderno__nuevo h3 { margin: 0; }
+.cuaderno__nuevo fieldset { border: 0; padding: 0; margin: 0; }
+.cuaderno__nuevo legend { font-weight: 600; margin-bottom: 0.3rem; }
+.cuaderno__nuevo #nuevo-unidades { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.cuaderno__nuevo #nuevo-unidades label, .cuaderno__check { display: inline-flex !important; align-items: center; gap: 0.35rem; font-weight: 500 !important; }
+.cuaderno input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.cuaderno__hoja th, .cuaderno__hoja td, .cuaderno__sesiones th, .cuaderno__sesiones td { text-align: center; white-space: nowrap; }
+.cuaderno__hoja tbody th, .cuaderno__sesiones tbody th { text-align: left; font-weight: 600; }
+.cuaderno__u { border-left: 2px solid var(--border); }
+.cuaderno__num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.cuaderno__unidad { font-weight: 700; }
+.cuaderno__parcial { color: var(--text-faint); font-style: italic; }
+.cuaderno__gestib { color: var(--accent); font-weight: 700; }
+.cuaderno__ex { width: 4em; min-height: 38px; padding: 0.2rem 0.3rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 600 1rem var(--font-mono); text-align: center; }
+.cuaderno__ex[aria-invalid="true"] { border-color: var(--error); }
+.cuaderno__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0; }
+.cuaderno__pub { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0.5rem 0; }
+.cuaderno__sesiones small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--text-dim); }
+.cuaderno__nocuenta { color: var(--text-faint); }
+.cuaderno__s { font-family: var(--font-mono); font-weight: 600; }
+.cuaderno__s--ok { color: var(--ok); }
+.cuaderno__s--tarde { color: var(--accent-warm); }
+.cuaderno__s--fuera, .cuaderno__s--falta { color: var(--error); }
+.cuaderno__s--sincorregir { color: var(--text-dim); }
+.cuaderno__ley span { margin-right: 0.8rem; font-family: var(--font-mono); font-size: 0.85rem; }
+.cuaderno .campus-tabla tbody th { font-family: var(--font-body); font-size: 0.95rem; color: var(--text); }
+.cuaderno__unidades td:last-child { white-space: nowrap; }
+.cuaderno__diahora { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.cuaderno input[type="time"], .cuaderno__hora { min-height: 40px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+.cuaderno__como { display: block; margin-top: 0.25rem; color: var(--text-dim); font-size: 0.78rem; }
+.cuaderno__como--prov { color: var(--accent-warm); }
+.cuaderno__unidades input[type="number"] { width: 4.5em; }
+.cuaderno__s--papel { color: var(--accent); }
+.campus-notas__sin { margin: 1.6rem 0 0.8rem; }
+
 /* ---- «Obligatorio» (03/12/2026, Carles: que quede claro qué tienen que
    hacer) ----
    js/tema.js pone <p class="etq-obligatorio"> encima de cada h3 de
@@ -9414,6 +9842,308 @@ button.isim__trozo { cursor: pointer; }
 .leccion .etq-obligatorio + h3 { margin-top: 0; }
 @media print {
   .leccion .etq-obligatorio { background: none; color: inherit; border: 1px solid currentColor; }
+}
+
+/* ---- Campus: propuesta de la IA en «Respuestas» (revisar.html, 03/12/2026) ----
+   Lo de la IA en azul de actividad (--accent); «⚠ Parece IA» en el rosa
+   de aviso (--accent-warm). Solo lo ve el profesor. */
+.campus-ia { margin: 0.4rem 0; display: grid; gap: 0.35rem; }
+.campus-ia__puntos { margin: 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+.campus-ia__sospecha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.4rem 0.7rem; border-left: 4px solid var(--accent-warm); border-radius: 8px; background: color-mix(in srgb, var(--accent-warm) 10%, transparent); }
+.campus-ia__sospecha p { margin: 0; flex: 1 1 220px; color: var(--text); font-size: 0.9rem; overflow-wrap: anywhere; }
+.campus-ia__aplicar { min-height: 44px; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--accent-warm); background: transparent; color: var(--accent-warm); font: 600 0.88rem var(--font-body, inherit); cursor: pointer; }
+.campus-ia__aplicar[aria-pressed="true"] { background: var(--accent-warm); color: var(--bg); }
+.campus-ia__aviso { margin: 0 0 1rem; padding: 0.7rem 1rem; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+.campus-ia__pie { flex-basis: 100%; margin: 0; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+.campus-ia__pie[hidden] { display: none; }
+.campus-notas__nota[hidden] { display: none; }
+
+/* ============================================================
+   Campus: «Poner notas», tabla rápida + cajón lateral (revisar.html,
+   04/12/2026, maqueta de Carles inspirada en Notion/Airtable)
+   ------------------------------------------------------------
+   · Lista de sesiones: una fila-tarjeta por sesión.
+   · Una sesión: tabla densa (un alumno por fila: estado, nota IA,
+     alertas, nota editable y «Enviar»). Al pulsar la fila, un cajón
+     se desliza desde la derecha con sus respuestas, sin salir de la
+     tabla. Chips: azul = IA, rosa = aviso (parece IA, pegar, pestaña),
+     verde = enviada. Sin colores nuevos: todo sale de las variables
+     de los dos temas.
+   ============================================================ */
+.campus-revisar .campus-mensaje[hidden] { display: none; }
+.campus-chip {
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.16rem 0.55rem; border-radius: 999px;
+  font: 600 0.76rem var(--font-mono); white-space: nowrap; line-height: 1.4;
+  border: 1px solid var(--border); color: var(--text-dim);
+}
+.campus-chip[data-tipo="ia"] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.campus-chip[data-tipo="aviso"] { color: var(--accent-warm); border-color: color-mix(in srgb, var(--accent-warm) 55%, transparent); background: color-mix(in srgb, var(--accent-warm) 12%, transparent); }
+.campus-chip[data-tipo="ok"] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, transparent); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.campus-chip[data-tipo="tenue"] { border-style: dashed; }
+
+/* Lista de sesiones */
+.campus-sesiones { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.campus-sesion {
+  display: flex; align-items: center; gap: 0.6rem 1.2rem; padding: 0.9rem 1.1rem; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none;
+  transition: border-color 0.15s;
+}
+.campus-sesion:hover { border-color: var(--accent); }
+.campus-sesion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.campus-sesion__izq { flex: 1 1 auto; min-width: 0; display: grid; gap: 0.15rem; }
+.campus-sesion__titulo { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+.campus-sesion__sub { font-size: 0.85rem; color: var(--text-dim); }
+.campus-sesion__der { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem 0.9rem; }
+.campus-sesion__ent { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text-dim); white-space: nowrap; }
+.campus-sesion__chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.campus-sesion__fecha { font: 0.78rem var(--font-mono); color: var(--text-dim); white-space: nowrap; }
+.campus-fila__flecha { flex: none; font-size: 1.5rem; line-height: 1; color: var(--text-dim); }
+.campus-progreso { display: inline-block; width: 64px; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.campus-progreso span { display: block; height: 100%; background: var(--ok); border-radius: inherit; }
+
+/* Resumen de la sesión */
+.campus-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
+.campus-resumen__dato { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.campus-resumen__dato strong { font: 600 1.35rem var(--font-mono); color: var(--text); }
+.campus-resumen__dato span { font-size: 0.85rem; color: var(--text-dim); }
+.campus-ia__aviso--tenue { border-left-color: var(--border); background: var(--surface); color: var(--text-dim); }
+.campus-notas__barra .boton:disabled { opacity: 0.55; cursor: default; }
+
+/* La tabla */
+.campus-tabla-notas { font-size: 0.95rem; border-collapse: separate; border-spacing: 0 6px; margin-top: -6px; }
+.campus-tabla-notas th { padding: 0.4rem 0.7rem; border: 0; white-space: nowrap; }
+.campus-tabla-notas td {
+  padding: 0.45rem 0.7rem; vertical-align: middle; border: 0;
+  background: var(--surface); border-block: 1px solid var(--border);
+}
+.campus-tabla-notas td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; }
+.campus-tabla-notas td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
+.campus-tabla-notas tbody tr:not(.campus-tn__separador) { cursor: pointer; }
+.campus-tabla-notas tbody tr:not(.campus-tn__separador):hover td { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.campus-tabla-notas tr[aria-current] td { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: var(--accent); }
+.campus-tabla-notas tr[aria-current] td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.campus-tn__separador td { background: transparent; border: 0 !important; padding: 1rem 0.2rem 0.2rem; font: 500 1.05rem var(--font-body); color: var(--text); }
+.campus-alumno-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--text); font: 600 1rem var(--font-body); cursor: pointer; text-align: left; white-space: nowrap;
+}
+.campus-alumno-btn:hover .campus-alumno-btn__nombre { text-decoration: underline; }
+.campus-alumno-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.campus-fila__avatar {
+  flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--border); font: 600 1rem var(--font-body); color: var(--text);
+}
+.campus-tn__estado { white-space: nowrap; }
+.campus-fila__est { display: block; font-size: 0.9rem; }
+.campus-fila__est[data-tipo="ok"] { color: var(--ok); }
+.campus-fila__est[data-tipo="tenue"] { color: var(--text-dim); }
+.campus-tn__sub { display: block; font-size: 0.78rem; color: var(--text-dim); }
+.campus-tn__alertas { min-width: 8rem; }
+.campus-tn__alertas .campus-chip { margin: 0.1rem 0.25rem 0.1rem 0; }
+.campus-tn__nada { color: var(--text-dim); }
+.campus-nota-input {
+  width: 4.2em; min-height: 40px; padding: 0.25rem 0.4rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: 600 1.05rem var(--font-mono); text-align: center;
+}
+.campus-nota-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.campus-tn__enviar { white-space: nowrap; }
+.campus-notas__enviar--corto { min-height: 40px; padding: 0.3rem 0.9rem; font-size: 0.85rem; }
+.campus-tabla-notas__estado:empty { display: none; }
+.campus-tabla-notas__estado { display: block; margin-top: 0.2rem; font-size: 0.72rem; }
+.campus-tn__flecha { width: 1.5rem; font-size: 1.4rem; color: var(--text-dim); text-align: center; }
+.campus-tabla-notas tr[aria-current] .campus-tn__flecha { color: var(--accent); }
+
+/* El cajón lateral */
+.campus-cajon {
+  position: fixed; z-index: 80; top: calc(var(--alto-barra, 44px) + 10px); right: 10px; bottom: 10px;
+  width: min(560px, calc(100vw - 20px));
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  background: var(--esc-ventana-llena, var(--surface)); color: var(--text);
+  border: 1px solid var(--esc-borde, var(--border)); border-radius: 18px;
+  box-shadow: var(--esc-sombra, 0 18px 50px rgba(0, 0, 0, 0.28));
+  backdrop-filter: blur(30px) saturate(1.1); -webkit-backdrop-filter: blur(30px) saturate(1.1);
+  transform: translateX(calc(100% + 20px)); transition: transform 0.22s ease;
+  --surface: var(--esc-campo, var(--surface)); --surface-2: var(--esc-campo, var(--surface-2));
+  --border: var(--esc-borde, var(--border)); --text: var(--esc-texto, var(--text)); --text-dim: var(--esc-dim, var(--text-dim));
+  --accent: var(--esc-azul, var(--accent));
+}
+.campus-cajon[hidden] { display: none; }
+.campus-cajon--dentro { transform: none; }
+.campus-cajon__cab { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 0.9rem 0.8rem 1.1rem; border-bottom: 1px solid var(--border); }
+.campus-cajon__quien { flex: 1; min-width: 0; }
+.campus-cajon__quien h2 { margin: 0; font: 600 1.15rem var(--font-body); overflow-wrap: anywhere; }
+.campus-cajon__quien h2:focus { outline: none; }
+.campus-cajon__meta { margin: 0; font-size: 0.85rem; color: var(--text-dim); }
+.campus-cajon__meta[data-tipo="ok"] { color: var(--ok); }
+.campus-cajon__btn {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.campus-cajon__btn:disabled { opacity: 0.35; cursor: default; }
+.campus-cajon__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.campus-cajon__cuerpo { overflow: auto; padding: 0.4rem 1.1rem 1.2rem; display: grid; gap: 0.9rem; align-content: start; overscroll-behavior: contain; }
+.campus-cajon__vacio { margin: 0.6rem 0 0; color: var(--text-dim); }
+.campus-fila__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-top: 0.5rem; }
+/* Con el cajón abierto, en pantalla ancha la ventana de la tabla se
+   aparta a la izquierda para que no la tape. */
+@media (min-width: 1200px) {
+  :root.campus-cajon-abierto[data-escritorio][data-pagina="portada"] .campus-revisar { margin-right: 590px; margin-left: 24px; max-width: none; width: auto; }
+}
+
+/* Cada respuesta dentro del cajón */
+.campus-cajon .campus-r { border-top: 0; padding: 0.8rem 0 0; display: grid; gap: 0.45rem; }
+.campus-cajon .campus-r + .campus-r { border-top: 1px solid var(--border); }
+.campus-r__cab { display: flex; gap: 0.6rem; align-items: flex-start; }
+.campus-r__num {
+  flex: none; display: grid; place-items: center; min-width: 1.8rem; height: 1.8rem; padding: 0 0.3rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font: 600 0.85rem var(--font-mono);
+}
+.campus-cajon .campus-r__enunciado { margin: 0.15rem 0 0; color: var(--text-dim); }
+.campus-cajon .campus-r__texto {
+  margin: 0; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); line-height: 1.55;
+}
+.campus-cajon .campus-r__texto--vacia { color: var(--text-dim); font-style: italic; }
+.campus-cajon .campus-ia, .campus-cajon .campus-notas__com { margin: 0; }
+.campus-ia__coment { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
+.campus-cajon .campus-notas {
+  display: grid; gap: 0.7rem; margin: 0.4rem 0 0; padding: 0.9rem 1rem; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.campus-notas__titulo { margin: 0; font-size: 1.05rem; }
+.campus-notas__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
+.campus-cajon .campus-ia__pie[data-tipo="tenue"] { color: var(--text-dim); font-weight: 400; }
+
+/* Pantalla estrecha: la tabla enseña solo lo esencial; el cajón, a lo ancho. */
+.campus-tabla-notas { position: relative; }
+@media (max-width: 960px) { .campus-tn__estado { display: none; } }
+@media (max-width: 760px) {
+  .campus-tn__alertas { display: none; }
+  .campus-sesion { flex-wrap: wrap; }
+  .campus-sesion__der { justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .campus-tn__ia { display: none; }
+  .campus-tabla-notas td, .campus-tabla-notas th { padding-inline: 0.45rem; }
+  .campus-alumno-btn { font-size: 0.92rem; white-space: normal; }
+  .campus-tn__flecha, .campus-tabla-notas .campus-fila__avatar { display: none; }
+  .campus-notas__enviar--corto { padding-inline: 0.6rem; }
+  .campus-cajon { left: 6px; right: 6px; width: auto; top: calc(var(--alto-barra, 44px) + 6px); bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-sesion, .campus-cajon { transition: none; }
+}
+/* Título de la sesión más contenido: la tabla, más arriba (04/12/2026). */
+:root[data-escritorio] .campus-revisar h1#titulo { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.15; }
+
+
+/* ============================================================
+   Simulaciones de arrastrar (07/12/2026, js/simulador.js
+   SIM_ARRASTRE): Instalaciones UT6 S10 «conecta-oficina», UT8 S1
+   «camino-cable» y UT8 S3 «monta-armario». Dentro de la ventana de
+   la simulación (variables redefinidas en .sim__ventana); el único
+   color nuevo es --sim-poe, igual en los dos temas.
+   ============================================================ */
+.leccion .simd { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.leccion .simd-bandeja { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem; border: 1px dashed var(--border); border-radius: 10px; background: var(--sim-blanco); }
+.leccion .simd-bandeja__t { width: 100%; margin: 0; font-size: 0.85rem; color: var(--text-dim); }
+.leccion .simd-pieza, .simd-fantasma.simd-pieza {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+  width: 6rem; min-height: 5.4rem; padding: 0.35rem 0.25rem; border: 1px solid var(--sim-borde); border-radius: 10px;
+  background: var(--sim-ventana); color: var(--sim-texto); font: 0.82rem/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  text-align: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.leccion .simd-pieza:disabled { opacity: 0.35; cursor: default; }
+.leccion .simd-dibujo { width: 3.4rem; height: 2.4rem; flex: none; }
+.leccion .simd--elegida { outline: 3px solid var(--accent); outline-offset: 2px; }
+.simd-fantasma { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%) scale(1.06); box-shadow: var(--sim-sombra); opacity: 0.92; }
+.simd-fantasma .simd-dibujo { width: 3.4rem; height: 2.4rem; }
+.leccion .simd-hueco {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; width: 100%;
+  min-height: 5.6rem; padding: 0.4rem; border: 2px dashed var(--border); border-radius: 10px; background: transparent;
+  color: var(--text-dim); font: 0.85rem/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; cursor: pointer;
+}
+.leccion .simd-hueco--lleno { border-style: solid; border-color: var(--ok); background: var(--ok-fondo); color: var(--text); }
+.leccion .simd--sobre { border-color: var(--accent); outline: 3px solid var(--accent); }
+.leccion .simd-escena { position: relative; display: flex; flex-direction: column; gap: 0.7rem; }
+.leccion .simd-lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.leccion .simd-cable { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.leccion .simd-cable--poe { stroke: var(--sim-poe); }
+.leccion .simd-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.leccion .simd-zona { background: var(--sim-blanco); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem; min-width: 0; }
+.leccion .simd-zona__t { margin: 0 0 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--text-dim); }
+.leccion .simd-zona__caja { display: flex; align-items: center; gap: 0.3rem; color: var(--text-dim); }
+.leccion .simd-zona__extra { position: relative; z-index: 2; margin-top: 0.4rem; }
+.leccion .simd-bocas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; }
+.leccion .simd-panel { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; }
+.leccion .simd-boca {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-height: 44px; min-width: 0;
+  padding: 0.15rem; border: 1px solid var(--border); border-radius: 6px; background: var(--sim-ventana); color: var(--text);
+  font: 0.8rem/1.1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer;
+}
+.leccion .simd-boca small { font-size: 0.7rem; white-space: nowrap; font-weight: 700; color: var(--sim-poe); }
+.leccion .simd-boca--poe { border-color: var(--sim-poe); }
+.leccion .simd-boca--ocupada { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--sim-ventana)); }
+.leccion .simd-led { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--border); }
+.leccion .simd-boca--ocupada .simd-led { background: var(--ok); }
+.leccion .simd-mesas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.leccion .simd-mesa { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.5rem 0.25rem 0.3rem; border-top: 6px solid var(--border); border-radius: 4px; font-size: 0.85rem; text-align: center; min-width: 0; }
+.leccion .simd-clavija {
+  min-height: 44px; padding: 0.25rem 0.5rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--sim-blanco);
+  color: var(--accent); font: 0.8rem/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.leccion span.simd-clavija--puesta { display: inline-flex; align-items: center; background: var(--accent); color: var(--sim-blanco); cursor: default; }
+.leccion .simd-estado { font-size: 0.8rem; color: var(--text-dim); }
+.leccion .simd-dato { color: var(--ok); font-weight: 700; }
+.leccion .simd-camino { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); gap: 0.4rem; align-items: start; }
+.leccion .simd-paso { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.leccion .simd-lugar { font-size: 0.8rem; color: var(--text-dim); text-align: center; }
+.leccion .simd-fijo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 5.6rem; padding: 0.4rem; border: 2px solid var(--border); border-radius: 10px; background: var(--sim-blanco); font-size: 0.85rem; text-align: center; }
+.leccion .simd-rack { list-style: none; margin: 0; padding: 0.3rem; border: 3px solid var(--text-dim); border-radius: 6px; display: flex; flex-direction: column; gap: 2px; }
+.leccion .simd-u {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; padding: 0.1rem 0.4rem;
+  border: 1px dashed var(--border); border-radius: 4px; background: transparent; color: var(--text-dim);
+  font: 0.85rem/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: left; cursor: pointer;
+}
+.leccion .simd-u .simd-dibujo { width: 2.6rem; height: 1.8rem; }
+.leccion .simd-u--llena { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--sim-ventana)); color: var(--text); }
+.leccion .simd-u__n { min-width: 2.2rem; font-family: var(--font-mono, monospace); color: var(--text-dim); }
+.leccion .simd-u__vacia { opacity: 0.7; }
+.leccion .simd-etiqueta { margin: 0; font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .leccion .simd-lineas { display: none; }
+  .leccion .simd-fila { grid-template-columns: minmax(0, 1fr); }
+  .leccion .simd-mesas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leccion .simd-panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .simd-fantasma { transform: translate(-50%, -50%); }
+}
+
+
+/* ============================================================
+   Pasos de un taller en fotos (08/12/2026, rama campus)
+   Fotos hechas con la IA de Canva, SIN texto dentro (lo que se lee
+   va en el <figcaption>, traducible). El número es el del paso de
+   la lista de arriba. Primer uso: inst-taller-conector-f.
+   <div class="fotos-pasos"><figure class="fotos-pasos__paso">
+     <img …><figcaption><span class="fotos-pasos__n">2</span>…</figcaption>
+   </figure>…</div>
+   ============================================================ */
+.leccion .fotos-pasos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  margin: 10px 0 18px; max-width: 1000px;
+}
+.leccion .fotos-pasos__paso {
+  margin: 0; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+}
+.leccion .fotos-pasos__paso img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 904; object-fit: cover; }
+.leccion .fotos-pasos__paso figcaption { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px 12px; font-size: 0.95rem; line-height: 1.4; }
+.leccion .fotos-pasos__n {
+  flex: none; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%;
+  background: linear-gradient(135deg, var(--asig-1), var(--asig-2)); color: var(--tile-texto);
+  font: 700 0.85rem var(--font-mono);
 }
 
 /* ------------------------------------------------------------------
@@ -9592,6 +10322,18 @@ button.isim__trozo { cursor: pointer; }
 .leccion .isim--uefi .isim__ayuda, .leccion .isim--grub .isim__ayuda { color: var(--bios-texto); }
 .isim__req td:last-child { white-space: nowrap; }
 
+/* Campus: post-it para algunos alumnos (avisos.html, 12/12/2026).
+   Desplegable con casillas de los alumnos del grupo elegido. */
+.campus-avisos__alumnos { border: 1px solid var(--mac-borde, var(--border)); border-radius: 10px; background: var(--mac-campo, var(--bg)); color: var(--mac-texto, var(--text)); }
+.campus-avisos__alumnos[hidden] { display: none; }
+.campus-avisos__alumnos summary { cursor: pointer; padding: 0.6rem 0.8rem; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.campus-avisos__alumnos[open] summary { border-bottom: 1px solid var(--mac-borde, var(--border)); }
+.campus-avisos__alumnos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 0.2rem 0.6rem; padding: 0.5rem 0.8rem 0.7rem; max-height: 260px; overflow-y: auto; }
+.campus-avisos__alumnos-lista h3 { grid-column: 1 / -1; margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--mac-dim, var(--text-dim)); }
+.campus-avisos__alumnos-lista label { display: flex; gap: 0.5rem; align-items: center; min-height: 36px; font-weight: 500; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.mac-leer .campus-form .campus-avisos__alumnos-lista input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent-warm); flex: none; }
+.campus-avisos__alumnos-lista p { grid-column: 1 / -1; margin: 0.3rem 0; color: var(--mac-dim, var(--text-dim)); }
+
 /* Red de la oficina en el Windows 11 de mentira (12/12/2026, Operaciones U8):
    Red en el Explorador, credenciales, conectar unidad de red, Compartir,
    perfil de red, impresoras, cola de impresión y Bluetooth (js/sim-redes.js).
@@ -9765,6 +10507,12 @@ button.isim__trozo { cursor: pointer; }
 .w11-apagado__b { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--term-texto); background: none; color: var(--term-texto); font-size: 26px; cursor: pointer; }
 .w11-apagado__b:focus-visible { outline: 3px solid var(--w11-acento); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .w11-puntero { transition: none; } }
+
+/* Campus: segunda oportunidad (22/12/2026) */
+.leccion .campus-resp--segunda .campus-resp__label { color: var(--hoja-rojo); font-weight: 700; }
+.leccion .papel .campus-resp .campus-resp__antes { font-family: var(--font-mono); font-size: 0.82rem; color: var(--hoja-dim); margin: 0; }
+.panel-nota__segunda { font-size: 0.85rem; font-weight: 700; color: var(--accent-warm); }
+.campus-segunda > .campus-r__texto { border-left: 4px solid var(--accent-warm); padding-left: 0.7rem; }
 
 /* ============================================================
    Averías que abren el repaso (22/12/2026): js/sim-averias.js.
