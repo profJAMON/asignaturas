@@ -350,3 +350,36 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
   background: currentColor; transform: translateX(-35%) skewX(-45deg);
   box-shadow: 0 0 6px var(--rec-titulo-brillo);
 }
+
+/* ---------- Navidad en la entrada (22/12/2026) ----------
+   Lo dibuja js/entrar-navidad.js: fondo en #fondo y, delante de la
+   máquina, el lienzo .pas__nieve (bombillas, figuras y nieve). */
+:root {
+  --nav-cielo-1: #050b22;
+  --nav-cielo-2: #123463;
+  --nav-cielo-3: #2b5fa8;
+  --nav-estrella: rgba(255, 255, 255, 0.7);
+  --nav-aurora-1: rgba(80, 255, 170, 0.35);
+  --nav-aurora-2: rgba(70, 220, 255, 0.28);
+  --nav-aurora-3: rgba(150, 120, 255, 0.22);
+  --nav-suelo-lejos: #a9c4ea;
+  --nav-suelo: #e8f1ff;
+  --nav-nieve: #ffffff;
+  --nav-nieve-sombra: #b9d4f5;
+  --nav-sombra: rgba(0, 10, 40, 0.45);
+  --nav-copo: #f5faff;
+  --nav-cable: #2c3a2e;
+  --nav-luz-1: #ff5a5a;
+  --nav-luz-2: #ffd54a;
+  --nav-luz-3: #5bd46f;
+  --nav-luz-4: #4aa3ff;
+  --nav-pie: rgba(6, 8, 20, 0.8);
+}
+.pas__nieve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.pas__nieve[hidden] { display: none; }
+body.es-navidad::after { display: none; }
+/* El pie, por delante de la nieve para que se lea. */
+body.es-navidad .pas { z-index: auto; }
+body.es-navidad .pas__cab { position: relative; z-index: 1; }
+body.es-navidad .rec { position: relative; z-index: 1; }
+body.es-navidad .pas__pie { position: relative; z-index: 3; justify-self: center; padding: 3px 14px; border-radius: 999px; background: var(--nav-pie); color: var(--pas-texto); }
