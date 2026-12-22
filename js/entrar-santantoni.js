@@ -2,7 +2,7 @@
    Entrada del campus por Sant Antoni y Sant Sebastià (22/12/2026,
    Carles): la forma de la maqueta B (torrada en la plaza, con
    banderines) con un demonio rojo asomando por detrás de la
-   máquina. El fuego se mueve, sale humo y suben chispas.
+   máquina. El fuego crepita, sale humo y caen chispas.
 
    Lo llama js/entrar-aspecto.js (fondo «santantoni»), igual que
    js/entrar-navidad.js. Colores: variables --sa-* de css/entrar.css.
@@ -19,7 +19,7 @@
   let semilla = 17;
   const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
   const chispas = Array.from({ length: 110 }, (_, i) => ({
-    x: azar(), y: azar(), v: 0.0008 + azar() * 0.0022, f: azar() * 6, r: 1.4 + azar() * 1.8, c: 1 + i % 3
+    x: azar(), y: azar(), v: 0.0007 + azar() * 0.0016, f: azar() * 6, r: 1.4 + azar() * 1.8, c: 1 + i % 3
   }));
 
   function preparar() {
@@ -80,6 +80,47 @@
     c.restore();
   }
 
+  /* La hoguera crepita: los troncos quietos; las llamas, en tiras que
+     ondean (más cuanto más arriba) y cambian de altura. */
+  function hoguera(c, cx, base, alto, t) {
+    const i = fig.hoguera;
+    if (!i) return;
+    const ancho = alto * i.width / i.height, x = cx - ancho / 2, y = base - alto;
+    const corte = 0.68, tiras = 90, paso = corte / tiras;
+    const estira = 1 + 0.07 * Math.sin(t * 0.31) + 0.05 * Math.sin(t * 0.77) + 0.03 * Math.sin(t * 1.9);
+    const pie = y + alto * corte;
+    for (let n = 0; n < tiras; n++) {
+      const a = n * paso, arriba = 1 - a / corte;          /* 1 en la punta, 0 junto a los troncos */
+      const dx = (Math.sin(t * 0.22 + n * 0.17) + 0.5 * Math.sin(t * 0.53 + n * 0.42)) * ancho * 0.045 * arriba;
+      c.drawImage(i, 0, a * i.height, i.width, paso * i.height + 1,
+        x + dx, pie - (corte - a) * alto * estira, ancho, paso * alto * estira + 1);
+    }
+    c.drawImage(i, 0, corte * i.height, i.width, (1 - corte) * i.height, x, pie, ancho, (1 - corte) * alto);
+    /* brillo que parpadea */
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = Math.max(0, 0.12 + 0.1 * Math.sin(t * 0.43) + 0.08 * Math.sin(t * 1.3));
+    resplandor(c, cx, pie - alto * 0.12, ancho * 0.55);
+    c.restore();
+  }
+
+  /* Chasquidos: chispas que saltan del fuego y caen. */
+  const saltos = [];
+  function chasquidos(c, cx, y, f) {
+    if (Math.random() < 0.06) {
+      for (let n = 3 + Math.random() * 9; n > 0; n--) {
+        saltos.push({ x: cx + (Math.random() - 0.5) * 60 * f, y, vx: (Math.random() - 0.5) * 4 * f, vy: -(2 + Math.random() * 5) * f, vida: 1 });
+      }
+    }
+    for (let n = saltos.length - 1; n >= 0; n--) {
+      const p = saltos[n];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.13 * f; p.vida -= 0.014;
+      if (p.vida <= 0) { saltos.splice(n, 1); continue; }
+      c.globalAlpha = p.vida; c.strokeStyle = color(p.vida > 0.6 ? 'chispa-1' : 'chispa-2'); c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 2, p.y - p.vy * 2); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+
   function resplandor(c, x, y, r) {
     const g = c.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, color('resplandor')); g.addColorStop(1, color('resplandor-fin'));
@@ -128,17 +169,18 @@
       fx.globalAlpha = 1;
       figura(fx, 'parrilla', M.left - 30 * f, H - 14, 250 * f);
       figura(fx, 'sobrassada', M.left + 190 * f, H - 4, 120 * f);
-      figura(fx, 'hoguera', M.right + 60 * f, H - 30, 330 * f, 0, llama);
+      hoguera(fx, M.right + 60 * f, H - 30, 330 * f, t);
+      if (!quieto) chasquidos(fx, M.right + 60 * f, H - 200 * f, f);
       figura(fx, 'ximbomba', M.right - 90 * f, H - 6, 160 * f);
 
       chispas.forEach((c) => {
         if (!quieto) {
-          c.y -= c.v; c.x += Math.sin(tiempo * 0.02 + c.f) * 0.0006;
-          if (c.y < 0) c.y = 1;
+          c.y += c.v; c.x += Math.sin(tiempo * 0.02 + c.f) * 0.0006;
+          if (c.y > 1) c.y = 0;
         }
         const x = c.x * W, y = c.y * H;
         const dentro = x > pantalla.left && x < pantalla.right && y > pantalla.top && y < pantalla.bottom;
-        fx.globalAlpha = dentro ? 0.25 : 0.35 + 0.65 * c.y;   /* se apagan al subir */
+        fx.globalAlpha = dentro ? 0.2 : (1 - 0.5 * c.y) * (0.7 + 0.3 * Math.sin(tiempo * 0.3 + c.f * 9));
         fx.fillStyle = color('chispa-' + c.c);
         fx.beginPath(); fx.ellipse(x, y, c.r, c.r * 1.8, 0.4, 0, 7); fx.fill();
       });
