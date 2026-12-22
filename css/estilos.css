@@ -10568,3 +10568,27 @@ a.panel-chip:hover { text-decoration: underline; }
 .av-nucleo { fill: var(--av-fondo); }
 .av-mota { fill: var(--av-mota); }
 .av-laser { fill: var(--av-laser); }
+
+/* ── Hover: lo que se puede pulsar se marca al pasar el ratón ─────────
+   Un contorno del color del propio texto: vale en los dos temas y no pisa
+   fondos ni sombras. Solo en lo que se pulsa (y en las filas de tabla, sin
+   mano, para no perder la línea al leer). */
+@media (hover: hover) {
+  :is(.leccion details > summary, .finder-idioma > summary, .esc-seguir summary,
+      .pasos-sim__punto, .pasos-sim__boton, .pasos-sim__donde, .pasos-sim__item-boton,
+      .votacion__revelar, .ronda__proyectar, .ronda__nav button, .anim__ver, .qc__auto,
+      .lab__entrada, .probador__control, .idioma-extra, .barra__marca, .barra__enlace,
+      .esc-fondos button, .esc-res__mas, .mac-seg button, .mac-boton, .wp-boton,
+      .q-op, .q-vf button, .q-chip button, .q-galeria button, .q-todas,
+      .ritmo__boton, .ritmo__btn, .ritmo__deshacer, .panel-mes__flechas button,
+      .campus-avisos__acciones button, .campus-notas__enviar, .cuaderno__borrar,
+      .campus-ia__aplicar, .campus-cajon__btn, .campus-form__ver):hover:not(:disabled):not(:focus-visible) {
+    outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+    outline-offset: 1px;
+  }
+  .leccion a:not([class]):hover { text-decoration-line: underline; text-decoration-thickness: 3px; }
+  .leccion table tr:has(> td):hover > td {
+    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .leccion .lab table tr:hover > td { box-shadow: none; }
+}
