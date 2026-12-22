@@ -584,3 +584,15 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --ciu-cristal-heli: #7ab8e8;
   --ciu-rotor: #241a3e;
 }
+
+/* Entrada, tema caballero sombrío (js/entrar-caballero.js) */
+:root {
+  --cab-cielo: #0b0f16;
+  --cab-resplandor: rgba(255, 130, 40, 0.34);
+  --cab-resplandor-fin: rgba(255, 90, 0, 0);
+  --cab-sombra: rgba(0, 0, 0, 0.55);
+  --cab-brasa-1: #ffd27a;
+  --cab-brasa-2: #ff7a2a;
+  --cab-niebla: rgba(170, 190, 215, 0.13);
+  --cab-niebla-fin: rgba(170, 190, 215, 0);
+}
