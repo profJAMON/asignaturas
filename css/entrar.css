@@ -407,3 +407,26 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --sa-chispa-2: #ff9a2e;
   --sa-chispa-3: #ff5a2a;
 }
+
+/* ---------- Fondo marino en la entrada (22/12/2026) ----------
+   Lo dibuja js/entrar-mar.js. */
+:root {
+  --mar-agua-1: #167f8f;
+  --mar-agua-2: #0a4a63;
+  --mar-agua-3: #062a3d;
+  --mar-rayo: rgba(190, 245, 255, 0.18);
+  --mar-rayo-fin: rgba(190, 245, 255, 0);
+  --mar-barco: #05212c;
+  --mar-alga: #146b58;
+  --mar-arena: #8f7b52;
+  --mar-cable-borde: #0b0f14;
+  --mar-cable: #3a4652;
+  --mar-dato: #7ff6ff;
+  --mar-burbuja: rgba(200, 245, 255, 0.75);
+  --mar-brillo: rgba(255, 255, 255, 0.55);
+  --mar-oro: #ffe9a0;
+  --mar-pez-1: #ffb13d;
+  --mar-pez-2: #ffe35c;
+  --mar-pez-3: #ff6fa5;
+  --mar-pez-4: #7ff6c8;
+}
