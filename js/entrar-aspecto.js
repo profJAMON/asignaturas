@@ -10,12 +10,13 @@
       «Hola de nuevo, Nombre» con su inicial, el correo ya puesto
       (escondido) y solo pide la contraseña. «No soy Nombre» lo olvida.
    2. Fondo que elige el profesor: tabla `ajustes` de Supabase
-      (clave fondo_entrada: auto | red | navidad | santantoni | mar | liso; ver
+      (clave fondo_entrada: auto | red | navidad | santantoni | mar | invasores | liso; ver
       supabase/04-ajustes.sql). Sin la tabla, o sin red, «auto»:
       Navidad del 15/12 al 10/01
       (js/entrar-navidad.js), Sant Antoni del 11/01 al 20/01
       (js/entrar-santantoni.js). El resto del año, los temas sin fecha se
-      eligen al azar en cada visita: red neón y fondo marino (js/entrar-mar.js).
+      eligen al azar en cada visita: red neón, fondo marino (js/entrar-mar.js)
+      e invasores de píxeles (js/entrar-invasores.js).
       Para probar uno: entrar.html?fondo=navidad
    3. «Ver los apuntes sin entrar»: deja ver la web el resto de la
       visita sin volver a la entrada (ver js/campus-pasarela.js).
@@ -77,7 +78,7 @@
 
   /* Temas sin fecha: uno al azar en cada visita (el mismo mientras
      no se recargue). Un tema nuevo sin fecha se añade a esta lista. */
-  const SIN_FECHA = ['red', 'mar'];
+  const SIN_FECHA = ['red', 'mar', 'invasores'];
   const alAzar = SIN_FECHA[Math.floor(Math.random() * SIN_FECHA.length)];
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
@@ -85,7 +86,7 @@
     return (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : alAzar;
   }
   function poner(valor) {
-    modo = valor === 'auto' || !['red', 'navidad', 'santantoni', 'mar', 'liso'].includes(valor) ? porFecha() : valor;
+    modo = valor === 'auto' || !['red', 'navidad', 'santantoni', 'mar', 'invasores', 'liso'].includes(valor) ? porFecha() : valor;
     const d = new Date(), sebastia = d.getMonth() === 0 && d.getDate() >= 18 && d.getDate() <= 20;
     $('titulo').textContent = modo === 'navidad' ? 'Feliz Navidad'
       : modo === 'santantoni' ? (sebastia ? 'Sant Sebastià' : 'Sant Antoni') : 'Entrar';
@@ -132,7 +133,7 @@
       cx.setTransform(k, 0, 0, k, 0, 0);
       cx.clearRect(0, 0, w, h);
       /* Temas por fechas, cada uno en su archivo. */
-      const temas = { navidad: window.entradaNavidad, santantoni: window.entradaSantAntoni, mar: window.entradaMar };
+      const temas = { navidad: window.entradaNavidad, santantoni: window.entradaSantAntoni, mar: window.entradaMar, invasores: window.entradaInvasores };
       for (const n in temas) if (n !== modo && temas[n]) temas[n].apagar();
       if (temas[modo]) temas[modo].dibujar(cx, w, h, quieto);
       else if (modo === 'red') red(w, h);

@@ -430,3 +430,22 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --mar-pez-3: #ff6fa5;
   --mar-pez-4: #7ff6c8;
 }
+
+/* ---------- Invasores de píxeles en la entrada (22/12/2026) ----------
+   Lo dibuja js/entrar-invasores.js. */
+:root {
+  --inv-cielo-1: #05030f;
+  --inv-cielo-2: #120a2e;
+  --inv-estrella-1: #ffffff;
+  --inv-estrella-2: #bfe9ff;
+  --inv-estrella-3: #ffe9a8;
+  --inv-bicho-1: #ff4fd8;
+  --inv-bicho-2: #46f0ff;
+  --inv-bicho-3: #b6ff4a;
+  --inv-nave-1: #b6ff4a;
+  --inv-nave-2: #46f0ff;
+  --inv-bomba: #ff8a3d;
+  --inv-escudo: #3df27a;
+  --inv-boom: #ffd93d;
+  --inv-marcador: #ffffff;
+}
