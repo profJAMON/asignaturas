@@ -9664,6 +9664,7 @@ button.isim__trozo { cursor: pointer; }
 .leccion .junto > *, .leccion .junto > div:not(.salida) > :last-child { margin-bottom: 0; }
 .leccion .junto > .salida { margin: 0; }
 .leccion .junto > .foto-partes .foto-partes__lienzo { max-width: none; }
+.leccion ol.tarjetas strong em { color: inherit; }
 .leccion ol.tarjetas { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.55rem; counter-reset: tarjeta; }
 .leccion ol.tarjetas > li {
   counter-increment: tarjeta;
