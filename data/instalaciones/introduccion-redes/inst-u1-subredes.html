@@ -14,15 +14,19 @@
 <p class="foco">Subredes = partir una red grande en varias pequeñas.</p>
 <p>En la sesión anterior aprendiste a hacer el ejercicio: la máscara nueva, el salto y la 1ª subred. Ahora toca entender qué estabas haciendo: <strong>partir una red grande en varias más pequeñas</strong>. Eso es hacer subredes.</p>
 <p>¿Y para qué querría nadie partir su red? Por tres razones que se ven enseguida en una oficina:</p>
+<div class="junto">
+<figure class="captura">
+<img src="data/instalaciones/introduccion-redes/img/u1/subredes-plantas.webp" width="900" height="673" alt="Un instituto de tres plantas cortado para ver el interior: en cada planta, un aula con ordenadores unidos por líneas de un color propio (cian abajo, magenta en medio, lima arriba); las tres líneas bajan a un único router en el sótano" loading="lazy">
+<figcaption>Una red partida en tres: cada planta del instituto es una subred, y todas salen por el mismo router.</figcaption>
+</figure>
+<div>
 <ul>
 <li><strong>Para no desperdiciar.</strong> Una red de clase C tiene 254 huecos. Si en la oficina hay 20 equipos, sobran 234 direcciones tiradas.</li>
 <li><strong>Para separar.</strong> Administración por un lado, taller por otro, cámaras de seguridad por otro. Lo que pasa en una subred no molesta ni ve lo que hay en la otra.</li>
 <li><strong>Para que no se sature.</strong> Cuantos más equipos en la misma red, más mensajes a todos (<em>broadcast</em>) circulando. Partirla los reduce.</li>
 </ul>
-<figure class="captura">
-<img src="data/instalaciones/introduccion-redes/img/u1/subredes-plantas.webp" width="900" height="673" alt="Un instituto de tres plantas cortado para ver el interior: en cada planta, un aula con ordenadores unidos por líneas de un color propio (cian abajo, magenta en medio, lima arriba); las tres líneas bajan a un único router en el sótano" loading="lazy">
-<figcaption>Una red partida en tres: cada planta del instituto es una subred, y todas salen por el mismo router.</figcaption>
-</figure>
+</div>
+</div>
 <div class="nota">Aquí le damos la vuelta al ejercicio de la sesión 8. Allí te daban lo que necesitabas y sacabas las subredes; aquí te dan <strong>una IP y su máscara</strong> y dices a qué subred pertenece, dónde empieza, dónde acaba y cuántos equipos caben. La clase B y los ejercicios largos, en la unidad 7.</div>
 
 <h2>Las tres direcciones de cualquier red</h2>

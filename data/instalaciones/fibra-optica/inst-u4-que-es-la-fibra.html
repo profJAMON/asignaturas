@@ -76,27 +76,21 @@
 
 <p>De aquí sale la regla más importante al manejar fibra: <strong>nada de curvas cerradas</strong>. Si doblas demasiado el cable, la luz deja de llegar al borde con el ángulo bueno, se escapa y la señal se pierde. Cada cable indica su <strong>radio mínimo de curvatura</strong>. Para acordarte: no hagas curvas más cerradas que una lata de refresco, y nunca ates el cable con bridas apretadas.</p>
 
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/curva-suave-cerrada.webp" width="900" height="508" alt="Ilustración de dos cables de fibra amarillos sobre fondo azul oscuro. A la izquierda, el cable hace una curva amplia y suave y la luz cian sale entera por la punta. A la derecha, el cable está doblado en un pico muy cerrado: en el doblez hay un resplandor magenta y la luz se escapa hacia los lados en rayos; después del doblez, el cable sigue casi apagado" loading="lazy">
 <svg class="foto-partes__rayas" viewBox="0 0 100 56.4" preserveAspectRatio="none" aria-hidden="true"><line x1="20" y1="40.6" x2="24" y2="50.8"/><circle cx="20" cy="40.6" r="0.7"/><line x1="71" y1="27.6" x2="72" y2="50.8"/><circle cx="71" cy="27.6" r="0.7"/></svg>
-<span class="foto-partes__et" style="--x:24%;--y:90%">✅ Curva suave: la luz llega</span><span class="foto-partes__et" style="--x:72%;--y:90%">❌ Doblez cerrado: la luz se escapa</span>
+<span class="foto-partes__et" style="--x:24%;--y:90%"><b>1</b>✅ Curva suave: la luz llega</span><span class="foto-partes__et" style="--x:72%;--y:90%"><b>2</b>❌ Doblez cerrado: la luz se escapa</span>
 </div>
 <figcaption>Mismo cable, dos maneras de doblarlo.</figcaption>
 </figure>
-
-<div class="diapos" aria-label="Curvas en la fibra: bien y mal">
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="Un latiguillo de fibra rodea una lata de refresco con una curva amplia y la luz llega al final"><circle cx="110" cy="100" r="34" class="d-caja"/><text x="110" y="105" text-anchor="middle" class="d-d d-peq">lata</text><path d="M10,52 H110 A48,48 0 0 1 158,100 V170" class="d-linea-d d-trazo-4"/><path d="M10,52 H110 A48,48 0 0 1 158,100 V170" class="d-linea-c"/><text x="200" y="50" class="d-a">✓ curva amplia</text><text x="200" y="75" class="d-t d-peq">la luz sigue dentro</text><text x="175" y="150" class="d-a d-peq">llega la luz</text></svg>
-<p class="diapo__texto">Con una curva <strong>amplia</strong>, como alrededor de una lata de refresco, la luz sigue rebotando dentro y llega al final.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="El latiguillo hace un codo en ángulo recto; la luz se escapa por el codo y no llega nada"><path d="M10,52 H150 V170" class="d-linea-d d-trazo-4"/><path d="M10,52 H146" class="d-linea-c"/><line x1="150" y1="52" x2="182" y2="24" class="d-linea-c"/><line x1="150" y1="52" x2="190" y2="42" class="d-linea-c"/><line x1="150" y1="52" x2="178" y2="8" class="d-linea-c"/><path d="M150,58 V170" class="d-linea-d" stroke-dasharray="4 4"/><text x="200" y="70" class="d-c">✗ codo cerrado</text><text x="200" y="95" class="d-t d-peq">la luz se escapa</text><text x="170" y="150" class="d-d d-peq">no llega nada</text></svg>
-<p class="diapo__texto">En un <strong>codo cerrado</strong>, la luz llega al borde demasiado inclinada: se escapa y no llega nada.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 170" role="img" aria-label="Una brida apretada aplasta el latiguillo y la luz se escapa por ahí; mejor una brida floja o velcro"><path d="M10,90 H170 Q180,99 190,90 H350" class="d-linea-d d-trazo-4"/><path d="M10,90 H168" class="d-linea-c"/><path d="M192,90 H350" class="d-linea-d" stroke-dasharray="4 4"/><rect x="172" y="70" width="16" height="40" rx="2" class="d-caja-act"/><line x1="180" y1="70" x2="196" y2="46" class="d-linea-c"/><line x1="180" y1="70" x2="206" y2="58" class="d-linea-c"/><text x="180" y="36" text-anchor="middle" class="d-c">brida apretada</text><text x="180" y="135" text-anchor="middle" class="d-t d-peq">aplasta la fibra</text><text x="180" y="160" text-anchor="middle" class="d-a d-peq">mejor: brida floja o velcro</text></svg>
-<p class="diapo__texto">Una <strong>brida apretada</strong> aplasta la fibra y pasa lo mismo. Se sujeta con bridas flojas o con velcro.</p>
+<div>
+<ol class="tarjetas">
+<li>Con una curva <strong>amplia</strong>, como alrededor de una lata de refresco, la luz sigue rebotando dentro y llega al final.</li>
+<li>En un <strong>codo cerrado</strong>, la luz llega al borde demasiado inclinada: se escapa y no llega nada.</li>
+</ol>
+<p>Una <strong>brida apretada</strong> aplasta la fibra y pasa lo mismo. Se sujeta con bridas flojas o con velcro.</p>
 </div>
 </div>
 
@@ -108,7 +102,7 @@
 
 <h2>Las partes de una fibra</h2>
 <p class="foco">Cinco partes, de dentro afuera.</p>
-<p>Pasa las diapositivas: te ayudan con las <strong>preguntas 4 y 5</strong>.</p>
+<p>Las imágenes y sus tarjetas te ayudan con las <strong>preguntas 4 y 5</strong>.</p>
 <div class="diapos" aria-label="Una fibra de verdad">
 <div class="diapo">
 <img src="data/instalaciones/fibra-optica/img/u4/fibra-pelada.webp" width="900" height="1032" alt="Primer plano de una fibra pelada sobre fondo negro: abajo, el plástico amarillo que la protege; arriba sale el vidrio desnudo, transparente y finísimo" loading="lazy">
@@ -116,15 +110,20 @@
 </div>
 </div>
 
-<p>Ahora, las cinco partes juntas. Fíjate en que cada una tiene un color distinto:</p>
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/fibra-capas.webp" width="900" height="508" alt="Ilustración de un cable de fibra pelado por capas, de izquierda a derecha: la cubierta naranja, los hilos amarillos de aramida, el recubrimiento azul, el vidrio transparente y, en la punta, el núcleo, del que sale un haz de luz cian" loading="lazy">
 <svg class="foto-partes__rayas" viewBox="0 0 100 56.2" preserveAspectRatio="none" aria-hidden="true"><line x1="17" y1="22.5" x2="15" y2="7.9"/><circle cx="17" cy="22.5" r="0.7"/><line x1="37" y1="26.4" x2="35" y2="47.2"/><circle cx="37" cy="26.4" r="0.7"/><line x1="51" y1="25.3" x2="52" y2="7.9"/><circle cx="51" cy="25.3" r="0.7"/><line x1="65" y1="28.1" x2="68" y2="47.2"/><circle cx="65" cy="28.1" r="0.7"/><line x1="76" y1="29.2" x2="85" y2="7.9"/><circle cx="76" cy="29.2" r="0.7"/></svg>
 <span class="foto-partes__et" style="--x:15%;--y:14%"><b>5</b>Cubierta</span><span class="foto-partes__et" style="--x:35%;--y:84%"><b>4</b>Aramida</span><span class="foto-partes__et" style="--x:52%;--y:14%"><b>3</b>Recubrimiento</span><span class="foto-partes__et" style="--x:68%;--y:84%"><b>2</b>Revestimiento</span><span class="foto-partes__et" style="--x:85%;--y:14%"><b>1</b>Núcleo</span>
 </div>
-<figcaption>El cable, pelado por capas: de fuera (izquierda) adentro (derecha). La luz sale por el núcleo.</figcaption>
 </figure>
+<div>
+<p>Ahora, las cinco partes juntas. Fíjate en que cada una tiene un <strong>color distinto</strong>.</p>
+<p>El cable está pelado por capas: de fuera (izquierda) adentro (derecha). La luz sale por el núcleo.</p>
+</div>
+</div>
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/fibra-corte.webp" width="900" height="508" alt="Ilustración del corte de un cable de fibra visto de frente: anillos de dentro afuera, un núcleo cian brillante en el centro, un disco de vidrio blanco, un anillo azul, un anillo de hilos amarillos de aramida y el anillo naranja de la cubierta" loading="lazy">
@@ -133,29 +132,17 @@
 </div>
 <figcaption>El mismo cable cortado y visto de frente. Tamaños no a escala: el núcleo de verdad es mucho más pequeño.</figcaption>
 </figure>
+<div>
+<ol class="tarjetas">
+<li>El <strong>núcleo</strong>: vidrio muy puro por donde viaja la luz. Su grosor decide si la fibra es monomodo o multimodo.</li>
+<li>El <strong>revestimiento</strong>: otro vidrio alrededor que hace rebotar la luz. Mide <strong>125 µm</strong> en todas las fibras.</li>
+<li>El <strong>recubrimiento primario</strong>: plástico pegado al vidrio. No lleva luz: lo protege. Es <strong>de color</strong> para distinguir unas fibras de otras.</li>
+<li>El <strong>refuerzo de aramida</strong>: hilos que aguantan cuando se tira del cable. El vidrio no aguantaría.</li>
+<li>La <strong>cubierta</strong>: el plástico exterior. Núcleo y revestimiento son el vidrio; <strong>todo lo demás es protección</strong>. (Tamaños no a escala.)</li>
+</ol>
+</div>
+</div>
 
-<div class="diapos" aria-label="Las partes de una fibra, de dentro afuera">
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Corte de un cable de fibra con 1 capa; la nueva, por fuera, es: núcleo, por aquí viaja la luz, monomodo: 9 µm, multimodo: 50 o 62,5 µm"><circle cx="75" cy="75" r="12" class="d-caja-act"/><line x1="87" y1="75" x2="156" y2="75" class="d-linea-c"/><text x="162" y="56" class="d-c">1 · núcleo</text><text x="162" y="80" class="d-t d-peq">por aquí viaja la luz</text><text x="162" y="97" class="d-t d-peq">monomodo: 9 µm</text><text x="162" y="114" class="d-t d-peq">multimodo: 50 o 62,5 µm</text></svg>
-<p class="diapo__texto">El <strong>núcleo</strong>: vidrio muy puro por donde viaja la luz. Su grosor decide si la fibra es monomodo o multimodo.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Corte de un cable de fibra con 2 capas; la nueva, por fuera, es: revestimiento, vidrio que deja, la luz dentro, 125 µm (siempre)"><circle cx="75" cy="75" r="26" class="d-caja-act"/><circle cx="75" cy="75" r="12" class="d-caja-on"/><line x1="101" y1="75" x2="156" y2="75" class="d-linea-c"/><text x="162" y="56" class="d-c">2 · revestimiento</text><text x="162" y="80" class="d-t d-peq">vidrio que deja</text><text x="162" y="97" class="d-t d-peq">la luz dentro</text><text x="162" y="114" class="d-t d-peq">125 µm (siempre)</text></svg>
-<p class="diapo__texto">El <strong>revestimiento</strong>: otro vidrio alrededor que hace rebotar la luz. Mide <strong>125 µm</strong> en todas las fibras.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Corte de un cable de fibra con 3 capas; la nueva, por fuera, es: recubrimiento, primario, de acrilato, de color, 250 µm"><circle cx="75" cy="75" r="40" class="d-caja-act"/><circle cx="75" cy="75" r="26" class="d-caja"/><circle cx="75" cy="75" r="12" class="d-caja-on"/><line x1="115" y1="75" x2="156" y2="75" class="d-linea-c"/><text x="162" y="56" class="d-c">3 · recubrimiento</text><text x="162" y="80" class="d-t d-peq">primario, de acrilato</text><text x="162" y="97" class="d-t d-peq">de color</text><text x="162" y="114" class="d-t d-peq">250 µm</text></svg>
-<p class="diapo__texto">El <strong>recubrimiento primario</strong>: plástico pegado al vidrio. No lleva luz: lo protege. Es <strong>de color</strong> para distinguir unas fibras de otras.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Corte de un cable de fibra con 4 capas; la nueva, por fuera, es: refuerzo, hilos de aramida, (como el kevlar), aguantan el tirón"><circle cx="75" cy="75" r="54" class="d-caja-act" stroke-dasharray="3 2"/><circle cx="75" cy="75" r="40" class="d-caja"/><circle cx="75" cy="75" r="26" class="d-caja"/><circle cx="75" cy="75" r="12" class="d-caja-on"/><line x1="129" y1="75" x2="156" y2="75" class="d-linea-c"/><text x="162" y="56" class="d-c">4 · refuerzo</text><text x="162" y="80" class="d-t d-peq">hilos de aramida</text><text x="162" y="97" class="d-t d-peq">(como el kevlar)</text><text x="162" y="114" class="d-t d-peq">aguantan el tirón</text></svg>
-<p class="diapo__texto">El <strong>refuerzo de aramida</strong>: hilos que aguantan cuando se tira del cable. El vidrio no aguantaría.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Corte de un cable de fibra con 5 capas; la nueva, por fuera, es: cubierta, el plástico de fuera, latiguillo: 2-3 mm, en interiores, LSZH"><circle cx="75" cy="75" r="68" class="d-caja-act"/><circle cx="75" cy="75" r="54" class="d-caja" stroke-dasharray="3 2"/><circle cx="75" cy="75" r="40" class="d-caja"/><circle cx="75" cy="75" r="26" class="d-caja"/><circle cx="75" cy="75" r="12" class="d-caja-on"/><line x1="143" y1="75" x2="156" y2="75" class="d-linea-c"/><text x="162" y="56" class="d-c">5 · cubierta</text><text x="162" y="80" class="d-t d-peq">el plástico de fuera</text><text x="162" y="97" class="d-t d-peq">latiguillo: 2-3 mm</text><text x="162" y="114" class="d-t d-peq">en interiores, LSZH</text></svg>
-<p class="diapo__texto">La <strong>cubierta</strong>: el plástico exterior. Núcleo y revestimiento son el vidrio; <strong>todo lo demás es protección</strong>. (Tamaños no a escala.)</p>
-</div>
-</div>
 <p>¿Cómo de fina es? 1 µm (una micra) es la milésima parte de un milímetro:</p>
 <div class="diapos" aria-label="Lo fina que es una fibra, a escala">
 <div class="diapo">

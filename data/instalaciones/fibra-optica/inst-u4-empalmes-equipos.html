@@ -47,7 +47,8 @@
 
 <h2>El enlace de punta a punta</h2>
 <p class="foco">De armario a armario, pieza a pieza.</p>
-<p>Así es un enlace de fibra típico entre los armarios de dos edificios. Pasa las diapositivas: te ayudan con la <strong>pregunta 2</strong>.</p>
+<p>Así es un enlace de fibra típico entre los armarios de dos edificios. La imagen y sus tarjetas te ayudan con la <strong>pregunta 2</strong>.</p>
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/enlace-dos-armarios.webp" width="900" height="508" alt="Ilustración de dos edificios con la pared cortada, uno a cada lado, cada uno con un armario de red. En cada armario, arriba, un switch con un módulo enchufado; de él baja un latiguillo amarillo a una bandeja de empalmes, donde un punto magenta marca la unión. Bajo tierra, un cable negro grueso va por un tubo de un edificio al otro y entra en las dos bandejas" loading="lazy">
@@ -56,33 +57,28 @@
 </div>
 <figcaption>Un enlace de fibra entre dos edificios. El otro armario es igual, como en un espejo.</figcaption>
 </figure>
+<div>
+<ol class="tarjetas">
+<li><strong>Módulo SFP</strong>: el «enchufe» de fibra del switch.</li>
+<li><strong>Latiguillo</strong>: va del SFP al frontal de la bandeja. Es lo único que se enchufa y desenchufa.</li>
+<li><strong>Bandeja</strong>: aquí el troncal se une a un trozo de fibra con conector en un solo extremo. Ese conector se queda en el <strong>frontal</strong>.</li>
+<li><strong>Empalme</strong>: une <strong>por fusión</strong> el troncal con ese trozo de fibra.</li>
+<li><strong>Cable troncal</strong>: va por la canalización y es <strong>holgado</strong> (aguanta fuera). Se instala una vez y no se toca.</li>
+</ol>
+</div>
+</div>
 
-<p>Y uno de los dos armarios, de cerca:</p>
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/armario-fibra.webp" width="900" height="506" alt="Ilustración de un solo armario de red abierto, visto de frente y de cerca. Arriba, un switch con muchos puertos y un módulo enchufado a la derecha; de él baja un latiguillo amarillo de dos fibras a una bandeja sacada hacia fuera. Dentro de la bandeja, las fibras enrolladas y una pieza magenta brillante en el centro. Por abajo, un cable negro grueso entra desde el suelo y sube hasta la bandeja" loading="lazy">
 <svg class="foto-partes__rayas" viewBox="0 0 100 56.28" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="9.6" x2="82" y2="5.6"/><circle cx="57" cy="9.6" r="0.7"/><line x1="58" y1="16.9" x2="84" y2="14.6"/><circle cx="58" cy="16.9" r="0.7"/><line x1="50" y1="23.1" x2="82" y2="23.6"/><circle cx="50" cy="23.1" r="0.7"/><line x1="35" y1="27.0" x2="14" y2="27.0"/><circle cx="35" cy="27.0" r="0.7"/><line x1="49" y1="45.0" x2="18" y2="46.1"/><circle cx="49" cy="45.0" r="0.7"/></svg>
 <span class="foto-partes__et" style="--x:82%;--y:10%"><b>1</b>Módulo SFP</span><span class="foto-partes__et" style="--x:84%;--y:26%"><b>2</b>Latiguillo</span><span class="foto-partes__et" style="--x:82%;--y:42%"><b>3</b>Empalme</span><span class="foto-partes__et" style="--x:14%;--y:48%"><b>4</b>Bandeja</span><span class="foto-partes__et" style="--x:18%;--y:82%"><b>5</b>Cable troncal</span>
 </div>
-<figcaption>Un solo armario, de cerca: el latiguillo va del SFP a la bandeja, donde está el empalme con el troncal.</figcaption>
 </figure>
-
-<div class="diapos" aria-label="Enlace de fibra entre dos edificios, paso a paso">
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Dos armarios en dos edificios, cada uno con un switch con módulo SFP. Entre ellos, 2 km sin unir"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-act"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-act"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><text x="180" y="66" text-anchor="middle" class="d-d">? ? ?</text><text x="180" y="134" text-anchor="middle" class="d-d d-peq">2 km</text></svg>
-<p class="diapo__texto">Dos armarios en dos edificios, a <strong>2 km</strong>. En cada uno, un switch con un módulo <strong>SFP</strong>: el «enchufe» de fibra del switch. ¿Cómo los unimos?</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Entre los dos armarios va el cable troncal, de estructura holgada"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="110" y="67.5" width="140" height="5" class="d-relleno-c"/><text x="180" y="58" text-anchor="middle" class="d-c d-peq">troncal holgado</text><text x="180" y="134" text-anchor="middle" class="d-d d-peq">por la canalización</text></svg>
-<p class="diapo__texto">Por la canalización va el <strong>cable troncal</strong>, de estructura <strong>holgada</strong> (aguanta fuera). Se instala una vez y <strong>no se toca</strong>.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="En la bandeja de cada armario, el troncal se empalma por fusión a un trozo de fibra que acaba en un conector en el frontal de la bandeja"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="110" y="67.5" width="140" height="5" class="d-a"/><text x="180" y="58" text-anchor="middle" class="d-t d-peq">troncal holgado</text><rect x="72" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="86" y="68.5" width="19" height="3" class="d-relleno-c"/><rect x="78" y="61" width="8" height="18" class="d-relleno-c"/><circle cx="110" cy="70" r="5" class="d-relleno-c"/><text x="96" y="104" text-anchor="middle" class="d-c d-peq">bandeja</text><rect x="240" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="255" y="68.5" width="19" height="3" class="d-relleno-c"/><rect x="274" y="61" width="8" height="18" class="d-relleno-c"/><circle cx="250" cy="70" r="5" class="d-relleno-c"/><text x="264" y="104" text-anchor="middle" class="d-c d-peq">bandeja</text><text x="180" y="90" text-anchor="middle" class="d-c d-peq">● = empalme</text></svg>
-<p class="diapo__texto">En la <strong>bandeja</strong> de cada armario, el troncal se <strong>empalma por fusión</strong> (el círculo) a un <strong>trozo de fibra con conector</strong> en un solo extremo. Ese conector se queda en el <strong>frontal</strong> de la bandeja.</p>
-</div>
-<div class="diapo">
-<svg viewBox="0 0 360 150" role="img" aria-label="Del frontal de la bandeja al SFP va un latiguillo. Entre los dos frontales hay dos conectores y dos empalmes"><rect x="6" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="66" y="15" text-anchor="middle" class="d-d d-peq">armario edificio A</text><rect x="234" y="22" width="120" height="92" rx="4" class="d-linea-d" stroke-dasharray="4 3"/><text x="294" y="15" text-anchor="middle" class="d-d d-peq">armario edificio B</text><rect x="14" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="29" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="316" y="54" width="30" height="32" rx="3" class="d-caja-on"/><text x="331" y="74" text-anchor="middle" class="d-t d-peq">SFP</text><rect x="110" y="67.5" width="140" height="5" class="d-a"/><text x="180" y="58" text-anchor="middle" class="d-t d-peq">troncal holgado</text><rect x="72" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="86" y="68.5" width="19" height="3" class="d-a"/><rect x="78" y="61" width="8" height="18" class="d-a"/><circle cx="110" cy="70" r="5" class="d-a"/><text x="96" y="104" text-anchor="middle" class="d-t d-peq">bandeja</text><rect x="240" y="50" width="48" height="40" rx="3" class="d-caja"/><rect x="255" y="68.5" width="19" height="3" class="d-a"/><rect x="274" y="61" width="8" height="18" class="d-a"/><circle cx="250" cy="70" r="5" class="d-a"/><text x="264" y="104" text-anchor="middle" class="d-t d-peq">bandeja</text><rect x="44" y="68.5" width="34" height="3" class="d-relleno-c"/><rect x="282" y="68.5" width="34" height="3" class="d-relleno-c"/><text x="61" y="44" text-anchor="middle" class="d-c d-peq">latiguillo</text><text x="299" y="44" text-anchor="middle" class="d-c d-peq">latiguillo</text><path d="M82 124 V130 H278 V124" class="d-linea-a"/><text x="180" y="145" text-anchor="middle" class="d-a d-peq">2 conectores + 2 empalmes</text></svg>
-<p class="diapo__texto">Del frontal al SFP, un <strong>latiguillo</strong>: lo único que se enchufa y desenchufa. Entre los dos frontales hay <strong>2 conectores y 2 empalmes</strong>. Te hará falta en la sesión siguiente para calcular pérdidas.</p>
+<div>
+<p>Uno de los dos armarios, de cerca. El latiguillo va del SFP a la bandeja, donde está el empalme con el troncal.</p>
+<p>Entre los dos frontales hay <strong>2 conectores y 2 empalmes</strong>. Te hará falta en la sesión siguiente para calcular pérdidas.</p>
 </div>
 </div>
 
@@ -137,14 +133,23 @@
 <h2>La electrónica: el módulo SFP y la ONT</h2>
 <p class="foco">El <strong>SFP</strong> pasa de luz a electricidad en el switch.</p>
 <p>Así va el <strong>módulo SFP</strong> en el switch:</p>
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/switch-sfp.webp" width="900" height="506" alt="Ilustración de un switch visto de frente y un poco desde arriba. A la izquierda, una fila de puertos de red con cables grises enchufados. A la derecha, cuatro huecos pequeños: dos vacíos, uno con un módulo plateado medio sacado con su asa de alambre, y otro con un módulo enchufado del que sale un latiguillo amarillo de dos fibras" loading="lazy">
 <svg class="foto-partes__rayas" viewBox="0 0 100 56.28" preserveAspectRatio="none" aria-hidden="true"><line x1="25" y1="21.4" x2="26" y2="5.6"/><circle cx="25" cy="21.4" r="0.7"/><line x1="62" y1="28.1" x2="58" y2="7.9"/><circle cx="62" cy="28.1" r="0.7"/><line x1="68" y1="34.9" x2="52" y2="49.5"/><circle cx="68" cy="34.9" r="0.7"/><line x1="79" y1="34.9" x2="86" y2="46.1"/><circle cx="79" cy="34.9" r="0.7"/></svg>
 <span class="foto-partes__et" style="--x:26%;--y:10%"><b>1</b>Puertos de cobre</span><span class="foto-partes__et" style="--x:58%;--y:14%"><b>2</b>Huecos SFP</span><span class="foto-partes__et" style="--x:52%;--y:88%"><b>3</b>Módulo SFP</span><span class="foto-partes__et" style="--x:86%;--y:82%"><b>4</b>Latiguillo LC</span>
 </div>
-<figcaption>Un switch con huecos SFP: el módulo se mete y se saca sin apagar, y en él se enchufa el latiguillo de fibra.</figcaption>
 </figure>
+<div>
+<ol class="tarjetas">
+<li><strong>Puertos de cobre</strong>: para los cables de red de siempre, con RJ-45.</li>
+<li><strong>Huecos SFP</strong>: aquí se meten los módulos.</li>
+<li><strong>Módulo SFP</strong>: se mete y se saca <strong>sin apagar</strong> el switch.</li>
+<li><strong>Latiguillo LC</strong>: la fibra, enchufada en el módulo.</li>
+</ol>
+</div>
+</div>
 
 <p>Así es un <strong>módulo SFP</strong> de verdad:</p>
 <div class="diapos" aria-label="El módulo SFP: así es de verdad">
@@ -174,14 +179,23 @@
 </div>
 
 <p>¿Y en tu casa? Busca estas cuatro piezas:</p>
+<div class="junto">
 <figure class="foto-partes">
 <div class="foto-partes__lienzo">
 <img src="data/instalaciones/fibra-optica/img/u4/fibra-de-casa.webp" width="900" height="506" alt="Dibujo de la fibra de una casa: en la pared, una cajita blanca abierta con la fibra enrollada dentro; de ella baja un cable blanco fino con conectores verdes hasta una caja blanca (la ONT) en una balda; de la ONT, un cable de red gris va a un router negro con dos antenas y ondas de wifi" loading="lazy">
 <svg class="foto-partes__rayas" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><line x1="17" y1="12.4" x2="33" y2="5.6"/><circle cx="17" cy="12.4" r="0.7"/><line x1="18" y1="30.9" x2="22" y2="49.5"/><circle cx="18" cy="30.9" r="0.7"/><line x1="40" y1="41.1" x2="50" y2="51.8"/><circle cx="40" cy="41.1" r="0.7"/><line x1="74" y1="39.4" x2="74" y2="51.8"/><circle cx="74" cy="39.4" r="0.7"/></svg>
 <span class="foto-partes__et" style="--x:33%;--y:10%"><b>1</b>Roseta óptica</span><span class="foto-partes__et" style="--x:22%;--y:88%"><b>2</b>Latiguillo SC/APC verde</span><span class="foto-partes__et" style="--x:50%;--y:92%"><b>3</b>ONT</span><span class="foto-partes__et" style="--x:74%;--y:92%"><b>4</b>Router wifi</span>
 </div>
-<figcaption>La fibra de tu casa. La operadora la trae hasta la roseta; de ahí, un latiguillo verde a la ONT, y la ONT da red al router.</figcaption>
 </figure>
+<div>
+<ol class="tarjetas">
+<li><strong>Roseta óptica</strong>: hasta aquí trae la fibra la operadora.</li>
+<li><strong>Latiguillo SC/APC verde</strong>: va de la roseta a la ONT.</li>
+<li><strong>ONT</strong>: recibe la fibra y da red al router.</li>
+<li><strong>Router wifi</strong>: reparte la red por tu casa.</li>
+</ol>
+</div>
+</div>
 
 <p>La <strong>roseta óptica</strong> es la cajita blanca de la pared donde <strong>acaba la fibra de la operadora</strong>. Es como la bandeja del armario, pero en pequeño. Dentro, la fibra que llega de la calle está empalmada a un trozo con conector. Ese conector queda fuera, y ahí se enchufa el latiguillo verde que va a la ONT.</p>
 <p>Sirve para que la fibra de la calle, que es delicada, quede fija y protegida en la pared. Lo único que se enchufa y desenchufa es el latiguillo. La roseta no se abre: es de la operadora. Y nunca mires dentro de un conector de fibra, porque puede llevar luz láser que no se ve.</p>
