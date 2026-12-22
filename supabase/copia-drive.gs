@@ -10,7 +10,9 @@
  * Pasos: ver supabase/LEEME.md («Copia de seguridad semanal»).
  */
 
-const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos', 'avisos_para', 'notas', 'comentarios', 'cuaderno_ajustes', 'examenes', 'examen_notas', 'unidad_alumno', 'correccion_ia', 'sim_checks', 'ajustes', 'errores_unidad', 'profesor_visitas', 'ia_ejecuciones'];
+const TABLAS = ['grupos', 'asignaturas', 'lista_clase', 'matriculas', 'respuestas', 'entregas', 'avisos', 'avisos_vistos', 'avisos_para', 'notas', 'comentarios', 'cuaderno_ajustes', 'examenes', 'examen_notas', 'unidad_alumno', 'correccion_ia', 'sim_checks', 'ajustes', 'errores_unidad', 'profesor_visitas', 'ia_ejecuciones',
+  'ritmo', 'quiz_preguntas', 'quiz_partidas', 'quiz_jugadores', 'quiz_respuestas',
+  'control_partidas', 'control_hojas', 'control_respuestas', 'web_parejas', 'web_entregas'];
 const COPIAS_A_CONSERVAR = 12; // unas 12 semanas
 const POR_PAGINA = 1000;
 
@@ -28,18 +30,28 @@ function hacerCopia() {
   if (!clave.startsWith('sb_')) cabeceras.Authorization = 'Bearer ' + clave;
 
   const copia = { fecha: new Date().toISOString(), tablas: {} };
+  /* Si una tabla falla, se guarda el resto y se avisa al final. */
+  const fallos = [];
   TABLAS.forEach(function (tabla) {
-    copia.tablas[tabla] = leerTabla(url, cabeceras, tabla);
+    try {
+      copia.tablas[tabla] = leerTabla(url, cabeceras, tabla);
+    } catch (e) {
+      copia.tablas[tabla] = [];
+      fallos.push(e.message);
+    }
   });
+  if (fallos.length) copia.fallos = fallos;
 
   const nombre = 'campus-' + Utilities.formatDate(new Date(), 'Europe/Madrid', 'yyyy-MM-dd_HHmm') + '.json';
   const carpeta = DriveApp.getFolderById(carpetaId);
   carpeta.createFile(nombre, JSON.stringify(copia, null, 1), 'application/json');
 
-  borrarCopiasViejas(carpeta);
+  /* Con fallos no se borran las copias viejas (pueden ser las buenas). */
+  if (!fallos.length) borrarCopiasViejas(carpeta);
 
   const resumen = TABLAS.map(function (t) { return t + ': ' + copia.tablas[t].length; }).join(', ');
   console.log('Copia guardada: ' + nombre + ' (' + resumen + ')');
+  if (fallos.length) throw new Error('Copia INCOMPLETA (' + nombre + '). ' + fallos.join(' | '));
 }
 
 function leerTabla(url, cabeceras, tabla) {
