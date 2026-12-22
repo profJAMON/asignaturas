@@ -10497,10 +10497,10 @@ a.panel-chip:hover { text-decoration: underline; }
 .leccion .av__quien { font-weight: 700; color: var(--accent-warm); }
 .leccion .av__texto { font-size: 1.1rem; line-height: 1.4; color: var(--text); }
 .av__botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.av__mirar { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+.av__mirar { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); }
 .av__mirar .lab__boton { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; padding: 0.5rem; line-height: 1.2; }
 .av__icono { font-size: 1.4rem; }
-.av__arreglos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.av__arreglos { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
 .av__arreglos .lab__boton { text-align: left; padding: 0.5rem 0.8rem; line-height: 1.25; }
 .av__vista { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .av-svg { display: block; width: 100%; max-width: 52rem; height: auto; margin: 0 auto; border-radius: 6px; background: var(--av-fondo); }
