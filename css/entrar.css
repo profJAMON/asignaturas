@@ -722,3 +722,23 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --man-niebla-fin: rgba(150, 165, 175, 0);
   --man-polvo: rgba(230, 225, 210, 0.35);
 }
+
+/* Entrada, tema cazador (js/entrar-cazador.js) */
+:root {
+  --caz-cielo: #0b0d13;
+  --caz-farol: rgba(255, 60, 50, 0.55);
+  --caz-farol-fin: rgba(255, 40, 40, 0);
+  --caz-luna: rgba(170, 190, 230, 0.35);
+  --caz-luna-fin: rgba(170, 190, 230, 0);
+  --caz-nube: rgba(14, 16, 26, 0.85);
+  --caz-nube-fin: rgba(14, 16, 26, 0);
+  --caz-niebla: rgba(155, 160, 180, 0.17);
+  --caz-niebla-fin: rgba(155, 160, 180, 0);
+  --caz-aura: rgba(150, 160, 200, 0.17);
+  --caz-aura-fin: rgba(150, 160, 200, 0);
+  --caz-brasa: rgba(255, 130, 70, 0.95);
+  --caz-brasa-fin: rgba(255, 60, 30, 0);
+  --caz-tajo: #d9dde8;
+  --caz-cuervo: #05060a;
+  --caz-sombra: rgba(0, 0, 0, 0.55);
+}
