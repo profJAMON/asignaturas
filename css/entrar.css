@@ -545,6 +545,12 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* Entrada, tema caballero sombrío (js/entrar-caballero.js) */
 :root {
   --cab-cielo: #0b0f16;
+  --cab-oscuro: #05070c;
+  --cab-rayo: #ffc83c;
+  --cab-rayo-vivo: #fff6c8;
+  --cab-aura: rgba(255, 196, 60, 0.45);
+  --cab-aura-fin: rgba(255, 160, 20, 0);
+  --cab-polvo: rgba(150, 140, 125, 0.7);
   --cab-resplandor: rgba(255, 130, 40, 0.34);
   --cab-resplandor-fin: rgba(255, 90, 0, 0);
   --cab-sombra: rgba(0, 0, 0, 0.55);
