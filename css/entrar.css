@@ -598,3 +598,31 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --bos-luz-fin: rgba(255, 200, 90, 0);
   --bos-luciernaga: #fff2a8;
 }
+
+/* Entrada, temas LAN party y servidores (js/entrar-pantallas.js) */
+:root {
+  --lan-cielo: #16181f;
+  --lan-suelo: #3f6b3c;
+  --lan-camino: #9a7b4f;
+  --lan-muro: #5b5560;
+  --lan-heroe: #4aa3ff;
+  --lan-enemigo: #e2463b;
+  --lan-disparo: #ffe27a;
+  --lan-vida: #5bd46f;
+  --lan-consola: #07131a;
+  --lan-texto-1: #55e08a;
+  --lan-texto-2: #ffd24a;
+  --lan-escritorio: #2c6fb3;
+  --lan-papel: #e8eef4;
+  --lan-barra: #3d85d6;
+  --lan-tinta: #35404d;
+  --lan-led: #7dff6a;
+  --srv-cielo: #101722;
+  --srv-azul: #1747b8;
+  --srv-blanco: #e8f0ff;
+  --srv-consola: #08120f;
+  --srv-texto: #52e07c;
+  --srv-error: #ff5a4a;
+  --srv-taza: #b4ada0;
+  --srv-taza-tinta: #23242a;
+}
