@@ -626,3 +626,22 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --srv-taza: #b4ada0;
   --srv-taza-tinta: #23242a;
 }
+
+/* Entrada, tema castillo gótico (js/entrar-gotico.js) */
+:root {
+  --got-cielo: #12101c;
+  --got-vela: rgba(255, 170, 70, 0.55);
+  --got-vela-fin: rgba(255, 120, 30, 0);
+  --got-magia: rgba(230, 40, 130, 0.85);
+  --got-magia-fin: rgba(230, 40, 130, 0);
+  --got-magia-centro: #ffd0ea;
+  --got-chispa: #ffe27a;
+  --got-cadena: #7f8798;
+  --got-cadena-luz: #c3cad8;
+  --got-cadena-borde: #14121a;
+  --got-murcielago: #0d0a14;
+  --got-sombra: rgba(0, 0, 0, 0.5);
+  --got-texto: #ffffff;
+  --got-vida: #e23b3b;
+  --got-vida-fondo: #3a1a22;
+}
