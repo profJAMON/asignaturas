@@ -699,3 +699,26 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --hal-niebla-fin: rgba(175, 175, 205, 0);
   --hal-murcielago: #0c0914;
 }
+
+/* Entrada, tema mansión (js/entrar-mansion.js) */
+:root {
+  --man-cielo: #0b0d10;
+  --man-calida: rgba(255, 190, 90, 0.55);
+  --man-calida-fin: rgba(255, 150, 60, 0);
+  --man-fria: rgba(235, 240, 190, 0.45);
+  --man-fria-fin: rgba(235, 240, 190, 0);
+  --man-roja: rgba(255, 70, 50, 0.4);
+  --man-roja-fin: rgba(255, 70, 50, 0);
+  --man-rayo: rgba(190, 215, 255, 0.65);
+  --man-rayo-fin: rgba(190, 215, 255, 0);
+  --man-lluvia: rgba(180, 205, 240, 0.4);
+  --man-laton: #8a6d34;
+  --man-laton-oscuro: #4a3a1c;
+  --man-papel: rgba(255, 235, 185, 0.5);
+  --man-papel-fin: rgba(255, 235, 185, 0);
+  --man-texto: #e8ffd0;
+  --man-sombra: rgba(0, 0, 0, 0.5);
+  --man-niebla: rgba(150, 165, 175, 0.16);
+  --man-niebla-fin: rgba(150, 165, 175, 0);
+  --man-polvo: rgba(230, 225, 210, 0.35);
+}
