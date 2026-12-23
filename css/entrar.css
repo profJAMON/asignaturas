@@ -511,28 +511,6 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* ---------- Castillo de plataformas en la entrada (22/12/2026) ----------
    Lo dibuja js/entrar-castillo.js. */
 :root {
-  --cas-fondo-1: #0b0714;
-  --cas-fondo-2: #3a1420;
-  --cas-ladrillo: #1d1622;
-  --cas-ladrillo-luz: #2a2131;
-  --cas-vidriera: #4a2a55;
-  --cas-brillo-vidriera: rgba(180, 90, 220, 0.3);
-  --cas-brillo-vidriera-fin: rgba(180, 90, 220, 0);
-  --cas-piedra: #4d4556;
-  --cas-piedra-luz: #8a8090;
-  --cas-piedra-sombra: #2c2634;
-  --cas-lava-1: #f2601a;
-  --cas-lava-2: #ff9a2a;
-  --cas-lava-3: #ffd24a;
-  --cas-brillo-lava: rgba(255, 110, 30, 0.4);
-  --cas-brillo-lava-fin: rgba(255, 110, 30, 0);
-  --cas-brillo-antorcha: rgba(255, 150, 50, 0.4);
-  --cas-brillo-antorcha-fin: rgba(255, 150, 50, 0);
-  --cas-brillo-gema: rgba(255, 210, 74, 0.4);
-  --cas-brillo-gema-fin: rgba(255, 210, 74, 0);
-  --cas-brillo-linterna: rgba(255, 240, 170, 0.22);
-  --cas-brillo-linterna-fin: rgba(255, 240, 170, 0);
-  --cas-gema: #ffd24a;
   --cas-destello: #ffffff;
   --cas-borde: #141018;
   --cas-casco: #e0a030;
@@ -542,9 +520,8 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --cas-camisa: #2f8f8a;
   --cas-pantalon: #3a3f63;
   --cas-bota: #2a1c14;
-  --cas-bicho: #8d2f4a;
-  --cas-bicho-sombra: #5c1b31;
-  --cas-ojo: #ffd24a;
+  --cas-moneda: #ffc928;
+  --cas-cielo: #3a9fec;
 }
 
 /* ---------- Ciudad al atardecer en la entrada (22/12/2026) ----------
@@ -595,4 +572,12 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --cab-brasa-2: #ff7a2a;
   --cab-niebla: rgba(170, 190, 215, 0.13);
   --cab-niebla-fin: rgba(170, 190, 215, 0);
+}
+
+/* Entrada, tema bosque (js/entrar-bosque.js) */
+:root {
+  --bos-cielo: #a7a0cc;
+  --bos-luz: rgba(255, 224, 140, 0.55);
+  --bos-luz-fin: rgba(255, 200, 90, 0);
+  --bos-luciernaga: #fff2a8;
 }
