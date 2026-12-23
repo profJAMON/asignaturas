@@ -503,17 +503,23 @@
         const caja = el('div', 'esc-mini__caja');
         caja.dataset.tema = t.id;
         const mandos = el('div', 'esc-mini__mandos');
-        const azar = el('button', 'esc-mini__azar');
-        azar.type = 'button';
-        azar.dataset.azar = t.id;
-        azar.disabled = true;
+        const interruptor = (lista) => {
+          const i = el('button', 'esc-mini__azar');
+          i.type = 'button';
+          i.dataset.lista = lista;
+          i.dataset.id = t.id;
+          i.disabled = true;
+          return i;
+        };
+        /* Las fiestas llevan dos: en su fecha y en el sorteo. */
+        const interruptores = t.grupo === 'fiestas' ? [interruptor('fuera'), interruptor('azar')] : [interruptor('fuera')];
         const fuera = el('button', 'esc-mini__quitar', '🗑');
         fuera.type = 'button';
         fuera.dataset.quitar = t.id;
         fuera.disabled = true;
         fuera.title = 'Quitar';
         fuera.setAttribute('aria-label', 'Quitar ' + t.nombre);
-        mandos.append(azar, fuera);
+        mandos.append(...interruptores, fuera);
         caja.append(b, mandos);
         rejilla.appendChild(caja);
       });
@@ -541,20 +547,24 @@
         b.setAttribute('aria-label', nombre(b.dataset.fondo) + (b.dataset.fondo === puesto ? ' (puesto ahora)' : ''));
       });
       temas.forEach(t => {
-        const fuera = config.fuera.includes(t.id);
+        const fiesta = t.grupo === 'fiestas';
+        const solo = !config.fuera.includes(t.id), sorteo = config.azar.includes(t.id);
         const caja = document.querySelector('.esc-mini__caja[data-tema="' + t.id + '"]');
         caja.hidden = config.quitados.includes(t.id);
-        caja.toggleAttribute('data-fuera', fuera);
-        const azar = caja.querySelector('.esc-mini__azar');
-        const fiesta = t.grupo === 'fiestas';
-        azar.textContent = fuera ? '🚫 No sale' : fiesta ? '📅 Sale en fecha' : '🎲 Sale al azar';
-        azar.setAttribute('aria-pressed', String(!fuera));
-        azar.setAttribute('aria-label', t.nombre + (fiesta ? ': sale solo en su fecha' : ': entra en el sorteo'));
+        caja.toggleAttribute('data-fuera', !solo && !(fiesta && sorteo));
+        caja.querySelectorAll('[data-lista]').forEach(i => {
+          const enFecha = fiesta && i.dataset.lista === 'fuera';
+          const si = i.dataset.lista === 'azar' ? sorteo : solo;
+          i.textContent = !fiesta ? (si ? '🎲 Sale al azar' : '🚫 No sale')
+            : (enFecha ? '📅 En fecha: ' : '🎲 Azar: ') + (si ? 'sí' : 'no');
+          i.setAttribute('aria-pressed', String(si));
+          i.setAttribute('aria-label', t.nombre + (enFecha ? ': sale en su fecha' : ': entra en el sorteo'));
+        });
       });
       document.querySelectorAll('#fondos .esc-fondos__rejilla').forEach(r => {
         r.hidden = !r.querySelector('.esc-mini__caja:not([hidden])');
       });
-      const n = temas.filter(t => t.grupo !== 'fiestas' && !config.quitados.includes(t.id) && !config.fuera.includes(t.id)).length;
+      const n = temas.filter(t => !config.quitados.includes(t.id) && (t.grupo === 'fiestas' ? config.azar.includes(t.id) : !config.fuera.includes(t.id))).length;
       $('fondo-sorteo').textContent = n ? 'Fiestas en su fecha; el resto, al azar entre ' + n : 'Ninguno en el sorteo: fondo liso';
       const papelera = $('fondos-quitados');
       papelera.replaceChildren();
@@ -591,7 +601,7 @@
     }
     /* Sorteo, quitar y recuperar (clave fondos_config). */
     async function cambiar(lista, id, poniendo, aviso) {
-      const nueva = { fuera: config.fuera.slice(), quitados: config.quitados.slice() };
+      const nueva = { fuera: config.fuera.slice(), quitados: config.quitados.slice(), azar: config.azar.slice() };
       nueva[lista] = nueva[lista].filter(x => x !== id);
       if (poniendo) nueva[lista].push(id);
       const texto = JSON.stringify(nueva);
@@ -604,13 +614,18 @@
       return true;
     }
     $('fondos').addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-azar], [data-quitar], [data-volver]');
+      const b = e.target.closest('[data-lista], [data-quitar], [data-volver]');
       if (!b || b.disabled) return;
-      const id = b.dataset.azar || b.dataset.quitar || b.dataset.volver;
+      const id = b.dataset.id || b.dataset.quitar || b.dataset.volver;
       const nom = '«' + temas.find(t => t.id === id).nombre + '»';
-      if (b.dataset.azar) {
-        const sacar = !config.fuera.includes(id);
-        await cambiar('fuera', id, sacar, nom + (sacar ? ' ya no sale solo.' : ' vuelve a salir solo.'));
+      const lista = b.dataset.lista;
+      if (lista) {
+        const poniendo = !config[lista].includes(id);
+        const fiesta = temas.find(t => t.id === id).grupo === 'fiestas';
+        const aviso = lista === 'azar' ? (poniendo ? ' entra en el sorteo.' : ' sale del sorteo.')
+          : fiesta ? (poniendo ? ' ya no sale en su fecha.' : ' saldrá en su fecha.')
+          : (poniendo ? ' sale del sorteo.' : ' entra en el sorteo.');
+        await cambiar(lista, id, poniendo, nom + aviso);
       } else if (b.dataset.volver) {
         if (await cambiar('quitados', id, false, nom + ' recuperado.')) boton(id).focus();
       } else if (await cambiar('quitados', id, true, nom + ' quitado.')) {
@@ -631,7 +646,7 @@
     config = window.TEMAS_ENTRADA.config(v.fondos_config);
     try { localStorage.setItem('ob-fondos', JSON.stringify(config)); } catch (e) { /* da igual */ }
     puesto = v.fondo_entrada && !config.quitados.includes(v.fondo_entrada) ? boton(v.fondo_entrada).dataset.fondo : 'auto';
-    document.querySelectorAll('#fondos [data-azar], #fondos [data-quitar]').forEach(b => { b.disabled = false; });
+    document.querySelectorAll('#fondos [data-lista], #fondos [data-quitar]').forEach(b => { b.disabled = false; });
     if (visto) pintar(); else ver(puesto);
     poner.addEventListener('click', async () => {
       const nuevo = visto;

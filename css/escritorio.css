@@ -306,9 +306,10 @@ a.esc-fila:hover { background: var(--esc-brillo); }
 .esc-fondos__ayuda { margin: 0; color: var(--esc-dim); font-size: 0.85rem; }
 .esc-mini__caja { display: grid; gap: 3px; align-content: start; }
 .esc-mini__caja[data-fuera] img { filter: grayscale(1); opacity: 0.4; }
-.esc-mini__mandos { display: flex; gap: 3px; }
+.esc-mini__mandos { display: flex; flex-wrap: wrap; gap: 3px; }
 .esc-mini__mandos button { padding: 3px 6px; border-width: 1px; border-radius: 8px; font-size: 0.72rem; white-space: nowrap; }
 .esc-fondos .esc-mini__azar { flex: 1; min-width: 0; overflow: hidden; }
+.esc-fondos .esc-mini__azar[data-lista="fuera"]:has(~ [data-lista="azar"]) { flex-basis: 100%; }
 .esc-fondos .esc-mini__azar[aria-pressed="true"] { border-color: transparent; }
 .esc-fondos button:disabled { opacity: 0.45; cursor: default; }
 .esc-fondos__quitados { display: flex; flex-wrap: wrap; gap: 8px; }

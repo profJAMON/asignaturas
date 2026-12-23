@@ -10,7 +10,10 @@
    «auto» y «liso» no son temas y no van en la lista.
 
    Lo que el profesor saca del sorteo o quita se guarda en la tabla
-   ajustes (clave fondos_config): {"fuera":[ids],"quitados":[ids]}.
+   ajustes (clave fondos_config):
+   {"fuera":[ids],"quitados":[ids],"azar":[ids]}. «fuera» = no sale
+   solo (del sorteo; en una fiesta, en su fecha). «azar» = fiestas
+   que además entran en el sorteo todo el año.
    Quitar no borra archivos: se puede recuperar.
    ============================================================ */
 window.TEMAS_ENTRADA = {
@@ -18,7 +21,7 @@ window.TEMAS_ENTRADA = {
     { id: 'juegos', titulo: 'Videojuegos' },
     { id: 'oscuros', titulo: 'Oscuros' },
     { id: 'info', titulo: 'Informática y otros' },
-    { id: 'fiestas', titulo: 'Fiestas (salen solas en su fecha)' }
+    { id: 'fiestas', titulo: 'Fiestas' }
   ],
   temas: [
     { id: 'invasores', nombre: 'Invasores', grupo: 'juegos' },
@@ -49,7 +52,7 @@ window.TEMAS_ENTRADA = {
 window.TEMAS_ENTRADA.config = function (valor) {
   try {
     const c = JSON.parse(valor);
-    if (Array.isArray(c.fuera) && Array.isArray(c.quitados)) return { fuera: c.fuera, quitados: c.quitados };
+    if (Array.isArray(c.fuera) && Array.isArray(c.quitados)) return { fuera: c.fuera, quitados: c.quitados, azar: Array.isArray(c.azar) ? c.azar : [] };
   } catch (e) { /* sin nada o mal escrito */ }
-  return { fuera: [], quitados: ['mar'] };
+  return { fuera: [], quitados: ['mar'], azar: [] };
 };

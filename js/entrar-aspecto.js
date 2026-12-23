@@ -89,17 +89,19 @@
   const TEMAS = (window.TEMAS_ENTRADA || { temas: [] }).temas;
   /* Lo que el profesor ha sacado del sorteo o quitado. Se recuerda en
      el navegador para acertar antes de que conteste Supabase. */
-  const leerConfig = window.TEMAS_ENTRADA ? window.TEMAS_ENTRADA.config : () => ({ fuera: [], quitados: [] });
+  const leerConfig = window.TEMAS_ENTRADA ? window.TEMAS_ENTRADA.config : () => ({ fuera: [], quitados: [], azar: [] });
   let guardada = null;
   try { guardada = localStorage.getItem('ob-fondos'); } catch (e) { /* da igual */ }
   let config = leerConfig(guardada);
   const quitado = (id) => config.quitados.includes(id);
   const saleSolo = (id) => !quitado(id) && !config.fuera.includes(id);
-  let alAzar = null;
+  /* Cada navegador tira su propio número en cada visita: dos personas
+     a la vez pueden ver fondos distintos. */
+  const suerte = Math.random();
+  const enSorteo = (t) => !quitado(t.id) && (t.grupo === 'fiestas' ? config.azar.includes(t.id) : !config.fuera.includes(t.id));
   function sortear() {
-    const lista = TEMAS.filter(t => t.grupo !== 'fiestas' && saleSolo(t.id)).map(t => t.id);
-    if (!lista.includes(alAzar)) alAzar = lista[Math.floor(Math.random() * lista.length)] || 'liso';
-    return alAzar;
+    const lista = TEMAS.filter(enSorteo);
+    return lista.length ? lista[Math.floor(suerte * lista.length)].id : 'liso';
   }
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
