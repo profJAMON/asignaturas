@@ -227,7 +227,7 @@
       fx.drawImage(quieta, 0, 0, W, H);
       bombillas(quieto);
       figura('gorro', ...punto(223, 103), 108 * f, -0.32);
-      figura('muneco', M.left - 45 * f, H - 30, 260 * f);
+      figura('muneco', M.left - 75 * f, H - 12, 320 * f);
 
       fx.fillStyle = color('copo');
       copos.forEach((c) => {
