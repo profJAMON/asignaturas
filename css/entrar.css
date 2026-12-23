@@ -645,3 +645,23 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --got-vida: #e23b3b;
   --got-vida-fondo: #3a1a22;
 }
+
+/* Entrada, tema comecocos (js/entrar-comecocos.js) */
+:root {
+  --com-fondo: #0a0c1a;
+  --com-pasillo: #05060d;
+  --com-pared: #101a3c;
+  --com-pared-luz: #3d6bff;
+  --com-bit: #ffe9a8;
+  --com-escudo: #37e0ff;
+  --com-robot: #9dff3c;
+  --com-robot-borde: #5aa022;
+  --com-ojo: #ffffff;
+  --com-pupila: #0a0c1a;
+  --com-bug1: #ff4d4d;
+  --com-bug2: #ff8ad8;
+  --com-bug3: #ffa63d;
+  --com-bug4: #b47bff;
+  --com-asustado: #2740d8;
+  --com-texto: #ffffff;
+}
