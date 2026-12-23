@@ -531,15 +531,12 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* ---------- Castillo de plataformas en la entrada (22/12/2026) ----------
    Lo dibuja js/entrar-castillo.js. */
 :root {
-  --cas-destello: #ffffff;
   --cas-borde: #141018;
-  --cas-casco: #e0a030;
-  --cas-linterna: #fff6c0;
-  --cas-piel: #c98d6a;
-  --cas-mochila: #5a3d2a;
-  --cas-camisa: #2f8f8a;
-  --cas-pantalon: #3a3f63;
-  --cas-bota: #2a1c14;
+  --cas-destello: #ffffff;
+  --cas-rojo: #fe0000;
+  --cas-azul: #00386e;
+  --cas-piel: #e1963c;
+  --cas-marron: #7d3c0f;
   --cas-moneda: #ffc928;
   --cas-cielo: #3a9fec;
 }

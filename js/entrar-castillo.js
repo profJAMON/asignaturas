@@ -1,7 +1,7 @@
 /* ============================================================
    Entrada del campus: juego de plataformas. Tema sin fecha.
    Fondo y seta: imágenes de Carles (23/12/2026). La seta anda por
-   el suelo, de los bloques «?» saltan monedas y la exploradora corre
+   el suelo, de los bloques «?» saltan monedas y el personaje corre
    y salta las tuberías, pasando por detrás de la máquina.
 
    Lo llama js/entrar-aspecto.js (fondo «castillo», el nombre se
@@ -11,17 +11,15 @@
 
 (function () {
   'use strict';
-  const Q = 5;          /* píxel de la exploradora */
+  const Q = 5;          /* píxel del personaje */
   /* Medidas sobre el fondo, de 1344 × 756. */
   const SUELO = 699;
   const TUBOS = [293, 1131];
   const BLOQUES = [[147, 411], [189, 455], [231, 498], [273, 543], [1095, 543], [1137, 498]];
 
-  const HEROE = ['....ooooo....', '...oyyyyyo...', '..oyyyywwyo..', '..oyyyywwyo..', '..ooooooooo..', '...ossssso...', '.bbosKssKso..', '.bbossssssso.', '.bboottttoo..', '.bbotttttttg.', '...otttttto..', '...oppppppo..'];
-  const PIERNAS = [
-    ['...opp..ppo..', '..okk....kko.', '..kkk....kkk.'],
-    ['....opppo....', '....okkko....', '....kkkkk....']
-  ];
+  /* El personaje, a partir de las dos imágenes de Carles: de pie y saltando. */
+  const DE_PIE = ['...RRRRR....', '..RRRRRRRR..', '..MMMSSKS...', '.MSMSSSKSS..', '.MSMMSSSSSS.', '.MMSSSSMMM..', '..RRBRRM....', '.RRRBRRMRR..', 'RRRRBBBMRRR.', 'SSRBYBBSMSS.', 'SSSBBBBBSSS.', 'SSBBBBBBBSS.', '..BBB..BB...', '.MMM....MM..', 'MMMM....MMM.'];
+  const SALTANDO = ['.............SSS', '......RRRRR..SSS', '.....RRRRRRRRRSS', '.....MMMSSMS.MMM', '....MSMSSSMSSSMM', '....MSMMSSSMSSSM', '....MMSSSSMMMMM.', '......SSSSSSSM..', '..RRRRRBRRRBR...', '.RRRRRRRBRRRB..M', 'SSRRRRRRBBBBB..M', 'SSS..BRBBBYBYBMM', '.S.M.BBBBBBBBBMM', '..MMMBBBBBBBBBMM', '.MMMBBBBBBB.....', '.M..BBBB........'];
 
   let color, ph, activo = false, tiempo = 0, puntos = 0, moneda = null;
   const fig = {};
@@ -29,7 +27,7 @@
   function preparar() {
     const css = getComputedStyle(document.documentElement);
     color = (n) => css.getPropertyValue('--cas-' + n).trim();
-    ph = Object.fromEntries(Object.entries({ o: 'borde', y: 'casco', w: 'linterna', s: 'piel', g: 'piel', K: 'borde', b: 'mochila', t: 'camisa', p: 'pantalon', k: 'bota' }).map(([k, v]) => [k, color(v)]));
+    ph = { R: color('rojo'), B: color('azul'), S: color('piel'), M: color('marron'), K: color('borde'), Y: color('moneda') };
     ['fondo', 'seta'].forEach((n) => {
       const img = new Image();
       img.onload = () => { fig[n] = img; if (ultimo) api.dibujar(...ultimo); };
@@ -78,24 +76,25 @@
         if (u >= 1) { moneda = null; puntos++; }
       }
 
-      /* La seta anda de lado a lado, por detrás de la máquina. */
+      /* La seta anda hacia la izquierda, por detrás de la máquina. */
       const s = fig.seta;
       if (s) {
-        const lado = 62 * k, x = quieto ? w * 0.86 : ((t * 1.3) % (w + 2 * lado)) - lado;
+        const lado = 62 * k, x = quieto ? w * 0.86 : w - ((t * 1.3) % (w + 2 * lado));
         const bote = quieto ? 0 : Math.abs(Math.sin(t * 0.16)) * 4;
         cx.drawImage(s, x, suelo - lado * s.height / s.width - bote, lado, lado * s.height / s.width);
       }
 
-      /* La exploradora corre al revés y salta al llegar a una tubería. */
-      const q = Q * k, ancho = 13 * q;
-      const x = quieto ? w * 0.12 : w + ancho - ((t * 2.6 + 200) % (w + 3 * ancho));
+      /* El personaje corre hacia la derecha y salta al llegar a una tubería. */
+      const q = Math.max(1, Math.round(Q * k));
+      const x = quieto ? w * 0.12 : ((t * 2.6) % (w + 320 * k)) - 160 * k;
       let salto = 0;
       TUBOS.forEach((p) => {
         const d = (x - (ox + p * k)) / (150 * k);
         if (Math.abs(d) < 1) salto = Math.max(salto, (1 - d * d) * 150 * k);
       });
-      const paso = salto ? 0 : Math.floor(t / 8) % 2;
-      sprite(cx, HEROE.concat(PIERNAS[paso]), ph, x - ancho / 2, suelo - 15 * q - salto, q, true);
+      const pose = salto ? SALTANDO : DE_PIE;
+      const bote = salto || quieto ? 0 : (Math.floor(t / 8) % 2) * q;
+      sprite(cx, pose, ph, x - pose[0].length * q / 2, suelo - pose.length * q - salto - bote, q);
 
       /* Marcador de monedas. */
       ficha(cx, w - 150, 56, 12, 0);
