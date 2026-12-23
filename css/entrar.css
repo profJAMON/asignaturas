@@ -656,3 +656,22 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --com-premio: #37e0ff;
   --com-texto: #ffffff;
 }
+
+/* Entrada, tema cueva (js/entrar-cueva.js) */
+:root {
+  --cue-cielo: #0b121e;
+  --cue-farol: rgba(215, 235, 255, 0.55);
+  --cue-farol-fin: rgba(160, 200, 255, 0);
+  --cue-seta: rgba(90, 225, 235, 0.55);
+  --cue-seta-fin: rgba(90, 225, 235, 0);
+  --cue-espora: rgba(170, 245, 255, 0.9);
+  --cue-espora-fin: rgba(120, 220, 255, 0);
+  --cue-niebla: rgba(140, 175, 205, 0.2);
+  --cue-niebla-fin: rgba(140, 175, 205, 0);
+  --cue-aura: rgba(150, 200, 235, 0.22);
+  --cue-aura-fin: rgba(150, 200, 235, 0);
+  --cue-cadena: #2b3342;
+  --cue-gota: #bfe6ff;
+  --cue-tajo: #eaf7ff;
+  --cue-sombra: rgba(0, 0, 0, 0.45);
+}
