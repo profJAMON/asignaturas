@@ -414,22 +414,8 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* ---------- Sant Antoni y Sant Sebastià en la entrada (22/12/2026) ----------
    Lo dibuja js/entrar-santantoni.js. */
 :root {
-  --sa-cielo-1: #14122e;
-  --sa-cielo-2: #4a2038;
-  --sa-cielo-3: #8a3d25;
-  --sa-estrella: rgba(255, 240, 220, 0.7);
-  --sa-pueblo: #1c1020;
-  --sa-ventana: #ffc14d;
-  --sa-suelo: #4a2a1c;
   --sa-resplandor: rgba(255, 140, 40, 0.5);
   --sa-resplandor-fin: rgba(255, 90, 0, 0);
-  --sa-humo: rgb(235, 225, 215);
-  --sa-cuerda: #d8c7a8;
-  --sa-fiesta-1: #e23b3b;
-  --sa-fiesta-2: #ffd54a;
-  --sa-fiesta-3: #5bd46f;
-  --sa-fiesta-4: #4aa3ff;
-  --sa-fiesta-5: #ff9a2e;
   --sa-chispa-1: #ffd54a;
   --sa-chispa-2: #ff9a2e;
   --sa-chispa-3: #ff5a2a;
