@@ -140,7 +140,7 @@
       /* Las patrullas vienen: la calle se aleja. El rojo se va: se acerca. */
       carril(cx, X, Y, k, [520, 420], [120, 760], t, -1, 7, 'linea');
       carril(cx, X, Y, k, [505, 408], [-90, 640], t, -1, 4, 'raya');
-      carril(cx, X, Y, k, [838, 408], [1110, 760], t, 1, 6, 'raya');
+      carril(cx, X, Y, k, [772, 478], [1346, 757], t, 1, 8, 'raya');
 
       const donde = {};
       Object.entries(COCHES).forEach(([n, a]) => {
