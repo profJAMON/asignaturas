@@ -736,3 +736,6 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --caz-cuervo: #05060a;
   --caz-sombra: rgba(0, 0, 0, 0.55);
 }
+
+/* Vista previa del selector de fondos (panel.html): sin «ya estás dentro». */
+.es-vista #mensaje, .es-vista #ir-dentro { display: none; }

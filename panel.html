@@ -170,36 +170,24 @@
     </div>
   </section>
 
-  <section class="esc-ventana esc-cristal" id="v-fondo" role="dialog" aria-labelledby="t-fondo" hidden>
+  <section class="esc-ventana esc-ventana--llena esc-ventana--fondos esc-cristal" id="v-fondo" role="dialog" aria-labelledby="t-fondo" hidden>
     <div class="esc-vbarra"><h2 id="t-fondo">Fondo de la entrada</h2><button type="button" class="esc-cerrar" aria-label="Cerrar «Fondo de la entrada»">×</button></div>
     <div class="esc-vcuerpo">
-      <p class="panel__vacio">Lo ven todos en la pantalla de entrar.</p>
-      <div class="esc-fondos" id="fondos" role="radiogroup" aria-label="Fondo">
-        <button type="button" role="radio" data-fondo="auto" aria-checked="false"><b>Automático</b><span>Fiestas en sus fechas; el resto, al azar</span></button>
-        <button type="button" role="radio" data-fondo="red" aria-checked="false"><b>Red de nodos</b><span>Siempre la red neón</span></button>
-        <button type="button" role="radio" data-fondo="navidad" aria-checked="false"><b>Navidad</b><span>Nieve</span></button>
-        <button type="button" role="radio" data-fondo="santantoni" aria-checked="false"><b>Sant Antoni</b><span>Hogueras y demonio</span></button>
-        <button type="button" role="radio" data-fondo="mar" aria-checked="false"><b>Fondo marino</b><span>Barco hundido</span></button>
-        <button type="button" role="radio" data-fondo="invasores" aria-checked="false"><b>Invasores</b><span>Marcianitos de píxeles</span></button>
-        <button type="button" role="radio" data-fondo="matrix" aria-checked="false"><b>Matrix</b><span>Lluvia de código verde</span></button>
-        <button type="button" role="radio" data-fondo="bloques" aria-checked="false"><b>Mundo de bloques</b><span>Noche con antorchas</span></button>
-        <button type="button" role="radio" data-fondo="castillo" aria-checked="false"><b>Plataformas</b><span>Tuberías y monedas</span></button>
-        <button type="button" role="radio" data-fondo="ciudad" aria-checked="false"><b>Ciudad</b><span>Coches al atardecer</span></button>
-        <button type="button" role="radio" data-fondo="caballero" aria-checked="false"><b>Caballero</b><span>Hoguera y espada</span></button>
-        <button type="button" role="radio" data-fondo="bosque" aria-checked="false"><b>Bosque</b><span>Ruta al atardecer</span></button>
-        <button type="button" role="radio" data-fondo="lan" aria-checked="false"><b>LAN party</b><span>Pantallas encendidas</span></button>
-        <button type="button" role="radio" data-fondo="servidores" aria-checked="false"><b>Servidores</b><span>Todo falla</span></button>
-        <button type="button" role="radio" data-fondo="gotico" aria-checked="false"><b>Castillo gótico</b><span>Héroe contra vampiro</span></button>
-        <button type="button" role="radio" data-fondo="comecocos" aria-checked="false"><b>Comecocos</b><span>Laberinto con fantasmas</span></button>
-        <button type="button" role="radio" data-fondo="cueva" aria-checked="false"><b>Cueva</b><span>Caballero de Hollow Knight</span></button>
-        <button type="button" role="radio" data-fondo="mansion" aria-checked="false"><b>Mansión</b><span>Zombi estilo Resident Evil</span></button>
-        <button type="button" role="radio" data-fondo="cazador" aria-checked="false"><b>Cazador</b><span>Estilo Bloodborne</span></button>
-        <button type="button" role="radio" data-fondo="valentin" aria-checked="false"><b>San Valentín</b><span>Del 8 al 14 de febrero</span></button>
-        <button type="button" role="radio" data-fondo="halloween" aria-checked="false"><b>Halloween</b><span>Del 25 al 31 de octubre</span></button>
-        <button type="button" role="radio" data-fondo="liso" aria-checked="false"><b>Liso</b><span>Sin animación</span></button>
+      <div class="esc-fondos" id="fondos" role="group" aria-label="Fondos">
+        <div class="esc-fondos__modos">
+          <button type="button" data-fondo="auto" aria-pressed="false"><b>✨ Automático</b><span>Fiestas en su fecha; el resto, al azar</span></button>
+          <button type="button" data-fondo="liso" aria-pressed="false"><b>⬛ Liso</b><span>Sin animación</span></button>
+        </div>
       </div>
-      <p class="panel__vacio" id="fondo-msg" role="status" aria-live="polite"></p>
-      <a class="esc-enlace" href="entrar.html?fondo=navidad">Ver cómo queda la entrada</a>
+      <div class="esc-vista">
+        <div class="esc-vista__marco" id="fondo-marco"><iframe id="fondo-vista" title="Vista previa de la entrada" tabindex="-1" inert></iframe></div>
+        <div class="esc-vista__pie">
+          <p><b id="fondo-nombre">Vista previa</b><span id="fondo-nota">Toca un fondo para verlo aquí.</span></p>
+          <button type="button" class="esc-vista__poner" id="fondo-poner" disabled>Poner este fondo</button>
+        </div>
+        <p class="panel__vacio" id="fondo-msg" role="status" aria-live="polite">Lo ven todos al entrar.</p>
+        <a class="esc-enlace" id="fondo-grande" href="entrar.html">Verlo a pantalla completa</a>
+      </div>
     </div>
   </section>
 </main>
@@ -221,6 +209,7 @@
 <script src="js/escritorio.js"></script>
 <script src="js/cuadernos.js"></script>
 <script src="js/campus-panel.js"></script>
+<script src="js/entrar-temas.js"></script>
 <script src="js/campus-escritorio-profe.js"></script>
 <script src="js/main.js"></script>
 </body>

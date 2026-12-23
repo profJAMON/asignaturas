@@ -29,8 +29,13 @@
   const $ = (id) => document.getElementById(id);
   const campus = window.campus || {};
 
+  /* ?vista=1: la vista previa del selector de fondos (panel.html). Se
+     ve como la ve alguien que todavía no ha entrado. */
+  const vista = new URLSearchParams(location.search).get('vista') === '1';
+  if (vista) document.documentElement.classList.add('es-vista');
+
   /* ---------- 1. Te recuerda ---------- */
-  const r = campus.recuerdo ? campus.recuerdo() : null;
+  const r = !vista && campus.recuerdo ? campus.recuerdo() : null;
   const enlaceCodigo = $('pedir-codigo');
   const noSoy = $('no-soy');
 
@@ -79,9 +84,10 @@
   let modo = 'red';
 
   /* Temas sin fecha: uno al azar en cada visita (el mismo mientras
-     no se recargue). Un tema nuevo sin fecha se añade a esta lista. */
-  const SIN_FECHA = ['red', 'mar', 'invasores', 'matrix', 'bloques', 'castillo', 'ciudad', 'caballero', 'bosque', 'lan', 'servidores', 'gotico', 'comecocos', 'cueva', 'mansion', 'cazador'];
-  const alAzar = SIN_FECHA[Math.floor(Math.random() * SIN_FECHA.length)];
+     no se recargue). La lista está en js/entrar-temas.js. */
+  const TEMAS = (window.TEMAS_ENTRADA || { temas: [] }).temas;
+  const SIN_FECHA = TEMAS.filter(t => t.grupo !== 'fiestas').map(t => t.id);
+  const alAzar = SIN_FECHA[Math.floor(Math.random() * SIN_FECHA.length)] || 'red';
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
     if (m === 1 && dia >= 11 && dia <= 20) return 'santantoni';
@@ -90,7 +96,7 @@
     return (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : alAzar;
   }
   function poner(valor) {
-    modo = valor === 'auto' || !['red', 'navidad', 'santantoni', 'mar', 'invasores', 'matrix', 'bloques', 'castillo', 'ciudad', 'caballero', 'bosque', 'lan', 'servidores', 'gotico', 'comecocos', 'cueva', 'valentin', 'halloween', 'mansion', 'cazador', 'liso'].includes(valor) ? porFecha() : valor;
+    modo = valor !== 'liso' && !TEMAS.some(t => t.id === valor) ? porFecha() : valor;
     const d = new Date(), sebastia = d.getMonth() === 0 && d.getDate() >= 18 && d.getDate() <= 20;
     $('titulo').textContent = modo === 'navidad' ? 'Feliz Navidad'
       : modo === 'valentin' ? 'San Valentín'

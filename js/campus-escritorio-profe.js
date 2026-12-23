@@ -482,22 +482,75 @@
   }
 
   /* ---------- Fondo de la entrada ---------- */
+  /* Las miniaturas, por grupos (lista: js/entrar-temas.js). */
+  function miniaturas() {
+    const lista = window.TEMAS_ENTRADA;
+    lista.grupos.forEach(g => {
+      const rejilla = el('div', 'esc-fondos__rejilla');
+      rejilla.appendChild(el('h3', '', g.titulo));
+      lista.temas.filter(t => t.grupo === g.id).forEach(t => {
+        const b = el('button', 'esc-mini');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.dataset.fondo = t.id;
+        const img = el('img');
+        img.src = 'img/fondos/' + t.id + '.webp';
+        img.alt = '';
+        img.width = 400; img.height = 225;
+        img.loading = 'lazy';
+        b.append(img, el('b', '', t.nombre));
+        if (t.fechas) b.appendChild(el('span', '', t.fechas));
+        rejilla.appendChild(b);
+      });
+      $('fondos').appendChild(rejilla);
+    });
+  }
+
+  /* Tocar un fondo lo enseña en la vista previa (la entrada de verdad,
+     en pequeño); «Poner este fondo» lo guarda. */
   async function fondo() {
-    const sb = await campus.cliente();
+    miniaturas();
     const botones = [...document.querySelectorAll('#fondos [data-fondo]')];
-    const marcar = (v) => {
-      botones.forEach(b => b.setAttribute('aria-checked', String(b.dataset.fondo === v)));
-      document.querySelector('#v-fondo .esc-enlace').href = 'entrar.html?fondo=' + encodeURIComponent(v === 'auto' ? '' : v);
-    };
+    const ventana = $('v-fondo'), marco = $('fondo-marco'), vista = $('fondo-vista'), poner = $('fondo-poner');
+    let puesto = null, visto = null;
+    const boton = (v) => botones.find(b => b.dataset.fondo === v) || botones[0];
+    const nombre = (v) => boton(v).querySelector('b').textContent;
+    function pintar() {
+      botones.forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.fondo === visto));
+        b.toggleAttribute('data-puesto', b.dataset.fondo === puesto);
+        b.setAttribute('aria-label', nombre(b.dataset.fondo) + (b.dataset.fondo === puesto ? ' (puesto ahora)' : ''));
+      });
+      if (!visto) return;
+      $('fondo-nombre').textContent = nombre(visto);
+      $('fondo-nota').textContent = visto === puesto ? 'Es el que está puesto.'
+        : visto === 'auto' ? 'Cada visita puede salir uno distinto.' : 'Todavía no está puesto.';
+      poner.disabled = !puesto || visto === puesto;
+      $('fondo-grande').href = 'entrar.html?fondo=' + encodeURIComponent(visto);
+    }
+    /* La vista solo se carga con la ventana abierta: cerrada, no anima. */
+    function cargar() {
+      const url = ventana.hidden || !visto ? 'about:blank' : 'entrar.html?vista=1&fondo=' + encodeURIComponent(visto);
+      if (vista.getAttribute('src') !== url) vista.setAttribute('src', url);
+    }
+    const ver = (v) => { visto = v; pintar(); cargar(); };
+    new ResizeObserver(() => marco.style.setProperty('--k', marco.clientWidth / 1280)).observe(marco);
+    new MutationObserver(cargar).observe(ventana, { attributes: true, attributeFilter: ['hidden'] });
+    botones.forEach(b => b.addEventListener('click', () => ver(b.dataset.fondo)));
+
+    const sb = await campus.cliente();
     const r = await sb.from('ajustes').select('valor').eq('clave', 'fondo_entrada').maybeSingle();
-    marcar(r && r.data ? r.data.valor : 'auto');
-    botones.forEach(b => b.addEventListener('click', async () => {
+    puesto = r && r.data ? boton(r.data.valor).dataset.fondo : 'auto';
+    if (visto) pintar(); else ver(puesto);
+    poner.addEventListener('click', async () => {
+      const nuevo = visto;
       $('fondo-msg').textContent = 'Guardando…';
-      const { error } = await sb.from('ajustes').upsert({ clave: 'fondo_entrada', valor: b.dataset.fondo });
+      const { error } = await sb.from('ajustes').upsert({ clave: 'fondo_entrada', valor: nuevo });
       if (error) { $('fondo-msg').textContent = 'No se ha podido guardar. Prueba otra vez.'; return; }
-      marcar(b.dataset.fondo);
-      $('fondo-msg').textContent = 'Guardado: «' + b.querySelector('b').textContent + '».';
-    }));
+      puesto = nuevo;
+      pintar();
+      $('fondo-msg').textContent = 'Guardado: «' + nombre(nuevo) + '».';
+    });
   }
 
   carpetas(null);
