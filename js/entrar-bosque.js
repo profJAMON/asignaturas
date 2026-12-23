@@ -23,11 +23,26 @@
   const ESCALA = 0.8;
 
   let color, activo = false, ultimo = null, tiempo = 0, fondo = null, hoja = null;
-  let turno = 0;
-  /* Orden barajado para que no se repita ninguna hasta que hayan salido todas. */
-  const orden = FIGURAS.map((_, i) => i).sort(() => Math.random() - 0.5);
-  const siguiente = () => orden[turno++ % orden.length];
-  const asomos = MATAS.map((m, i) => ({ fig: siguiente(), n: -(i * 47 % 300), dura: 160 + Math.random() * 160 }));
+  /* Todo al azar: qué figura sale, en qué mata, cuándo y cuánto rato. */
+  const asomos = MATAS.map(() => null);
+  let espera = 30;
+  const entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+  /* Mete una figura que no esté ya fuera en una mata libre. */
+  function sacar() {
+    const libres = asomos.map((a, i) => (a ? -1 : i)).filter((i) => i >= 0);
+    const fuera = asomos.map((a) => a && a.fig);
+    const caben = FIGURAS.map((_, i) => i).filter((i) => !fuera.includes(i));
+    asomos[libres[entre(0, libres.length - 1)]] = { fig: caben[entre(0, caben.length - 1)], n: -36, dura: entre(50, 280) };
+  }
+
+  /* Pocas a la vez (una o dos) y nunca dos de golpe: entre una y otra
+     hay una espera distinta, de uno a cuatro segundos. */
+  function repartir() {
+    if (--espera > 0 || asomos.filter(Boolean).length >= 2) return;
+    sacar();
+    espera = entre(60, 240);
+  }
 
   let semilla = 29;
   const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
@@ -76,13 +91,12 @@
      La mata se pinta después, así queda delante. */
   function asomar(c, a, sitio, k, ox, oy, quieto) {
     const x = ox + sitio[0] * k, base = oy + sitio[1] * k;
-    let p = 1, bote = 0, sacude = false;
-    if (!quieto) {
+    let p = a ? 1 : 0, bote = 0, sacude = false;
+    if (a && !quieto) {
       a.n++;
-      if (a.n > a.dura + 60) { a.fig = siguiente(); a.n = -(80 + Math.random() * 260); a.dura = 160 + Math.random() * 160; }
       p = Math.max(0, Math.min(1, a.n / 30, (a.dura + 60 - a.n) / 30));
       if (p === 1) bote = Math.abs(Math.sin(a.n * 0.09)) * 5;
-      sacude = a.n > -36 && a.n < 8;                    /* la mata avisa antes */
+      sacude = a.n < 8;                                /* la mata avisa antes */
     }
     if (p > 0) {
       const [sx, sw, sh] = FIGURAS[a.fig];
@@ -116,7 +130,14 @@
         }
       });
 
-      if (hoja) MATAS.forEach((m, i) => asomar(cx, asomos[i], m, k, ox, oy, quieto));
+      if (hoja) {
+        if (quieto) { if (!asomos.some(Boolean)) for (let n = 0; n < 2; n++) sacar(); }
+        else repartir();
+        MATAS.forEach((m, i) => {
+          asomar(cx, asomos[i], m, k, ox, oy, quieto);
+          if (!quieto && asomos[i] && asomos[i].n > asomos[i].dura + 60) asomos[i] = null;
+        });
+      }
 
       cx.save();
       cx.globalCompositeOperation = 'lighter';
