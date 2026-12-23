@@ -675,3 +675,27 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --cue-tajo: #eaf7ff;
   --cue-sombra: rgba(0, 0, 0, 0.45);
 }
+
+/* Entrada, temas San Valentín y Halloween (js/entrar-fiestas.js) */
+:root {
+  --val-cielo: #16111f;
+  --val-neon: rgba(255, 70, 130, 0.5);
+  --val-neon-fin: rgba(255, 70, 130, 0);
+  --val-farol: rgba(255, 130, 90, 0.55);
+  --val-farol-fin: rgba(255, 90, 60, 0);
+  --val-bombilla: rgba(255, 205, 225, 0.95);
+  --val-bombilla-fin: rgba(255, 140, 180, 0);
+  --val-pantalla: #3a1224;
+  --val-pulso: #ff8fb4;
+  --val-corazon: #ff3f86;
+  --val-corazon-claro: #ff9dbf;
+  --val-chispa: #ffe9a0;
+  --hal-cielo: #141121;
+  --hal-vela: rgba(255, 160, 50, 0.55);
+  --hal-vela-fin: rgba(255, 110, 20, 0);
+  --hal-pocion: rgba(130, 255, 150, 0.8);
+  --hal-pocion-fin: rgba(80, 230, 120, 0);
+  --hal-niebla: rgba(175, 175, 205, 0.18);
+  --hal-niebla-fin: rgba(175, 175, 205, 0);
+  --hal-murcielago: #0c0914;
+}
