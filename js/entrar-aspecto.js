@@ -82,21 +82,36 @@
   if (!cx) return;
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let modo = 'red';
+  const pedido = new URLSearchParams(location.search).get('fondo');
 
   /* Temas sin fecha: uno al azar en cada visita (el mismo mientras
      no se recargue). La lista está en js/entrar-temas.js. */
   const TEMAS = (window.TEMAS_ENTRADA || { temas: [] }).temas;
-  const SIN_FECHA = TEMAS.filter(t => t.grupo !== 'fiestas').map(t => t.id);
-  const alAzar = SIN_FECHA[Math.floor(Math.random() * SIN_FECHA.length)] || 'red';
+  /* Lo que el profesor ha sacado del sorteo o quitado. Se recuerda en
+     el navegador para acertar antes de que conteste Supabase. */
+  const leerConfig = window.TEMAS_ENTRADA ? window.TEMAS_ENTRADA.config : () => ({ fuera: [], quitados: [] });
+  let guardada = null;
+  try { guardada = localStorage.getItem('ob-fondos'); } catch (e) { /* da igual */ }
+  let config = leerConfig(guardada);
+  const quitado = (id) => config.quitados.includes(id);
+  const saleSolo = (id) => !quitado(id) && !config.fuera.includes(id);
+  let alAzar = null;
+  function sortear() {
+    const lista = TEMAS.filter(t => t.grupo !== 'fiestas' && saleSolo(t.id)).map(t => t.id);
+    if (!lista.includes(alAzar)) alAzar = lista[Math.floor(Math.random() * lista.length)] || 'liso';
+    return alAzar;
+  }
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
-    if (m === 1 && dia >= 11 && dia <= 20) return 'santantoni';
-    if (m === 2 && dia >= 8 && dia <= 14) return 'valentin';
-    if (m === 10 && dia >= 25) return 'halloween';
-    return (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : alAzar;
+    const fiesta = m === 1 && dia >= 11 && dia <= 20 ? 'santantoni'
+      : m === 2 && dia >= 8 && dia <= 14 ? 'valentin'
+      : m === 10 && dia >= 25 ? 'halloween'
+      : (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : null;
+    return fiesta && saleSolo(fiesta) ? fiesta : sortear();
   }
   function poner(valor) {
-    modo = valor !== 'liso' && !TEMAS.some(t => t.id === valor) ? porFecha() : valor;
+    const fijo = valor === 'liso' || (TEMAS.some(t => t.id === valor) && (valor === pedido || !quitado(valor)));
+    modo = fijo ? valor : porFecha();
     const d = new Date(), sebastia = d.getMonth() === 0 && d.getDate() >= 18 && d.getDate() <= 20;
     $('titulo').textContent = modo === 'navidad' ? 'Feliz Navidad'
       : modo === 'valentin' ? 'San Valentín'
@@ -164,7 +179,6 @@
     requestAnimationFrame(bucle);
   }
 
-  const pedido = new URLSearchParams(location.search).get('fondo');
   poner(pedido || 'auto');
   if (quieto) window.addEventListener('resize', dibujar); else requestAnimationFrame(bucle);
   if (quieto) dibujar();
@@ -172,8 +186,15 @@
   /* El fondo que haya puesto el profesor (si existe la tabla). */
   if (!pedido && campus.activo && campus.cliente) {
     campus.cliente()
-      .then(sb => sb.from('ajustes').select('valor').eq('clave', 'fondo_entrada').maybeSingle())
-      .then(res => { if (res && !res.error && res.data && res.data.valor) poner(res.data.valor); })
+      .then(sb => sb.from('ajustes').select('clave, valor').in('clave', ['fondo_entrada', 'fondos_config']))
+      .then(res => {
+        if (!res || res.error || !res.data) return;
+        const v = {};
+        res.data.forEach(f => { v[f.clave] = f.valor; });
+        config = leerConfig(v.fondos_config);
+        try { localStorage.setItem('ob-fondos', JSON.stringify(config)); } catch (e) { /* da igual */ }
+        poner(v.fondo_entrada || 'auto');
+      })
       .catch(() => { /* sin tabla o sin red: se queda el automático */ });
   }
 })();
