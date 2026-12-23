@@ -653,15 +653,6 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --com-pared: #101a3c;
   --com-pared-luz: #3d6bff;
   --com-bit: #ffe9a8;
-  --com-escudo: #37e0ff;
-  --com-robot: #9dff3c;
-  --com-robot-borde: #5aa022;
-  --com-ojo: #ffffff;
-  --com-pupila: #0a0c1a;
-  --com-bug1: #ff4d4d;
-  --com-bug2: #ff8ad8;
-  --com-bug3: #ffa63d;
-  --com-bug4: #b47bff;
-  --com-asustado: #2740d8;
+  --com-premio: #37e0ff;
   --com-texto: #ffffff;
 }
