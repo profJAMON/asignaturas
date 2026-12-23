@@ -8,6 +8,10 @@
    Los de «fiestas» salen en sus fechas (las decide porFecha() en
    entrar-aspecto.js); los demás entran en el sorteo.
    «auto» y «liso» no son temas y no van en la lista.
+
+   Lo que el profesor saca del sorteo o quita se guarda en la tabla
+   ajustes (clave fondos_config): {"fuera":[ids],"quitados":[ids]}.
+   Quitar no borra archivos: se puede recuperar.
    ============================================================ */
 window.TEMAS_ENTRADA = {
   grupos: [
@@ -38,4 +42,14 @@ window.TEMAS_ENTRADA = {
     { id: 'valentin', nombre: 'San Valentín', grupo: 'fiestas', fechas: '8 - 14/02' },
     { id: 'halloween', nombre: 'Halloween', grupo: 'fiestas', fechas: '25 - 31/10' }
   ]
+};
+
+/* Lee lo guardado. Sin nada guardado, «Fondo marino» sale quitado
+   (Carles, 23/12/2026). */
+window.TEMAS_ENTRADA.config = function (valor) {
+  try {
+    const c = JSON.parse(valor);
+    if (Array.isArray(c.fuera) && Array.isArray(c.quitados)) return { fuera: c.fuera, quitados: c.quitados };
+  } catch (e) { /* sin nada o mal escrito */ }
+  return { fuera: [], quitados: ['mar'] };
 };
