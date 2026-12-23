@@ -1,9 +1,10 @@
 /* ============================================================
    Entrada del campus: mansión, estética Resident Evil. Tema sin
-   fecha. Mansión, zombi y máquina de escribir: imágenes de Carles
+   fecha. Mansión y zombi: imágenes de Carles
    (23/12/2026); la sangre, apagada. El zombi avanza despacio de
    lado a lado por detrás de la máquina, sin sustos. La máquina de
-   escribir «guarda la partida» de vez en cuando.
+   escribir de la mesa (la pintada en el fondo) «guarda la partida»
+   de vez en cuando.
 
    Lo llama js/entrar-aspecto.js (fondo «mansion»).
    Colores: variables --man-* de css/entrar.css.
@@ -14,7 +15,7 @@
   /* Fondo de 1344 × 756. */
   const LAMPARAS = [[172, 232, 66, 'calida', 0], [988, 190, 80, 'fria', 1], [1095, 256, 56, 'roja', 2], [1150, 62, 70, 'fria', 3]];
   const VENTANAS = [[339, 214, 68, 204], [1198, 270, 56, 116]];
-  const MAQUINA = [214, 478, 150];   /* x, base y ancho */
+  const TECLAS = [238, 398, 84, 62];   /* la máquina de escribir de la mesa: x, y, ancho, alto */
 
   let color, activo = false, ultimo = null, tiempo = 0;
   const fig = {};
@@ -22,7 +23,7 @@
   function preparar() {
     const css = getComputedStyle(document.documentElement);
     color = (n) => css.getPropertyValue('--man-' + n).trim();
-    ['fondo', 'zombi', 'maquina'].forEach((n) => {
+    ['fondo', 'zombi'].forEach((n) => {
       const img = new Image();
       img.onload = () => { fig[n] = img; if (ultimo) api.dibujar(...ultimo); };
       img.src = `img/especial/entrada-mansion-${n}.webp`;
@@ -80,28 +81,22 @@
       cx.restore();
 
       /* La máquina de escribir guarda la partida: tiembla y suelta polvo. */
-      const q = fig.maquina;
-      if (q) {
-        const m = t % 480, guarda = !quieto && m > 300 && m < 420;
-        const salto = guarda && m < 390 && m % 9 < 3 ? -2.5 * k : 0;
-        const an = MAQUINA[2] * k, al = an * q.height / q.width, x = X(MAQUINA[0]), y = Y(MAQUINA[1]) - al;
-        cx.fillStyle = color('sombra');
-        cx.beginPath(); cx.ellipse(x + an * 0.5, y + al * 0.95, an * 0.45, al * 0.07, 0, 0, 7); cx.fill();
-        cx.drawImage(q, x, y + salto, an, al);
-        cx.save(); cx.globalCompositeOperation = 'lighter';
-        luz(x + an * 0.6, y + al * 0.16, an * 0.42, 'papel', 0.45 + (guarda ? 0.45 * Math.abs(Math.sin(t * 0.12)) : 0.15 * Math.sin(t * 0.04)));
-        if (guarda) {
-          for (let i = 0; i < 10; i++) {
-            const u = ((t * 0.02 + i / 10) % 1);
-            luz(x + an * (0.25 + (i * 0.618 % 1) * 0.65), y + al * 0.35 - u * 60 * k, 4 * k, 'papel', 1 - u);
-          }
+      const m = t % 480, guarda = !quieto && m > 300 && m < 420;
+      const [mx, my, man, mal] = TECLAS;
+      if (guarda && m < 390 && m % 9 < 3) cx.drawImage(f, mx, my, man, mal, X(mx), Y(my) - 1.6 * k, man * k, mal * k);
+      cx.save(); cx.globalCompositeOperation = 'lighter';
+      luz(X(264), Y(408), 34 * k, 'papel', 0.3 + (guarda ? 0.55 * Math.abs(Math.sin(t * 0.12)) : 0.15 * Math.sin(t * 0.04)));
+      if (guarda) {
+        for (let i = 0; i < 10; i++) {
+          const u = (t * 0.02 + i / 10) % 1;
+          luz(X(mx + 12 + (i * 0.618 % 1) * 66), Y(my + 30 - u * 46), 3.5 * k, 'papel', 1 - u);
         }
-        cx.restore();
-        if (guarda) {
-          cx.font = `${Math.max(9, Math.round(10 * k))}px 'Press Start 2P', monospace`;
-          cx.textAlign = 'center'; cx.fillStyle = color('texto');
-          cx.fillText('GUARDANDO' + '.'.repeat(1 + Math.floor(t / 14) % 3), x + an / 2, y - 12 * k);
-        }
+      }
+      cx.restore();
+      if (guarda) {
+        cx.font = `${Math.max(9, Math.round(10 * k))}px 'Press Start 2P', monospace`;
+        cx.textAlign = 'center'; cx.fillStyle = color('texto');
+        cx.fillText('GUARDANDO' + '.'.repeat(1 + Math.floor(t / 14) % 3), X(mx + man / 2), Y(my - 14));
       }
 
       /* El zombi cruza arrastrando los pies; entra por la izquierda y
