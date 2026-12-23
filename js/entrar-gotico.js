@@ -30,6 +30,8 @@
   function preparar() {
     const css = getComputedStyle(document.documentElement);
     color = (n) => css.getPropertyValue('--got-' + n).trim();
+    /* Con movimiento reducido solo se dibuja una vez: repetir al llegar la letra. */
+    if (document.fonts) document.fonts.load("12px 'Press Start 2P'").then(() => { if (ultimo) api.dibujar(...ultimo); });
     ['fondo', 'bola', ...Object.keys(PIE)].forEach((n) => {
       const img = new Image();
       img.onload = () => { fig[n] = img; if (ultimo) api.dibujar(...ultimo); };
