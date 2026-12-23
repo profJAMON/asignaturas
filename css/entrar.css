@@ -410,6 +410,7 @@ body.es-tema .pas { z-index: auto; }
 body.es-tema .pas__cab { position: relative; z-index: 1; }
 body.es-tema .rec { position: relative; z-index: 1; }
 body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; padding: 3px 14px; border-radius: 999px; background: var(--nav-pie); color: var(--pas-texto); }
+@media (max-height: 760px) { body.es-tema .pas__pie { padding: 0 10px; font-size: 0.72rem; } } /* no tapa «Insert coin» */
 
 /* ---------- Sant Antoni y Sant Sebastià en la entrada (22/12/2026) ----------
    Lo dibuja js/entrar-santantoni.js. */
