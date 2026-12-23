@@ -1,181 +1,190 @@
 /* ============================================================
-   Entrada del campus: paseo marítimo al atardecer (maqueta A de la
-   ciudad, elegida por Carles el 22/12/2026). Tema sin fecha.
-   Los coches cruzan de izquierda a derecha y de vez en cuando pasa
-   un helicóptero. Ciudad y vehículos propios, hechos aquí.
+   Entrada del campus: persecución al atardecer (rehecha el
+   23/12/2026 con la imagen de Carles). Las patrullas y el coche
+   rojo se quedan en su carril, con suspensión y un ligero adelanto
+   y retraso; la velocidad la dan el asfalto, el humo y las chispas.
+   Sirenas, helicóptero con foco que barre y sol que late.
 
    Lo llama js/entrar-aspecto.js (fondo «ciudad»), igual que
    js/entrar-mar.js. Colores: variables --ciu-* de css/entrar.css.
+   Las posiciones son píxeles de la imagen (1344×756).
    ============================================================ */
 
 (function () {
   'use strict';
-  let color, activo = false, medida = '', tiempo = 0;
-  let escena = null, coches = [], heli = null, espera = 0;
+  let color, activo = false, ultimo = null, tiempo = 0;
+  const fig = {};
+  const humo = [], chispas = [];
 
-  let semilla = 97;
-  const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+  const COCHES = {
+    patrulla2: { x: 361, y: 401, av: 6, fase: 2.1 },
+    patrulla1: { x: 49, y: 417, av: 8, fase: 0 },
+    coche: { x: 940, y: 439, av: 11, fase: 3.7 }
+  };
+  /* Luces: [coche, x, y, radio, tono, turno] */
+  const SIRENAS = [
+    ['patrulla1', 200, 423, 42, 'azul', 0], ['patrulla1', 268, 422, 42, 'rojo', 1],
+    ['patrulla1', 97, 522, 17, 'azul', 1], ['patrulla1', 140, 524, 17, 'rojo', 0],
+    ['patrulla2', 408, 405, 20, 'azul', 1], ['patrulla2', 440, 404, 20, 'rojo', 0]
+  ];
 
   function preparar() {
     const css = getComputedStyle(document.documentElement);
     color = (n) => css.getPropertyValue('--ciu-' + n).trim();
-  }
-
-  const rect = (c, x, y, w, h, n) => { c.fillStyle = color(n); c.fillRect(x, y, w, h); };
-  const poli = (c, puntos, n) => { c.fillStyle = color(n); c.beginPath(); puntos.forEach((p) => c.lineTo(p[0], p[1])); c.fill(); };
-  const circulo = (c, x, y, r, n) => { c.fillStyle = color(n); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
-
-  /* Cielo, sol y edificios: no se mueven, se pintan una vez. */
-  function construir(w, h, dpr) {
-    const lienzo = document.createElement('canvas');
-    lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr);
-    const c = lienzo.getContext('2d');
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cielo = c.createLinearGradient(0, 0, 0, h);
-    [0, 0.4, 0.7, 1].forEach((p, i) => cielo.addColorStop(p, color('cielo-' + (i + 1))));
-    c.fillStyle = cielo; c.fillRect(0, 0, w, h);
-
-    const sx = w - 210, sy = Math.max(230, h * 0.42);
-    const sol = c.createLinearGradient(0, sy - 150, 0, sy + 150);
-    sol.addColorStop(0, color('sol-1')); sol.addColorStop(1, color('sol-2'));
-    c.fillStyle = sol; c.beginPath(); c.arc(sx, sy, 150, 0, 7); c.fill();
-    for (let y = sy + 10, i = 0; y < sy + 160; y += 26, i++) rect(c, sx - 170, y, 340, 6 + i * 1.6, 'cielo-3');
-
-    for (let x = -10; x < w;) {
-      const ancho = 60 + azar() * 80, alto = 60 + azar() * 160, base = h - 170;
-      rect(c, x, base - alto, ancho, alto, 'edificio');
-      if (azar() < 0.3) rect(c, x + ancho / 2 - 2, base - alto - 30, 4, 30, 'edificio');
-      for (let y = base - alto + 14; y < base - 14; y += 20) {
-        for (let k = x + 10; k < x + ancho - 12; k += 18) if (azar() < 0.3) rect(c, k, y, 8, 10, 'ventana');
-      }
-      x += ancho + 4;
-    }
-    return { lienzo };
-  }
-
-  function palmera(c, x, base, alto, t) {
-    const vaiven = Math.sin(t * 0.018 + x) * 7;
-    c.strokeStyle = color('palmera'); c.lineCap = 'round'; c.lineWidth = 14;
-    const cx = x + 14 + vaiven * 0.5, cy = base - alto;
-    c.beginPath(); c.moveTo(x, base); c.quadraticCurveTo(x + 30, base - alto / 2, cx, cy); c.stroke();
-    c.lineWidth = 9;
-    for (let i = 0; i < 7; i++) {
-      const a = Math.PI * (1.02 + i * 0.16);
-      c.beginPath(); c.moveTo(cx, cy);
-      c.quadraticCurveTo(cx + Math.cos(a) * 70, cy + Math.sin(a) * 90, cx + Math.cos(a) * 125 + vaiven, cy + Math.sin(a) * 45 + 40);
-      c.stroke();
-    }
-  }
-
-  function rueda(c, x, y, giro) {
-    circulo(c, x, y, 26, 'rueda'); circulo(c, x, y, 16, 'llanta'); circulo(c, x, y, 12, 'buje');
-    c.strokeStyle = color('llanta'); c.lineWidth = 3;
-    for (let i = 0; i < 5; i++) {
-      const a = giro + i * 1.257;
-      c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 15, y + Math.sin(a) * 15); c.stroke();
-    }
-  }
-
-  /* Deportivo visto de lado, mirando a la derecha. */
-  function coche(c, k) {
-    c.save(); c.translate(k.x, k.y); c.scale(k.escala, k.escala);
-    c.fillStyle = color('sombra'); c.beginPath(); c.ellipse(0, 4, 150, 10, 0, 0, 7); c.fill();
-    const haz = c.createLinearGradient(140, 0, 330, 0);
-    haz.addColorStop(0, color('faro-haz')); haz.addColorStop(1, color('faro-haz-fin'));
-    c.fillStyle = haz; c.beginPath(); c.moveTo(144, -44); c.lineTo(330, -70); c.lineTo(330, -4); c.lineTo(144, -36); c.fill();
-    poli(c, [[-140, -18], [-140, -52], [-120, -62], [-78, -64], [-42, -96], [30, -96], [70, -64], [128, -52], [146, -36], [146, -16]], k.color);
-    poli(c, [[-64, -65], [-38, -89], [-6, -89], [-6, -65]], 'cristal');
-    poli(c, [[2, -65], [2, -89], [27, -89], [55, -65]], 'cristal');
-    poli(c, [[-34, -86], [-24, -86], [-44, -67], [-54, -67]], 'reflejo');
-    rect(c, -140, -34, 286, 6, 'brillo'); rect(c, -138, -18, 284, 8, 'bajos');
-    rect(c, 136, -46, 10, 9, 'faro'); rect(c, -142, -48, 7, 12, 'piloto');
-    rueda(c, -86, -16, k.x / (26 * k.escala)); rueda(c, 92, -16, k.x / (26 * k.escala));
-    c.restore();
-  }
-
-  function helicoptero(c, t) {
-    c.save(); c.translate(heli.x, heli.y + Math.sin(t * 0.05) * 9); c.scale(heli.dir * 1.3, 1.3); c.rotate(0.06);
-    rect(c, -140, -8, 90, 10, 'heli'); rect(c, -148, -28, 12, 34, 'heli');
-    c.fillStyle = color('heli'); c.beginPath(); c.ellipse(-4, 4, 62, 28, 0, 0, 7); c.fill();
-    c.fillStyle = color('cristal-heli'); c.beginPath(); c.ellipse(28, -1, 25, 17, 0.2, -1.6, 1.4); c.fill();
-    rect(c, -8, -36, 8, 16, 'rotor'); rect(c, -36, 36, 76, 5, 'rotor'); rect(c, -22, 28, 4, 10, 'rotor'); rect(c, 22, 28, 4, 10, 'rotor');
-    const pala = 128 * Math.abs(Math.cos(t * 0.6)) + 8;
-    rect(c, -4 - pala, -40, pala * 2, 5, 'rotor');
-    c.strokeStyle = color('rotor'); c.lineWidth = 4; c.beginPath();
-    c.moveTo(-142 + Math.cos(t * 0.7) * 17, -26 + Math.sin(t * 0.7) * 17);
-    c.lineTo(-142 - Math.cos(t * 0.7) * 17, -26 - Math.sin(t * 0.7) * 17); c.stroke();
-    if (Math.floor(t / 20) % 2) circulo(c, -30, 28, 5, 'piloto');
-    c.restore();
-  }
-
-  const CARRILES = [{ dy: 76, escala: 0.85, v: 3.2 }, { dy: 40, escala: 1.15, v: 4.6 }];
-  let turno = 0;
-  function nuevoCoche(n, x, h) {
-    const l = CARRILES[n];
-    return { n, x, y: h - l.dy, escala: l.escala, v: l.v, color: 'coche-' + (1 + (turno++ % 4)), hueco: 250 + azar() * 650 };
-  }
-
-  function avanzar(w, h) {
-    coches.forEach((k, i) => {
-      k.x += k.v;
-      /* Al salir por la derecha vuelve a entrar por la izquierda, pasado un rato. */
-      if (k.x > w + 200) {
-        /* Detrás del último de su carril, para que no se pisen. */
-        const ultimo = Math.min(0, ...coches.filter((o) => o.n === k.n && o !== k).map((o) => o.x));
-        coches[i] = nuevoCoche(k.n, ultimo - 340 - k.hueco, h);
-      }
+    ['fondo', 'patrulla1', 'patrulla2', 'coche', 'heli'].forEach((n) => {
+      const img = new Image();
+      img.onload = () => { fig[n] = img; if (ultimo) api.dibujar(...ultimo); };
+      img.src = `img/especial/entrada-ciudad-${n}.webp`;
     });
-    if (!heli && --espera <= 0) {
-      const dir = azar() < 0.5 ? 1 : -1;
-      heli = { dir, x: dir > 0 ? -200 : w + 200, y: 180 + azar() * 110 };
+  }
+
+  function luz(c, x, y, r, tono, fuerza) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color(tono)); g.addColorStop(1, color(tono + '-fin'));
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = Math.max(0, Math.min(1, fuerza));
+    c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+    c.restore();
+  }
+
+  /* Trazos que corren por la línea del asfalto, con perspectiva: de
+     lejos cortos y lentos, de cerca largos y rápidos. */
+  function carril(c, X, Y, k, desde, hasta, t, sentido, grosor, tono) {
+    c.strokeStyle = color(tono); c.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      let u = (i / 6 + t * 0.011) % 1;
+      if (sentido < 0) u = 1 - u;
+      const a = u * u, b = Math.min(1, (u + 0.07) * (u + 0.07));
+      const p = (s) => [X(desde[0] + (hasta[0] - desde[0]) * s), Y(desde[1] + (hasta[1] - desde[1]) * s)];
+      c.globalAlpha = Math.min(1, u * 2.2) * 0.75; c.lineWidth = (1 + grosor * u) * k;
+      c.beginPath(); c.moveTo(...p(a)); c.lineTo(...p(b)); c.stroke();
     }
-    if (heli) {
-      heli.x += 3.4 * heli.dir;
-      if (heli.x < -220 || heli.x > w + 220) { heli = null; espera = 700 + Math.floor(azar() * 800); }
+    c.globalAlpha = 1;
+  }
+
+  /* Humo de las ruedas y chispas, con un número fijo de piezas. */
+  function echarHumo(x, y, vx, vy, r) {
+    if (humo.length < 90) humo.push({ x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 8, vx: vx * (0.6 + Math.random()), vy: vy * (0.6 + Math.random()), r, vida: 1 });
+  }
+  function echarChispa(x, y, vx, vy) {
+    if (chispas.length < 80) chispas.push({ x, y, vx: vx * (0.4 + Math.random()), vy: vy - Math.random() * 1.8, vida: 1 });
+  }
+  function particulas(c, X, Y, k) {
+    for (let n = humo.length - 1; n >= 0; n--) {
+      const p = humo[n];
+      p.x += p.vx; p.y += p.vy; p.r += 0.35; p.vida -= 0.02;
+      if (p.vida <= 0) { humo.splice(n, 1); continue; }
+      c.globalAlpha = p.vida * 0.2; c.fillStyle = color('humo');
+      c.beginPath(); c.arc(X(p.x), Y(p.y), p.r * k, 0, 7); c.fill();
     }
+    c.lineCap = 'round';
+    for (let n = chispas.length - 1; n >= 0; n--) {
+      const p = chispas[n];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vida -= 0.04;
+      if (p.vida <= 0) { chispas.splice(n, 1); continue; }
+      c.globalAlpha = p.vida; c.strokeStyle = color(p.vida > 0.5 ? 'chispa-1' : 'chispa-2'); c.lineWidth = 2 * k;
+      c.beginPath(); c.moveTo(X(p.x), Y(p.y)); c.lineTo(X(p.x - p.vx * 1.8), Y(p.y - p.vy * 1.8)); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* El helicóptero flota, gira las palas y barre con el foco. */
+  function helicoptero(c, X, Y, k, t) {
+    const i = fig.heli;
+    if (!i) return;
+    const dx = Math.sin(t * 0.011) * 14, dy = Math.sin(t * 0.027) * 7;
+    const lx = X(340 + dx), ly = Y(183 + dy);
+    const ang = 1.07 + Math.sin(t * 0.8 / 60) * 0.25, largo = 300 * k, abre = 0.13;
+    const g = c.createLinearGradient(lx, ly, lx + Math.cos(ang) * largo, ly + Math.sin(ang) * largo);
+    g.addColorStop(0, color('foco')); g.addColorStop(1, color('foco-fin'));
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.beginPath();
+    c.moveTo(lx, ly);
+    c.lineTo(lx + Math.cos(ang - abre) * largo, ly + Math.sin(ang - abre) * largo);
+    c.lineTo(lx + Math.cos(ang + abre) * largo, ly + Math.sin(ang + abre) * largo);
+    c.fill(); c.restore();
+
+    c.drawImage(i, X(209 + dx), Y(104 + dy), i.width * k, i.height * k);
+    luz(c, lx, ly, 20 * k, 'foco', 1);
+    /* palas: un disco borroso y cuatro aspas que giran */
+    const palas = (cx, cy, rx, ry, giro, vel) => {
+      c.save(); c.translate(X(cx + dx), Y(cy + dy)); c.rotate(giro); c.scale(1, ry / rx);
+      c.fillStyle = color('disco'); c.beginPath(); c.arc(0, 0, rx * k, 0, 7); c.fill();
+      c.strokeStyle = color('pala'); c.lineWidth = 9 * k * rx / 108; c.lineCap = 'round';
+      for (let n = 0; n < 4; n++) {
+        const a = t * vel + n * Math.PI / 2;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * rx * k, Math.sin(a) * rx * k); c.stroke();
+      }
+      c.restore();
+    };
+    palas(307, 107, 104, 34, 0.2, 0.55);
+    palas(222, 135, 19, 22, 0, 0.9);
+    if (Math.floor(t / 22) % 2) luz(c, X(221 + dx), Y(120 + dy), 14 * k, 'rojo', 1);
   }
 
   const api = {
     dibujar(cx, w, h, quieto) {
       if (!color) preparar();
+      ultimo = [cx, w, h, quieto];
       activo = true;
       document.body.classList.add('es-tema');
-      const dpr = window.devicePixelRatio || 1;
-      const clave = [Math.round(w), Math.round(h), dpr].join();
-      if (clave !== medida) {
-        medida = clave;
-        escena = construir(w, h, dpr);
-        coches = [nuevoCoche(0, w - 230, h), nuevoCoche(1, 200, h), nuevoCoche(0, w * 0.12, h), nuevoCoche(1, -w * 0.45, h)];
-        heli = quieto ? { dir: 1, x: 250, y: 200 } : null;
-        espera = 180;
-      }
+      cx.fillStyle = color('cielo'); cx.fillRect(0, 0, w, h);
+      const f = fig.fondo;
+      if (!f) return;
+      const k = Math.max(w / f.width, h / f.height), ox = (w - f.width * k) / 2, oy = h - f.height * k;
+      const X = (x) => ox + x * k, Y = (y) => oy + y * k;
       const t = quieto ? 0 : tiempo;
-      if (!quieto) avanzar(w, h);
+      cx.drawImage(f, ox, oy, f.width * k, f.height * k);
 
-      cx.drawImage(escena.lienzo, 0, 0, w, h);
-      if (heli) helicoptero(cx, t);
+      luz(cx, X(1180), Y(322), 105 * k * (1 + Math.sin(t / 60) * 0.015 * 4), 'sol', 0.55 + 0.2 * Math.sin(t / 60));
 
-      rect(cx, 0, h - 170, w, 70, 'mar');
-      cx.fillStyle = color('destello');
-      for (let i = 0; i < 80; i++) {
-        cx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.03 + i));
-        cx.fillRect((i * 197 + t * 0.3) % w, h - 165 + (i * 31) % 55, 24, 3);
+      /* Las patrullas vienen: la calle se aleja. El rojo se va: se acerca. */
+      carril(cx, X, Y, k, [520, 420], [120, 760], t, -1, 7, 'linea');
+      carril(cx, X, Y, k, [505, 408], [-90, 640], t, -1, 4, 'raya');
+      carril(cx, X, Y, k, [838, 408], [1110, 760], t, 1, 6, 'raya');
+
+      const donde = {};
+      Object.entries(COCHES).forEach(([n, a]) => {
+        const i = fig[n];
+        const dx = quieto ? 0 : Math.sin(t * 0.017 + a.fase) * a.av;
+        const dy = quieto ? 0 : Math.sin(t * 0.42 + a.fase) * 1.3 + Math.sin(t * 0.11 + a.fase) * 1.2;
+        donde[n] = [dx, dy];
+        if (i) cx.drawImage(i, X(a.x + dx), Y(a.y + dy), i.width * k, i.height * k);
+      });
+
+      /* Sirenas: rojo y azul por turnos, y su reflejo en la calle. */
+      const turno = quieto ? 0 : Math.floor(t / 14) % 2;
+      SIRENAS.forEach(([n, x, y, r, tono, v]) => {
+        const [dx, dy] = donde[n];
+        const destello = quieto ? 0.6 : v === turno ? 0.75 + 0.25 * Math.sin(t * 1.4) : 0.08;
+        luz(cx, X(x + dx), Y(y + dy), r * k, tono, destello);
+      });
+      luz(cx, X(200), Y(640), 130 * k, turno ? 'rojo' : 'azul', quieto ? 0.15 : 0.28);
+
+      /* Tubos de escape del coche rojo. */
+      const [ex, ey] = donde.coche;
+      [[1201, 579], [1284, 556]].forEach(([x, y], n) => luz(cx, X(x + ex), Y(y + ey), (15 + 6 * Math.sin(t * 0.9 + n * 2)) * k, 'fuego', 0.9));
+
+      if (!quieto) {
+        const [ax, ay] = donde.patrulla1, [bx, by] = donde.patrulla2;
+        if (t % 3 === 0) {
+          echarHumo(352 + ax, 525 + ay, 1.1, -0.35, 9);
+          echarHumo(462 + bx, 455 + by, 0.5, -0.2, 5);
+        }
+        if (t % 2 === 0) {
+          echarHumo(1120 + ex, 588 + ey, 2.2, 0.9, 11);
+          echarHumo(1215 + ex, 602 + ey, 2.4, 0.9, 13);
+        }
+        if (Math.random() < 0.5) echarChispa(268 + ax, 580 + ay, 3.2, -0.4);
+        if (Math.random() < 0.3) echarChispa(1215 + ex, 585 + ey, 3.6, 0.2);
       }
-      cx.globalAlpha = 1;
-
-      rect(cx, 0, h - 114, w, 14, 'acera'); rect(cx, 0, h - 100, w, 100, 'asfalto');
-      for (let x = 20; x < w; x += 120) rect(cx, x, h - 48, 60, 6, 'linea');
-      palmera(cx, 70, h - 110, Math.min(360, h * 0.42), t);
-      palmera(cx, 250, h - 110, Math.min(260, h * 0.3), t);
-      palmera(cx, w - 90, h - 110, Math.min(330, h * 0.38), t);
-
-      coches.slice().sort((a, b) => a.n - b.n).forEach((k) => coche(cx, k));
-      tiempo++;
+      particulas(cx, X, Y, k);
+      helicoptero(cx, X, Y, k, t);
+      if (!quieto) tiempo++;
     },
     apagar() {
       if (!activo) return;
       activo = false;
-      medida = '';
+      ultimo = null;
       document.body.classList.remove('es-tema');
     }
   };

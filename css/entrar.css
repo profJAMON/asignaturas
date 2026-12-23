@@ -503,39 +503,24 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* ---------- Ciudad al atardecer en la entrada (22/12/2026) ----------
    La dibuja js/entrar-ciudad.js. */
 :root {
-  --ciu-cielo-1: #2b1a5e;
-  --ciu-cielo-2: #a8407a;
-  --ciu-cielo-3: #ff9a5a;
-  --ciu-cielo-4: #ffd08a;
-  --ciu-sol-1: #ffe07a;
-  --ciu-sol-2: #ff5a8a;
-  --ciu-edificio: #4a2560;
-  --ciu-ventana: rgba(255, 220, 150, 0.55);
-  --ciu-mar: #3b4f8a;
-  --ciu-destello: rgba(255, 200, 150, 0.6);
-  --ciu-acera: #6a6d78;
-  --ciu-asfalto: #23252e;
-  --ciu-linea: #e8d27a;
-  --ciu-palmera: #1b0f2a;
-  --ciu-sombra: rgba(0, 0, 0, 0.4);
-  --ciu-coche-1: #e0342e;
-  --ciu-coche-2: #19b3a6;
-  --ciu-coche-3: #f0a818;
-  --ciu-coche-4: #7b3fd0;
-  --ciu-cristal: #14202e;
-  --ciu-reflejo: rgba(190, 230, 255, 0.45);
-  --ciu-brillo: rgba(255, 255, 255, 0.35);
-  --ciu-bajos: #0f1117;
-  --ciu-faro: #fff6c0;
-  --ciu-faro-haz: rgba(255, 240, 180, 0.4);
-  --ciu-faro-haz-fin: rgba(255, 240, 180, 0);
-  --ciu-piloto: #ff3b30;
-  --ciu-rueda: #0b0b0f;
-  --ciu-llanta: #c9ced8;
-  --ciu-buje: #5a5f6b;
-  --ciu-heli: #140c28;
-  --ciu-cristal-heli: #7ab8e8;
-  --ciu-rotor: #241a3e;
+  --ciu-cielo: #2a1f45;
+  --ciu-sol: rgba(255, 190, 90, 0.5);
+  --ciu-sol-fin: rgba(255, 120, 90, 0);
+  --ciu-linea: #ffcf6a;
+  --ciu-raya: #e8dcef;
+  --ciu-azul: #3b82f6;
+  --ciu-azul-fin: rgba(59, 130, 246, 0);
+  --ciu-rojo: #ff3b30;
+  --ciu-rojo-fin: rgba(255, 59, 48, 0);
+  --ciu-fuego: rgba(255, 170, 60, 0.9);
+  --ciu-fuego-fin: rgba(255, 100, 20, 0);
+  --ciu-humo: #d9ccd8;
+  --ciu-chispa-1: #ffe9a0;
+  --ciu-chispa-2: #ff8a2a;
+  --ciu-foco: rgba(255, 244, 214, 0.42);
+  --ciu-foco-fin: rgba(255, 244, 214, 0);
+  --ciu-disco: rgba(190, 180, 215, 0.14);
+  --ciu-pala: rgba(30, 24, 48, 0.5);
 }
 
 /* Entrada, tema caballero sombrío (js/entrar-caballero.js) */
