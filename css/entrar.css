@@ -382,15 +382,11 @@ body::after { background: radial-gradient(ellipse at center, transparent 0 30%, 
    Lo dibuja js/entrar-navidad.js: fondo en #fondo y, delante de la
    máquina, el lienzo .pas__tema (bombillas, figuras y nieve). */
 :root {
-  --nav-cielo-1: #050b22;
-  --nav-cielo-2: #123463;
-  --nav-cielo-3: #2b5fa8;
-  --nav-estrella: rgba(255, 255, 255, 0.7);
-  --nav-aurora-1: rgba(80, 255, 170, 0.35);
-  --nav-aurora-2: rgba(70, 220, 255, 0.28);
-  --nav-aurora-3: rgba(150, 120, 255, 0.22);
-  --nav-suelo-lejos: #a9c4ea;
-  --nav-suelo: #e8f1ff;
+  --nav-cielo-1: #1b2140;
+  --nav-humo: rgba(215, 220, 235, 0.32);
+  --nav-humo-fin: rgba(215, 220, 235, 0);
+  --nav-farol: rgba(255, 190, 90, 0.55);
+  --nav-farol-fin: rgba(255, 150, 40, 0);
   --nav-nieve: #ffffff;
   --nav-nieve-sombra: #b9d4f5;
   --nav-sombra: rgba(0, 10, 40, 0.45);

@@ -1,8 +1,8 @@
 /* ============================================================
-   Entrada del campus en Navidad (22/12/2026, Carles): la forma de
-   la maqueta B (bombillas, gorro, regalos, árbol y muñeco de nieve)
-   sobre el fondo de la C (Polo Norte con aurora). Nieva y la nieve
-   se va acumulando sobre la máquina.
+   Entrada del campus en Navidad (rehecha el 23/12/2026 con el
+   pueblo nevado que envió Carles). Bombillas y faroles que
+   parpadean, humo en las chimeneas, gorro, muñeco de nieve y nieve
+   que se va acumulando sobre la máquina.
 
    Lo llama js/entrar-aspecto.js cuando toca el fondo «navidad»:
      entradaNavidad.dibujar(cx, ancho, alto, quieto)  cada fotograma
@@ -10,8 +10,9 @@
    El fondo va en el lienzo #fondo; lo que va DELANTE de la máquina,
    en un segundo lienzo que no se puede tocar (.pas__tema).
    Colores: variables --nav-* de css/entrar.css.
-   Las posiciones son píxeles del PNG de la recreativa (1152 de
-   ancho; franjas arriba 0-360, medio 360-560, abajo 560-864).
+   Las posiciones de la máquina son píxeles del PNG de la recreativa
+   (1152 de ancho; franjas arriba 0-360, medio 360-560, abajo
+   560-864); las del fondo, píxeles de su imagen (1344×756).
    ============================================================ */
 
 (function () {
@@ -20,7 +21,7 @@
   const q = (s) => document.querySelector(s);
   const lienzo = () => document.createElement('canvas');
 
-  let frente, fx, fondo, quieta, color, medidas, huella = '', tiempo = 0, paso = -1, ultimo = null;
+  let frente, fx, quieta, color, medidas, huella = '', tiempo = 0, paso = -1, ultimo = null;
   const fig = {}, piezas = {};
 
   /* Copos con semilla fija, en proporción de la ventana. */
@@ -41,13 +42,12 @@
     const css = getComputedStyle(document.documentElement);
     color = (n) => css.getPropertyValue('--nav-' + n).trim();
     ['arriba', 'medio', 'abajo'].forEach(n => cargar(piezas, n, `img/recreativa-${n}.webp`));
-    ['gorro', 'muneco', 'regalos', 'arbol'].forEach(n => cargar(fig, n, `img/especial/entrada-${n}.webp`));
+    ['gorro', 'muneco', 'navidad-fondo'].forEach(n => cargar(fig, n, `img/especial/entrada-${n}.webp`));
     frente = lienzo();
     frente.className = 'pas__tema';
     frente.setAttribute('aria-hidden', 'true');
     document.body.appendChild(frente);
     fx = frente.getContext('2d');
-    fondo = lienzo();
     quieta = lienzo();
   }
 
@@ -107,30 +107,6 @@
     return r;
   }
 
-  function pintarFondo(w, h) {
-    fondo.width = w; fondo.height = h;
-    const c = fondo.getContext('2d');
-    const cielo = c.createLinearGradient(0, 0, 0, h);
-    cielo.addColorStop(0, color('cielo-1')); cielo.addColorStop(0.7, color('cielo-2')); cielo.addColorStop(1, color('cielo-3'));
-    c.fillStyle = cielo; c.fillRect(0, 0, w, h);
-    let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    c.fillStyle = color('estrella');
-    for (let n = 0; n < 160; n++) { c.beginPath(); c.arc(r() * w, r() * h * 0.6, r() * 1.4, 0, 7); c.fill(); }
-    c.filter = 'blur(28px)';
-    c.lineWidth = 60;
-    [['aurora-1', 0.17, 0], ['aurora-2', 0.26, 2], ['aurora-3', 0.1, 4]].forEach(([n, y, f]) => {
-      c.strokeStyle = color(n); c.beginPath();
-      for (let x = -40; x <= w + 40; x += 20) c.lineTo(x, y * h + Math.sin(x / 190 + f) * 55 + Math.sin(x / 70 + f) * 14);
-      c.stroke();
-    });
-    c.filter = 'none';
-    [[h - 150, 26, 'suelo-lejos', 1], [h - 85, 20, 'suelo', 4]].forEach(([y0, amp, n, f]) => {
-      c.fillStyle = color(n); c.beginPath(); c.moveTo(0, h);
-      for (let x = 0; x <= w + 4; x += 4) c.lineTo(x, y0 + Math.sin(x / 210 + f) * amp + Math.sin(x / 83 + f) * amp * 0.35);
-      c.lineTo(w, h); c.fill();
-    });
-  }
-
   /* Lo que no se mueve delante: nieve acumulada (k de 0 a 1) y cable. */
   function pintarQuieta(w, h, borde, k) {
     quieta.width = w; quieta.height = h;
@@ -175,14 +151,50 @@
     fx.restore();
   }
 
-  function monton(cx, ancho, alto, h) {
-    const d = fx.createLinearGradient(0, h - alto, 0, h);
-    d.addColorStop(0, color('nieve')); d.addColorStop(1, color('nieve-sombra'));
-    fx.fillStyle = d; fx.beginPath(); fx.moveTo(cx - ancho, h);
-    for (let x = -ancho; x <= ancho; x += 3) {
-      fx.lineTo(cx + x, h - alto * Math.pow(Math.max(0, Math.cos(x / ancho * Math.PI / 2)), 0.7) * (1 + 0.12 * Math.sin(x / 19)));
-    }
-    fx.lineTo(cx + ancho, h); fx.fill();
+  /* Puntos del fondo. */
+  const FAROLES = [[57, 404], [193, 412], [350, 325], [586, 402], [693, 424], [776, 399], [910, 376], [975, 498], [1115, 515], [928, 570], [1265, 690]];
+  const CHIMENEAS = [[320, 116], [478, 244], [770, 324], [925, 248], [1240, 116]];
+  const GUIRNALDAS = [[0, 158, 136, 6], [136, 14, 318, 270], [328, 268, 418, 176], [418, 176, 466, 306]];
+  const luces = [];
+  GUIRNALDAS.forEach(([x0, y0, x1, y1]) => {
+    const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / 24);
+    for (let i = 0; i <= n; i++) luces.push({ x: x0 + (x1 - x0) * i / n, y: y0 + (y1 - y0) * i / n, c: luces.length % 4 + 1, f: azar() * 6 });
+  });
+  for (let i = 0; i < 60; i++) {                       /* el árbol grande */
+    const u = azar();
+    luces.push({ x: 1036 + (azar() - 0.5) * (30 + u * 130), y: 160 + u * 270, c: i % 4 + 1, f: azar() * 6 });
+  }
+
+  function brillo(cx, x, y, r, nombre, fuerza) {
+    const g = cx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color(nombre)); g.addColorStop(1, color(nombre + '-fin'));
+    cx.globalAlpha = Math.max(0, Math.min(1, fuerza)); cx.fillStyle = g;
+    cx.fillRect(x - r, y - r, 2 * r, 2 * r); cx.globalAlpha = 1;
+  }
+
+  function paisaje(cx, w, h, t) {
+    const f = fig['navidad-fondo'];
+    cx.fillStyle = color('cielo-1'); cx.fillRect(0, 0, w, h);
+    if (!f) return;
+    const k = Math.max(w / f.width, h / f.height), ox = (w - f.width * k) / 2, oy = h - f.height * k;
+    cx.drawImage(f, ox, oy, f.width * k, f.height * k);
+    /* humo */
+    CHIMENEAS.forEach(([x, y], n) => {
+      for (let i = 0; i < 6; i++) {
+        const u = (t * 0.004 + i / 6 + n * 0.37) % 1;
+        brillo(cx, ox + (x + u * 34 + Math.sin(u * 7 + n) * 6) * k, oy + (y - u * 80) * k, (6 + u * 18) * k, 'humo', Math.sin(Math.PI * u));
+      }
+    });
+    cx.save(); cx.globalCompositeOperation = 'lighter';
+    FAROLES.forEach(([x, y], n) => brillo(cx, ox + x * k, oy + y * k, 34 * k, 'farol', 0.65 + 0.35 * Math.sin(t * 0.07 + n * 2) * Math.sin(t * 0.19 + n)));
+    luces.forEach((l) => {
+      const v = 0.5 + 0.5 * Math.sin(t * 0.06 + l.f * 3);
+      cx.globalAlpha = v * v; cx.fillStyle = color('luz-' + l.c);
+      cx.beginPath(); cx.arc(ox + l.x * k, oy + l.y * k, 3 * k, 0, 7); cx.fill();
+      brillo(cx, ox + l.x * k, oy + l.y * k, 11 * k, 'farol', v * 0.6);
+    });
+    brillo(cx, ox + 1036 * k, oy + 123 * k, (42 + 8 * Math.sin(t * 0.05)) * k, 'farol', 0.8);
+    cx.restore();
   }
 
   let borde = [];
@@ -200,7 +212,6 @@
         huella = nueva;
         medidas = medir();
         frente.width = Math.round(W * dpr); frente.height = Math.round(H * dpr);
-        pintarFondo(W, H);
         borde = Object.keys(piezas).length === 3 ? tejado(W, H) : [];
         paso = -1;
       }
@@ -208,7 +219,7 @@
       const ahora = Math.round(k * 100);
       if (ahora !== paso) { paso = ahora; pintarQuieta(W, H, borde, k); }
 
-      cx.drawImage(fondo, 0, 0, w, h);
+      paisaje(cx, w, h, quieto ? 0 : tiempo);
 
       const { M, f, punto, pantalla } = medidas;
       fx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -217,10 +228,6 @@
       bombillas(quieto);
       figura('gorro', ...punto(223, 103), 108 * f, -0.32);
       figura('muneco', M.left - 45 * f, H - 30, 260 * f);
-      figura('regalos', M.left + 100 * f, H - 18, 185 * f);
-      figura('arbol', M.right - 90 * f, H - 20, 290 * f);
-      monton(M.left + 130 * f, 150 * f, 72 * f * (0.5 + k / 2), H);
-      monton(M.right - 130 * f, 170 * f, 80 * f * (0.5 + k / 2), H);
 
       fx.fillStyle = color('copo');
       copos.forEach((c) => {
