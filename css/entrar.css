@@ -476,17 +476,10 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* ---------- Mundo de bloques en la entrada (22/12/2026) ----------
    Lo dibuja js/entrar-bloques.js. */
 :root {
-  --blq-palo: #6a4a2b;
   --blq-llama: #ff9a2a;
   --blq-llama-viva: #ffe27a;
   --blq-fuego: rgba(255, 170, 50, 0.5);
   --blq-fuego-fin: rgba(255, 170, 50, 0);
-  --blq-bicho: #5c2f8a;
-  --blq-bicho-claro: #7d4aab;
-  --blq-bicho-sombra: #37195a;
-  --blq-ojo: #ffd23f;
-  --blq-pupila: #1a0b2b;
-  --blq-destello: #ffffff;
   --blq-portal-1: #e9b6ff;
   --blq-portal-2: #9a3fe0;
   --blq-portal-3: #4a1590;
@@ -496,8 +489,6 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --blq-lava-fin: rgba(255, 110, 20, 0);
   --blq-luciernaga: rgba(255, 220, 110, 0.55);
   --blq-luciernaga-fin: rgba(255, 220, 110, 0);
-  --blq-sombra: rgba(0, 0, 0, 0.55);
-  --blq-sombra-fin: rgba(0, 0, 0, 0);
 }
 
 /* ---------- Castillo de plataformas en la entrada (22/12/2026) ----------
