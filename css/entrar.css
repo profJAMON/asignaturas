@@ -544,26 +544,39 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
 /* ---------- Ciudad al atardecer en la entrada (22/12/2026) ----------
    La dibuja js/entrar-ciudad.js. */
 :root {
-  --ciu-cielo: #3a2c52;
-  --ciu-sombra: rgba(0, 0, 0, 0.45);
-  --ciu-raya: rgba(255, 235, 215, 0.35);
-  --ciu-farol: rgba(255, 220, 150, 0.7);
-  --ciu-farol-fin: rgba(255, 190, 100, 0);
-  --ciu-neon: rgba(255, 90, 190, 0.45);
-  --ciu-neon-fin: rgba(255, 90, 190, 0);
-  --ciu-faro: rgba(255, 245, 200, 0.9);
-  --ciu-faro-fin: rgba(255, 235, 170, 0);
-  --ciu-fuego: rgba(255, 150, 40, 0.95);
-  --ciu-fuego-fin: rgba(255, 80, 0, 0);
-  --ciu-azul: rgba(40, 130, 255, 0.95);
-  --ciu-azul-fin: rgba(40, 130, 255, 0);
-  --ciu-rojo: rgba(255, 45, 45, 0.95);
-  --ciu-rojo-fin: rgba(255, 45, 45, 0);
-  --ciu-humo: rgba(215, 205, 205, 0.45);
-  --ciu-humo-fin: rgba(215, 205, 205, 0);
-  --ciu-foco: rgba(235, 245, 255, 0.4);
-  --ciu-foco-fin: rgba(235, 245, 255, 0);
-  --ciu-aspa: rgba(40, 40, 50, 0.3);
+  --ciu-cielo-1: #2b1a5e;
+  --ciu-cielo-2: #a8407a;
+  --ciu-cielo-3: #ff9a5a;
+  --ciu-cielo-4: #ffd08a;
+  --ciu-sol-1: #ffe07a;
+  --ciu-sol-2: #ff5a8a;
+  --ciu-edificio: #4a2560;
+  --ciu-ventana: rgba(255, 220, 150, 0.55);
+  --ciu-mar: #3b4f8a;
+  --ciu-destello: rgba(255, 200, 150, 0.6);
+  --ciu-acera: #6a6d78;
+  --ciu-asfalto: #23252e;
+  --ciu-linea: #e8d27a;
+  --ciu-palmera: #1b0f2a;
+  --ciu-sombra: rgba(0, 0, 0, 0.4);
+  --ciu-coche-1: #e0342e;
+  --ciu-coche-2: #19b3a6;
+  --ciu-coche-3: #f0a818;
+  --ciu-coche-4: #7b3fd0;
+  --ciu-cristal: #14202e;
+  --ciu-reflejo: rgba(190, 230, 255, 0.45);
+  --ciu-brillo: rgba(255, 255, 255, 0.35);
+  --ciu-bajos: #0f1117;
+  --ciu-faro: #fff6c0;
+  --ciu-faro-haz: rgba(255, 240, 180, 0.4);
+  --ciu-faro-haz-fin: rgba(255, 240, 180, 0);
+  --ciu-piloto: #ff3b30;
+  --ciu-rueda: #0b0b0f;
+  --ciu-llanta: #c9ced8;
+  --ciu-buje: #5a5f6b;
+  --ciu-heli: #140c28;
+  --ciu-cristal-heli: #7ab8e8;
+  --ciu-rotor: #241a3e;
 }
 
 /* Entrada, tema caballero sombrío (js/entrar-caballero.js) */
