@@ -523,6 +523,27 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --ciu-pala: rgba(30, 24, 48, 0.5);
 }
 
+/* Entrada, tema guerrero (js/entrar-guerrero.js) */
+:root {
+  --gue-cielo: #141a24;
+  --gue-sombra: rgba(0, 0, 0, 0.3);
+  --gue-hielo: rgba(110, 220, 255, 0.6);
+  --gue-hielo-fin: rgba(60, 170, 255, 0);
+  --gue-fuego: rgba(255, 150, 40, 0.7);
+  --gue-fuego-fin: rgba(255, 80, 0, 0);
+  --gue-runa: rgba(255, 200, 90, 0.55);
+  --gue-runa-fin: rgba(255, 170, 40, 0);
+  --gue-aurora-1: rgba(80, 255, 180, 0.11);
+  --gue-aurora-1-fin: rgba(80, 255, 180, 0);
+  --gue-aurora-2: rgba(150, 120, 255, 0.09);
+  --gue-aurora-2-fin: rgba(150, 120, 255, 0);
+  --gue-esquirla: #c4f1ff;
+  --gue-brasa: #ffb04a;
+  --gue-chispa: #ffe29a;
+  --gue-nieve: #ffffff;
+  --gue-mota: #ffe2a8;
+}
+
 /* Entrada, tema caballero sombrío (js/entrar-caballero.js) */
 :root {
   --cab-cielo: #0b0f16;
