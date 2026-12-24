@@ -38,7 +38,7 @@
   const SESION = 'proy-web-pareja';
   const CUBO = 'webs';
   const MAX_BYTES = 25 * 1024 * 1024;
-  const JSZIP = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';  // versión fija
+  const JSZIP = 'js/lib/jszip-3.10.1.min.js';  // copia propia, versión fija
   const ICONO = { si: '✓', medio: '½', no: '✗' };
   const TEXTO_ESTADO = { si: 'Sí', medio: '½', no: 'No' };
 

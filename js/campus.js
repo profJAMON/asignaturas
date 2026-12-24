@@ -31,7 +31,8 @@
   'use strict';
 
   const CLAVE = 'ob-campus';
-  const LIBRERIA = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0';  // versión fija: que no cambie sola
+  // Copia propia (no de un CDN): si la web carga, se puede entrar. Ruta relativa a este archivo.
+  const LIBRERIA = new URL('lib/supabase-2.119.0.js', document.currentScript.src).href;
   const config = window.CAMPUS_CONFIG || {};
   const activo = !!(config.url && config.claveAnon);
 
