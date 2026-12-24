@@ -17,6 +17,10 @@
        (marcar_visita(), supabase/13-resumen-errores.sql): el lunes
        sale el viernes y el fin de semana; tras un puente, el puente.
        Si vuelve a entrar el mismo día, el resumen no se vacía.
+     · «Se van descolgando» (24/12/2026): por alumno y asignatura,
+       quién lleva 2 o más sesiones seguidas sin entregar y quién ha
+       bajado de nota (media de sus 2 últimas, 2 puntos o más por
+       debajo de la media de las anteriores, hasta 4).
      · Ventana «Errores» (07/12/2026): los errores más frecuentes de
        cada unidad terminada (tabla errores_unidad, los escribe la
        corrección nocturna, supabase/correccion-ia.gs).
@@ -182,6 +186,74 @@
     resumen(sb).catch(err => { console.warn('[campus resumen]', err); });
   }
 
+  /* El grupo del campus en el calendario de la web. */
+  const grupoCal = (g, ids, nombreGrupo, mapa) =>
+    campus.grupoWeb(g, ids) || campus.grupoWeb(nombreGrupo[g], ids) || (ids.includes(mapa[g]) ? mapa[g] : null);
+
+  /* ---------- Quién se va descolgando (24/12/2026) ----------
+     Cuentan las sesiones del calendario de su grupo con fecha anterior
+     a hoy que ha entregado alguien de ese grupo (si nadie, no se hizo).
+     · Sin entregar: las SEGUIDAS_MIN últimas, o más. En cuanto entrega
+       la última, aunque sea tarde, sale de la lista.
+     · Bajando: media de sus 2 últimas notas, CAIDA puntos o más por
+       debajo de la media de las anteriores (de 2 a 4). La nota es la
+       tuya y, si aún no hay, la que propone la IA. */
+  const SEGUIDAS_MIN = 2, CAIDA = 2;
+  const media = (l) => l.reduce((s, x) => s + x, 0) / l.length;
+
+  function pintarDescolgados(lista, matriculas, notas, entregada, nombre, nombreGrupo, mapa, titulo) {
+    const cal = window.calendarioRitmo;
+    if (!cal) return;
+    const notaDe = {};
+    notas.forEach(x => {
+      const v = x.nota !== null ? x.nota : x.nota_ia;
+      if (v !== null && v !== undefined) notaDe[x.correo + '|' + x.sesion_id] = Number(v);
+    });
+    const sin = [], bajan = [];
+    cal.asignaturasConCalendario().forEach(asig => {
+      const c = cal.datos(asig);
+      const conGrupos = cal.tieneGrupos(asig);
+      const ids = conGrupos ? c.grupos.map(g => g.id) : [];
+      const porGrupo = {};
+      lista.filter(a => a.rol === 'alumno' && matriculas.some(m => m.correo === a.correo && m.asignatura_id === asig))
+        .forEach(a => (porGrupo[a.grupo_id || ''] || (porGrupo[a.grupo_id || ''] = [])).push(a));
+      Object.keys(porGrupo).forEach(g => {
+        const gcal = conGrupos ? grupoCal(g, ids, nombreGrupo, mapa) : null;
+        if (conGrupos && !gcal) return;
+        const alumnos = porGrupo[g];
+        const dadas = Object.keys(c.sesiones)
+          .map(id => ({ id, f: cal.fechaSesion(asig, id, gcal) }))
+          .filter(s => s.f && s.f < HOY && alumnos.some(a => entregada.has(a.correo + '|' + s.id)))
+          .sort((x, y) => x.f.localeCompare(y.f));
+        const donde = (NOMBRE_ASIG[asig] || asig) + (Object.keys(porGrupo).length > 1 ? ' · ' + (nombreGrupo[g] || g) : '');
+        alumnos.forEach(a => {
+          let i = dadas.length;
+          while (i && !entregada.has(a.correo + '|' + dadas[i - 1].id)) i--;
+          const faltan = dadas.slice(i);
+          if (faltan.length >= SEGUIDAS_MIN) {
+            const ultima = faltan[faltan.length - 1];
+            sin.push({ n: faltan.length, fila: fila('revisar.html?s=' + encodeURIComponent(ultima.id), nombre[a.correo],
+              donde + ' · la última: ' + titulo(asig, ultima.id) + ' (' + cal.formatearFecha(ultima.f) + ')',
+              faltan.length + ' seguidas') });
+          }
+          const suyas = dadas.filter(s => notaDe[a.correo + '|' + s.id] !== undefined);
+          if (suyas.length < 4) return;
+          const v = suyas.map(s => notaDe[a.correo + '|' + s.id]);
+          const antes = media(v.slice(-6, -2)), ahora = media(v.slice(-2));
+          if (antes - ahora < CAIDA - 1e-9) return;
+          bajan.push({ n: antes - ahora, fila: fila('revisar.html?s=' + encodeURIComponent(suyas[suyas.length - 1].id), nombre[a.correo],
+            donde + ' · media de las 2 últimas, comparada con las anteriores', coma(antes) + ' → ' + coma(ahora)) });
+        });
+      });
+    });
+    const orden = (l) => l.sort((a, b) => b.n - a.n).map(x => x.fila);
+    $('descolgados-bloques').replaceChildren(
+      bloque('entregas', 'Sin entregar ' + SEGUIDAS_MIN + ' o más seguidas', orden(sin), 'Nadie lleva ' + SEGUIDAS_MIN + ' seguidas sin entregar.'),
+      bloque('bajas', 'Bajando de nota', orden(bajan), 'Nadie ha bajado ' + CAIDA + ' puntos o más.')
+    );
+    $('descolgados').hidden = false;
+  }
+
   /* ---------- Desde tu última conexión (07/12/2026) ---------- */
   const NOMBRE_ASIG = { operaciones: 'Operaciones', instalaciones: 'Instalaciones', proyecto: 'Proyecto' };
   const BAJA = 5;          // nota de la IA por debajo de esto = «nota baja»
@@ -260,13 +332,24 @@
     return a;
   }
 
+  /* Supabase devuelve como mucho 1000 filas por consulta. */
+  async function todo(hacer) {
+    const filas = [];
+    for (let desde = 0; ; desde += 1000) {
+      const r = await hacer().order('correo').order('sesion_id').range(desde, desde + 999);
+      if (r.error) return r;
+      filas.push(...r.data);
+      if (r.data.length < 1000) return { data: filas, error: null };
+    }
+  }
+
   async function resumen(sb) {
     const cal = window.calendarioRitmo;
     const desde = await marcarVisita(sb);
     const desdeDia = isoDia(new Date(desde));
     const [e, n, ia, li, ma, gr, aj, er, ej] = await Promise.all([
-      sb.from('entregas').select('correo, asignatura_id, sesion_id, entregada'),
-      sb.from('notas').select('correo, asignatura_id, sesion_id, nota, enviada, nota_ia, puntos_profesor, ia_corregida'),
+      todo(() => sb.from('entregas').select('correo, asignatura_id, sesion_id, entregada')),
+      todo(() => sb.from('notas').select('correo, asignatura_id, sesion_id, nota, enviada, nota_ia, puntos_profesor, ia_corregida')),
       sb.from('correccion_ia').select('correo, sesion_id, pregunta, corregida, mitad').eq('parece_ia', true).gte('corregida', desde),
       sb.from('lista_clase').select('correo, nombre, rol, grupo_id'),
       sb.from('matriculas').select('correo, asignatura_id'),
@@ -290,6 +373,8 @@
     e.data.forEach(x => { asigDe[x.sesion_id] = x.asignatura_id; });
     (n.data || []).forEach(x => { if (x.asignatura_id) asigDe[x.sesion_id] = x.asignatura_id; });
 
+    pintarDescolgados(li.data, ma.data || [], n.data || [], entregada, nombre, nombreGrupo, mapa, titulo);
+
     /* 1. No han entregado: sesiones del calendario de cada grupo entre
        el día de la última conexión y ayer (la de hoy aún está a
        tiempo, hasta las 23:59). Si nadie del grupo la ha entregado,
@@ -304,7 +389,7 @@
         li.data.filter(a => a.rol === 'alumno' && (ma.data || []).some(m => m.correo === a.correo && m.asignatura_id === asig))
           .forEach(a => (porGrupo[a.grupo_id || ''] || (porGrupo[a.grupo_id || ''] = [])).push(a));
         Object.keys(porGrupo).forEach(g => {
-          const gcal = conGrupos ? (campus.grupoWeb(g, ids) || campus.grupoWeb(nombreGrupo[g], ids) || (ids.includes(mapa[g]) ? mapa[g] : null)) : null;
+          const gcal = conGrupos ? grupoCal(g, ids, nombreGrupo, mapa) : null;
           if (conGrupos && !gcal) return;
           Object.keys(c.sesiones).forEach(sid => {
             const f = conGrupos ? c.sesiones[sid][gcal] : c.sesiones[sid].fecha;
