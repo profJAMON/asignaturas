@@ -544,6 +544,20 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --gue-mota: #ffe2a8;
 }
 
+/* Entrada, tema forja y glaciar (js/entrar-forja.js) */
+:root {
+  --for-cielo: #141a2a;
+  --for-sombra: rgba(0, 0, 0, 0.42);
+  --for-hielo: rgba(130, 215, 255, 0.65);
+  --for-hielo-fin: rgba(60, 160, 255, 0);
+  --for-fuego: rgba(255, 150, 40, 0.65);
+  --for-fuego-fin: rgba(255, 80, 0, 0);
+  --for-esquirla: #c9efff;
+  --for-brasa: #ffab45;
+  --for-chispa: #ffe39c;
+  --for-nieve: #ffffff;
+}
+
 /* Entrada, tema caballero sombrío (js/entrar-caballero.js) */
 :root {
   --cab-cielo: #0b0f16;

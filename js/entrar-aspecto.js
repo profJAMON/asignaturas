@@ -10,14 +10,14 @@
       «Hola de nuevo, Nombre» con su inicial, el correo ya puesto
       (escondido) y solo pide la contraseña. «No soy Nombre» lo olvida.
    2. Fondo que elige el profesor: tabla `ajustes` de Supabase
-      (clave fondo_entrada: auto | red | navidad | santantoni | mar | invasores | matrix | bloques | castillo | ciudad | guerrero | caballero | bosque | lan | servidores | gotico | comecocos | cueva | valentin | halloween | mansion | cazador | liso; ver
+      (clave fondo_entrada: auto | red | navidad | santantoni | mar | invasores | matrix | bloques | castillo | ciudad | guerrero | forja | caballero | bosque | lan | servidores | gotico | comecocos | cueva | valentin | halloween | mansion | cazador | liso; ver
       supabase/04-ajustes.sql). Sin la tabla, o sin red, «auto»:
       Navidad del 15/12 al 10/01
       (js/entrar-navidad.js), Sant Antoni del 11/01 al 20/01
       (js/entrar-santantoni.js). El resto del año, los temas sin fecha se
       eligen al azar en cada visita: red neón, fondo marino (js/entrar-mar.js)
       invasores de píxeles (js/entrar-invasores.js), lluvia de código
-      (js/entrar-matrix.js) mundo de bloques (js/entrar-bloques.js), plataformas (js/entrar-castillo.js) ciudad con coches (js/entrar-ciudad.js) guerrero (js/entrar-guerrero.js)
+      (js/entrar-matrix.js) mundo de bloques (js/entrar-bloques.js), plataformas (js/entrar-castillo.js) ciudad con coches (js/entrar-ciudad.js) guerrero (js/entrar-guerrero.js) forja y glaciar (js/entrar-forja.js)
       y caballero sombrío (js/entrar-caballero.js) y ruta por el bosque (js/entrar-bosque.js), LAN party y servidores (js/entrar-pantallas.js) y castillo gótico (js/entrar-gotico.js) comecocos (js/entrar-comecocos.js) cueva (js/entrar-cueva.js). Con fecha, además, San Valentín (8-14/02) y Halloween (25-31/10), en js/entrar-fiestas.js. Mansión, sin fecha, en js/entrar-mansion.js; cazador, en js/entrar-cazador.js.
       Para probar uno: entrar.html?fondo=navidad
    3. «Ver los apuntes sin entrar»: deja ver la web el resto de la
@@ -168,6 +168,7 @@
         castillo: window.entradaCastillo,
         ciudad: window.entradaCiudad,
         guerrero: window.entradaGuerrero,
+        forja: window.entradaForja,
         caballero: window.entradaCaballero,
         bosque: window.entradaBosque,
         lan: window.entradaLan, servidores: window.entradaServidores,

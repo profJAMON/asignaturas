@@ -31,6 +31,7 @@ window.TEMAS_ENTRADA = {
     { id: 'bosque', nombre: 'Bosque', grupo: 'juegos' },
     { id: 'ciudad', nombre: 'Ciudad', grupo: 'juegos' },
     { id: 'guerrero', nombre: 'Guerrero', grupo: 'juegos' },
+    { id: 'forja', nombre: 'Forja y glaciar', grupo: 'juegos' },
     { id: 'caballero', nombre: 'Caballero', grupo: 'oscuros' },
     { id: 'cazador', nombre: 'Cazador', grupo: 'oscuros' },
     { id: 'cueva', nombre: 'Cueva', grupo: 'oscuros' },
