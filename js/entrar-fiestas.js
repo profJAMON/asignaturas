@@ -336,7 +336,7 @@
   const LAMPARAS = [[234, 283], [118, 412], [258, 424], [322, 430], [388, 434]];
   const BRILLOS = [[1122, 408], [1020, 263], [1095, 345], [1160, 150], [250, 560]];
 
-  function santjordi({ c, k, t, quieto, color, img, X, Y, L, R, luz }) {
+  function santjordi({ c, k, t, quieto, color, img, X, Y, luz }) {
     /* Llamarada: chorro de llamas desde la boca hacia un lado. */
     const llamarada = (x, y, dir, largo, u, caida) => {
       if (!img['fuego'] || u <= 0 || u >= 1) return;
@@ -386,16 +386,6 @@
     /* El dragón de la roca resopla de vez en cuando. */
     llamarada(X(1197), Y(283), -1, 90, ((t + 250) % 520) / 90, 20);
 
-    /* El dragón verde se asoma por el lado izquierdo de la máquina y sopla. */
-    const m = quieto ? 0 : t % 900;
-    const fuera = m < 300 ? 0 : m < 380 ? suave((m - 300) / 80) : m < 600 ? 1 : m < 680 ? 1 - suave((m - 600) / 80) : 0;
-    if (fuera > 0 && img['cabeza']) {
-      const ancho = 215 * k, alto = ancho * img['cabeza'].height / img['cabeza'].width;
-      const x = L + ancho * 0.55 - fuera * ancho * 0.9, y = Y(345) + Math.sin(t * 0.06) * 8 * k;
-      pieza(c, img['cabeza'], x, y, ancho, (1 - fuera) * 0.35 + Math.sin(t * 0.05) * 0.04);
-      llamarada(x - ancho * 0.36, y + alto * 0.14, -1, 100, (m - 400) / 170, 30);
-    }
-
     /* Rosas y libros que suben desde las paradas. */
     for (let i = 0; i < 6; i++) {
       const u = ((t * (0.55 + 0.1 * dado(i)) + i * 130) % 780) / 780;
@@ -415,5 +405,5 @@
   window.entradaValentin = tema('--val-', 'valentin', 'corazon', valentin);
   window.entradaHalloween = tema('--hal-', 'halloween', 'calabaza', halloween);
   window.entradaCarnaval = tema('--car-', 'carnaval', ['globos', 'antifaz', 'gorro', 'serpentina1', 'serpentina2'], carnaval);
-  window.entradaSantJordi = tema('--jor-', 'santjordi', ['dragon', 'cabeza', 'rosa', 'libro', 'petalo1', 'petalo2', 'petalo3', 'fuego'], santjordi);
+  window.entradaSantJordi = tema('--jor-', 'santjordi', ['dragon', 'rosa', 'libro', 'petalo1', 'petalo2', 'petalo3', 'fuego'], santjordi);
 })();
