@@ -10,7 +10,7 @@
       «Hola de nuevo, Nombre» con su inicial, el correo ya puesto
       (escondido) y solo pide la contraseña. «No soy Nombre» lo olvida.
    2. Fondo que elige el profesor: tabla `ajustes` de Supabase
-      (clave fondo_entrada: auto | red | navidad | santantoni | mar | invasores | matrix | bloques | castillo | ciudad | guerrero | forja | caballero | bosque | lan | servidores | gotico | comecocos | cueva | valentin | halloween | mansion | cazador | liso; ver
+      (clave fondo_entrada: auto | red | navidad | santantoni | mar | invasores | matrix | bloques | castillo | ciudad | guerrero | forja | caballero | bosque | lan | servidores | gotico | comecocos | cueva | valentin | halloween | mansion | cazador | carnaval | santjordi | liso; ver
       supabase/04-ajustes.sql). Sin la tabla, o sin red, «auto»:
       Navidad del 15/12 al 10/01
       (js/entrar-navidad.js), Sant Antoni del 11/01 al 20/01
@@ -18,7 +18,7 @@
       eligen al azar en cada visita: red neón, fondo marino (js/entrar-mar.js)
       invasores de píxeles (js/entrar-invasores.js), lluvia de código
       (js/entrar-matrix.js) mundo de bloques (js/entrar-bloques.js), plataformas (js/entrar-castillo.js) ciudad con coches (js/entrar-ciudad.js) guerrero (js/entrar-guerrero.js) forja y glaciar (js/entrar-forja.js)
-      y caballero sombrío (js/entrar-caballero.js) y ruta por el bosque (js/entrar-bosque.js), LAN party y servidores (js/entrar-pantallas.js) y castillo gótico (js/entrar-gotico.js) comecocos (js/entrar-comecocos.js) cueva (js/entrar-cueva.js). Con fecha, además, San Valentín (8-14/02) y Halloween (25-31/10), en js/entrar-fiestas.js. Mansión, sin fecha, en js/entrar-mansion.js; cazador, en js/entrar-cazador.js.
+      y caballero sombrío (js/entrar-caballero.js) y ruta por el bosque (js/entrar-bosque.js), LAN party y servidores (js/entrar-pantallas.js) y castillo gótico (js/entrar-gotico.js) comecocos (js/entrar-comecocos.js) cueva (js/entrar-cueva.js). Con fecha, además, San Valentín (8-14/02), Halloween (25-31/10), Carnaval (de jueves lardero a martes) y Sant Jordi (16-23/04), en js/entrar-fiestas.js. Mansión, sin fecha, en js/entrar-mansion.js; cazador, en js/entrar-cazador.js.
       Para probar uno: entrar.html?fondo=navidad
    3. «Ver los apuntes sin entrar»: deja ver la web el resto de la
       visita sin volver a la entrada (ver js/campus-pasarela.js).
@@ -103,9 +103,21 @@
     const lista = TEMAS.filter(enSorteo);
     return lista.length ? lista[Math.floor(suerte * lista.length)].id : 'liso';
   }
+  /* Domingo de Pascua (cálculo gregoriano): de él cuelga Carnaval. */
+  function pascua(a) {
+    const g = a % 19, c = Math.floor(a / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30;
+    const i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11));
+    const l = i - (a + Math.floor(a / 4) + i + 2 - c + Math.floor(c / 4)) % 7;
+    const mes = 3 + Math.floor((l + 40) / 44);
+    return new Date(a, mes - 1, l + 28 - 31 * Math.floor(mes / 4));
+  }
   function porFecha() {
     const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
-    const fiesta = m === 1 && dia >= 11 && dia <= 20 ? 'santantoni'
+    /* Carnaval: de jueves lardero (52 días antes de Pascua) a martes (47 antes). */
+    const faltan = Math.round((pascua(d.getFullYear()) - new Date(d.getFullYear(), m - 1, dia)) / 864e5);
+    const fiesta = faltan >= 47 && faltan <= 52 ? 'carnaval'
+      : m === 4 && dia >= 16 && dia <= 23 ? 'santjordi'
+      : m === 1 && dia >= 11 && dia <= 20 ? 'santantoni'
       : m === 2 && dia >= 8 && dia <= 14 ? 'valentin'
       : m === 10 && dia >= 25 ? 'halloween'
       : (m === 12 && dia >= 15) || (m === 1 && dia <= 10) ? 'navidad' : null;
@@ -118,6 +130,8 @@
     $('titulo').textContent = modo === 'navidad' ? 'Feliz Navidad'
       : modo === 'valentin' ? 'San Valentín'
       : modo === 'halloween' ? 'Halloween'
+      : modo === 'carnaval' ? 'Carnaval'
+      : modo === 'santjordi' ? 'Sant Jordi'
       : modo === 'santantoni' ? (sebastia ? 'Sant Sebastià' : 'Sant Antoni') : 'Entrar';
     if (quieto) dibujar();
   }
@@ -172,7 +186,7 @@
         caballero: window.entradaCaballero,
         bosque: window.entradaBosque,
         lan: window.entradaLan, servidores: window.entradaServidores,
-        gotico: window.entradaGotico, comecocos: window.entradaComecocos, cueva: window.entradaCueva, valentin: window.entradaValentin, halloween: window.entradaHalloween, mansion: window.entradaMansion, cazador: window.entradaCazador };
+        gotico: window.entradaGotico, comecocos: window.entradaComecocos, cueva: window.entradaCueva, valentin: window.entradaValentin, halloween: window.entradaHalloween, carnaval: window.entradaCarnaval, santjordi: window.entradaSantJordi, mansion: window.entradaMansion, cazador: window.entradaCazador };
       for (const n in temas) if (n !== modo && temas[n]) temas[n].apagar();
       if (temas[modo]) temas[modo].dibujar(cx, w, h, quieto);
       else if (modo === 'red') red(w, h);

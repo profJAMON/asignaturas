@@ -683,6 +683,25 @@ body.es-tema .pas__pie { position: relative; z-index: 3; justify-self: center; p
   --hal-niebla: rgba(175, 175, 205, 0.18);
   --hal-niebla-fin: rgba(175, 175, 205, 0);
   --hal-murcielago: #0c0914;
+  --car-cielo: #191a47;
+  --car-rosa: #ff5fa8;
+  --car-rosa-fin: rgba(255, 80, 160, 0);
+  --car-ambar: #ffc23d;
+  --car-ambar-fin: rgba(255, 180, 60, 0);
+  --car-verde: #57d98a;
+  --car-verde-fin: rgba(80, 220, 140, 0);
+  --car-azul: #45c4e8;
+  --car-azul-fin: rgba(70, 190, 235, 0);
+  --car-violeta: #b77bff;
+  --car-violeta-fin: rgba(180, 110, 255, 0);
+  --car-bombilla: #fff2b8;
+  --car-bombilla-fin: rgba(255, 210, 120, 0);
+  --jor-cielo: #e3a488;
+  --jor-farol: rgba(255, 190, 80, 0.7);
+  --jor-farol-fin: rgba(255, 150, 40, 0);
+  --jor-fuego: rgba(255, 140, 30, 0.6);
+  --jor-fuego-fin: rgba(255, 90, 10, 0);
+  --jor-brillo: #fff7d6;
 }
 
 /* Entrada, tema mansión (js/entrar-mansion.js) */

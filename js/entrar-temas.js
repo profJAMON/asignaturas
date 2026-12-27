@@ -44,7 +44,9 @@ window.TEMAS_ENTRADA = {
     { id: 'mar', nombre: 'Fondo marino', grupo: 'info' },
     { id: 'navidad', nombre: 'Navidad', grupo: 'fiestas', fechas: '15/12 - 10/01' },
     { id: 'santantoni', nombre: 'Sant Antoni', grupo: 'fiestas', fechas: '11 - 20/01' },
+    { id: 'carnaval', nombre: 'Carnaval', grupo: 'fiestas', fechas: 'jueves lardero - martes' },
     { id: 'valentin', nombre: 'San Valentín', grupo: 'fiestas', fechas: '8 - 14/02' },
+    { id: 'santjordi', nombre: 'Sant Jordi', grupo: 'fiestas', fechas: '16 - 23/04' },
     { id: 'halloween', nombre: 'Halloween', grupo: 'fiestas', fechas: '25 - 31/10' }
   ]
 };
