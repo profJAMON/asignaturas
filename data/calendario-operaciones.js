@@ -120,6 +120,12 @@
    en la 3ª evaluación. La U9 (HTML y CSS) empieza el lun 26/04 (30 h) y
    su examen sigue el jue 03/06.
 
+   Examen conjunto de la U5 y la U6 (27/12/2026, Carles)
+   -----------------------------------------------------
+   La U5 ya no tiene examen propio el 14/01: entra con la U6 el JUEVES
+   11/02 (va en la U6, con "examenTitulo"). Un solo dossier el 04/02.
+   La U7 sigue sola el jue 18/03.
+
    Cómo actualizar
    ---------------
    Si el ritmo real se desvía: edita las fechas de la unidad afectada
@@ -133,7 +139,7 @@
    "horaExamen" y "avisoExamenDe" ya no se usan.
    ============================================================ */
 const CALENDARIO_OPERACIONES = {
-  "actualizado": "2026-12-12",
+  "actualizado": "2026-12-27",
   "horaExamen": "19:10",
   "nota": "Fechas calculadas a partir de las horas por unidad y el horario real (lunes 2 h + jueves 3 h), con el calendario escolar 2026-2027. Los exámenes son de 19:10 a 21:00, normalmente en jueves. Pueden retrasarse; sirven para saber si vas bien de tiempo, no como fecha exacta.",
   "unidades": [
@@ -230,8 +236,7 @@ const CALENDARIO_OPERACIONES = {
       "fechas": {
         "inicio": "2026-11-30",
         "fin": "2027-01-14"
-      },
-      "examen": "2027-01-14"
+      }
     },
     {
       "id": "windows",
@@ -249,7 +254,8 @@ const CALENDARIO_OPERACIONES = {
         "inicio": "2027-01-18",
         "fin": "2027-02-11"
       },
-      "examen": "2027-02-11"
+      "examen": "2027-02-11",
+      "examenTitulo": "Examen de las Unidades 5 y 6"
     },
     {
       "id": "linux",
