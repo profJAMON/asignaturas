@@ -460,6 +460,27 @@
     [{ en: '.simt-boca', pista: 'une A con B' }],
     [{ en: '.simt-boca', pista: 'une A con B' }, '|Ping', '|ping'],
   ]);
+  /* De arrastrar (29/12/2026): la flecha va a lo primero que falta (el
+     sitio vacío, no la pieza). Solo una cosa de la lista a la vez. */
+  const hueco = (caja, id) => caja.querySelector('.simd-hueco[data-suelta="' + id + '"]:not(.simd-hueco--lleno)');
+  const primero = cosas => ({ todos: cosas.map(([busca, pista], i) => ({
+    en: caja => cosas.slice(0, i).some(c => c[0](caja)) ? null : busca(caja), pista })) });
+  F('camino-cable', primero([
+    [c => hueco(c, 's1'), 'aquí, un cable que se mueva'],
+    [c => hueco(c, 's2'), 'aquí, donde se enchufa ese cable'],
+    [c => hueco(c, 's3'), 'aquí, el cable que no se mueve'],
+    [c => hueco(c, 's4'), 'aquí, donde acaba el cable fijo'],
+    [c => hueco(c, 's5'), 'aquí, un cable que se mueva'],
+    [c => c.querySelector('.simd-panel'), 'el número de la etiqueta de la toma'],
+  ]));
+  const cable = (c, k) => c.querySelector('button.simd-clavija[data-arrastra="cable-' + k + '"]');
+  F('conecta-oficina', primero([
+    [c => hueco(c, 'calle'), 'aquí, el que une la oficina con Internet'],
+    [c => hueco(c, 'armario'), 'aquí, el que manda a cada PC lo suyo'],
+    [c => cable(c, 'router') || cable(c, 'pc1') || cable(c, 'pc2') || cable(c, 'pc3'), 'a una boca libre del switch'],
+    [c => hueco(c, 'techo'), 'aquí, el que da wifi'],
+    [c => cable(c, 'ap'), 'a una boca que le dé corriente'],
+  ]));
   F('monta-armario', { todos: [W.grupo('Panel de parcheo', 'añade las piezas aquí')] });
 })();
 

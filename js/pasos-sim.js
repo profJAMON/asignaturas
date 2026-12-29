@@ -35,6 +35,10 @@
      «🧭 ¿Dónde toco?» debajo del paso. Enciende una flecha verde sobre
      lo siguiente que hay que tocar (rutas en js/flechas-sim.js) y se
      apaga al cambiar de paso. Solo sale en los pasos con ruta.
+   - 29/12/2026 (Carles): tras FALLOS_FLECHA (3) fallos seguidos en un
+     paso, la flecha sale sola. Un fallo es una línea roja en «Lo que
+     has hecho» (ctx.falla) o un aviso de error nuevo (ctx.aviso) justo
+     después de tocar algo. Al avanzar, la cuenta vuelve a cero.
 
    Lo llama js/tema.js (pintarLeccion) después de iniciarLaboratorios.
    ============================================================ */
@@ -42,6 +46,7 @@
   'use strict';
 
   const TIPOS = /^(simulacion|instalador|averias-instalacion)$/;
+  const FALLOS_FLECHA = 3;
   const MIRA_MISION = /^\s*mira tu misi[oó]n/i;
 
   function el(tag, clase, texto) {
@@ -224,6 +229,9 @@
     bDonde.type = 'button';
     bDonde.setAttribute('aria-pressed', 'false');
     let flechaOn = false, flechaPaso = -1, raf = 0;
+    /* fallos seguidos en el paso de ahora, y si la flecha ha salido por ellos */
+    let fallos = 0, porFallos = false;
+    const avisoFallos = el('p', 'pasos-sim__fallos', `Llevas ${FALLOS_FLECHA} fallos en este paso. Mira la flecha.`);
     function colocar() {
       raf = 0;
       if (!flechaOn) { capa.hidden = true; return; }
@@ -252,25 +260,78 @@
     }
     function apagarFlecha() {
       flechaOn = false;
+      porFallos = false;
       tocado = -1;
       bDonde.setAttribute('aria-pressed', 'false');
       bDonde.textContent = '🧭 ¿Dónde toco?';
       capa.hidden = true;
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
     }
-    bDonde.addEventListener('click', () => {
-      if (flechaOn) { apagarFlecha(); return; }
+    function encenderFlecha() {
       flechaOn = true;
       flechaPaso = ver;
       bDonde.setAttribute('aria-pressed', 'true');
       bDonde.textContent = '🧭 Ocultar la flecha';
+      if (!raf) raf = requestAnimationFrame(colocar);
+    }
+    /* que lo señalado no quede tapado por la barra ni fuera de la pantalla */
+    function acercar() {
       const o = objetivo(ver);
       if (o) {
         const n = o.n, r = n.getBoundingClientRect();
         if (r.top < barra.getBoundingClientRect().bottom + 70 || r.bottom > innerHeight - 20) n.scrollIntoView({ block: 'center' });
+        const falta = barra.getBoundingClientRect().bottom + 75 - n.getBoundingClientRect().top;
+        if (falta > 0) window.scrollBy(0, -falta);
       }
-      if (!raf) raf = requestAnimationFrame(colocar);
+    }
+    bDonde.addEventListener('click', () => {
+      fallos = 0;
+      if (flechaOn) { apagarFlecha(); avisoFallos.remove(); } else { encenderFlecha(); acercar(); }
     });
+    /* Cada acción (clic, soltar una pieza, Intro) cuenta como mucho un
+       fallo. Se mira un momento después: si la acción ha hecho avanzar la
+       misión, no es un fallo. Un aviso que ya estaba a la vista solo
+       cuenta otra vez si repiten el mismo botón. */
+    const textoAviso = n => n.textContent.replace(/\d+/g, '#');
+    const avisosMal = () => Array.from(lab.querySelectorAll('.sim__aviso:not(.sim__aviso--ok)')).filter(n => !n.textContent.startsWith('⏳'));
+    const rojas = () => lab.querySelectorAll('.sim__registro .sim__mal').length;
+    let antes = null, espera = 0, mirar = null, botonFallo = null, avance = 0;
+    const foto = () => ({ rojas: rojas(), nodos: new Set(avisosMal()), textos: new Set(avisosMal().map(textoAviso)), avance });
+    function mirarFallo(e) {
+      const a = antes;
+      if (!a) return;
+      const b = e.target.closest && e.target.closest('button');
+      /* al soltar el ratón llega también el clic: se mira una sola vez */
+      clearTimeout(espera);
+      mirar = () => {
+        clearTimeout(espera);
+        antes = null; mirar = null;
+        if (a.avance !== avance) { botonFallo = null; return; }
+        const nuevos = avisosMal().filter(n => !a.nodos.has(n));
+        const clave = b ? b.textContent : null;
+        const mal = rojas() > a.rojas || nuevos.some(n => !a.textos.has(textoAviso(n)) || (clave && clave === botonFallo));
+        if (!mal) return;
+        botonFallo = clave;
+        fallos++;
+        if (fallos < FALLOS_FLECHA || flechaOn) return;
+        if (!rutaDelPaso(ver) || hecho(ver)) ver = pasoActual();
+        if (!rutaDelPaso(ver) || hecho(ver)) return;
+        porFallos = true;
+        encenderFlecha();
+        pintar();
+        acercar();
+      };
+      espera = setTimeout(mirar, 120);
+    }
+    const enPantalla = e => !e.target.closest('.pasos-sim, .lab__fila');
+    /* la foto de antes, en captura: todavía no ha pasado nada */
+    ['pointerdown', 'keydown', 'click'].forEach(t => lab.addEventListener(t, e => {
+      if (!enPantalla(e) || (t === 'keydown' && e.key !== 'Enter')) return;
+      if (t === 'pointerdown' && mirar) mirar(); // tocan muy deprisa
+      if (!antes || t === 'pointerdown') antes = foto();
+      if (t !== 'pointerdown') mirarFallo(e);
+    }, true));
+    window.addEventListener('pointerup', e => { if (antes && lab.isConnected) mirarFallo(e); });
 
     const total = pasos.length;
     const hechoMano = pasos.map(() => false);
@@ -399,7 +460,12 @@
         const llevas = cs.length > 1 ? ` Llevas ${cs.filter(marcada).length} de ${cs.length}.` : '';
         ahora.appendChild(el('p', 'pasos-sim__solo', (sigueSim ? 'Pasa solo al siguiente cuando lo hagas en la simulación.' : 'Se marca solo cuando lo hagas bien.') + llevas));
       }
-      if (rutaDelPaso(ver) && !hecho(ver)) ahora.appendChild(bDonde);
+      if (rutaDelPaso(ver) && !hecho(ver)) {
+        const f = el('div', 'pasos-sim__ayuda');
+        if (porFallos) f.appendChild(avisoFallos);
+        f.appendChild(bDonde);
+        ahora.appendChild(f);
+      }
       bAnt.disabled = ver === 0;
       bHecho.classList.add('pasos-sim__boton--si');
       if (hecho(ver)) {
@@ -439,6 +505,9 @@
       const firma = ahoraEs + '|' + casillas.filter(marcada).length + '|' + (lab.dataset.pasoSim || '');
       if (firma === ultimo) return;
       const cambia = ultimo !== -2 && ver !== ahoraEs;
+      fallos = 0;
+      avance++;
+      if (porFallos) apagarFlecha(); // ha avanzado: vuelve a intentarlo solo
       ultimo = firma;
       ver = ahoraEs;
       pintar();

@@ -1780,13 +1780,21 @@ h1, h2, h3 {
 .generador__marca--mal { color: var(--marca-mal); }
 
 .generador__pista {
-  grid-column: 1 / -1;
-  font-size: 0.85rem;
-  color: var(--text-dim);
-  margin: 0 0 0.6rem 2.6rem;
-  border-left: 2px solid var(--accent-warm);
-  padding-left: 0.7rem;
+  --caja: var(--accent-warm);
+  max-width: 34rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0.15rem 0 0.7rem;
+  padding: 0.55rem 0.8rem;
+  border-left: 4px solid var(--caja);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--caja) 12%, var(--hoja-bg));
+  overflow-wrap: anywhere;
 }
+/* Primer fallo: pista (lima). Segundo fallo y soluciones: magenta. */
+.generador__pista--ayuda { --caja: var(--accent-lima); }
+.leccion .generador__rotulo { color: var(--caja); font-weight: 700; }
 
 .generador__barra { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
 .generador__boton-otra { background: transparent; color: var(--accent); border: 1px solid var(--border); }
@@ -1802,7 +1810,6 @@ h1, h2, h3 {
 @media (max-width: 640px) {
   .generador__fila { grid-template-columns: 1.6rem 1fr 1.5rem; }
   .generador__campo { grid-column: 2 / 4; }
-  .generador__pista { margin-left: 2.2rem; }
 }
 
 /* ---------- Preguntas para contestar a mano, en papel ---------- */
@@ -10485,6 +10492,12 @@ a.panel-chip:hover { text-decoration: underline; }
   border-radius: 999px; border: 2px solid var(--accent-lima); background: var(--surface); color: var(--accent-lima); cursor: pointer;
 }
 .leccion .pasos-sim__donde[aria-pressed="true"] { background: var(--accent-lima); color: var(--boton-texto); }
+.leccion .pasos-sim__ayuda { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.7rem; }
+.leccion .pasos-sim__fallos {
+  width: fit-content; margin: 0.4rem 0 0.1rem; padding: 0.4rem 0.8rem; border-radius: 8px;
+  border: 1px solid var(--accent-lima); background: color-mix(in srgb, var(--accent-lima) 16%, transparent);
+  color: var(--text); font-weight: 700;
+}
 .leccion .pasos-sim__donde:focus-visible { outline: 3px solid var(--accent-lima); outline-offset: 2px; }
 @media print { .leccion .flecha-sim, .leccion .pasos-sim__donde { display: none; } }
 

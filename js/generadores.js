@@ -22,11 +22,17 @@
        enunciado: "1011 0111",
        respuesta: "183",            // o respuestas: ["183", "183 "]
        formato:   "numero",         // "numero" | "texto"
-       pista:     "1+2+4+16+32+128" // opcional, se ve al corregir
+       pista:     "1+2+4+16+32+128" // opcional, se ve con la solución
      }
 
+   Al PRIMER fallo sale una pista sin la solución y al SEGUNDO, la
+   solución con «pista». La del primero está en
+   js/generadores-ayudas.js; si no hay, se usa «pista»: entonces
+   «pista» no puede llevar la respuesta.
+
    Para añadir un generador nuevo: escribe la función y regístrala
-   en el objeto GENERADORES del final. Nada más.
+   en el objeto GENERADORES del final. Si su pista lleva la
+   respuesta, escribe también su ayuda en generadores-ayudas.js.
    ============================================================ */
 
 /* ---------- utilidades ---------- */
@@ -615,6 +621,8 @@ function generarTanda(clave, n) {
     const k = p.clave || p.enunciado;
     if (vistos.has(k)) continue;
     vistos.add(k);
+    const ayuda = typeof AYUDAS === 'object' && AYUDAS[clave];
+    if (ayuda && !p.ayuda) p.ayuda = typeof ayuda === 'function' ? ayuda(p.enunciado, p) : ayuda;
     preguntas.push(p);
   }
   return preguntas;

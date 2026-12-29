@@ -333,8 +333,17 @@ function renderGenerador(contenedor, datos) {
       explicacion.hidden = true;
       lista.appendChild(explicacion);
 
-      campos.push({ campo, marca, explicacion });
+      campos.push({ campo, marca, explicacion, fallos: 0, ultimoMal: null });
     });
+  }
+
+  /* La caja de debajo de la pregunta: rótulo de color y texto. */
+  function pintarCaja(caja, tipo, rotulo, texto) {
+    caja.className = 'generador__pista generador__pista--' + tipo;
+    caja.textContent = '';
+    caja.appendChild(crearElemento('span', 'generador__rotulo', rotulo));
+    if (texto) caja.appendChild(document.createTextNode(' ' + texto));
+    caja.hidden = false;
   }
 
   /* Con TODOS los huecos vacíos, Comprobar enseña las soluciones de la
@@ -345,8 +354,7 @@ function renderGenerador(contenedor, datos) {
       const { marca, explicacion } = campos[i];
       marca.textContent = '';
       marca.classList.remove('generador__marca--bien', 'generador__marca--mal');
-      explicacion.textContent = `Es ${preg.respuesta}. ${preg.pista || ''}`.trim();
-      explicacion.hidden = false;
+      pintarCaja(explicacion, 'solucion', `Es ${preg.respuesta}.`, preg.pista);
     });
     estado.textContent = 'Soluciones de esta tanda. Pulsa «Otra tanda» para practicar con números nuevos.';
   }
@@ -358,9 +366,15 @@ function renderGenerador(contenedor, datos) {
     }
     let aciertos = 0;
     let contestadas = 0;
+    const otraVez = [];
 
+    /* Primer fallo: una pista sin la solución (preg.ayuda, de
+       js/generadores-ayudas.js). Segundo fallo, con otra respuesta: la
+       solución. Comprobar corrige todas las filas, así que dejar la misma
+       respuesta mal no gasta el segundo intento (29/12/2026, Carles). */
     preguntas.forEach((preg, i) => {
-      const { campo, marca, explicacion } = campos[i];
+      const c = campos[i];
+      const { campo, marca, explicacion } = c;
       const valor = campo.value.trim();
       marca.classList.remove('generador__marca--bien', 'generador__marca--mal');
 
@@ -379,14 +393,27 @@ function renderGenerador(contenedor, datos) {
       } else {
         marca.textContent = '✗';
         marca.classList.add('generador__marca--mal');
-        explicacion.textContent = `Era ${preg.respuesta}. ${preg.pista || ''}`.trim();
-        explicacion.hidden = false;
+        if (c.ultimoMal !== valor.toLowerCase()) {
+          c.fallos++;
+          c.ultimoMal = valor.toLowerCase();
+        }
+        const ayuda = preg.ayuda || preg.pista;
+        if (c.fallos === 1 && ayuda) {
+          pintarCaja(explicacion, 'ayuda', '💡 Pista.', ayuda + ' Corrígelo y comprueba otra vez.');
+          otraVez.push(i + 1);
+        } else {
+          pintarCaja(explicacion, 'solucion', `Era ${preg.respuesta}.`, preg.pista);
+        }
       }
     });
 
     estado.textContent = contestadas < preguntas.length
       ? `${aciertos} de ${contestadas} contestadas están bien (te faltan ${preguntas.length - contestadas}).`
       : `${aciertos} de ${preguntas.length} correctas.`;
+    if (otraVez.length) {
+      const nums = otraVez.length > 1 ? otraVez.slice(0, -1).join(', la ') + ' y la ' + otraVez[otraVez.length - 1] : otraVez[0];
+      estado.textContent += ` Tienes otro intento en la ${nums}.`;
+    }
   }
 
   btnComprobar.addEventListener('click', comprobar);
