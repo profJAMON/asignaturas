@@ -38,7 +38,8 @@
    - 29/12/2026 (Carles): tras FALLOS_FLECHA (3) fallos seguidos en un
      paso, la flecha sale sola. Un fallo es una línea roja en «Lo que
      has hecho» (ctx.falla) o un aviso de error nuevo (ctx.aviso) justo
-     después de tocar algo. Al avanzar, la cuenta vuelve a cero.
+     después de tocar algo, o pulsar en la pantalla de la simulación
+     donde no pasa nada. Al avanzar, la cuenta vuelve a cero.
 
    Lo llama js/tema.js (pintarLeccion) después de iniciarLaboratorios.
    ============================================================ */
@@ -296,11 +297,19 @@
     const avisosMal = () => Array.from(lab.querySelectorAll('.sim__aviso:not(.sim__aviso--ok)')).filter(n => !n.textContent.startsWith('⏳'));
     const rojas = () => lab.querySelectorAll('.sim__registro .sim__mal').length;
     let antes = null, espera = 0, mirar = null, botonFallo = null, avance = 0;
-    const foto = () => ({ rojas: rojas(), nodos: new Set(avisosMal()), textos: new Set(avisosMal().map(textoAviso)), avance });
+    /* Pulsar donde no pasa nada: tras el clic, ni cambia la pantalla de
+       la simulación ni el foco. No cuentan los campos de escribir ni
+       salir de uno. Un doble clic es una sola pulsación. */
+    const VENTANA = '.sim__ventana, .inst__ventana, .sim__pantalla';
+    const CAMPO = 'input, select, textarea, label, [contenteditable]';
+    let vacio = null;
+    const dibujo = () => Array.from(lab.querySelectorAll('.sim__ventana, .inst__ventana')).map(v => v.innerHTML).join('');
+    const foto = () => ({ dibujo: dibujo(), foco: document.activeElement, enCampo: document.activeElement.matches(CAMPO), rojas: rojas(), nodos: new Set(avisosMal()), textos: new Set(avisosMal().map(textoAviso)), avance });
     function mirarFallo(e) {
       const a = antes;
       if (!a) return;
       const b = e.target.closest && e.target.closest('button');
+      if (/^(click|contextmenu)$/.test(e.type) && e.target.closest(VENTANA) && !e.target.closest(CAMPO)) a.clic = e.target;
       /* al soltar el ratón llega también el clic: se mira una sola vez */
       clearTimeout(espera);
       mirar = () => {
@@ -310,8 +319,16 @@
         const nuevos = avisosMal().filter(n => !a.nodos.has(n));
         const clave = b ? b.textContent : null;
         const mal = rojas() > a.rojas || nuevos.some(n => !a.textos.has(textoAviso(n)) || (clave && clave === botonFallo));
-        if (!mal) return;
-        botonFallo = clave;
+        const nada = !mal && a.clic && !a.enCampo && dibujo() === a.dibujo && (document.activeElement === a.foco || !document.activeElement.matches(CAMPO));
+        const doble = vacio && vacio.n === a.clic && Date.now() - vacio.t < 500;
+        if (!mal && !nada) {
+          if (doble) fallos = Math.max(0, fallos - 1); // el segundo clic sí ha hecho algo
+          vacio = null;
+          return;
+        }
+        if (nada && doble) return;
+        vacio = nada ? { n: a.clic, t: Date.now() } : null;
+        if (mal) botonFallo = clave;
         fallos++;
         if (fallos < FALLOS_FLECHA || flechaOn) return;
         if (!rutaDelPaso(ver) || hecho(ver)) ver = pasoActual();
@@ -323,9 +340,10 @@
       };
       espera = setTimeout(mirar, 120);
     }
-    const enPantalla = e => !e.target.closest('.pasos-sim, .lab__fila');
+    /* .lab__fila fuera de la ventana es la de «Empezar otra vez» */
+    const enPantalla = e => !!e.target.closest(VENTANA) || !e.target.closest('.pasos-sim, .lab__fila');
     /* la foto de antes, en captura: todavía no ha pasado nada */
-    ['pointerdown', 'keydown', 'click'].forEach(t => lab.addEventListener(t, e => {
+    ['pointerdown', 'keydown', 'click', 'contextmenu'].forEach(t => lab.addEventListener(t, e => {
       if (!enPantalla(e) || (t === 'keydown' && e.key !== 'Enter')) return;
       if (t === 'pointerdown' && mirar) mirar(); // tocan muy deprisa
       if (!antes || t === 'pointerdown') antes = foto();
